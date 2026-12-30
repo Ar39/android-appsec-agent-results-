@@ -1,0 +1,340 @@
+{
+  "call_id": "066_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "nEFGzNHjnwbkfKcHQZlhB72r",
+    "class_name": "net.gotev.uploadservice.UploadServiceBroadcastReceiver"
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_f39c09113a23435cb3d5cc85/66",
+      "name": "mcp__asc_mcp__apk_get_class_source",
+      "arguments": {
+        "analysis_id": "nEFGzNHjnwbkfKcHQZlhB72r",
+        "class_name": "net.gotev.uploadservice.UploadServiceBroadcastReceiver"
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"class_name\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"dex_name\":\"classes.dex\",\"source\":\"package net.gotev.uploadservice;\\npublic class UploadServiceBroadcastReceiver extends android.content.BroadcastReceiver implements net.gotev.uploadservice.UploadStatusDelegate {\\n\\n    public UploadServiceBroadcastReceiver()\\n    {\\n        return;\\n    }\\n\\n    public void onCancelled(android.content.Context p1, net.gotev.uploadservice.UploadInfo p2)\\n    {\\n        return;\\n    }\\n\\n    public void onProgress(android.content.Context p1, net.gotev.uploadservice.UploadInfo p2)\\n    {\\n        return;\\n    }\\n\\n    public void onCompleted(android.content.Context p1, net.gotev.uploadservice.UploadInfo p2, net.gotev.uploadservice.ServerResponse p3)\\n    {\\n        return;\\n    }\\n\\n    public void onError(android.content.Context p1, net.gotev.uploadservice.UploadInfo p2, Exception p3)\\n    {\\n        return;\\n    }\\n\\n    public void onReceive(android.content.Context p4, android.content.Intent p5)\\n    {\\n        if ((p5 != null) && (net.gotev.uploadservice.UploadService.getActionBroadcast().equals(p5.getAction()))) {\\n            net.gotev.uploadservice.BroadcastData v0_1 = ((net.gotev.uploadservice.BroadcastData) p5.getParcelableExtra(\\\"broadcastData\\\");\\n            if (v0_1 != null) {\\n                net.gotev.uploadservice.UploadInfo v1_1 = net.gotev.uploadservice.UploadServiceBroadcastReceiver$1.$SwitchMap$net$gotev$uploadservice$BroadcastData$Status[v0_1.getStatus().ordinal()];\\n                if (v1_1 == 1) {\\n                    this.onError(p4, v0_1.getUploadInfo(), v0_1.getException());\\n                } else {\\n                    if (v1_1 == 2) {\\n                        this.onCompleted(p4, v0_1.getUploadInfo(), v0_1.getServerResponse());\\n                    } else {\\n                        if (v1_1 == 3) {\\n                            this.onProgress(p4, v0_1.getUploadInfo());\\n                        } else {\\n                            if (v1_1 == 4) {\\n                                this.onCancelled(p4, v0_1.getUploadInfo());\\n                            }\\n                        }\\n                    }\\n                }\\n                return;\\n            } else {\\n                net.gotev.uploadservice.Logger.error(this.getClass().getSimpleName(), \\\"Missing intent parameter: broadcastData\\\");\\n                return;\\n            }\\n        } else {\\n            return;\\n        }\\n    }\\n\\n    public void register(android.content.Context p3)\\n    {\\n        android.content.IntentFilter v0_1 = new android.content.IntentFilter();\\n        v0_1.addAction(net.gotev.uploadservice.UploadService.getActionBroadcast());\\n        p3.registerReceiver(this, v0_1);\\n        return;\\n    }\\n\\n    public void unregister(android.content.Context p1)\\n    {\\n        p1.unregisterReceiver(this);\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":189,\"end\":219,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":267,\"end\":278,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onCancelled\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;)V\",\"declaration\":true},{\"start\":391,\"end\":401,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onProgress\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;)V\",\"declaration\":true},{\"start\":514,\"end\":525,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onCompleted\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;Lnet/gotev/uploadservice/ServerResponse;)V\",\"declaration\":true},{\"start\":681,\"end\":688,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onError\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;Ljava/lang/Exception;)V\",\"declaration\":true},{\"start\":815,\"end\":824,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onReceive\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/Intent;)V\",\"declaration\":true},{\"start\":953,\"end\":971,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"getActionBroadcast\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":974,\"end\":980,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":984,\"end\":993,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getAction\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1102,\"end\":1120,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getParcelableExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":1286,\"end\":1341,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver$1;\",\"name\":\"$SwitchMap$net$gotev$uploadservice$BroadcastData$Status\",\"descriptor\":\"[I\",\"declaration\":false},{\"start\":1347,\"end\":1356,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getStatus\",\"descriptor\":\"()Lnet/gotev/uploadservice/BroadcastData$Status;\",\"declaration\":false},{\"start\":1359,\"end\":1366,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData$Status;\",\"name\":\"ordinal\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":1429,\"end\":1436,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onError\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;Ljava/lang/Exception;)V\",\"declaration\":false},{\"start\":1446,\"end\":1459,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getUploadInfo\",\"descriptor\":\"()Lnet/gotev/uploadservice/UploadInfo;\",\"declaration\":false},{\"start\":1468,\"end\":1480,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getException\",\"descriptor\":\"()Ljava/lang/Exception;\",\"declaration\":false},{\"start\":1576,\"end\":1587,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onCompleted\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;Lnet/gotev/uploadservice/ServerResponse;)V\",\"declaration\":false},{\"start\":1597,\"end\":1610,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getUploadInfo\",\"descriptor\":\"()Lnet/gotev/uploadservice/UploadInfo;\",\"declaration\":false},{\"start\":1619,\"end\":1636,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getServerResponse\",\"descriptor\":\"()Lnet/gotev/uploadservice/ServerResponse;\",\"declaration\":false},{\"start\":1744,\"end\":1754,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onProgress\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;)V\",\"declaration\":false},{\"start\":1764,\"end\":1777,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getUploadInfo\",\"descriptor\":\"()Lnet/gotev/uploadservice/UploadInfo;\",\"declaration\":false},{\"start\":1897,\"end\":1908,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onCancelled\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;)V\",\"declaration\":false},{\"start\":1918,\"end\":1931,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getUploadInfo\",\"descriptor\":\"()Lnet/gotev/uploadservice/UploadInfo;\",\"declaration\":false},{\"start\":2124,\"end\":2129,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"error\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2135,\"end\":2143,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Object;\",\"name\":\"getClass\",\"descriptor\":\"()Ljava/lang/Class;\",\"declaration\":false},{\"start\":2146,\"end\":2159,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Class;\",\"name\":\"getSimpleName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2315,\"end\":2323,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"register\",\"descriptor\":\"(Landroid/content/Context;)V\",\"declaration\":true},{\"start\":2451,\"end\":2460,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/IntentFilter;\",\"name\":\"addAction\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2499,\"end\":2517,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"getActionBroadcast\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2533,\"end\":2549,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"registerReceiver\",\"descriptor\":\"(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":2602,\"end\":2612,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"unregister\",\"descriptor\":\"(Landroid/content/Context;)V\",\"declaration\":true},{\"start\":2658,\"end\":2676,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"unregisterReceiver\",\"descriptor\":\"(Landroid/content/BroadcastReceiver;)V\",\"declaration\":false}]}"
+        }
+      ],
+      "details": {
+        "server": "asc-mcp",
+        "tool": "apk_get_class_source"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "text": "{\"class_name\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"dex_name\":\"classes.dex\",\"source\":\"package net.gotev.uploadservice;\\npublic class UploadServiceBroadcastReceiver extends android.content.BroadcastReceiver implements net.gotev.uploadservice.UploadStatusDelegate {\\n\\n    public UploadServiceBroadcastReceiver()\\n    {\\n        return;\\n    }\\n\\n    public void onCancelled(android.content.Context p1, net.gotev.uploadservice.UploadInfo p2)\\n    {\\n        return;\\n    }\\n\\n    public void onProgress(android.content.Context p1, net.gotev.uploadservice.UploadInfo p2)\\n    {\\n        return;\\n    }\\n\\n    public void onCompleted(android.content.Context p1, net.gotev.uploadservice.UploadInfo p2, net.gotev.uploadservice.ServerResponse p3)\\n    {\\n        return;\\n    }\\n\\n    public void onError(android.content.Context p1, net.gotev.uploadservice.UploadInfo p2, Exception p3)\\n    {\\n        return;\\n    }\\n\\n    public void onReceive(android.content.Context p4, android.content.Intent p5)\\n    {\\n        if ((p5 != null) && (net.gotev.uploadservice.UploadService.getActionBroadcast().equals(p5.getAction()))) {\\n            net.gotev.uploadservice.BroadcastData v0_1 = ((net.gotev.uploadservice.BroadcastData) p5.getParcelableExtra(\\\"broadcastData\\\");\\n            if (v0_1 != null) {\\n                net.gotev.uploadservice.UploadInfo v1_1 = net.gotev.uploadservice.UploadServiceBroadcastReceiver$1.$SwitchMap$net$gotev$uploadservice$BroadcastData$Status[v0_1.getStatus().ordinal()];\\n                if (v1_1 == 1) {\\n                    this.onError(p4, v0_1.getUploadInfo(), v0_1.getException());\\n                } else {\\n                    if (v1_1 == 2) {\\n                        this.onCompleted(p4, v0_1.getUploadInfo(), v0_1.getServerResponse());\\n                    } else {\\n                        if (v1_1 == 3) {\\n                            this.onProgress(p4, v0_1.getUploadInfo());\\n                        } else {\\n                            if (v1_1 == 4) {\\n                                this.onCancelled(p4, v0_1.getUploadInfo());\\n                            }\\n                        }\\n                    }\\n                }\\n                return;\\n            } else {\\n                net.gotev.uploadservice.Logger.error(this.getClass().getSimpleName(), \\\"Missing intent parameter: broadcastData\\\");\\n                return;\\n            }\\n        } else {\\n            return;\\n        }\\n    }\\n\\n    public void register(android.content.Context p3)\\n    {\\n        android.content.IntentFilter v0_1 = new android.content.IntentFilter();\\n        v0_1.addAction(net.gotev.uploadservice.UploadService.getActionBroadcast());\\n        p3.registerReceiver(this, v0_1);\\n        return;\\n    }\\n\\n    public void unregister(android.content.Context p1)\\n    {\\n        p1.unregisterReceiver(this);\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":189,\"end\":219,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":267,\"end\":278,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onCancelled\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;)V\",\"declaration\":true},{\"start\":391,\"end\":401,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onProgress\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;)V\",\"declaration\":true},{\"start\":514,\"end\":525,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onCompleted\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;Lnet/gotev/uploadservice/ServerResponse;)V\",\"declaration\":true},{\"start\":681,\"end\":688,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onError\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;Ljava/lang/Exception;)V\",\"declaration\":true},{\"start\":815,\"end\":824,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onReceive\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/Intent;)V\",\"declaration\":true},{\"start\":953,\"end\":971,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"getActionBroadcast\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":974,\"end\":980,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":984,\"end\":993,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getAction\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1102,\"end\":1120,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getParcelableExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":1286,\"end\":1341,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver$1;\",\"name\":\"$SwitchMap$net$gotev$uploadservice$BroadcastData$Status\",\"descriptor\":\"[I\",\"declaration\":false},{\"start\":1347,\"end\":1356,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getStatus\",\"descriptor\":\"()Lnet/gotev/uploadservice/BroadcastData$Status;\",\"declaration\":false},{\"start\":1359,\"end\":1366,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData$Status;\",\"name\":\"ordinal\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":1429,\"end\":1436,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onError\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;Ljava/lang/Exception;)V\",\"declaration\":false},{\"start\":1446,\"end\":1459,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getUploadInfo\",\"descriptor\":\"()Lnet/gotev/uploadservice/UploadInfo;\",\"declaration\":false},{\"start\":1468,\"end\":1480,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getException\",\"descriptor\":\"()Ljava/lang/Exception;\",\"declaration\":false},{\"start\":1576,\"end\":1587,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onCompleted\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;Lnet/gotev/uploadservice/ServerResponse;)V\",\"declaration\":false},{\"start\":1597,\"end\":1610,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getUploadInfo\",\"descriptor\":\"()Lnet/gotev/uploadservice/UploadInfo;\",\"declaration\":false},{\"start\":1619,\"end\":1636,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getServerResponse\",\"descriptor\":\"()Lnet/gotev/uploadservice/ServerResponse;\",\"declaration\":false},{\"start\":1744,\"end\":1754,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onProgress\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;)V\",\"declaration\":false},{\"start\":1764,\"end\":1777,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getUploadInfo\",\"descriptor\":\"()Lnet/gotev/uploadservice/UploadInfo;\",\"declaration\":false},{\"start\":1897,\"end\":1908,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"onCancelled\",\"descriptor\":\"(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;)V\",\"declaration\":false},{\"start\":1918,\"end\":1931,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/BroadcastData;\",\"name\":\"getUploadInfo\",\"descriptor\":\"()Lnet/gotev/uploadservice/UploadInfo;\",\"declaration\":false},{\"start\":2124,\"end\":2129,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"error\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2135,\"end\":2143,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Object;\",\"name\":\"getClass\",\"descriptor\":\"()Ljava/lang/Class;\",\"declaration\":false},{\"start\":2146,\"end\":2159,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Class;\",\"name\":\"getSimpleName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2315,\"end\":2323,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"register\",\"descriptor\":\"(Landroid/content/Context;)V\",\"declaration\":true},{\"start\":2451,\"end\":2460,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/IntentFilter;\",\"name\":\"addAction\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2499,\"end\":2517,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"getActionBroadcast\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2533,\"end\":2549,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"registerReceiver\",\"descriptor\":\"(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":2602,\"end\":2612,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;\",\"name\":\"unregister\",\"descriptor\":\"(Landroid/content/Context;)V\",\"declaration\":true},{\"start\":2658,\"end\":2676,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"unregisterReceiver\",\"descriptor\":\"(Landroid/content/BroadcastReceiver;)V\",\"declaration\":false}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "class_name": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+          "dex_name": "classes.dex",
+          "source": "package net.gotev.uploadservice;\npublic class UploadServiceBroadcastReceiver extends android.content.BroadcastReceiver implements net.gotev.uploadservice.UploadStatusDelegate {\n\n    public UploadServiceBroadcastReceiver()\n    {\n        return;\n    }\n\n    public void onCancelled(android.content.Context p1, net.gotev.uploadservice.UploadInfo p2)\n    {\n        return;\n    }\n\n    public void onProgress(android.content.Context p1, net.gotev.uploadservice.UploadInfo p2)\n    {\n        return;\n    }\n\n    public void onCompleted(android.content.Context p1, net.gotev.uploadservice.UploadInfo p2, net.gotev.uploadservice.ServerResponse p3)\n    {\n        return;\n    }\n\n    public void onError(android.content.Context p1, net.gotev.uploadservice.UploadInfo p2, Exception p3)\n    {\n        return;\n    }\n\n    public void onReceive(android.content.Context p4, android.content.Intent p5)\n    {\n        if ((p5 != null) && (net.gotev.uploadservice.UploadService.getActionBroadcast().equals(p5.getAction()))) {\n            net.gotev.uploadservice.BroadcastData v0_1 = ((net.gotev.uploadservice.BroadcastData) p5.getParcelableExtra(\"broadcastData\");\n            if (v0_1 != null) {\n                net.gotev.uploadservice.UploadInfo v1_1 = net.gotev.uploadservice.UploadServiceBroadcastReceiver$1.$SwitchMap$net$gotev$uploadservice$BroadcastData$Status[v0_1.getStatus().ordinal()];\n                if (v1_1 == 1) {\n                    this.onError(p4, v0_1.getUploadInfo(), v0_1.getException());\n                } else {\n                    if (v1_1 == 2) {\n                        this.onCompleted(p4, v0_1.getUploadInfo(), v0_1.getServerResponse());\n                    } else {\n                        if (v1_1 == 3) {\n                            this.onProgress(p4, v0_1.getUploadInfo());\n                        } else {\n                            if (v1_1 == 4) {\n                                this.onCancelled(p4, v0_1.getUploadInfo());\n                            }\n                        }\n                    }\n                }\n                return;\n            } else {\n                net.gotev.uploadservice.Logger.error(this.getClass().getSimpleName(), \"Missing intent parameter: broadcastData\");\n                return;\n            }\n        } else {\n            return;\n        }\n    }\n\n    public void register(android.content.Context p3)\n    {\n        android.content.IntentFilter v0_1 = new android.content.IntentFilter();\n        v0_1.addAction(net.gotev.uploadservice.UploadService.getActionBroadcast());\n        p3.registerReceiver(this, v0_1);\n        return;\n    }\n\n    public void unregister(android.content.Context p1)\n    {\n        p1.unregisterReceiver(this);\n        return;\n    }\n}\n",
+          "member_references": [
+            {
+              "start": 189,
+              "end": 219,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+              "name": "<init>",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 267,
+              "end": 278,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+              "name": "onCancelled",
+              "descriptor": "(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;)V",
+              "declaration": true
+            },
+            {
+              "start": 391,
+              "end": 401,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+              "name": "onProgress",
+              "descriptor": "(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;)V",
+              "declaration": true
+            },
+            {
+              "start": 514,
+              "end": 525,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+              "name": "onCompleted",
+              "descriptor": "(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;Lnet/gotev/uploadservice/ServerResponse;)V",
+              "declaration": true
+            },
+            {
+              "start": 681,
+              "end": 688,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+              "name": "onError",
+              "descriptor": "(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;Ljava/lang/Exception;)V",
+              "declaration": true
+            },
+            {
+              "start": 815,
+              "end": 824,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+              "name": "onReceive",
+              "descriptor": "(Landroid/content/Context;Landroid/content/Intent;)V",
+              "declaration": true
+            },
+            {
+              "start": 953,
+              "end": 971,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+              "name": "getActionBroadcast",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 974,
+              "end": 980,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 984,
+              "end": 993,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "getAction",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 1102,
+              "end": 1120,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "getParcelableExtra",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+              "declaration": false
+            },
+            {
+              "start": 1286,
+              "end": 1341,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver$1;",
+              "name": "$SwitchMap$net$gotev$uploadservice$BroadcastData$Status",
+              "descriptor": "[I",
+              "declaration": false
+            },
+            {
+              "start": 1347,
+              "end": 1356,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/BroadcastData;",
+              "name": "getStatus",
+              "descriptor": "()Lnet/gotev/uploadservice/BroadcastData$Status;",
+              "declaration": false
+            },
+            {
+              "start": 1359,
+              "end": 1366,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/BroadcastData$Status;",
+              "name": "ordinal",
+              "descriptor": "()I",
+              "declaration": false
+            },
+            {
+              "start": 1429,
+              "end": 1436,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+              "name": "onError",
+              "descriptor": "(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;Ljava/lang/Exception;)V",
+              "declaration": false
+            },
+            {
+              "start": 1446,
+              "end": 1459,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/BroadcastData;",
+              "name": "getUploadInfo",
+              "descriptor": "()Lnet/gotev/uploadservice/UploadInfo;",
+              "declaration": false
+            },
+            {
+              "start": 1468,
+              "end": 1480,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/BroadcastData;",
+              "name": "getException",
+              "descriptor": "()Ljava/lang/Exception;",
+              "declaration": false
+            },
+            {
+              "start": 1576,
+              "end": 1587,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+              "name": "onCompleted",
+              "descriptor": "(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;Lnet/gotev/uploadservice/ServerResponse;)V",
+              "declaration": false
+            },
+            {
+              "start": 1597,
+              "end": 1610,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/BroadcastData;",
+              "name": "getUploadInfo",
+              "descriptor": "()Lnet/gotev/uploadservice/UploadInfo;",
+              "declaration": false
+            },
+            {
+              "start": 1619,
+              "end": 1636,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/BroadcastData;",
+              "name": "getServerResponse",
+              "descriptor": "()Lnet/gotev/uploadservice/ServerResponse;",
+              "declaration": false
+            },
+            {
+              "start": 1744,
+              "end": 1754,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+              "name": "onProgress",
+              "descriptor": "(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;)V",
+              "declaration": false
+            },
+            {
+              "start": 1764,
+              "end": 1777,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/BroadcastData;",
+              "name": "getUploadInfo",
+              "descriptor": "()Lnet/gotev/uploadservice/UploadInfo;",
+              "declaration": false
+            },
+            {
+              "start": 1897,
+              "end": 1908,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+              "name": "onCancelled",
+              "descriptor": "(Landroid/content/Context;Lnet/gotev/uploadservice/UploadInfo;)V",
+              "declaration": false
+            },
+            {
+              "start": 1918,
+              "end": 1931,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/BroadcastData;",
+              "name": "getUploadInfo",
+              "descriptor": "()Lnet/gotev/uploadservice/UploadInfo;",
+              "declaration": false
+            },
+            {
+              "start": 2124,
+              "end": 2129,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+              "name": "error",
+              "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+              "declaration": false
+            },
+            {
+              "start": 2135,
+              "end": 2143,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/Object;",
+              "name": "getClass",
+              "descriptor": "()Ljava/lang/Class;",
+              "declaration": false
+            },
+            {
+              "start": 2146,
+              "end": 2159,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/Class;",
+              "name": "getSimpleName",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 2315,
+              "end": 2323,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+              "name": "register",
+              "descriptor": "(Landroid/content/Context;)V",
+              "declaration": true
+            },
+            {
+              "start": 2451,
+              "end": 2460,
+              "kind": "method",
+              "declaring_class": "Landroid/content/IntentFilter;",
+              "name": "addAction",
+              "descriptor": "(Ljava/lang/String;)V",
+              "declaration": false
+            },
+            {
+              "start": 2499,
+              "end": 2517,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+              "name": "getActionBroadcast",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 2533,
+              "end": 2549,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Context;",
+              "name": "registerReceiver",
+              "descriptor": "(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 2602,
+              "end": 2612,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadServiceBroadcastReceiver;",
+              "name": "unregister",
+              "descriptor": "(Landroid/content/Context;)V",
+              "declaration": true
+            },
+            {
+              "start": 2658,
+              "end": 2676,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Context;",
+              "name": "unregisterReceiver",
+              "descriptor": "(Landroid/content/BroadcastReceiver;)V",
+              "declaration": false
+            }
+          ]
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 14
+  },
+  "created_at": "2026-12-30T08:40:52.458Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

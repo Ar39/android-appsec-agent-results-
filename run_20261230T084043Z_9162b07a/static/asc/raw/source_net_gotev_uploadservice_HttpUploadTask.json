@@ -1,0 +1,691 @@
+{
+  "call_id": "064_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "nEFGzNHjnwbkfKcHQZlhB72r",
+    "class_name": "net.gotev.uploadservice.HttpUploadTask"
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_f39c09113a23435cb3d5cc85/64",
+      "name": "mcp__asc_mcp__apk_get_class_source",
+      "arguments": {
+        "analysis_id": "nEFGzNHjnwbkfKcHQZlhB72r",
+        "class_name": "net.gotev.uploadservice.HttpUploadTask"
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"class_name\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"dex_name\":\"classes.dex\",\"source\":\"package net.gotev.uploadservice;\\npublic abstract class HttpUploadTask extends net.gotev.uploadservice.UploadTask implements net.gotev.uploadservice.http.HttpConnection$RequestBodyDelegate, net.gotev.uploadservice.http.BodyWriter$OnStreamWriteListener {\\n    private static final String LOG_TAG;\\n    private net.gotev.uploadservice.http.HttpConnection connection;\\n    protected net.gotev.uploadservice.HttpUploadTaskParameters httpParams;\\n\\n    static HttpUploadTask()\\n    {\\n        net.gotev.uploadservice.HttpUploadTask.LOG_TAG = net.gotev.uploadservice.HttpUploadTask.getSimpleName();\\n        return;\\n    }\\n\\n    public HttpUploadTask()\\n    {\\n        this.httpParams = 0;\\n        return;\\n    }\\n\\n    @Throws(value={UnsupportedEncodingException.class})\\n    protected abstract long getBodyLength();\\n\\n    @Throws(value={IOException.class})\\n    protected void init(net.gotev.uploadservice.UploadService p2, android.content.Intent p3)\\n    {\\n        super.init(p2, p3);\\n        this.httpParams = ((net.gotev.uploadservice.HttpUploadTaskParameters) p3.getParcelableExtra(\\\"httpTaskParameters\\\");\\n        return;\\n    }\\n\\n    public void onBytesWritten(int p5)\\n    {\\n        this.uploadedBytes = (this.uploadedBytes + ((long) p5));\\n        this.broadcastProgress(this.uploadedBytes, this.totalBytes);\\n        return;\\n    }\\n\\n    public boolean shouldContinueWriting()\\n    {\\n        return this.shouldContinue;\\n    }\\n\\n    @Throws(value={Exception.class})\\n    protected void upload()\\n    {\\n        boolean v1_2 = new StringBuilder();\\n        v1_2.append(\\\"Starting upload task with ID \\\");\\n        v1_2.append(this.params.getId());\\n        net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.HttpUploadTask.LOG_TAG, v1_2.toString());\\n        try {\\n            this.getSuccessfullyUploadedFiles().clear();\\n            this.uploadedBytes = 0;\\n            this.totalBytes = this.getBodyLength();\\n        } catch (net.gotev.uploadservice.http.HttpConnection v17) {\\n            boolean v1_11 = this.connection;\\n            if (v1_11) {\\n                v1_11.close();\\n            }\\n            throw v0_12;\\n        }\\n        if (this.httpParams.isCustomUserAgentDefined()) {\\n            this.httpParams.addRequestHeader(\\\"User-Agent\\\", this.httpParams.getCustomUserAgent());\\n        }\\n        net.gotev.uploadservice.http.HttpConnection v0_10 = net.gotev.uploadservice.UploadService.HTTP_STACK.createNewConnection(this.httpParams.getMethod(), this.params.getServerUrl()).setHeaders(this.httpParams.getRequestHeaders()).setTotalBodyBytes(this.totalBytes, this.httpParams.isUsesFixedLengthStreamingMode());\\n        this.connection = v0_10;\\n        net.gotev.uploadservice.http.HttpConnection v0_11 = v0_10.getResponse(this);\\n        String v2_7 = new StringBuilder();\\n        v2_7.append(\\\"Server responded with HTTP \\\");\\n        v2_7.append(v0_11.getHttpCode());\\n        v2_7.append(\\\" to upload with ID: \\\");\\n        v2_7.append(this.params.getId());\\n        net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.HttpUploadTask.LOG_TAG, v2_7.toString());\\n        if (this.shouldContinue) {\\n            this.broadcastCompleted(v0_11);\\n        }\\n        net.gotev.uploadservice.http.HttpConnection v0_13 = this.connection;\\n        if (v0_13 != null) {\\n            v0_13.close();\\n        }\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":285,\"end\":292,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"LOG_TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":350,\"end\":360,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"connection\",\"descriptor\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":true},{\"start\":425,\"end\":435,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":true},{\"start\":449,\"end\":463,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"<clinit>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":519,\"end\":526,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"LOG_TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":568,\"end\":581,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Class;\",\"name\":\"getSimpleName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":619,\"end\":633,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":655,\"end\":665,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":778,\"end\":791,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"getBodyLength\",\"descriptor\":\"()J\",\"declaration\":true},{\"start\":854,\"end\":858,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"init\",\"descriptor\":\"(Lnet/gotev/uploadservice/UploadService;Landroid/content/Intent;)V\",\"declaration\":true},{\"start\":948,\"end\":952,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTask;\",\"name\":\"init\",\"descriptor\":\"(Lnet/gotev/uploadservice/UploadService;Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":975,\"end\":985,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":1043,\"end\":1061,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getParcelableExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":1124,\"end\":1138,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"onBytesWritten\",\"descriptor\":\"(I)V\",\"declaration\":true},{\"start\":1166,\"end\":1179,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"uploadedBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":1188,\"end\":1201,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"uploadedBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":1231,\"end\":1248,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"broadcastProgress\",\"descriptor\":\"(JJ)V\",\"declaration\":false},{\"start\":1254,\"end\":1267,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"uploadedBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":1274,\"end\":1284,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"totalBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":1329,\"end\":1350,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"shouldContinueWriting\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":1379,\"end\":1393,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"shouldContinue\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":1458,\"end\":1464,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"upload\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":1530,\"end\":1536,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":1584,\"end\":1590,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":1596,\"end\":1602,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"params\",\"descriptor\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"declaration\":false},{\"start\":1603,\"end\":1608,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"name\":\"getId\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1652,\"end\":1657,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"debug\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":1697,\"end\":1704,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"LOG_TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":1711,\"end\":1719,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1755,\"end\":1783,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"getSuccessfullyUploadedFiles\",\"descriptor\":\"()Ljava/util/List;\",\"declaration\":false},{\"start\":1786,\"end\":1791,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"clear\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":1812,\"end\":1825,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"uploadedBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":1848,\"end\":1858,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"totalBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":1866,\"end\":1879,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"getBodyLength\",\"descriptor\":\"()J\",\"declaration\":false},{\"start\":1984,\"end\":1994,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"connection\",\"descriptor\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":false},{\"start\":2043,\"end\":2048,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"name\":\"close\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":2118,\"end\":2128,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":2129,\"end\":2153,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"name\":\"isCustomUserAgentDefined\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":2176,\"end\":2186,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":2187,\"end\":2203,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"name\":\"addRequestHeader\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2223,\"end\":2233,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":2234,\"end\":2252,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"name\":\"getCustomUserAgent\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2365,\"end\":2375,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"HTTP_STACK\",\"descriptor\":\"Lnet/gotev/uploadservice/http/HttpStack;\",\"declaration\":false},{\"start\":2376,\"end\":2395,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/http/HttpStack;\",\"name\":\"createNewConnection\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":false},{\"start\":2401,\"end\":2411,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":2412,\"end\":2421,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"name\":\"getMethod\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2430,\"end\":2436,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"params\",\"descriptor\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"declaration\":false},{\"start\":2437,\"end\":2449,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"name\":\"getServerUrl\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2453,\"end\":2463,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"name\":\"setHeaders\",\"descriptor\":\"(Ljava/util/List;)Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":false},{\"start\":2469,\"end\":2479,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":2480,\"end\":2497,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"name\":\"getRequestHeaders\",\"descriptor\":\"()Ljava/util/List;\",\"declaration\":false},{\"start\":2501,\"end\":2518,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"name\":\"setTotalBodyBytes\",\"descriptor\":\"(JZ)Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":false},{\"start\":2524,\"end\":2534,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"totalBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":2541,\"end\":2551,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":2552,\"end\":2582,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"name\":\"isUsesFixedLengthStreamingMode\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":2600,\"end\":2610,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"connection\",\"descriptor\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":false},{\"start\":2686,\"end\":2697,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"name\":\"getResponse\",\"descriptor\":\"(Lnet/gotev/uploadservice/http/HttpConnection$RequestBodyDelegate;)Lnet/gotev/uploadservice/ServerResponse;\",\"declaration\":false},{\"start\":2761,\"end\":2767,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2813,\"end\":2819,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(I)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2826,\"end\":2837,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/ServerResponse;\",\"name\":\"getHttpCode\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2855,\"end\":2861,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2900,\"end\":2906,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2912,\"end\":2918,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"params\",\"descriptor\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"declaration\":false},{\"start\":2919,\"end\":2924,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"name\":\"getId\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2968,\"end\":2973,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"debug\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":3013,\"end\":3020,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"LOG_TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":3027,\"end\":3035,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3057,\"end\":3071,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"shouldContinue\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":3092,\"end\":3110,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"broadcastCompleted\",\"descriptor\":\"(Lnet/gotev/uploadservice/ServerResponse;)V\",\"declaration\":false},{\"start\":3194,\"end\":3204,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"connection\",\"descriptor\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":false},{\"start\":3253,\"end\":3258,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"name\":\"close\",\"descriptor\":\"()V\",\"declaration\":false}]}"
+        }
+      ],
+      "details": {
+        "server": "asc-mcp",
+        "tool": "apk_get_class_source"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "text": "{\"class_name\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"dex_name\":\"classes.dex\",\"source\":\"package net.gotev.uploadservice;\\npublic abstract class HttpUploadTask extends net.gotev.uploadservice.UploadTask implements net.gotev.uploadservice.http.HttpConnection$RequestBodyDelegate, net.gotev.uploadservice.http.BodyWriter$OnStreamWriteListener {\\n    private static final String LOG_TAG;\\n    private net.gotev.uploadservice.http.HttpConnection connection;\\n    protected net.gotev.uploadservice.HttpUploadTaskParameters httpParams;\\n\\n    static HttpUploadTask()\\n    {\\n        net.gotev.uploadservice.HttpUploadTask.LOG_TAG = net.gotev.uploadservice.HttpUploadTask.getSimpleName();\\n        return;\\n    }\\n\\n    public HttpUploadTask()\\n    {\\n        this.httpParams = 0;\\n        return;\\n    }\\n\\n    @Throws(value={UnsupportedEncodingException.class})\\n    protected abstract long getBodyLength();\\n\\n    @Throws(value={IOException.class})\\n    protected void init(net.gotev.uploadservice.UploadService p2, android.content.Intent p3)\\n    {\\n        super.init(p2, p3);\\n        this.httpParams = ((net.gotev.uploadservice.HttpUploadTaskParameters) p3.getParcelableExtra(\\\"httpTaskParameters\\\");\\n        return;\\n    }\\n\\n    public void onBytesWritten(int p5)\\n    {\\n        this.uploadedBytes = (this.uploadedBytes + ((long) p5));\\n        this.broadcastProgress(this.uploadedBytes, this.totalBytes);\\n        return;\\n    }\\n\\n    public boolean shouldContinueWriting()\\n    {\\n        return this.shouldContinue;\\n    }\\n\\n    @Throws(value={Exception.class})\\n    protected void upload()\\n    {\\n        boolean v1_2 = new StringBuilder();\\n        v1_2.append(\\\"Starting upload task with ID \\\");\\n        v1_2.append(this.params.getId());\\n        net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.HttpUploadTask.LOG_TAG, v1_2.toString());\\n        try {\\n            this.getSuccessfullyUploadedFiles().clear();\\n            this.uploadedBytes = 0;\\n            this.totalBytes = this.getBodyLength();\\n        } catch (net.gotev.uploadservice.http.HttpConnection v17) {\\n            boolean v1_11 = this.connection;\\n            if (v1_11) {\\n                v1_11.close();\\n            }\\n            throw v0_12;\\n        }\\n        if (this.httpParams.isCustomUserAgentDefined()) {\\n            this.httpParams.addRequestHeader(\\\"User-Agent\\\", this.httpParams.getCustomUserAgent());\\n        }\\n        net.gotev.uploadservice.http.HttpConnection v0_10 = net.gotev.uploadservice.UploadService.HTTP_STACK.createNewConnection(this.httpParams.getMethod(), this.params.getServerUrl()).setHeaders(this.httpParams.getRequestHeaders()).setTotalBodyBytes(this.totalBytes, this.httpParams.isUsesFixedLengthStreamingMode());\\n        this.connection = v0_10;\\n        net.gotev.uploadservice.http.HttpConnection v0_11 = v0_10.getResponse(this);\\n        String v2_7 = new StringBuilder();\\n        v2_7.append(\\\"Server responded with HTTP \\\");\\n        v2_7.append(v0_11.getHttpCode());\\n        v2_7.append(\\\" to upload with ID: \\\");\\n        v2_7.append(this.params.getId());\\n        net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.HttpUploadTask.LOG_TAG, v2_7.toString());\\n        if (this.shouldContinue) {\\n            this.broadcastCompleted(v0_11);\\n        }\\n        net.gotev.uploadservice.http.HttpConnection v0_13 = this.connection;\\n        if (v0_13 != null) {\\n            v0_13.close();\\n        }\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":285,\"end\":292,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"LOG_TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":350,\"end\":360,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"connection\",\"descriptor\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":true},{\"start\":425,\"end\":435,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":true},{\"start\":449,\"end\":463,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"<clinit>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":519,\"end\":526,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"LOG_TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":568,\"end\":581,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Class;\",\"name\":\"getSimpleName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":619,\"end\":633,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":655,\"end\":665,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":778,\"end\":791,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"getBodyLength\",\"descriptor\":\"()J\",\"declaration\":true},{\"start\":854,\"end\":858,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"init\",\"descriptor\":\"(Lnet/gotev/uploadservice/UploadService;Landroid/content/Intent;)V\",\"declaration\":true},{\"start\":948,\"end\":952,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTask;\",\"name\":\"init\",\"descriptor\":\"(Lnet/gotev/uploadservice/UploadService;Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":975,\"end\":985,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":1043,\"end\":1061,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getParcelableExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":1124,\"end\":1138,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"onBytesWritten\",\"descriptor\":\"(I)V\",\"declaration\":true},{\"start\":1166,\"end\":1179,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"uploadedBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":1188,\"end\":1201,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"uploadedBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":1231,\"end\":1248,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"broadcastProgress\",\"descriptor\":\"(JJ)V\",\"declaration\":false},{\"start\":1254,\"end\":1267,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"uploadedBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":1274,\"end\":1284,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"totalBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":1329,\"end\":1350,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"shouldContinueWriting\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":1379,\"end\":1393,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"shouldContinue\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":1458,\"end\":1464,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"upload\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":1530,\"end\":1536,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":1584,\"end\":1590,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":1596,\"end\":1602,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"params\",\"descriptor\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"declaration\":false},{\"start\":1603,\"end\":1608,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"name\":\"getId\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1652,\"end\":1657,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"debug\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":1697,\"end\":1704,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"LOG_TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":1711,\"end\":1719,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1755,\"end\":1783,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"getSuccessfullyUploadedFiles\",\"descriptor\":\"()Ljava/util/List;\",\"declaration\":false},{\"start\":1786,\"end\":1791,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"clear\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":1812,\"end\":1825,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"uploadedBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":1848,\"end\":1858,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"totalBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":1866,\"end\":1879,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"getBodyLength\",\"descriptor\":\"()J\",\"declaration\":false},{\"start\":1984,\"end\":1994,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"connection\",\"descriptor\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":false},{\"start\":2043,\"end\":2048,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"name\":\"close\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":2118,\"end\":2128,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":2129,\"end\":2153,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"name\":\"isCustomUserAgentDefined\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":2176,\"end\":2186,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":2187,\"end\":2203,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"name\":\"addRequestHeader\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2223,\"end\":2233,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":2234,\"end\":2252,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"name\":\"getCustomUserAgent\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2365,\"end\":2375,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"HTTP_STACK\",\"descriptor\":\"Lnet/gotev/uploadservice/http/HttpStack;\",\"declaration\":false},{\"start\":2376,\"end\":2395,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/http/HttpStack;\",\"name\":\"createNewConnection\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":false},{\"start\":2401,\"end\":2411,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":2412,\"end\":2421,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"name\":\"getMethod\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2430,\"end\":2436,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"params\",\"descriptor\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"declaration\":false},{\"start\":2437,\"end\":2449,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"name\":\"getServerUrl\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2453,\"end\":2463,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"name\":\"setHeaders\",\"descriptor\":\"(Ljava/util/List;)Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":false},{\"start\":2469,\"end\":2479,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":2480,\"end\":2497,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"name\":\"getRequestHeaders\",\"descriptor\":\"()Ljava/util/List;\",\"declaration\":false},{\"start\":2501,\"end\":2518,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"name\":\"setTotalBodyBytes\",\"descriptor\":\"(JZ)Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":false},{\"start\":2524,\"end\":2534,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"totalBytes\",\"descriptor\":\"J\",\"declaration\":false},{\"start\":2541,\"end\":2551,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"httpParams\",\"descriptor\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"declaration\":false},{\"start\":2552,\"end\":2582,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTaskParameters;\",\"name\":\"isUsesFixedLengthStreamingMode\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":2600,\"end\":2610,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"connection\",\"descriptor\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":false},{\"start\":2686,\"end\":2697,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"name\":\"getResponse\",\"descriptor\":\"(Lnet/gotev/uploadservice/http/HttpConnection$RequestBodyDelegate;)Lnet/gotev/uploadservice/ServerResponse;\",\"declaration\":false},{\"start\":2761,\"end\":2767,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2813,\"end\":2819,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(I)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2826,\"end\":2837,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/ServerResponse;\",\"name\":\"getHttpCode\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2855,\"end\":2861,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2900,\"end\":2906,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2912,\"end\":2918,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"params\",\"descriptor\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"declaration\":false},{\"start\":2919,\"end\":2924,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"name\":\"getId\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2968,\"end\":2973,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"debug\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":3013,\"end\":3020,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"LOG_TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":3027,\"end\":3035,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3057,\"end\":3071,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"shouldContinue\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":3092,\"end\":3110,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"broadcastCompleted\",\"descriptor\":\"(Lnet/gotev/uploadservice/ServerResponse;)V\",\"declaration\":false},{\"start\":3194,\"end\":3204,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/HttpUploadTask;\",\"name\":\"connection\",\"descriptor\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"declaration\":false},{\"start\":3253,\"end\":3258,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/http/HttpConnection;\",\"name\":\"close\",\"descriptor\":\"()V\",\"declaration\":false}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "class_name": "Lnet/gotev/uploadservice/HttpUploadTask;",
+          "dex_name": "classes.dex",
+          "source": "package net.gotev.uploadservice;\npublic abstract class HttpUploadTask extends net.gotev.uploadservice.UploadTask implements net.gotev.uploadservice.http.HttpConnection$RequestBodyDelegate, net.gotev.uploadservice.http.BodyWriter$OnStreamWriteListener {\n    private static final String LOG_TAG;\n    private net.gotev.uploadservice.http.HttpConnection connection;\n    protected net.gotev.uploadservice.HttpUploadTaskParameters httpParams;\n\n    static HttpUploadTask()\n    {\n        net.gotev.uploadservice.HttpUploadTask.LOG_TAG = net.gotev.uploadservice.HttpUploadTask.getSimpleName();\n        return;\n    }\n\n    public HttpUploadTask()\n    {\n        this.httpParams = 0;\n        return;\n    }\n\n    @Throws(value={UnsupportedEncodingException.class})\n    protected abstract long getBodyLength();\n\n    @Throws(value={IOException.class})\n    protected void init(net.gotev.uploadservice.UploadService p2, android.content.Intent p3)\n    {\n        super.init(p2, p3);\n        this.httpParams = ((net.gotev.uploadservice.HttpUploadTaskParameters) p3.getParcelableExtra(\"httpTaskParameters\");\n        return;\n    }\n\n    public void onBytesWritten(int p5)\n    {\n        this.uploadedBytes = (this.uploadedBytes + ((long) p5));\n        this.broadcastProgress(this.uploadedBytes, this.totalBytes);\n        return;\n    }\n\n    public boolean shouldContinueWriting()\n    {\n        return this.shouldContinue;\n    }\n\n    @Throws(value={Exception.class})\n    protected void upload()\n    {\n        boolean v1_2 = new StringBuilder();\n        v1_2.append(\"Starting upload task with ID \");\n        v1_2.append(this.params.getId());\n        net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.HttpUploadTask.LOG_TAG, v1_2.toString());\n        try {\n            this.getSuccessfullyUploadedFiles().clear();\n            this.uploadedBytes = 0;\n            this.totalBytes = this.getBodyLength();\n        } catch (net.gotev.uploadservice.http.HttpConnection v17) {\n            boolean v1_11 = this.connection;\n            if (v1_11) {\n                v1_11.close();\n            }\n            throw v0_12;\n        }\n        if (this.httpParams.isCustomUserAgentDefined()) {\n            this.httpParams.addRequestHeader(\"User-Agent\", this.httpParams.getCustomUserAgent());\n        }\n        net.gotev.uploadservice.http.HttpConnection v0_10 = net.gotev.uploadservice.UploadService.HTTP_STACK.createNewConnection(this.httpParams.getMethod(), this.params.getServerUrl()).setHeaders(this.httpParams.getRequestHeaders()).setTotalBodyBytes(this.totalBytes, this.httpParams.isUsesFixedLengthStreamingMode());\n        this.connection = v0_10;\n        net.gotev.uploadservice.http.HttpConnection v0_11 = v0_10.getResponse(this);\n        String v2_7 = new StringBuilder();\n        v2_7.append(\"Server responded with HTTP \");\n        v2_7.append(v0_11.getHttpCode());\n        v2_7.append(\" to upload with ID: \");\n        v2_7.append(this.params.getId());\n        net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.HttpUploadTask.LOG_TAG, v2_7.toString());\n        if (this.shouldContinue) {\n            this.broadcastCompleted(v0_11);\n        }\n        net.gotev.uploadservice.http.HttpConnection v0_13 = this.connection;\n        if (v0_13 != null) {\n            v0_13.close();\n        }\n        return;\n    }\n}\n",
+          "member_references": [
+            {
+              "start": 285,
+              "end": 292,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "LOG_TAG",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": true
+            },
+            {
+              "start": 350,
+              "end": 360,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "connection",
+              "descriptor": "Lnet/gotev/uploadservice/http/HttpConnection;",
+              "declaration": true
+            },
+            {
+              "start": 425,
+              "end": 435,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "httpParams",
+              "descriptor": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "declaration": true
+            },
+            {
+              "start": 449,
+              "end": 463,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "<clinit>",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 519,
+              "end": 526,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "LOG_TAG",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 568,
+              "end": 581,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/Class;",
+              "name": "getSimpleName",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 619,
+              "end": 633,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "<init>",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 655,
+              "end": 665,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "httpParams",
+              "descriptor": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "declaration": false
+            },
+            {
+              "start": 778,
+              "end": 791,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "getBodyLength",
+              "descriptor": "()J",
+              "declaration": true
+            },
+            {
+              "start": 854,
+              "end": 858,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "init",
+              "descriptor": "(Lnet/gotev/uploadservice/UploadService;Landroid/content/Intent;)V",
+              "declaration": true
+            },
+            {
+              "start": 948,
+              "end": 952,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadTask;",
+              "name": "init",
+              "descriptor": "(Lnet/gotev/uploadservice/UploadService;Landroid/content/Intent;)V",
+              "declaration": false
+            },
+            {
+              "start": 975,
+              "end": 985,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "httpParams",
+              "descriptor": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "declaration": false
+            },
+            {
+              "start": 1043,
+              "end": 1061,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "getParcelableExtra",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+              "declaration": false
+            },
+            {
+              "start": 1124,
+              "end": 1138,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "onBytesWritten",
+              "descriptor": "(I)V",
+              "declaration": true
+            },
+            {
+              "start": 1166,
+              "end": 1179,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "uploadedBytes",
+              "descriptor": "J",
+              "declaration": false
+            },
+            {
+              "start": 1188,
+              "end": 1201,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "uploadedBytes",
+              "descriptor": "J",
+              "declaration": false
+            },
+            {
+              "start": 1231,
+              "end": 1248,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "broadcastProgress",
+              "descriptor": "(JJ)V",
+              "declaration": false
+            },
+            {
+              "start": 1254,
+              "end": 1267,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "uploadedBytes",
+              "descriptor": "J",
+              "declaration": false
+            },
+            {
+              "start": 1274,
+              "end": 1284,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "totalBytes",
+              "descriptor": "J",
+              "declaration": false
+            },
+            {
+              "start": 1329,
+              "end": 1350,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "shouldContinueWriting",
+              "descriptor": "()Z",
+              "declaration": true
+            },
+            {
+              "start": 1379,
+              "end": 1393,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "shouldContinue",
+              "descriptor": "Z",
+              "declaration": false
+            },
+            {
+              "start": 1458,
+              "end": 1464,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "upload",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 1530,
+              "end": 1536,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/StringBuilder;",
+              "name": "append",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "declaration": false
+            },
+            {
+              "start": 1584,
+              "end": 1590,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/StringBuilder;",
+              "name": "append",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "declaration": false
+            },
+            {
+              "start": 1596,
+              "end": 1602,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "params",
+              "descriptor": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+              "declaration": false
+            },
+            {
+              "start": 1603,
+              "end": 1608,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+              "name": "getId",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 1652,
+              "end": 1657,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+              "name": "debug",
+              "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+              "declaration": false
+            },
+            {
+              "start": 1697,
+              "end": 1704,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "LOG_TAG",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 1711,
+              "end": 1719,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/StringBuilder;",
+              "name": "toString",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 1755,
+              "end": 1783,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "getSuccessfullyUploadedFiles",
+              "descriptor": "()Ljava/util/List;",
+              "declaration": false
+            },
+            {
+              "start": 1786,
+              "end": 1791,
+              "kind": "method",
+              "declaring_class": "Ljava/util/List;",
+              "name": "clear",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 1812,
+              "end": 1825,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "uploadedBytes",
+              "descriptor": "J",
+              "declaration": false
+            },
+            {
+              "start": 1848,
+              "end": 1858,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "totalBytes",
+              "descriptor": "J",
+              "declaration": false
+            },
+            {
+              "start": 1866,
+              "end": 1879,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "getBodyLength",
+              "descriptor": "()J",
+              "declaration": false
+            },
+            {
+              "start": 1984,
+              "end": 1994,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "connection",
+              "descriptor": "Lnet/gotev/uploadservice/http/HttpConnection;",
+              "declaration": false
+            },
+            {
+              "start": 2043,
+              "end": 2048,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/http/HttpConnection;",
+              "name": "close",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 2118,
+              "end": 2128,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "httpParams",
+              "descriptor": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "declaration": false
+            },
+            {
+              "start": 2129,
+              "end": 2153,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "name": "isCustomUserAgentDefined",
+              "descriptor": "()Z",
+              "declaration": false
+            },
+            {
+              "start": 2176,
+              "end": 2186,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "httpParams",
+              "descriptor": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "declaration": false
+            },
+            {
+              "start": 2187,
+              "end": 2203,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "name": "addRequestHeader",
+              "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+              "declaration": false
+            },
+            {
+              "start": 2223,
+              "end": 2233,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "httpParams",
+              "descriptor": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "declaration": false
+            },
+            {
+              "start": 2234,
+              "end": 2252,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "name": "getCustomUserAgent",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 2365,
+              "end": 2375,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+              "name": "HTTP_STACK",
+              "descriptor": "Lnet/gotev/uploadservice/http/HttpStack;",
+              "declaration": false
+            },
+            {
+              "start": 2376,
+              "end": 2395,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/http/HttpStack;",
+              "name": "createNewConnection",
+              "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Lnet/gotev/uploadservice/http/HttpConnection;",
+              "declaration": false
+            },
+            {
+              "start": 2401,
+              "end": 2411,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "httpParams",
+              "descriptor": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "declaration": false
+            },
+            {
+              "start": 2412,
+              "end": 2421,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "name": "getMethod",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 2430,
+              "end": 2436,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "params",
+              "descriptor": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+              "declaration": false
+            },
+            {
+              "start": 2437,
+              "end": 2449,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+              "name": "getServerUrl",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 2453,
+              "end": 2463,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/http/HttpConnection;",
+              "name": "setHeaders",
+              "descriptor": "(Ljava/util/List;)Lnet/gotev/uploadservice/http/HttpConnection;",
+              "declaration": false
+            },
+            {
+              "start": 2469,
+              "end": 2479,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "httpParams",
+              "descriptor": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "declaration": false
+            },
+            {
+              "start": 2480,
+              "end": 2497,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "name": "getRequestHeaders",
+              "descriptor": "()Ljava/util/List;",
+              "declaration": false
+            },
+            {
+              "start": 2501,
+              "end": 2518,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/http/HttpConnection;",
+              "name": "setTotalBodyBytes",
+              "descriptor": "(JZ)Lnet/gotev/uploadservice/http/HttpConnection;",
+              "declaration": false
+            },
+            {
+              "start": 2524,
+              "end": 2534,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "totalBytes",
+              "descriptor": "J",
+              "declaration": false
+            },
+            {
+              "start": 2541,
+              "end": 2551,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "httpParams",
+              "descriptor": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "declaration": false
+            },
+            {
+              "start": 2552,
+              "end": 2582,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTaskParameters;",
+              "name": "isUsesFixedLengthStreamingMode",
+              "descriptor": "()Z",
+              "declaration": false
+            },
+            {
+              "start": 2600,
+              "end": 2610,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "connection",
+              "descriptor": "Lnet/gotev/uploadservice/http/HttpConnection;",
+              "declaration": false
+            },
+            {
+              "start": 2686,
+              "end": 2697,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/http/HttpConnection;",
+              "name": "getResponse",
+              "descriptor": "(Lnet/gotev/uploadservice/http/HttpConnection$RequestBodyDelegate;)Lnet/gotev/uploadservice/ServerResponse;",
+              "declaration": false
+            },
+            {
+              "start": 2761,
+              "end": 2767,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/StringBuilder;",
+              "name": "append",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "declaration": false
+            },
+            {
+              "start": 2813,
+              "end": 2819,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/StringBuilder;",
+              "name": "append",
+              "descriptor": "(I)Ljava/lang/StringBuilder;",
+              "declaration": false
+            },
+            {
+              "start": 2826,
+              "end": 2837,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/ServerResponse;",
+              "name": "getHttpCode",
+              "descriptor": "()I",
+              "declaration": false
+            },
+            {
+              "start": 2855,
+              "end": 2861,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/StringBuilder;",
+              "name": "append",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "declaration": false
+            },
+            {
+              "start": 2900,
+              "end": 2906,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/StringBuilder;",
+              "name": "append",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "declaration": false
+            },
+            {
+              "start": 2912,
+              "end": 2918,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "params",
+              "descriptor": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+              "declaration": false
+            },
+            {
+              "start": 2919,
+              "end": 2924,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+              "name": "getId",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 2968,
+              "end": 2973,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+              "name": "debug",
+              "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+              "declaration": false
+            },
+            {
+              "start": 3013,
+              "end": 3020,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "LOG_TAG",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 3027,
+              "end": 3035,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/StringBuilder;",
+              "name": "toString",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 3057,
+              "end": 3071,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "shouldContinue",
+              "descriptor": "Z",
+              "declaration": false
+            },
+            {
+              "start": 3092,
+              "end": 3110,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "broadcastCompleted",
+              "descriptor": "(Lnet/gotev/uploadservice/ServerResponse;)V",
+              "declaration": false
+            },
+            {
+              "start": 3194,
+              "end": 3204,
+              "kind": "field",
+              "declaring_class": "Lnet/gotev/uploadservice/HttpUploadTask;",
+              "name": "connection",
+              "descriptor": "Lnet/gotev/uploadservice/http/HttpConnection;",
+              "declaration": false
+            },
+            {
+              "start": 3253,
+              "end": 3258,
+              "kind": "method",
+              "declaring_class": "Lnet/gotev/uploadservice/http/HttpConnection;",
+              "name": "close",
+              "descriptor": "()V",
+              "declaration": false
+            }
+          ]
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 19
+  },
+  "created_at": "2026-12-30T08:40:52.397Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

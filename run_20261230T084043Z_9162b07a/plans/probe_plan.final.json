@@ -1,0 +1,425 @@
+{
+  "run_id": "run_20261230T084043Z_9162b07a",
+  "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+  "probes": [
+    {
+      "finding_candidate_id": "candidate_webviewactivity_deeplink_url_load",
+      "attack_surface": "WebViewActivity（PUBLIC，BROWSABLE 深链 insecureshop://com.insecureshop/web）→ WebView.loadUrl",
+      "source": "Intent data 中 query 参数 url（Uri.getQueryParameter）",
+      "sink": "android.webkit.WebView.loadUrl(String) in com.insecureshop.WebViewActivity.onCreate（sm_003）",
+      "attack_path": "deeplink insecureshop://com.insecureshop/web?url={{CANARY_URL_ENCODED}} → onCreate path=\"/web\" → getQueryParameter(\"url\") → loadUrl(exact canary URL)",
+      "preconditions": [
+        "WebViewActivity 可通过 VIEW/BROWSABLE 深链启动",
+        "path 必须为 \"/web\" 以绕过 endsWith 校验分支",
+        "设备可访问 Canary HTTP 端点"
+      ],
+      "template_id": "H03_URL_LOAD",
+      "template_parameters": {
+        "methods": [
+          "android.webkit.WebView.loadUrl(java.lang.String)"
+        ]
+      },
+      "trigger": {
+        "type": "deeplink",
+        "value": "insecureshop://com.insecureshop/web?url=https%3A%2F%2Fexample.com%2Fandroid-appsec-canary%2F27c51a90e09b24c995cec380%3Frun_id%3Drun_20261230T084043Z_9162b07a%26probe_id%3Dprobe_001%26nonce%3D27c51a90e09b24c995cec380",
+        "allowed_schemes": [
+          "insecureshop"
+        ],
+        "activity": "com.insecureshop.WebViewActivity"
+      },
+      "expected_evidence": [
+        "WebViewActivity 进程内 WebView.loadUrl 参数为完整唯一 Canary URL 的 hook_invocation",
+        "Intent.getData()/Uri.getQueryParameter 返回对应 Canary 参数的 source hook 记录"
+      ],
+      "success_criteria": [
+        "同一 run/session 内，loadUrl 参数与生成的完整 Canary URL 严格相等（非前缀/模糊匹配）",
+        "loadUrl 调用栈来源于 com.insecureshop.WebViewActivity.onCreate"
+      ],
+      "coverage_limitations": [
+        "不证明页面 JS 的实际安全影响（无 addJavascriptInterface 注册观察）",
+        "不证明 file:// 或 javascript: scheme 的可利用性",
+        "不验证浏览器路由可达性之外的其它入口路径（如 ChooserActivity 转发）"
+      ],
+      "static_evidence_refs": [
+        "sm_003",
+        "sm_006",
+        "sm_056",
+        "sm_060",
+        "sm_063"
+      ],
+      "canary_profile": "WEB",
+      "sink_static_evidence_refs": [
+        "sm_003"
+      ],
+      "source_observation": {
+        "template_id": "H04_URL_SOURCE",
+        "template_parameters": {
+          "methods": [
+            "android.content.Intent.getData()",
+            "android.net.Uri.getQueryParameter(java.lang.String)"
+          ]
+        },
+        "static_evidence_refs": [
+          "sm_006",
+          "sm_056"
+        ],
+        "static_call_chain_verified": true,
+        "source_method_locations": [
+          "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+        ],
+        "sink_method_locations": [
+          "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+        ],
+        "shared_business_methods": [
+          "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+        ],
+        "limitations": []
+      },
+      "purpose": "确认外部深链 query 参数到 WebView.loadUrl 的运行时数据流与完整 Canary 赋值",
+      "missing_evidence": "缺少 Intent.getData/Uri.getQueryParameter 与 loadUrl 的同 run 运行时调用证据",
+      "success_meaning": "外部深链可控 URL 已实际进入 WebView.loadUrl，攻击路径运行时成立",
+      "failure_meaning": "若未命中，可能为深链未匹配 Intent filter、组件未启动或 hook 未安装，需区分是覆盖不足还是路径不可达，不能直接判为安全",
+      "probe_id": "probe_001",
+      "run_id": "run_20261230T084043Z_9162b07a",
+      "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+      "vulnerability_type": "WebView 通过导出的 Deep Link 加载任意未校验 URL",
+      "target_class": "com.insecureshop.WebViewActivity",
+      "target_method": "android.webkit.WebView.loadUrl(String) in com.insecureshop.WebViewActivity.onCreate（sm_003）",
+      "manifest_reachability": "PUBLIC",
+      "externally_reachable": true,
+      "reachability": {
+        "component": "com.insecureshop.WebViewActivity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      },
+      "test_triggerable": true,
+      "trigger_evidence": [
+        "Static trigger plan has a declared component and a validated action/scheme"
+      ],
+      "trigger_limitations": [
+        "Planned ADB trigger capability only; runtime permission, app state and device policy remain unverified"
+      ],
+      "triggered": null,
+      "canary_url": "https://example.com/android-appsec-canary/27c51a90e09b24c995cec380?run_id=run_20261230T084043Z_9162b07a&probe_id=probe_001&nonce=27c51a90e09b24c995cec380",
+      "canary_nonce": "27c51a90e09b24c995cec380",
+      "canary_required": true,
+      "hook_targets": [
+        {
+          "template_id": "H03_URL_LOAD",
+          "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "url_sink"
+        },
+        {
+          "template_id": "H04_URL_SOURCE",
+          "method": "android.content.Intent.getData()",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": true,
+            "log_backtrace": true
+          },
+          "evidence_role": "untrusted_url_source",
+          "event_role": "source"
+        },
+        {
+          "template_id": "H04_URL_SOURCE",
+          "method": "android.net.Uri.getQueryParameter(java.lang.String)",
+          "required": false,
+          "capture": {
+            "log_args": true,
+            "log_retval": true,
+            "log_backtrace": true
+          },
+          "evidence_role": "untrusted_url_source",
+          "event_role": "source"
+        }
+      ],
+      "supplemental_round": 0
+    },
+    {
+      "finding_candidate_id": "candidate_webview2_intent_url_load",
+      "attack_surface": "WebView2Activity（PUBLIC，自定义 action com.insecureshop.action.WEBVIEW）→ WebView.loadUrl",
+      "source": "Intent.getDataString() / getData().getQueryParameter(\"url\") / getExtras().getString(\"url\")",
+      "sink": "android.webkit.WebView.loadUrl(String) in com.insecureshop.WebView2Activity.onCreate（sm_002）",
+      "attack_path": "intent action=com.insecureshop.action.WEBVIEW, data={{CANARY_URL}} → onCreate 无 extra_intent → getDataString() 非空 → loadUrl(exact canary URL)",
+      "preconditions": [
+        "WebView2Activity 可由外部 Intent 启动（隐式导出）",
+        "Intent 不携带 extra_intent（否则走重定向分支）",
+        "Canary URL 为 http/https scheme 且设备可达"
+      ],
+      "template_id": "H03_URL_LOAD",
+      "template_parameters": {
+        "methods": [
+          "android.webkit.WebView.loadUrl(java.lang.String)"
+        ]
+      },
+      "trigger": {
+        "type": "intent",
+        "action": "com.insecureshop.action.WEBVIEW",
+        "data_uri": "https://example.com/android-appsec-canary/c0db1c58a4f5328a7f85ed0b?run_id=run_20261230T084043Z_9162b07a&probe_id=probe_002&nonce=c0db1c58a4f5328a7f85ed0b",
+        "allowed_schemes": [
+          "http",
+          "https"
+        ],
+        "allowed_actions": [
+          "com.insecureshop.action.WEBVIEW"
+        ],
+        "activity": "com.insecureshop.WebView2Activity"
+      },
+      "expected_evidence": [
+        "WebView2Activity 内 loadUrl 参数为完整唯一 Canary URL 的 hook_invocation",
+        "Intent.getDataString 返回 Canary URL 的 source hook 记录"
+      ],
+      "success_criteria": [
+        "同一 run/session 内 loadUrl 参数严格等于完整 Canary URL",
+        "调用栈位于 com.insecureshop.WebView2Activity.onCreate"
+      ],
+      "coverage_limitations": [
+        "仅覆盖 data URI 路径，未覆盖 extras \"url\" 与 query \"url\" 分支",
+        "不证明 extra_intent 重定向分支行为",
+        "不证明 JS 侧安全影响"
+      ],
+      "static_evidence_refs": [
+        "sm_002",
+        "sm_007",
+        "sm_059",
+        "sm_062"
+      ],
+      "canary_profile": "WEB",
+      "sink_static_evidence_refs": [
+        "sm_002"
+      ],
+      "source_observation": {
+        "template_id": "H04_URL_SOURCE",
+        "template_parameters": {
+          "methods": [
+            "android.content.Intent.getDataString()"
+          ]
+        },
+        "static_evidence_refs": [
+          "sm_007"
+        ],
+        "static_call_chain_verified": true,
+        "source_method_locations": [
+          "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V"
+        ],
+        "sink_method_locations": [
+          "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V"
+        ],
+        "shared_business_methods": [
+          "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V"
+        ],
+        "limitations": []
+      },
+      "purpose": "确认导出 WebView2Activity 的 Intent data 到 WebView.loadUrl 的运行时数据流",
+      "missing_evidence": "缺少 WebView2Activity 中 Intent 数据源与 loadUrl 的同 run 运行时证据",
+      "success_meaning": "外部 Intent 数据未校验即进入 WebView 加载，攻击路径运行时成立",
+      "failure_meaning": "未命中可能为 action 解析失败/组件未启动/hook 未覆盖；不能据此认定安全",
+      "probe_id": "probe_002",
+      "run_id": "run_20261230T084043Z_9162b07a",
+      "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+      "vulnerability_type": "导出的自定义 Action Activity 从 Intent data/extras 加载任意 URL 到 WebView",
+      "target_class": "com.insecureshop.WebView2Activity",
+      "target_method": "android.webkit.WebView.loadUrl(String) in com.insecureshop.WebView2Activity.onCreate（sm_002）",
+      "manifest_reachability": "PUBLIC",
+      "externally_reachable": true,
+      "reachability": {
+        "component": "com.insecureshop.WebView2Activity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      },
+      "test_triggerable": true,
+      "trigger_evidence": [
+        "Static trigger plan has a declared component and a validated action/scheme"
+      ],
+      "trigger_limitations": [
+        "Planned ADB trigger capability only; runtime permission, app state and device policy remain unverified"
+      ],
+      "triggered": null,
+      "canary_url": "https://example.com/android-appsec-canary/c0db1c58a4f5328a7f85ed0b?run_id=run_20261230T084043Z_9162b07a&probe_id=probe_002&nonce=c0db1c58a4f5328a7f85ed0b",
+      "canary_nonce": "c0db1c58a4f5328a7f85ed0b",
+      "canary_required": true,
+      "hook_targets": [
+        {
+          "template_id": "H03_URL_LOAD",
+          "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "url_sink"
+        },
+        {
+          "template_id": "H04_URL_SOURCE",
+          "method": "android.content.Intent.getDataString()",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": true,
+            "log_backtrace": true
+          },
+          "evidence_role": "untrusted_url_source",
+          "event_role": "source"
+        }
+      ],
+      "supplemental_round": 0
+    },
+    {
+      "finding_candidate_id": "candidate_customwebviewclient_ssl_proceed",
+      "attack_surface": "WebViewActivity 注册的 CustomWebViewClient.onReceivedSslError（SslErrorHandler.proceed）",
+      "source": "深链 insecureshop://com.insecureshop/web?url={{CANARY_URL_ENCODED}} 指向 TLS 证书异常的自签 Canary 端点",
+      "sink": "android.webkit.SslErrorHandler.proceed() in com.insecureshop.util.CustomWebViewClient.onReceivedSslError（sm_064）",
+      "attack_path": "深链触发 WebViewActivity → setWebViewClient(CustomWebViewClient) → loadUrl(https Canary，自签证书) → 系统回调 onReceivedSslError → 无条件 proceed() 而非 cancel()",
+      "preconditions": [
+        "自签/无效证书的 Canary HTTPS 端点可从设备访问",
+        "WebViewActivity 通过 /web 深链加载该 URL",
+        "设备网络允许访问该端点（usesCleartextTraffic=true 与 INTERNET 权限存在）"
+      ],
+      "template_id": "H05_SSL_ERROR",
+      "template_parameters": {
+        "methods": [
+          "android.webkit.SslErrorHandler.proceed()",
+          "android.webkit.SslErrorHandler.cancel()"
+        ],
+        "static_method_refs": [
+          "sm_064"
+        ]
+      },
+      "trigger": {
+        "type": "deeplink",
+        "value": "insecureshop://com.insecureshop/web?url=https%3A%2F%2Fself-signed.badssl.com%2Fandroid-appsec-canary%2F06f721b9d884980c7d0ed972%3Frun_id%3Drun_20261230T084043Z_9162b07a%26probe_id%3Dprobe_003%26nonce%3D06f721b9d884980c7d0ed972",
+        "allowed_schemes": [
+          "insecureshop"
+        ],
+        "activity": "com.insecureshop.WebViewActivity"
+      },
+      "expected_evidence": [
+        "CustomWebViewClient.onReceivedSslError 回调被调用的 hook_invocation（static_method_ref sm_064 定位）",
+        "同 run 内 SslErrorHandler.proceed() 被调用，且无 SslErrorHandler.cancel() 调用",
+        "loadUrl 参数为自签 Canary URL"
+      ],
+      "success_criteria": [
+        "SSL 回调与 proceed 调用在同一 run/session 关联成立",
+        "未观察到同次 SSL 错误的 cancel() 调用"
+      ],
+      "coverage_limitations": [
+        "仅验证已到达 SSL 错误回调的场景，不代表所有证书错误类型",
+        "不验证攻击者能否在网络层实际注入无效证书（需 MITM 环境）",
+        "这是探测既有 SSL 错误处理逻辑，不是绕过 SSL 校验的独立手段"
+      ],
+      "static_evidence_refs": [
+        "sm_064",
+        "sm_057",
+        "sm_003",
+        "sm_056"
+      ],
+      "canary_profile": "SSL_SELF_SIGNED",
+      "sink_static_evidence_refs": [
+        "sm_064"
+      ],
+      "purpose": "验证 CustomWebViewClient 的 SSL 错误回调在运行时被触发且走 proceed 分支",
+      "missing_evidence": "缺少 onReceivedSslError 与 proceed 的运行时关联证据",
+      "success_meaning": "运行时确认无效证书被 proceed 接受，MITM 风险成立",
+      "failure_meaning": "未命中可能是证书未触发错误、页面未加载或 hook 未覆盖，区别于控制流不存在（静态已显示 UNCONDITIONAL_PROCEED）",
+      "probe_id": "probe_003",
+      "run_id": "run_20261230T084043Z_9162b07a",
+      "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+      "vulnerability_type": "WebView SSL 错误处理无条件 proceed（中间人可拦截/注入 WebView 流量）",
+      "target_class": "com.insecureshop.WebViewActivity",
+      "target_method": "android.webkit.SslErrorHandler.proceed() in com.insecureshop.util.CustomWebViewClient.onReceivedSslError（sm_064）",
+      "manifest_reachability": "PUBLIC",
+      "externally_reachable": true,
+      "reachability": {
+        "component": "com.insecureshop.WebViewActivity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      },
+      "test_triggerable": true,
+      "trigger_evidence": [
+        "Static trigger plan has a declared component and a validated action/scheme"
+      ],
+      "trigger_limitations": [
+        "Planned ADB trigger capability only; runtime permission, app state and device policy remain unverified"
+      ],
+      "triggered": null,
+      "canary_url": "https://self-signed.badssl.com/android-appsec-canary/06f721b9d884980c7d0ed972?run_id=run_20261230T084043Z_9162b07a&probe_id=probe_003&nonce=06f721b9d884980c7d0ed972",
+      "canary_nonce": "06f721b9d884980c7d0ed972",
+      "canary_required": false,
+      "hook_targets": [
+        {
+          "template_id": "H05_SSL_ERROR",
+          "method": "android.webkit.SslErrorHandler.proceed()",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "ssl_proceed"
+        },
+        {
+          "template_id": "H05_SSL_ERROR",
+          "method": "android.webkit.SslErrorHandler.cancel()",
+          "required": false,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "ssl_cancel"
+        },
+        {
+          "template_id": "H05_SSL_ERROR",
+          "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+          "required": false,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "static_method_observation",
+          "event_role": "sink",
+          "static_evidence_ref": "sm_064"
+        }
+      ],
+      "source_observation": null,
+      "supplemental_round": 0
+    }
+  ],
+  "created_at": "2026-12-30T08:44:00.096Z",
+  "source_tool": "pi-llm-planner"
+}

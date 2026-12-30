@@ -1,0 +1,232 @@
+{
+  "call_id": "071_asc_apk_disassemble_method",
+  "tool": "mcp__asc_mcp__apk_disassemble_method",
+  "args": {
+    "analysis_id": "nEFGzNHjnwbkfKcHQZlhB72r",
+    "class_name": "com.insecureshop.ChooserActivity",
+    "method_name": "onCreate",
+    "descriptor": "(Landroid/os/Bundle;)V"
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_f39c09113a23435cb3d5cc85/71",
+      "name": "mcp__asc_mcp__apk_disassemble_method",
+      "arguments": {
+        "analysis_id": "nEFGzNHjnwbkfKcHQZlhB72r",
+        "class_name": "com.insecureshop.ChooserActivity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V"
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"class_name\":\"Lcom/insecureshop/ChooserActivity;\",\"method_name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"dex_name\":\"classes.dex\",\"instructions\":[{\"offset\":0,\"opcode\":\"invoke-super\",\"operands\":\"v3, v4, Landroidx/appcompat/app/AppCompatActivity;->onCreate(Landroid/os/Bundle;)V\"},{\"offset\":6,\"opcode\":\"const\",\"operands\":\"v0, 2131492894\"},{\"offset\":12,\"opcode\":\"invoke-virtual\",\"operands\":\"v3, v0, Lcom/insecureshop/ChooserActivity;->setContentView(I)V\"},{\"offset\":18,\"opcode\":\"invoke-virtual\",\"operands\":\"v3, Lcom/insecureshop/ChooserActivity;->getIntent()Landroid/content/Intent;\"},{\"offset\":24,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":26,\"opcode\":\"const-string\",\"operands\":\"v1, \\\"intent\\\"\"},{\"offset\":30,\"opcode\":\"invoke-static\",\"operands\":\"v0, v1, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":36,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;\"},{\"offset\":42,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":44,\"opcode\":\"if-eqz\",\"operands\":\"v0, +033h\"},{\"offset\":48,\"opcode\":\"invoke-virtual\",\"operands\":\"v3, Lcom/insecureshop/ChooserActivity;->getIntent()Landroid/content/Intent;\"},{\"offset\":54,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":56,\"opcode\":\"const-string\",\"operands\":\"v1, \\\"android.intent.extra.STREAM\\\"\"},{\"offset\":60,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, v1, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;\"},{\"offset\":66,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":68,\"opcode\":\"if-eqz\",\"operands\":\"v0, +01fh\"},{\"offset\":72,\"opcode\":\"check-cast\",\"operands\":\"v0, Landroid/net/Uri;\"},{\"offset\":76,\"opcode\":\"new-instance\",\"operands\":\"v1, Ljava/io/File;\"},{\"offset\":80,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, Landroid/net/Uri;->toString()Ljava/lang/String;\"},{\"offset\":86,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":88,\"opcode\":\"invoke-direct\",\"operands\":\"v1, v2, Ljava/io/File;-><init>(Ljava/lang/String;)V\"},{\"offset\":94,\"opcode\":\"invoke-static\",\"operands\":\"v1, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;\"},{\"offset\":100,\"opcode\":\"move-result-object\",\"operands\":\"v1\"},{\"offset\":102,\"opcode\":\"const-string\",\"operands\":\"v2, \\\"Uri.fromFile(File(uri.toString()))\\\"\"},{\"offset\":106,\"opcode\":\"invoke-static\",\"operands\":\"v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":112,\"opcode\":\"move-object\",\"operands\":\"v0, v1\"},{\"offset\":114,\"opcode\":\"invoke-virtual\",\"operands\":\"v3, v0, Lcom/insecureshop/ChooserActivity;->getFilename(Landroid/net/Uri;)Ljava/lang/String;\"},{\"offset\":120,\"opcode\":\"move-result-object\",\"operands\":\"v1\"},{\"offset\":122,\"opcode\":\"invoke-direct\",\"operands\":\"v3, v0, v1, Lcom/insecureshop/ChooserActivity;->makeTempCopy(Landroid/net/Uri; Ljava/lang/String;)Landroid/net/Uri;\"},{\"offset\":128,\"opcode\":\"goto\",\"operands\":\"+9h\"},{\"offset\":130,\"opcode\":\"new-instance\",\"operands\":\"v0, Lkotlin/TypeCastException;\"},{\"offset\":134,\"opcode\":\"const-string\",\"operands\":\"v1, \\\"null cannot be cast to non-null type android.net.Uri\\\"\"},{\"offset\":138,\"opcode\":\"invoke-direct\",\"operands\":\"v0, v1, Lkotlin/TypeCastException;-><init>(Ljava/lang/String;)V\"},{\"offset\":144,\"opcode\":\"throw\",\"operands\":\"v0\"},{\"offset\":146,\"opcode\":\"return-void\",\"operands\":\"\"}]}"
+        }
+      ],
+      "details": {
+        "server": "asc-mcp",
+        "tool": "apk_disassemble_method"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "text": "{\"class_name\":\"Lcom/insecureshop/ChooserActivity;\",\"method_name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"dex_name\":\"classes.dex\",\"instructions\":[{\"offset\":0,\"opcode\":\"invoke-super\",\"operands\":\"v3, v4, Landroidx/appcompat/app/AppCompatActivity;->onCreate(Landroid/os/Bundle;)V\"},{\"offset\":6,\"opcode\":\"const\",\"operands\":\"v0, 2131492894\"},{\"offset\":12,\"opcode\":\"invoke-virtual\",\"operands\":\"v3, v0, Lcom/insecureshop/ChooserActivity;->setContentView(I)V\"},{\"offset\":18,\"opcode\":\"invoke-virtual\",\"operands\":\"v3, Lcom/insecureshop/ChooserActivity;->getIntent()Landroid/content/Intent;\"},{\"offset\":24,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":26,\"opcode\":\"const-string\",\"operands\":\"v1, \\\"intent\\\"\"},{\"offset\":30,\"opcode\":\"invoke-static\",\"operands\":\"v0, v1, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":36,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;\"},{\"offset\":42,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":44,\"opcode\":\"if-eqz\",\"operands\":\"v0, +033h\"},{\"offset\":48,\"opcode\":\"invoke-virtual\",\"operands\":\"v3, Lcom/insecureshop/ChooserActivity;->getIntent()Landroid/content/Intent;\"},{\"offset\":54,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":56,\"opcode\":\"const-string\",\"operands\":\"v1, \\\"android.intent.extra.STREAM\\\"\"},{\"offset\":60,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, v1, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;\"},{\"offset\":66,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":68,\"opcode\":\"if-eqz\",\"operands\":\"v0, +01fh\"},{\"offset\":72,\"opcode\":\"check-cast\",\"operands\":\"v0, Landroid/net/Uri;\"},{\"offset\":76,\"opcode\":\"new-instance\",\"operands\":\"v1, Ljava/io/File;\"},{\"offset\":80,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, Landroid/net/Uri;->toString()Ljava/lang/String;\"},{\"offset\":86,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":88,\"opcode\":\"invoke-direct\",\"operands\":\"v1, v2, Ljava/io/File;-><init>(Ljava/lang/String;)V\"},{\"offset\":94,\"opcode\":\"invoke-static\",\"operands\":\"v1, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;\"},{\"offset\":100,\"opcode\":\"move-result-object\",\"operands\":\"v1\"},{\"offset\":102,\"opcode\":\"const-string\",\"operands\":\"v2, \\\"Uri.fromFile(File(uri.toString()))\\\"\"},{\"offset\":106,\"opcode\":\"invoke-static\",\"operands\":\"v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":112,\"opcode\":\"move-object\",\"operands\":\"v0, v1\"},{\"offset\":114,\"opcode\":\"invoke-virtual\",\"operands\":\"v3, v0, Lcom/insecureshop/ChooserActivity;->getFilename(Landroid/net/Uri;)Ljava/lang/String;\"},{\"offset\":120,\"opcode\":\"move-result-object\",\"operands\":\"v1\"},{\"offset\":122,\"opcode\":\"invoke-direct\",\"operands\":\"v3, v0, v1, Lcom/insecureshop/ChooserActivity;->makeTempCopy(Landroid/net/Uri; Ljava/lang/String;)Landroid/net/Uri;\"},{\"offset\":128,\"opcode\":\"goto\",\"operands\":\"+9h\"},{\"offset\":130,\"opcode\":\"new-instance\",\"operands\":\"v0, Lkotlin/TypeCastException;\"},{\"offset\":134,\"opcode\":\"const-string\",\"operands\":\"v1, \\\"null cannot be cast to non-null type android.net.Uri\\\"\"},{\"offset\":138,\"opcode\":\"invoke-direct\",\"operands\":\"v0, v1, Lkotlin/TypeCastException;-><init>(Ljava/lang/String;)V\"},{\"offset\":144,\"opcode\":\"throw\",\"operands\":\"v0\"},{\"offset\":146,\"opcode\":\"return-void\",\"operands\":\"\"}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "class_name": "Lcom/insecureshop/ChooserActivity;",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "dex_name": "classes.dex",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "invoke-super",
+              "operands": "v3, v4, Landroidx/appcompat/app/AppCompatActivity;->onCreate(Landroid/os/Bundle;)V"
+            },
+            {
+              "offset": 6,
+              "opcode": "const",
+              "operands": "v0, 2131492894"
+            },
+            {
+              "offset": 12,
+              "opcode": "invoke-virtual",
+              "operands": "v3, v0, Lcom/insecureshop/ChooserActivity;->setContentView(I)V"
+            },
+            {
+              "offset": 18,
+              "opcode": "invoke-virtual",
+              "operands": "v3, Lcom/insecureshop/ChooserActivity;->getIntent()Landroid/content/Intent;"
+            },
+            {
+              "offset": 24,
+              "opcode": "move-result-object",
+              "operands": "v0"
+            },
+            {
+              "offset": 26,
+              "opcode": "const-string",
+              "operands": "v1, \"intent\""
+            },
+            {
+              "offset": 30,
+              "opcode": "invoke-static",
+              "operands": "v0, v1, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 36,
+              "opcode": "invoke-virtual",
+              "operands": "v0, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+            },
+            {
+              "offset": 42,
+              "opcode": "move-result-object",
+              "operands": "v0"
+            },
+            {
+              "offset": 44,
+              "opcode": "if-eqz",
+              "operands": "v0, +033h"
+            },
+            {
+              "offset": 48,
+              "opcode": "invoke-virtual",
+              "operands": "v3, Lcom/insecureshop/ChooserActivity;->getIntent()Landroid/content/Intent;"
+            },
+            {
+              "offset": 54,
+              "opcode": "move-result-object",
+              "operands": "v0"
+            },
+            {
+              "offset": 56,
+              "opcode": "const-string",
+              "operands": "v1, \"android.intent.extra.STREAM\""
+            },
+            {
+              "offset": 60,
+              "opcode": "invoke-virtual",
+              "operands": "v0, v1, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;"
+            },
+            {
+              "offset": 66,
+              "opcode": "move-result-object",
+              "operands": "v0"
+            },
+            {
+              "offset": 68,
+              "opcode": "if-eqz",
+              "operands": "v0, +01fh"
+            },
+            {
+              "offset": 72,
+              "opcode": "check-cast",
+              "operands": "v0, Landroid/net/Uri;"
+            },
+            {
+              "offset": 76,
+              "opcode": "new-instance",
+              "operands": "v1, Ljava/io/File;"
+            },
+            {
+              "offset": 80,
+              "opcode": "invoke-virtual",
+              "operands": "v0, Landroid/net/Uri;->toString()Ljava/lang/String;"
+            },
+            {
+              "offset": 86,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 88,
+              "opcode": "invoke-direct",
+              "operands": "v1, v2, Ljava/io/File;-><init>(Ljava/lang/String;)V"
+            },
+            {
+              "offset": 94,
+              "opcode": "invoke-static",
+              "operands": "v1, Landroid/net/Uri;->fromFile(Ljava/io/File;)Landroid/net/Uri;"
+            },
+            {
+              "offset": 100,
+              "opcode": "move-result-object",
+              "operands": "v1"
+            },
+            {
+              "offset": 102,
+              "opcode": "const-string",
+              "operands": "v2, \"Uri.fromFile(File(uri.toString()))\""
+            },
+            {
+              "offset": 106,
+              "opcode": "invoke-static",
+              "operands": "v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 112,
+              "opcode": "move-object",
+              "operands": "v0, v1"
+            },
+            {
+              "offset": 114,
+              "opcode": "invoke-virtual",
+              "operands": "v3, v0, Lcom/insecureshop/ChooserActivity;->getFilename(Landroid/net/Uri;)Ljava/lang/String;"
+            },
+            {
+              "offset": 120,
+              "opcode": "move-result-object",
+              "operands": "v1"
+            },
+            {
+              "offset": 122,
+              "opcode": "invoke-direct",
+              "operands": "v3, v0, v1, Lcom/insecureshop/ChooserActivity;->makeTempCopy(Landroid/net/Uri; Ljava/lang/String;)Landroid/net/Uri;"
+            },
+            {
+              "offset": 128,
+              "opcode": "goto",
+              "operands": "+9h"
+            },
+            {
+              "offset": 130,
+              "opcode": "new-instance",
+              "operands": "v0, Lkotlin/TypeCastException;"
+            },
+            {
+              "offset": 134,
+              "opcode": "const-string",
+              "operands": "v1, \"null cannot be cast to non-null type android.net.Uri\""
+            },
+            {
+              "offset": 138,
+              "opcode": "invoke-direct",
+              "operands": "v0, v1, Lkotlin/TypeCastException;-><init>(Ljava/lang/String;)V"
+            },
+            {
+              "offset": 144,
+              "opcode": "throw",
+              "operands": "v0"
+            },
+            {
+              "offset": 146,
+              "opcode": "return-void",
+              "operands": ""
+            }
+          ]
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 3
+  },
+  "created_at": "2026-12-30T08:40:55.392Z",
+  "source_tool": "mcp__asc_mcp__apk_disassemble_method"
+}

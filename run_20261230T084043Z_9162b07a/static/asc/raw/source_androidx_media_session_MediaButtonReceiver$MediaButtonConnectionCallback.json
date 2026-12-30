@@ -1,0 +1,304 @@
+{
+  "call_id": "054_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "nEFGzNHjnwbkfKcHQZlhB72r",
+    "class_name": "androidx.media.session.MediaButtonReceiver$MediaButtonConnectionCallback"
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_f39c09113a23435cb3d5cc85/54",
+      "name": "mcp__asc_mcp__apk_get_class_source",
+      "arguments": {
+        "analysis_id": "nEFGzNHjnwbkfKcHQZlhB72r",
+        "class_name": "androidx.media.session.MediaButtonReceiver$MediaButtonConnectionCallback"
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"class_name\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.media.session;\\n class MediaButtonReceiver$MediaButtonConnectionCallback extends android.support.v4.media.MediaBrowserCompat$ConnectionCallback {\\n    private final android.content.Context mContext;\\n    private final android.content.Intent mIntent;\\n    private android.support.v4.media.MediaBrowserCompat mMediaBrowser;\\n    private final android.content.BroadcastReceiver$PendingResult mPendingResult;\\n\\n    private void finish()\\n    {\\n        this.mMediaBrowser.disconnect();\\n        this.mPendingResult.finish();\\n        return;\\n    }\\n\\n    MediaButtonReceiver$MediaButtonConnectionCallback(android.content.Context p1, android.content.Intent p2, android.content.BroadcastReceiver$PendingResult p3)\\n    {\\n        this.mContext = p1;\\n        this.mIntent = p2;\\n        this.mPendingResult = p3;\\n        return;\\n    }\\n\\n    public void onConnected()\\n    {\\n        try {\\n            new android.support.v4.media.session.MediaControllerCompat(this.mContext, this.mMediaBrowser.getSessionToken()).dispatchMediaButtonEvent(((android.view.KeyEvent) this.mIntent.getParcelableExtra(\\\"android.intent.extra.KEY_EVENT\\\"));\\n        } catch (android.os.RemoteException v5) {\\n            android.util.Log.e(\\\"MediaButtonReceiver\\\", \\\"Failed to create a media controller\\\", v0_1);\\n        }\\n        this.finish();\\n        return;\\n    }\\n\\n    public void onConnectionFailed()\\n    {\\n        this.finish();\\n        return;\\n    }\\n\\n    public void onConnectionSuspended()\\n    {\\n        this.finish();\\n        return;\\n    }\\n\\n    void setMediaBrowser(android.support.v4.media.MediaBrowserCompat p1)\\n    {\\n        this.mMediaBrowser = p1;\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":204,\"end\":212,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":true},{\"start\":255,\"end\":262,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":true},{\"start\":320,\"end\":333,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mMediaBrowser\",\"descriptor\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"declaration\":true},{\"start\":401,\"end\":415,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mPendingResult\",\"descriptor\":\"Landroid/content/BroadcastReceiver$PendingResult;\",\"declaration\":true},{\"start\":435,\"end\":441,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":463,\"end\":476,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mMediaBrowser\",\"descriptor\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"declaration\":false},{\"start\":477,\"end\":487,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"name\":\"disconnect\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":504,\"end\":518,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mPendingResult\",\"descriptor\":\"Landroid/content/BroadcastReceiver$PendingResult;\",\"declaration\":false},{\"start\":519,\"end\":525,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/BroadcastReceiver$PendingResult;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":556,\"end\":605,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"<init>\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/Intent;Landroid/content/BroadcastReceiver$PendingResult;)V\",\"declaration\":true},{\"start\":732,\"end\":740,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":false},{\"start\":760,\"end\":767,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":787,\"end\":801,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mPendingResult\",\"descriptor\":\"Landroid/content/BroadcastReceiver$PendingResult;\",\"declaration\":false},{\"start\":847,\"end\":858,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"onConnected\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":957,\"end\":965,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":false},{\"start\":972,\"end\":985,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mMediaBrowser\",\"descriptor\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"declaration\":false},{\"start\":986,\"end\":1001,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"name\":\"getSessionToken\",\"descriptor\":\"()Landroid/support/v4/media/session/MediaSessionCompat$Token;\",\"declaration\":false},{\"start\":1005,\"end\":1029,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaControllerCompat;\",\"name\":\"dispatchMediaButtonEvent\",\"descriptor\":\"(Landroid/view/KeyEvent;)Z\",\"declaration\":false},{\"start\":1060,\"end\":1067,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":1068,\"end\":1086,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getParcelableExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":1202,\"end\":1203,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"e\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\",\"declaration\":false},{\"start\":1296,\"end\":1302,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":1345,\"end\":1363,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"onConnectionFailed\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":1385,\"end\":1391,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":1434,\"end\":1455,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"onConnectionSuspended\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":1477,\"end\":1483,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":1519,\"end\":1534,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"setMediaBrowser\",\"descriptor\":\"(Landroid/support/v4/media/MediaBrowserCompat;)V\",\"declaration\":true},{\"start\":1602,\"end\":1615,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mMediaBrowser\",\"descriptor\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"declaration\":false}]}"
+        }
+      ],
+      "details": {
+        "server": "asc-mcp",
+        "tool": "apk_get_class_source"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "text": "{\"class_name\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.media.session;\\n class MediaButtonReceiver$MediaButtonConnectionCallback extends android.support.v4.media.MediaBrowserCompat$ConnectionCallback {\\n    private final android.content.Context mContext;\\n    private final android.content.Intent mIntent;\\n    private android.support.v4.media.MediaBrowserCompat mMediaBrowser;\\n    private final android.content.BroadcastReceiver$PendingResult mPendingResult;\\n\\n    private void finish()\\n    {\\n        this.mMediaBrowser.disconnect();\\n        this.mPendingResult.finish();\\n        return;\\n    }\\n\\n    MediaButtonReceiver$MediaButtonConnectionCallback(android.content.Context p1, android.content.Intent p2, android.content.BroadcastReceiver$PendingResult p3)\\n    {\\n        this.mContext = p1;\\n        this.mIntent = p2;\\n        this.mPendingResult = p3;\\n        return;\\n    }\\n\\n    public void onConnected()\\n    {\\n        try {\\n            new android.support.v4.media.session.MediaControllerCompat(this.mContext, this.mMediaBrowser.getSessionToken()).dispatchMediaButtonEvent(((android.view.KeyEvent) this.mIntent.getParcelableExtra(\\\"android.intent.extra.KEY_EVENT\\\"));\\n        } catch (android.os.RemoteException v5) {\\n            android.util.Log.e(\\\"MediaButtonReceiver\\\", \\\"Failed to create a media controller\\\", v0_1);\\n        }\\n        this.finish();\\n        return;\\n    }\\n\\n    public void onConnectionFailed()\\n    {\\n        this.finish();\\n        return;\\n    }\\n\\n    public void onConnectionSuspended()\\n    {\\n        this.finish();\\n        return;\\n    }\\n\\n    void setMediaBrowser(android.support.v4.media.MediaBrowserCompat p1)\\n    {\\n        this.mMediaBrowser = p1;\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":204,\"end\":212,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":true},{\"start\":255,\"end\":262,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":true},{\"start\":320,\"end\":333,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mMediaBrowser\",\"descriptor\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"declaration\":true},{\"start\":401,\"end\":415,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mPendingResult\",\"descriptor\":\"Landroid/content/BroadcastReceiver$PendingResult;\",\"declaration\":true},{\"start\":435,\"end\":441,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":463,\"end\":476,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mMediaBrowser\",\"descriptor\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"declaration\":false},{\"start\":477,\"end\":487,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"name\":\"disconnect\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":504,\"end\":518,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mPendingResult\",\"descriptor\":\"Landroid/content/BroadcastReceiver$PendingResult;\",\"declaration\":false},{\"start\":519,\"end\":525,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/BroadcastReceiver$PendingResult;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":556,\"end\":605,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"<init>\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/Intent;Landroid/content/BroadcastReceiver$PendingResult;)V\",\"declaration\":true},{\"start\":732,\"end\":740,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":false},{\"start\":760,\"end\":767,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":787,\"end\":801,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mPendingResult\",\"descriptor\":\"Landroid/content/BroadcastReceiver$PendingResult;\",\"declaration\":false},{\"start\":847,\"end\":858,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"onConnected\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":957,\"end\":965,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":false},{\"start\":972,\"end\":985,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mMediaBrowser\",\"descriptor\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"declaration\":false},{\"start\":986,\"end\":1001,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"name\":\"getSessionToken\",\"descriptor\":\"()Landroid/support/v4/media/session/MediaSessionCompat$Token;\",\"declaration\":false},{\"start\":1005,\"end\":1029,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaControllerCompat;\",\"name\":\"dispatchMediaButtonEvent\",\"descriptor\":\"(Landroid/view/KeyEvent;)Z\",\"declaration\":false},{\"start\":1060,\"end\":1067,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":1068,\"end\":1086,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getParcelableExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":1202,\"end\":1203,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"e\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I\",\"declaration\":false},{\"start\":1296,\"end\":1302,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":1345,\"end\":1363,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"onConnectionFailed\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":1385,\"end\":1391,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":1434,\"end\":1455,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"onConnectionSuspended\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":1477,\"end\":1483,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":1519,\"end\":1534,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"setMediaBrowser\",\"descriptor\":\"(Landroid/support/v4/media/MediaBrowserCompat;)V\",\"declaration\":true},{\"start\":1602,\"end\":1615,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"mMediaBrowser\",\"descriptor\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"declaration\":false}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "class_name": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+          "dex_name": "classes.dex",
+          "source": "package androidx.media.session;\n class MediaButtonReceiver$MediaButtonConnectionCallback extends android.support.v4.media.MediaBrowserCompat$ConnectionCallback {\n    private final android.content.Context mContext;\n    private final android.content.Intent mIntent;\n    private android.support.v4.media.MediaBrowserCompat mMediaBrowser;\n    private final android.content.BroadcastReceiver$PendingResult mPendingResult;\n\n    private void finish()\n    {\n        this.mMediaBrowser.disconnect();\n        this.mPendingResult.finish();\n        return;\n    }\n\n    MediaButtonReceiver$MediaButtonConnectionCallback(android.content.Context p1, android.content.Intent p2, android.content.BroadcastReceiver$PendingResult p3)\n    {\n        this.mContext = p1;\n        this.mIntent = p2;\n        this.mPendingResult = p3;\n        return;\n    }\n\n    public void onConnected()\n    {\n        try {\n            new android.support.v4.media.session.MediaControllerCompat(this.mContext, this.mMediaBrowser.getSessionToken()).dispatchMediaButtonEvent(((android.view.KeyEvent) this.mIntent.getParcelableExtra(\"android.intent.extra.KEY_EVENT\"));\n        } catch (android.os.RemoteException v5) {\n            android.util.Log.e(\"MediaButtonReceiver\", \"Failed to create a media controller\", v0_1);\n        }\n        this.finish();\n        return;\n    }\n\n    public void onConnectionFailed()\n    {\n        this.finish();\n        return;\n    }\n\n    public void onConnectionSuspended()\n    {\n        this.finish();\n        return;\n    }\n\n    void setMediaBrowser(android.support.v4.media.MediaBrowserCompat p1)\n    {\n        this.mMediaBrowser = p1;\n        return;\n    }\n}\n",
+          "member_references": [
+            {
+              "start": 204,
+              "end": 212,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mContext",
+              "descriptor": "Landroid/content/Context;",
+              "declaration": true
+            },
+            {
+              "start": 255,
+              "end": 262,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mIntent",
+              "descriptor": "Landroid/content/Intent;",
+              "declaration": true
+            },
+            {
+              "start": 320,
+              "end": 333,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mMediaBrowser",
+              "descriptor": "Landroid/support/v4/media/MediaBrowserCompat;",
+              "declaration": true
+            },
+            {
+              "start": 401,
+              "end": 415,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mPendingResult",
+              "descriptor": "Landroid/content/BroadcastReceiver$PendingResult;",
+              "declaration": true
+            },
+            {
+              "start": 435,
+              "end": 441,
+              "kind": "method",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "finish",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 463,
+              "end": 476,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mMediaBrowser",
+              "descriptor": "Landroid/support/v4/media/MediaBrowserCompat;",
+              "declaration": false
+            },
+            {
+              "start": 477,
+              "end": 487,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat;",
+              "name": "disconnect",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 504,
+              "end": 518,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mPendingResult",
+              "descriptor": "Landroid/content/BroadcastReceiver$PendingResult;",
+              "declaration": false
+            },
+            {
+              "start": 519,
+              "end": 525,
+              "kind": "method",
+              "declaring_class": "Landroid/content/BroadcastReceiver$PendingResult;",
+              "name": "finish",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 556,
+              "end": 605,
+              "kind": "method",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "<init>",
+              "descriptor": "(Landroid/content/Context;Landroid/content/Intent;Landroid/content/BroadcastReceiver$PendingResult;)V",
+              "declaration": true
+            },
+            {
+              "start": 732,
+              "end": 740,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mContext",
+              "descriptor": "Landroid/content/Context;",
+              "declaration": false
+            },
+            {
+              "start": 760,
+              "end": 767,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mIntent",
+              "descriptor": "Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 787,
+              "end": 801,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mPendingResult",
+              "descriptor": "Landroid/content/BroadcastReceiver$PendingResult;",
+              "declaration": false
+            },
+            {
+              "start": 847,
+              "end": 858,
+              "kind": "method",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "onConnected",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 957,
+              "end": 965,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mContext",
+              "descriptor": "Landroid/content/Context;",
+              "declaration": false
+            },
+            {
+              "start": 972,
+              "end": 985,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mMediaBrowser",
+              "descriptor": "Landroid/support/v4/media/MediaBrowserCompat;",
+              "declaration": false
+            },
+            {
+              "start": 986,
+              "end": 1001,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat;",
+              "name": "getSessionToken",
+              "descriptor": "()Landroid/support/v4/media/session/MediaSessionCompat$Token;",
+              "declaration": false
+            },
+            {
+              "start": 1005,
+              "end": 1029,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaControllerCompat;",
+              "name": "dispatchMediaButtonEvent",
+              "descriptor": "(Landroid/view/KeyEvent;)Z",
+              "declaration": false
+            },
+            {
+              "start": 1060,
+              "end": 1067,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mIntent",
+              "descriptor": "Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 1068,
+              "end": 1086,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "getParcelableExtra",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+              "declaration": false
+            },
+            {
+              "start": 1202,
+              "end": 1203,
+              "kind": "method",
+              "declaring_class": "Landroid/util/Log;",
+              "name": "e",
+              "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I",
+              "declaration": false
+            },
+            {
+              "start": 1296,
+              "end": 1302,
+              "kind": "method",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "finish",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 1345,
+              "end": 1363,
+              "kind": "method",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "onConnectionFailed",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 1385,
+              "end": 1391,
+              "kind": "method",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "finish",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 1434,
+              "end": 1455,
+              "kind": "method",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "onConnectionSuspended",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 1477,
+              "end": 1483,
+              "kind": "method",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "finish",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 1519,
+              "end": 1534,
+              "kind": "method",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "setMediaBrowser",
+              "descriptor": "(Landroid/support/v4/media/MediaBrowserCompat;)V",
+              "declaration": true
+            },
+            {
+              "start": 1602,
+              "end": 1615,
+              "kind": "field",
+              "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+              "name": "mMediaBrowser",
+              "descriptor": "Landroid/support/v4/media/MediaBrowserCompat;",
+              "declaration": false
+            }
+          ]
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 11
+  },
+  "created_at": "2026-12-30T08:40:52.208Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

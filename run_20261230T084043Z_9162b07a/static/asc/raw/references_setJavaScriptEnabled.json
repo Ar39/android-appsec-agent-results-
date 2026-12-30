@@ -1,0 +1,121 @@
+{
+  "call_id": "020_asc_apk_find_method_references",
+  "tool": "mcp__asc_mcp__apk_find_method_references",
+  "args": {
+    "analysis_id": "nEFGzNHjnwbkfKcHQZlhB72r",
+    "class_name": "android.webkit.WebSettings",
+    "method_name": "setJavaScriptEnabled",
+    "fuzzy_class": false,
+    "limit": 500
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_f39c09113a23435cb3d5cc85/20",
+      "name": "mcp__asc_mcp__apk_find_method_references",
+      "arguments": {
+        "analysis_id": "nEFGzNHjnwbkfKcHQZlhB72r",
+        "class_name": "android.webkit.WebSettings",
+        "method_name": "setJavaScriptEnabled",
+        "fuzzy_class": false,
+        "limit": 500
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"hits\":[{\"dex_name\":\"classes.dex\",\"method_class\":\"Lcom/insecureshop/PrivateActivity;\",\"method_name\":\"onCreate\",\"method_descriptor\":\"(Landroid/os/Bundle;)V\",\"match_type\":\"method\",\"matches\":[\"Landroid/webkit/WebSettings;->setJavaScriptEnabled\"],\"evidence\":[{\"offset\":112,\"opcode\":\"invoke-virtual\",\"access\":\"invoke\",\"target_class\":\"Landroid/webkit/WebSettings;\",\"target_name\":\"setJavaScriptEnabled\",\"target_descriptor\":\"(Z)V\",\"target_value\":null}]},{\"dex_name\":\"classes.dex\",\"method_class\":\"Lcom/insecureshop/WebView2Activity;\",\"method_name\":\"onCreate\",\"method_descriptor\":\"(Landroid/os/Bundle;)V\",\"match_type\":\"method\",\"matches\":[\"Landroid/webkit/WebSettings;->setJavaScriptEnabled\"],\"evidence\":[{\"offset\":154,\"opcode\":\"invoke-virtual\",\"access\":\"invoke\",\"target_class\":\"Landroid/webkit/WebSettings;\",\"target_name\":\"setJavaScriptEnabled\",\"target_descriptor\":\"(Z)V\",\"target_value\":null}]},{\"dex_name\":\"classes.dex\",\"method_class\":\"Lcom/insecureshop/WebViewActivity;\",\"method_name\":\"onCreate\",\"method_descriptor\":\"(Landroid/os/Bundle;)V\",\"match_type\":\"method\",\"matches\":[\"Landroid/webkit/WebSettings;->setJavaScriptEnabled\"],\"evidence\":[{\"offset\":112,\"opcode\":\"invoke-virtual\",\"access\":\"invoke\",\"target_class\":\"Landroid/webkit/WebSettings;\",\"target_name\":\"setJavaScriptEnabled\",\"target_descriptor\":\"(Z)V\",\"target_value\":null}]}],\"total\":3,\"next_cursor\":null,\"hint\":null}"
+        }
+      ],
+      "details": {
+        "server": "asc-mcp",
+        "tool": "apk_find_method_references"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "text": "{\"hits\":[{\"dex_name\":\"classes.dex\",\"method_class\":\"Lcom/insecureshop/PrivateActivity;\",\"method_name\":\"onCreate\",\"method_descriptor\":\"(Landroid/os/Bundle;)V\",\"match_type\":\"method\",\"matches\":[\"Landroid/webkit/WebSettings;->setJavaScriptEnabled\"],\"evidence\":[{\"offset\":112,\"opcode\":\"invoke-virtual\",\"access\":\"invoke\",\"target_class\":\"Landroid/webkit/WebSettings;\",\"target_name\":\"setJavaScriptEnabled\",\"target_descriptor\":\"(Z)V\",\"target_value\":null}]},{\"dex_name\":\"classes.dex\",\"method_class\":\"Lcom/insecureshop/WebView2Activity;\",\"method_name\":\"onCreate\",\"method_descriptor\":\"(Landroid/os/Bundle;)V\",\"match_type\":\"method\",\"matches\":[\"Landroid/webkit/WebSettings;->setJavaScriptEnabled\"],\"evidence\":[{\"offset\":154,\"opcode\":\"invoke-virtual\",\"access\":\"invoke\",\"target_class\":\"Landroid/webkit/WebSettings;\",\"target_name\":\"setJavaScriptEnabled\",\"target_descriptor\":\"(Z)V\",\"target_value\":null}]},{\"dex_name\":\"classes.dex\",\"method_class\":\"Lcom/insecureshop/WebViewActivity;\",\"method_name\":\"onCreate\",\"method_descriptor\":\"(Landroid/os/Bundle;)V\",\"match_type\":\"method\",\"matches\":[\"Landroid/webkit/WebSettings;->setJavaScriptEnabled\"],\"evidence\":[{\"offset\":112,\"opcode\":\"invoke-virtual\",\"access\":\"invoke\",\"target_class\":\"Landroid/webkit/WebSettings;\",\"target_name\":\"setJavaScriptEnabled\",\"target_descriptor\":\"(Z)V\",\"target_value\":null}]}],\"total\":3,\"next_cursor\":null,\"hint\":null}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "hits": [
+            {
+              "dex_name": "classes.dex",
+              "method_class": "Lcom/insecureshop/PrivateActivity;",
+              "method_name": "onCreate",
+              "method_descriptor": "(Landroid/os/Bundle;)V",
+              "match_type": "method",
+              "matches": [
+                "Landroid/webkit/WebSettings;->setJavaScriptEnabled"
+              ],
+              "evidence": [
+                {
+                  "offset": 112,
+                  "opcode": "invoke-virtual",
+                  "access": "invoke",
+                  "target_class": "Landroid/webkit/WebSettings;",
+                  "target_name": "setJavaScriptEnabled",
+                  "target_descriptor": "(Z)V",
+                  "target_value": null
+                }
+              ]
+            },
+            {
+              "dex_name": "classes.dex",
+              "method_class": "Lcom/insecureshop/WebView2Activity;",
+              "method_name": "onCreate",
+              "method_descriptor": "(Landroid/os/Bundle;)V",
+              "match_type": "method",
+              "matches": [
+                "Landroid/webkit/WebSettings;->setJavaScriptEnabled"
+              ],
+              "evidence": [
+                {
+                  "offset": 154,
+                  "opcode": "invoke-virtual",
+                  "access": "invoke",
+                  "target_class": "Landroid/webkit/WebSettings;",
+                  "target_name": "setJavaScriptEnabled",
+                  "target_descriptor": "(Z)V",
+                  "target_value": null
+                }
+              ]
+            },
+            {
+              "dex_name": "classes.dex",
+              "method_class": "Lcom/insecureshop/WebViewActivity;",
+              "method_name": "onCreate",
+              "method_descriptor": "(Landroid/os/Bundle;)V",
+              "match_type": "method",
+              "matches": [
+                "Landroid/webkit/WebSettings;->setJavaScriptEnabled"
+              ],
+              "evidence": [
+                {
+                  "offset": 112,
+                  "opcode": "invoke-virtual",
+                  "access": "invoke",
+                  "target_class": "Landroid/webkit/WebSettings;",
+                  "target_name": "setJavaScriptEnabled",
+                  "target_descriptor": "(Z)V",
+                  "target_value": null
+                }
+              ]
+            }
+          ],
+          "total": 3,
+          "next_cursor": null,
+          "hint": null
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 253
+  },
+  "created_at": "2026-12-30T08:40:49.027Z",
+  "source_tool": "mcp__asc_mcp__apk_find_method_references"
+}

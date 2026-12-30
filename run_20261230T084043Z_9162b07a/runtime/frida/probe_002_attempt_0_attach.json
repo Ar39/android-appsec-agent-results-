@@ -1,0 +1,90 @@
+{
+  "call_id": "095_frida_attach_process",
+  "tool": "mcp__frida__attach_process",
+  "args": {
+    "target": 32135,
+    "device": "9B071FFBA005TL",
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_f39c09113a23435cb3d5cc85/95",
+      "name": "mcp__frida__attach_process",
+      "arguments": {
+        "target": 32135,
+        "device": "9B071FFBA005TL",
+        "response_format": "json"
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"result\": {\n    \"session_id\": \"c5d1018b-0153-411d-9d24-808a9c620ba2\",\n    \"pid\": 32135,\n    \"realm\": \"native\",\n    \"message\": \"Attached to process (PID: 32135).\"\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"c5d1018b-0153-411d-9d24-808a9c620ba2\",\n        \"target\": \"32135\",\n        \"pid\": 32135\n      }\n    ],\n    \"active_hooks\": 0,\n    \"active_oracles\": 0,\n    \"active_scripts\": 0,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"hook_method\",\n      \"args\": {\n        \"target\": \"32135\"\n      },\n      \"reason\": \"Hook methods\"\n    },\n    {\n      \"tool\": \"search_classes_and_methods\",\n      \"args\": {\n        \"target\": \"32135\"\n      },\n      \"reason\": \"Search for classes\"\n    }\n  ],\n  \"evidence_id\": \"bb323d06-c03c-4bf6-a3f5-a30147ab4ae7\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+        }
+      ],
+      "details": {
+        "server": "frida",
+        "tool": "attach_process"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"result\": {\n    \"session_id\": \"c5d1018b-0153-411d-9d24-808a9c620ba2\",\n    \"pid\": 32135,\n    \"realm\": \"native\",\n    \"message\": \"Attached to process (PID: 32135).\"\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"c5d1018b-0153-411d-9d24-808a9c620ba2\",\n        \"target\": \"32135\",\n        \"pid\": 32135\n      }\n    ],\n    \"active_hooks\": 0,\n    \"active_oracles\": 0,\n    \"active_scripts\": 0,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"hook_method\",\n      \"args\": {\n        \"target\": \"32135\"\n      },\n      \"reason\": \"Hook methods\"\n    },\n    {\n      \"tool\": \"search_classes_and_methods\",\n      \"args\": {\n        \"target\": \"32135\"\n      },\n      \"reason\": \"Search for classes\"\n    }\n  ],\n  \"evidence_id\": \"bb323d06-c03c-4bf6-a3f5-a30147ab4ae7\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "session_id": "c5d1018b-0153-411d-9d24-808a9c620ba2",
+            "pid": 32135,
+            "realm": "native",
+            "message": "Attached to process (PID: 32135)."
+          },
+          "session_context": {
+            "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+            "platform": "android",
+            "active_sessions": [
+              {
+                "id": "c5d1018b-0153-411d-9d24-808a9c620ba2",
+                "target": "32135",
+                "pid": 32135
+              }
+            ],
+            "active_hooks": 0,
+            "active_oracles": 0,
+            "active_scripts": 0,
+            "last_detach": null
+          },
+          "suggested_next": [
+            {
+              "tool": "hook_method",
+              "args": {
+                "target": "32135"
+              },
+              "reason": "Hook methods"
+            },
+            {
+              "tool": "search_classes_and_methods",
+              "args": {
+                "target": "32135"
+              },
+              "reason": "Search for classes"
+            }
+          ],
+          "evidence_id": "bb323d06-c03c-4bf6-a3f5-a30147ab4ae7",
+          "limitations": [],
+          "coverage": {
+            "status": "unknown"
+          }
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 323
+  },
+  "created_at": "2026-12-30T08:42:03.177Z",
+  "source_tool": "mcp__frida__attach_process"
+}
