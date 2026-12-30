@@ -1,0 +1,2303 @@
+{
+  "purpose": "attack_surface_and_probe_planning",
+  "model": {
+    "id": "deepseek-v4.1-flash",
+    "provider": "tokensaver"
+  },
+  "started_at": "2026-12-29T11:40:21.973Z",
+  "finished_at": "2026-12-29T11:41:58.081Z",
+  "input": {
+    "apk": {
+      "package": "com.insecureshop",
+      "sha256": "a83298ae4a37fcab8101e8b41e513dd2199af71a94ea537d556a318e07d4d1bd",
+      "device": {
+        "serial": "9B071FFBA005TL"
+      }
+    },
+    "manifest": {
+      "package_name": "com.insecureshop",
+      "target_sdk": "29",
+      "components": [
+        {
+          "kind": "activity",
+          "name": "com.insecureshop.ChooserActivity",
+          "exported": null,
+          "enabled": null,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": null,
+          "write_permission": null,
+          "effective_read_permission": null,
+          "effective_write_permission": null,
+          "intent_actions": [
+            "android.intent.action.VIEW",
+            "android.intent.action.SEND"
+          ]
+        },
+        {
+          "kind": "activity",
+          "name": "com.insecureshop.AboutUsActivity",
+          "exported": true,
+          "enabled": null,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": null,
+          "write_permission": null,
+          "effective_read_permission": null,
+          "effective_write_permission": null,
+          "intent_actions": []
+        },
+        {
+          "kind": "activity",
+          "name": "com.insecureshop.CartListActivity",
+          "exported": null,
+          "enabled": null,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": null,
+          "write_permission": null,
+          "effective_read_permission": null,
+          "effective_write_permission": null,
+          "intent_actions": []
+        },
+        {
+          "kind": "activity",
+          "name": "com.insecureshop.ProductListActivity",
+          "exported": null,
+          "enabled": null,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": null,
+          "write_permission": null,
+          "effective_read_permission": null,
+          "effective_write_permission": null,
+          "intent_actions": [
+            "android.intent.action.MAIN"
+          ]
+        },
+        {
+          "kind": "activity",
+          "name": "com.insecureshop.LoginActivity",
+          "exported": null,
+          "enabled": null,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": null,
+          "write_permission": null,
+          "effective_read_permission": null,
+          "effective_write_permission": null,
+          "intent_actions": []
+        },
+        {
+          "kind": "activity",
+          "name": "com.insecureshop.WebViewActivity",
+          "exported": null,
+          "enabled": null,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": null,
+          "write_permission": null,
+          "effective_read_permission": null,
+          "effective_write_permission": null,
+          "intent_actions": [
+            "android.intent.action.VIEW"
+          ]
+        },
+        {
+          "kind": "activity",
+          "name": "com.insecureshop.WebView2Activity",
+          "exported": null,
+          "enabled": null,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": null,
+          "write_permission": null,
+          "effective_read_permission": null,
+          "effective_write_permission": null,
+          "intent_actions": [
+            "com.insecureshop.action.WEBVIEW"
+          ]
+        },
+        {
+          "kind": "activity",
+          "name": "com.insecureshop.PrivateActivity",
+          "exported": false,
+          "enabled": null,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": null,
+          "write_permission": null,
+          "effective_read_permission": null,
+          "effective_write_permission": null,
+          "intent_actions": []
+        },
+        {
+          "kind": "activity",
+          "name": "com.insecureshop.SendingDataViaActionActivity",
+          "exported": null,
+          "enabled": null,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": null,
+          "write_permission": null,
+          "effective_read_permission": null,
+          "effective_write_permission": null,
+          "intent_actions": []
+        },
+        {
+          "kind": "activity",
+          "name": "com.insecureshop.ResultActivity",
+          "exported": true,
+          "enabled": null,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": null,
+          "write_permission": null,
+          "effective_read_permission": null,
+          "effective_write_permission": null,
+          "intent_actions": []
+        },
+        {
+          "kind": "service",
+          "name": "net.gotev.uploadservice.UploadService",
+          "exported": true,
+          "enabled": true,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": null,
+          "write_permission": null,
+          "effective_read_permission": null,
+          "effective_write_permission": null,
+          "intent_actions": []
+        },
+        {
+          "kind": "provider",
+          "name": "com.insecureshop.contentProvider.InsecureShopProvider",
+          "exported": true,
+          "enabled": null,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": "com.insecureshop.permission.READ",
+          "write_permission": null,
+          "effective_read_permission": "com.insecureshop.permission.READ",
+          "effective_write_permission": null,
+          "intent_actions": []
+        },
+        {
+          "kind": "provider",
+          "name": "androidx.core.content.FileProvider",
+          "exported": false,
+          "enabled": null,
+          "permission": null,
+          "effective_permission": null,
+          "read_permission": null,
+          "write_permission": null,
+          "effective_read_permission": null,
+          "effective_write_permission": null,
+          "intent_actions": []
+        }
+      ],
+      "xml": "<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\" android:versionCode=\"1\" android:versionName=\"1.0\" android:compileSdkVersion=\"29\" android:compileSdkVersionCodename=\"10\" package=\"com.insecureshop\" platformBuildVersionCode=\"29\" platformBuildVersionName=\"10\">\n  <uses-sdk android:minSdkVersion=\"16\" android:targetSdkVersion=\"29\"/>\n  <uses-permission android:name=\"android.permission.INTERNET\"/>\n  <uses-permission android:name=\"android.permission.READ_EXTERNAL_STORAGE\"/>\n  <uses-permission android:name=\"android.permission.WRITE_EXTERNAL_STORAGE\"/>\n  <uses-permission android:name=\"android.permission.READ_CONTACTS\"/>\n  <permission android:name=\"com.insecureshop.permission.READ\"/>\n  <uses-permission android:name=\"android.permission.WAKE_LOCK\"/>\n  <application android:theme=\"@7F110008\" android:label=\"@7F10001C\" android:icon=\"@7F0E0000\" android:name=\"com.insecureshop.InsecureShopApp\" android:debuggable=\"true\" android:allowBackup=\"true\" android:supportsRtl=\"true\" android:usesCleartextTraffic=\"true\" android:roundIcon=\"@7F0E0001\" android:appComponentFactory=\"androidx.core.app.CoreComponentFactory\">\n    <activity android:name=\"com.insecureshop.ChooserActivity\" android:excludeFromRecents=\"true\">\n      <intent-filter>\n        <action android:name=\"android.intent.action.VIEW\"/>\n        <category android:name=\"android.intent.category.DEFAULT\"/>\n      </intent-filter>\n      <intent-filter>\n        <action android:name=\"android.intent.action.SEND\"/>\n        <category android:name=\"android.intent.category.DEFAULT\"/>\n        <data android:mimeType=\"application/*\"/>\n        <data android:mimeType=\"audio/*\"/>\n        <data android:mimeType=\"image/*\"/>\n        <data android:mimeType=\"text/*\"/>\n        <data android:mimeType=\"video/*\"/>\n      </intent-filter>\n      <meta-data android:name=\"android.service.chooser.chooser_target_service\" android:value=\".ConversationChooserTargetService\"/>\n    </activity>\n    <activity android:name=\"com.insecureshop.AboutUsActivity\" android:exported=\"true\"/>\n    <activity android:name=\"com.insecureshop.CartListActivity\"/>\n    <activity android:name=\"com.insecureshop.ProductListActivity\">\n      <intent-filter>\n        <action android:name=\"android.intent.action.MAIN\"/>\n        <category android:name=\"android.intent.category.LAUNCHER\"/>\n      </intent-filter>\n    </activity>\n    <activity android:name=\"com.insecureshop.LoginActivity\"/>\n    <activity android:name=\"com.insecureshop.WebViewActivity\">\n      <intent-filter>\n        <action android:name=\"android.intent.action.VIEW\"/>\n        <category android:name=\"android.intent.category.DEFAULT\"/>\n        <category android:name=\"android.intent.category.BROWSABLE\"/>\n        <data android:scheme=\"insecureshop\" android:host=\"com.insecureshop\"/>\n      </intent-filter>\n    </activity>\n    <activity android:name=\"com.insecureshop.WebView2Activity\">\n      <intent-filter>\n        <action android:name=\"com.insecureshop.action.WEBVIEW\"/>\n        <category android:name=\"android.intent.category.DEFAULT\"/>\n        <category android:name=\"android.intent.category.BROWSABLE\"/>\n      </intent-filter>\n    </activity>\n    <activity android:name=\"com.insecureshop.PrivateActivity\" android:exported=\"false\"/>\n    <activity android:name=\"com.insecureshop.SendingDataViaActionActivity\"/>\n    <activity android:name=\"com.insecureshop.ResultActivity\" android:exported=\"true\"/>\n    <provider android:name=\"com.insecureshop.contentProvider.InsecureShopProvider\" android:readPermission=\"com.insecureshop.permission.READ\" android:exported=\"true\" android:authorities=\"com.insecureshop.provider\"/>\n    <provider android:name=\"androidx.core.content.FileProvider\" android:exported=\"false\" android:authorities=\"com.insecureshop.file_provider\" android:grantUriPermissions=\"true\">\n      <meta-data android:name=\"android.support.FILE_PROVIDER_PATHS\" android:resource=\"@7F130000\"/>\n    </provider>\n    <service android:name=\"net.gotev.uploadservice.UploadService\" android:enabled=\"true\" android:exported=\"true\"/>\n  </application>\n</manifest>\n"
+    },
+    "asc_observations": [
+      {
+        "observation_id": "obs_sm_001",
+        "type": "asc_api_reference",
+        "reference_key": "loadUrl",
+        "method_id": "sm_001",
+        "affected_component": "com.insecureshop.PrivateActivity",
+        "source_indicators": [
+          "getStringExtra"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_002",
+        "type": "asc_api_reference",
+        "reference_key": "loadUrl",
+        "method_id": "sm_002",
+        "affected_component": "com.insecureshop.WebView2Activity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getDataString",
+          "getData()"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_003",
+        "type": "asc_api_reference",
+        "reference_key": "loadUrl",
+        "method_id": "sm_003",
+        "affected_component": "com.insecureshop.WebViewActivity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getData()",
+          "setWebViewClient"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_004",
+        "type": "asc_api_reference",
+        "reference_key": "intentGetData",
+        "method_id": "sm_004",
+        "affected_component": "androidx.localbroadcastmanager.content.LocalBroadcastManager",
+        "source_indicators": [
+          "getData()"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/content/Intent;)Z",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_005",
+        "type": "asc_api_reference",
+        "reference_key": "intentGetData",
+        "method_id": "sm_005",
+        "affected_component": "com.insecureshop.WebView2Activity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getDataString",
+          "getData()"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_006",
+        "type": "asc_api_reference",
+        "reference_key": "intentGetData",
+        "method_id": "sm_006",
+        "affected_component": "com.insecureshop.WebViewActivity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getData()",
+          "setWebViewClient"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_007",
+        "type": "asc_api_reference",
+        "reference_key": "intentGetDataString",
+        "method_id": "sm_007",
+        "affected_component": "com.insecureshop.WebView2Activity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getDataString",
+          "getData()"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_008",
+        "type": "asc_api_reference",
+        "reference_key": "intentGetStringExtra",
+        "method_id": "sm_008",
+        "affected_component": "androidx.core.app.ActivityCompat",
+        "source_indicators": [
+          "getStringExtra"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/app/Activity;)Landroid/net/Uri;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_009",
+        "type": "asc_api_reference",
+        "reference_key": "intentGetStringExtra",
+        "method_id": "sm_009",
+        "affected_component": "androidx.core.app.ShareCompat$IntentReader",
+        "source_indicators": [
+          "getStringExtra"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "()Ljava/lang/String;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_010",
+        "type": "asc_api_reference",
+        "reference_key": "intentGetStringExtra",
+        "method_id": "sm_010",
+        "affected_component": "androidx.core.app.ShareCompat$IntentReader",
+        "source_indicators": [
+          "getStringExtra"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "()Ljava/lang/String;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_011",
+        "type": "asc_api_reference",
+        "reference_key": "intentGetStringExtra",
+        "method_id": "sm_011",
+        "affected_component": "androidx.core.app.ShareCompat",
+        "source_indicators": [
+          "getStringExtra"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/content/Intent;)Ljava/lang/String;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_012",
+        "type": "asc_api_reference",
+        "reference_key": "intentGetStringExtra",
+        "method_id": "sm_012",
+        "affected_component": "com.insecureshop.PrivateActivity",
+        "source_indicators": [
+          "getStringExtra"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_013",
+        "type": "asc_api_reference",
+        "reference_key": "intentGetStringExtra",
+        "method_id": "sm_013",
+        "affected_component": "net.gotev.uploadservice.UploadService",
+        "source_indicators": [
+          "getStringExtra"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/content/Intent;)Lnet/gotev/uploadservice/UploadTask;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_014",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_014",
+        "affected_component": "android.support.v4.media.MediaBrowserCompat$CallbackHandler",
+        "source_indicators": [
+          "getData()"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Message;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_015",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_015",
+        "affected_component": "android.support.v4.media.session.MediaSessionCompat$Callback$StubApi21",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_016",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_016",
+        "affected_component": "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase$MessageHandler",
+        "source_indicators": [
+          "getData()"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Message;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_017",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_017",
+        "affected_component": "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)Landroid/media/RemoteControlClient$MetadataEditor;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_018",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_018",
+        "affected_component": "androidx.core.app.NavUtils",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_019",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_019",
+        "affected_component": "androidx.core.app.NotificationCompat$CarExtender",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_020",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_020",
+        "affected_component": "androidx.core.app.NotificationCompat$MessagingStyle$Message",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_021",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_021",
+        "affected_component": "androidx.core.app.NotificationCompat$MessagingStyle",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_022",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_022",
+        "affected_component": "androidx.core.app.NotificationCompat$WearableExtender",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/app/Notification;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_023",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_023",
+        "affected_component": "androidx.core.app.NotificationCompat",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/app/Notification;)Ljava/lang/String;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_024",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_024",
+        "affected_component": "androidx.core.app.NotificationCompat",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/app/Notification;)Ljava/lang/String;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_025",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_025",
+        "affected_component": "androidx.core.app.NotificationCompatJellybean",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)Landroidx/core/app/RemoteInput;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_026",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_026",
+        "affected_component": "androidx.core.app.Person",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)Landroidx/core/app/Person;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_027",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_027",
+        "affected_component": "androidx.core.app.RemoteInput",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/content/Intent;Ljava/lang/String;)Ljava/util/Map;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_028",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_028",
+        "affected_component": "androidx.core.app.SharedElementCallback",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/content/Context;Landroid/os/Parcelable;)Landroid/view/View;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_029",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_029",
+        "affected_component": "androidx.core.graphics.drawable.IconCompat",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)Landroidx/core/graphics/drawable/IconCompat;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_030",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_030",
+        "affected_component": "androidx.core.view.accessibility.AccessibilityViewCommand$MoveHtmlArguments",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "()Ljava/lang/String;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_031",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_031",
+        "affected_component": "androidx.fragment.app.FragmentManagerImpl",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;Ljava/lang/String;)Landroidx/fragment/app/Fragment;",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_032",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_032",
+        "affected_component": "androidx.media.MediaBrowserServiceCompat$ServiceHandler",
+        "source_indicators": [
+          "getData()"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Message;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_033",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_033",
+        "affected_component": "com.insecureshop.CustomReceiver",
+        "source_indicators": [],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/content/Context;Landroid/content/Intent;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_034",
+        "type": "asc_api_reference",
+        "reference_key": "bundleGetString",
+        "method_id": "sm_034",
+        "affected_component": "com.insecureshop.WebView2Activity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getDataString",
+          "getData()"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_035",
+        "type": "asc_api_reference",
+        "reference_key": "uriGetQueryParameter",
+        "method_id": "sm_035",
+        "affected_component": "com.insecureshop.WebView2Activity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getDataString",
+          "getData()"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_036",
+        "type": "asc_api_reference",
+        "reference_key": "uriGetQueryParameter",
+        "method_id": "sm_036",
+        "affected_component": "com.insecureshop.WebViewActivity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getData()",
+          "setWebViewClient"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_037",
+        "type": "asc_api_reference",
+        "reference_key": "setWebViewClient",
+        "method_id": "sm_037",
+        "affected_component": "com.insecureshop.WebViewActivity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getData()",
+          "setWebViewClient"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_038",
+        "type": "asc_api_reference",
+        "reference_key": "setJavaScriptEnabled",
+        "method_id": "sm_038",
+        "affected_component": "com.insecureshop.PrivateActivity",
+        "source_indicators": [
+          "getStringExtra"
+        ],
+        "literal_enable_call_seen": true,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_039",
+        "type": "asc_api_reference",
+        "reference_key": "setJavaScriptEnabled",
+        "method_id": "sm_039",
+        "affected_component": "com.insecureshop.WebView2Activity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getDataString",
+          "getData()"
+        ],
+        "literal_enable_call_seen": true,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_040",
+        "type": "asc_api_reference",
+        "reference_key": "setJavaScriptEnabled",
+        "method_id": "sm_040",
+        "affected_component": "com.insecureshop.WebViewActivity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getData()",
+          "setWebViewClient"
+        ],
+        "literal_enable_call_seen": true,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_041",
+        "type": "asc_api_reference",
+        "reference_key": "setAllowUniversalAccessFromFileURLs",
+        "method_id": "sm_041",
+        "affected_component": "com.insecureshop.PrivateActivity",
+        "source_indicators": [
+          "getStringExtra"
+        ],
+        "literal_enable_call_seen": true,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_042",
+        "type": "asc_api_reference",
+        "reference_key": "setAllowUniversalAccessFromFileURLs",
+        "method_id": "sm_042",
+        "affected_component": "com.insecureshop.WebView2Activity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getDataString",
+          "getData()"
+        ],
+        "literal_enable_call_seen": true,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_043",
+        "type": "asc_api_reference",
+        "reference_key": "setAllowUniversalAccessFromFileURLs",
+        "method_id": "sm_043",
+        "affected_component": "com.insecureshop.WebViewActivity",
+        "source_indicators": [
+          "getQueryParameter",
+          "getData()",
+          "setWebViewClient"
+        ],
+        "literal_enable_call_seen": true,
+        "method_descriptor": "(Landroid/os/Bundle;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner."
+      },
+      {
+        "observation_id": "obs_sm_044",
+        "type": "asc_api_reference",
+        "reference_key": "sslProceed",
+        "method_id": "sm_044",
+        "affected_component": "com.insecureshop.util.CustomWebViewClient",
+        "source_indicators": [
+          "onReceivedSslError"
+        ],
+        "literal_enable_call_seen": false,
+        "method_descriptor": "(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V",
+        "summary": "Neutral ASC reference and source indicators; security meaning is delegated to the LLM Planner.",
+        "cancel_references": [],
+        "callback_method_verified": true
+      }
+    ],
+    "method_references": [
+      {
+        "method_id": "sm_001",
+        "api": "android.webkit.WebView.loadUrl",
+        "reference_key": "loadUrl",
+        "class_name": "com.insecureshop.PrivateActivity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 230,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/WebView;",
+            "target_name": "loadUrl",
+            "target_descriptor": "(Ljava/lang/String;)V",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+        "disassembly_artifact": "static/asc/raw/disassemble_sm_001.json"
+      },
+      {
+        "method_id": "sm_002",
+        "api": "android.webkit.WebView.loadUrl",
+        "reference_key": "loadUrl",
+        "class_name": "com.insecureshop.WebView2Activity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 326,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/WebView;",
+            "target_name": "loadUrl",
+            "target_descriptor": "(Ljava/lang/String;)V",
+            "target_value": null
+          },
+          {
+            "offset": 446,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/WebView;",
+            "target_name": "loadUrl",
+            "target_descriptor": "(Ljava/lang/String;)V",
+            "target_value": null
+          },
+          {
+            "offset": 554,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/WebView;",
+            "target_name": "loadUrl",
+            "target_descriptor": "(Ljava/lang/String;)V",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+        "disassembly_artifact": "static/asc/raw/disassemble_sm_002.json"
+      },
+      {
+        "method_id": "sm_003",
+        "api": "android.webkit.WebView.loadUrl",
+        "reference_key": "loadUrl",
+        "class_name": "com.insecureshop.WebViewActivity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 482,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/WebView;",
+            "target_name": "loadUrl",
+            "target_descriptor": "(Ljava/lang/String;)V",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+        "disassembly_artifact": "static/asc/raw/disassemble_sm_003.json"
+      },
+      {
+        "method_id": "sm_004",
+        "api": "android.content.Intent.getData",
+        "reference_key": "intentGetData",
+        "class_name": "androidx.localbroadcastmanager.content.LocalBroadcastManager",
+        "method_name": "sendBroadcast",
+        "descriptor": "(Landroid/content/Intent;)Z",
+        "evidence": [
+          {
+            "offset": 42,
+            "opcode": "invoke-virtual/range",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getData",
+            "target_descriptor": "()Landroid/net/Uri;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_localbroadcastmanager_content_LocalBroadcastManager.json"
+      },
+      {
+        "method_id": "sm_005",
+        "api": "android.content.Intent.getData",
+        "reference_key": "intentGetData",
+        "class_name": "com.insecureshop.WebView2Activity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 350,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getData",
+            "target_descriptor": "()Landroid/net/Uri;",
+            "target_value": null
+          },
+          {
+            "offset": 426,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getData",
+            "target_descriptor": "()Landroid/net/Uri;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebView2Activity.json"
+      },
+      {
+        "method_id": "sm_006",
+        "api": "android.content.Intent.getData",
+        "reference_key": "intentGetData",
+        "class_name": "com.insecureshop.WebViewActivity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 240,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getData",
+            "target_descriptor": "()Landroid/net/Uri;",
+            "target_value": null
+          },
+          {
+            "offset": 310,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getData",
+            "target_descriptor": "()Landroid/net/Uri;",
+            "target_value": null
+          },
+          {
+            "offset": 372,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getData",
+            "target_descriptor": "()Landroid/net/Uri;",
+            "target_value": null
+          },
+          {
+            "offset": 448,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getData",
+            "target_descriptor": "()Landroid/net/Uri;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebViewActivity.json"
+      },
+      {
+        "method_id": "sm_007",
+        "api": "android.content.Intent.getDataString",
+        "reference_key": "intentGetDataString",
+        "class_name": "com.insecureshop.WebView2Activity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 262,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getDataString",
+            "target_descriptor": "()Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 318,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getDataString",
+            "target_descriptor": "()Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebView2Activity.json"
+      },
+      {
+        "method_id": "sm_008",
+        "api": "android.content.Intent.getStringExtra",
+        "reference_key": "intentGetStringExtra",
+        "class_name": "androidx.core.app.ActivityCompat",
+        "method_name": "getReferrer",
+        "descriptor": "(Landroid/app/Activity;)Landroid/net/Uri;",
+        "evidence": [
+          {
+            "offset": 56,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getStringExtra",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_ActivityCompat.json"
+      },
+      {
+        "method_id": "sm_009",
+        "api": "android.content.Intent.getStringExtra",
+        "reference_key": "intentGetStringExtra",
+        "class_name": "androidx.core.app.ShareCompat$IntentReader",
+        "method_name": "getHtmlText",
+        "descriptor": "()Ljava/lang/String;",
+        "evidence": [
+          {
+            "offset": 8,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getStringExtra",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_ShareCompat$IntentReader.json"
+      },
+      {
+        "method_id": "sm_010",
+        "api": "android.content.Intent.getStringExtra",
+        "reference_key": "intentGetStringExtra",
+        "class_name": "androidx.core.app.ShareCompat$IntentReader",
+        "method_name": "getSubject",
+        "descriptor": "()Ljava/lang/String;",
+        "evidence": [
+          {
+            "offset": 8,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getStringExtra",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_ShareCompat$IntentReader.json"
+      },
+      {
+        "method_id": "sm_011",
+        "api": "android.content.Intent.getStringExtra",
+        "reference_key": "intentGetStringExtra",
+        "class_name": "androidx.core.app.ShareCompat",
+        "method_name": "getCallingPackage",
+        "descriptor": "(Landroid/content/Intent;)Ljava/lang/String;",
+        "evidence": [
+          {
+            "offset": 4,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getStringExtra",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 20,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getStringExtra",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_ShareCompat.json"
+      },
+      {
+        "method_id": "sm_012",
+        "api": "android.content.Intent.getStringExtra",
+        "reference_key": "intentGetStringExtra",
+        "class_name": "com.insecureshop.PrivateActivity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 214,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getStringExtra",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_PrivateActivity.json"
+      },
+      {
+        "method_id": "sm_013",
+        "api": "android.content.Intent.getStringExtra",
+        "reference_key": "intentGetStringExtra",
+        "class_name": "net.gotev.uploadservice.UploadService",
+        "method_name": "getTask",
+        "descriptor": "(Landroid/content/Intent;)Lnet/gotev/uploadservice/UploadTask;",
+        "evidence": [
+          {
+            "offset": 4,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/content/Intent;",
+            "target_name": "getStringExtra",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_net_gotev_uploadservice_UploadService.json"
+      },
+      {
+        "method_id": "sm_014",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "android.support.v4.media.MediaBrowserCompat$CallbackHandler",
+        "method_name": "handleMessage",
+        "descriptor": "(Landroid/os/Message;)V",
+        "evidence": [
+          {
+            "offset": 234,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 294,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_android_support_v4_media_MediaBrowserCompat$CallbackHandler.json"
+      },
+      {
+        "method_id": "sm_015",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "android.support.v4.media.session.MediaSessionCompat$Callback$StubApi21",
+        "method_name": "onCustomAction",
+        "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 114,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 156,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_android_support_v4_media_session_MediaSessionCompat$Callback$StubApi21.json"
+      },
+      {
+        "method_id": "sm_016",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase$MessageHandler",
+        "method_name": "handleMessage",
+        "descriptor": "(Landroid/os/Message;)V",
+        "evidence": [
+          {
+            "offset": 40,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_android_support_v4_media_session_MediaSessionCompat$MediaSessionImplBase$MessageHandler.json"
+      },
+      {
+        "method_id": "sm_017",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase",
+        "method_name": "buildRccMetadata",
+        "descriptor": "(Landroid/os/Bundle;)Landroid/media/RemoteControlClient$MetadataEditor;",
+        "evidence": [
+          {
+            "offset": 158,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 192,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 224,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 256,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 290,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 322,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 354,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 454,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 486,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 552,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_android_support_v4_media_session_MediaSessionCompat$MediaSessionImplBase.json"
+      },
+      {
+        "method_id": "sm_018",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.app.NavUtils",
+        "method_name": "getParentActivityName",
+        "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;",
+        "evidence": [
+          {
+            "offset": 118,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_NavUtils.json"
+      },
+      {
+        "method_id": "sm_019",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.app.NotificationCompat$CarExtender",
+        "method_name": "getUnreadConversationFromBundle",
+        "descriptor": "(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;",
+        "evidence": [
+          {
+            "offset": 74,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_NotificationCompat$CarExtender.json"
+      },
+      {
+        "method_id": "sm_020",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.app.NotificationCompat$MessagingStyle$Message",
+        "method_name": "getMessageFromBundle",
+        "descriptor": "(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+        "evidence": [
+          {
+            "offset": 244,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_NotificationCompat$MessagingStyle$Message.json"
+      },
+      {
+        "method_id": "sm_021",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.app.NotificationCompat$MessagingStyle",
+        "method_name": "restoreFromCompatExtras",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 62,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_NotificationCompat$MessagingStyle.json"
+      },
+      {
+        "method_id": "sm_022",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.app.NotificationCompat$WearableExtender",
+        "method_name": "<init>",
+        "descriptor": "(Landroid/app/Notification;)V",
+        "evidence": [
+          {
+            "offset": 442,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 458,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_NotificationCompat$WearableExtender.json"
+      },
+      {
+        "method_id": "sm_023",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.app.NotificationCompat",
+        "method_name": "getGroup",
+        "descriptor": "(Landroid/app/Notification;)Ljava/lang/String;",
+        "evidence": [
+          {
+            "offset": 42,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 72,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_NotificationCompat.json"
+      },
+      {
+        "method_id": "sm_024",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.app.NotificationCompat",
+        "method_name": "getSortKey",
+        "descriptor": "(Landroid/app/Notification;)Ljava/lang/String;",
+        "evidence": [
+          {
+            "offset": 42,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 72,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_NotificationCompat.json"
+      },
+      {
+        "method_id": "sm_025",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.app.NotificationCompatJellybean",
+        "method_name": "fromBundle",
+        "descriptor": "(Landroid/os/Bundle;)Landroidx/core/app/RemoteInput;",
+        "evidence": [
+          {
+            "offset": 74,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_NotificationCompatJellybean.json"
+      },
+      {
+        "method_id": "sm_026",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.app.Person",
+        "method_name": "fromBundle",
+        "descriptor": "(Landroid/os/Bundle;)Landroidx/core/app/Person;",
+        "evidence": [
+          {
+            "offset": 70,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 90,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_Person.json"
+      },
+      {
+        "method_id": "sm_027",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.app.RemoteInput",
+        "method_name": "getDataResultsFromIntent",
+        "descriptor": "(Landroid/content/Intent;Ljava/lang/String;)Ljava/util/Map;",
+        "evidence": [
+          {
+            "offset": 162,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_RemoteInput.json"
+      },
+      {
+        "method_id": "sm_028",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.app.SharedElementCallback",
+        "method_name": "onCreateSnapshotView",
+        "descriptor": "(Landroid/content/Context;Landroid/os/Parcelable;)Landroid/view/View;",
+        "evidence": [
+          {
+            "offset": 64,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_app_SharedElementCallback.json"
+      },
+      {
+        "method_id": "sm_029",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.graphics.drawable.IconCompat",
+        "method_name": "createFromBundle",
+        "descriptor": "(Landroid/os/Bundle;)Landroidx/core/graphics/drawable/IconCompat;",
+        "evidence": [
+          {
+            "offset": 104,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 196,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_graphics_drawable_IconCompat.json"
+      },
+      {
+        "method_id": "sm_030",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.core.view.accessibility.AccessibilityViewCommand$MoveHtmlArguments",
+        "method_name": "getHTMLElement",
+        "descriptor": "()Ljava/lang/String;",
+        "evidence": [
+          {
+            "offset": 8,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_core_view_accessibility_AccessibilityViewCommand$MoveHtmlArguments.json"
+      },
+      {
+        "method_id": "sm_031",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.fragment.app.FragmentManagerImpl",
+        "method_name": "getFragment",
+        "descriptor": "(Landroid/os/Bundle;Ljava/lang/String;)Landroidx/fragment/app/Fragment;",
+        "evidence": [
+          {
+            "offset": 0,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_fragment_app_FragmentManagerImpl.json"
+      },
+      {
+        "method_id": "sm_032",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "androidx.media.MediaBrowserServiceCompat$ServiceHandler",
+        "method_name": "handleMessage",
+        "descriptor": "(Landroid/os/Message;)V",
+        "evidence": [
+          {
+            "offset": 158,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 228,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 332,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 382,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 428,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 488,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 570,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_androidx_media_MediaBrowserServiceCompat$ServiceHandler.json"
+      },
+      {
+        "method_id": "sm_033",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "com.insecureshop.CustomReceiver",
+        "method_name": "onReceive",
+        "descriptor": "(Landroid/content/Context;Landroid/content/Intent;)V",
+        "evidence": [
+          {
+            "offset": 20,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_CustomReceiver.json"
+      },
+      {
+        "method_id": "sm_034",
+        "api": "android.os.Bundle.getString",
+        "reference_key": "bundleGetString",
+        "class_name": "com.insecureshop.WebView2Activity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 480,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 546,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/os/Bundle;",
+            "target_name": "getString",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebView2Activity.json"
+      },
+      {
+        "method_id": "sm_035",
+        "api": "android.net.Uri.getQueryParameter",
+        "reference_key": "uriGetQueryParameter",
+        "class_name": "com.insecureshop.WebView2Activity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 368,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/net/Uri;",
+            "target_name": "getQueryParameter",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 438,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/net/Uri;",
+            "target_name": "getQueryParameter",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebView2Activity.json"
+      },
+      {
+        "method_id": "sm_036",
+        "api": "android.net.Uri.getQueryParameter",
+        "reference_key": "uriGetQueryParameter",
+        "class_name": "com.insecureshop.WebViewActivity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 322,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/net/Uri;",
+            "target_name": "getQueryParameter",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 390,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/net/Uri;",
+            "target_name": "getQueryParameter",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          },
+          {
+            "offset": 460,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/net/Uri;",
+            "target_name": "getQueryParameter",
+            "target_descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebViewActivity.json"
+      },
+      {
+        "method_id": "sm_037",
+        "api": "android.webkit.WebView.setWebViewClient",
+        "reference_key": "setWebViewClient",
+        "class_name": "com.insecureshop.WebViewActivity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 216,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/WebView;",
+            "target_name": "setWebViewClient",
+            "target_descriptor": "(Landroid/webkit/WebViewClient;)V",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+        "disassembly_artifact": "static/asc/raw/disassemble_sm_037.json"
+      },
+      {
+        "method_id": "sm_038",
+        "api": "android.webkit.WebSettings.setJavaScriptEnabled",
+        "reference_key": "setJavaScriptEnabled",
+        "class_name": "com.insecureshop.PrivateActivity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 112,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/WebSettings;",
+            "target_name": "setJavaScriptEnabled",
+            "target_descriptor": "(Z)V",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_PrivateActivity.json"
+      },
+      {
+        "method_id": "sm_039",
+        "api": "android.webkit.WebSettings.setJavaScriptEnabled",
+        "reference_key": "setJavaScriptEnabled",
+        "class_name": "com.insecureshop.WebView2Activity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 154,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/WebSettings;",
+            "target_name": "setJavaScriptEnabled",
+            "target_descriptor": "(Z)V",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebView2Activity.json"
+      },
+      {
+        "method_id": "sm_040",
+        "api": "android.webkit.WebSettings.setJavaScriptEnabled",
+        "reference_key": "setJavaScriptEnabled",
+        "class_name": "com.insecureshop.WebViewActivity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 112,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/WebSettings;",
+            "target_name": "setJavaScriptEnabled",
+            "target_descriptor": "(Z)V",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebViewActivity.json"
+      },
+      {
+        "method_id": "sm_041",
+        "api": "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+        "reference_key": "setAllowUniversalAccessFromFileURLs",
+        "class_name": "com.insecureshop.PrivateActivity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 196,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/WebSettings;",
+            "target_name": "setAllowUniversalAccessFromFileURLs",
+            "target_descriptor": "(Z)V",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_PrivateActivity.json"
+      },
+      {
+        "method_id": "sm_042",
+        "api": "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+        "reference_key": "setAllowUniversalAccessFromFileURLs",
+        "class_name": "com.insecureshop.WebView2Activity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 214,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/WebSettings;",
+            "target_name": "setAllowUniversalAccessFromFileURLs",
+            "target_descriptor": "(Z)V",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebView2Activity.json"
+      },
+      {
+        "method_id": "sm_043",
+        "api": "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+        "reference_key": "setAllowUniversalAccessFromFileURLs",
+        "class_name": "com.insecureshop.WebViewActivity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V",
+        "evidence": [
+          {
+            "offset": 172,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/WebSettings;",
+            "target_name": "setAllowUniversalAccessFromFileURLs",
+            "target_descriptor": "(Z)V",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_WebViewActivity.json"
+      },
+      {
+        "method_id": "sm_044",
+        "api": "android.webkit.SslErrorHandler.proceed",
+        "reference_key": "sslProceed",
+        "class_name": "com.insecureshop.util.CustomWebViewClient",
+        "method_name": "onReceivedSslError",
+        "descriptor": "(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V",
+        "evidence": [
+          {
+            "offset": 4,
+            "opcode": "invoke-virtual",
+            "access": "invoke",
+            "target_class": "Landroid/webkit/SslErrorHandler;",
+            "target_name": "proceed",
+            "target_descriptor": "()V",
+            "target_value": null
+          }
+        ],
+        "source_artifact": "static/asc/raw/source_com_insecureshop_util_CustomWebViewClient.json",
+        "disassembly_artifact": "static/asc/raw/disassemble_sm_044.json",
+        "disassembly_excerpt": "{\"class_name\":\"Lcom/insecureshop/util/CustomWebViewClient;\",\"method_name\":\"onReceivedSslError\",\"descriptor\":\"(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V\",\"dex_name\":\"classes.dex\",\"instructions\":[{\"offset\":0,\"opcode\":\"if-eqz\",\"operands\":\"v2, +005h\"},{\"offset\":4,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/webkit/SslErrorHandler;->proceed()V\"},{\"offset\":10,\"opcode\":\"return-void\",\"operands\":\"\"}]}",
+        "ssl_control_flow": {
+          "offset_unit": "byte",
+          "evidence": [
+            {
+              "offset": 4,
+              "opcode": "invoke-virtual",
+              "operands": "v2, Landroid/webkit/SslErrorHandler;->proceed()V"
+            }
+          ],
+          "basic_blocks": [
+            {
+              "offset": 0,
+              "outgoing": [
+                {
+                  "target": 10,
+                  "outcome": "TRUE"
+                },
+                {
+                  "target": 4,
+                  "outcome": "FALSE"
+                }
+              ]
+            },
+            {
+              "offset": 4,
+              "outgoing": [
+                {
+                  "target": 10,
+                  "outcome": "NEXT"
+                }
+              ]
+            },
+            {
+              "offset": 10,
+              "outgoing": []
+            }
+          ],
+          "paths": [
+            {
+              "conditions": [
+                {
+                  "offset": 0,
+                  "opcode": "if-eqz",
+                  "operands": "v2, +005h",
+                  "outcome": "TRUE",
+                  "null_guard": true
+                }
+              ],
+              "sinks": [],
+              "terminal_offset": 10
+            },
+            {
+              "conditions": [
+                {
+                  "offset": 0,
+                  "opcode": "if-eqz",
+                  "operands": "v2, +005h",
+                  "outcome": "FALSE",
+                  "null_guard": true
+                }
+              ],
+              "sinks": [
+                {
+                  "kind": "PROCEED",
+                  "offset": 4
+                }
+              ],
+              "terminal_offset": 10
+            }
+          ],
+          "proceed_offsets": [
+            4
+          ],
+          "cancel_offsets": [],
+          "unresolved_helper_calls": [],
+          "limitations": [],
+          "state": "UNCONDITIONAL_PROCEED",
+          "null_guard_only": true,
+          "null_guard_direction_verified": true,
+          "all_terminal_paths_reach_sink": false
+        }
+      }
+    ],
+    "targeted_source_excerpts": {
+      "com.insecureshop.PrivateActivity.onCreate": "\n    protected void onCreate(android.os.Bundle p6)\n    {\n        super.onCreate(p6);\n        this.setContentView(2131492898);\n        this.setSupportActionBar(((androidx.appcompat.widget.Toolbar) this._$_findCachedViewById(com.insecureshop.R$id.toolbar));\n        this.setTitle(((CharSequence) this.getString(2131755111));\n        android.webkit.WebView v0_5 = ((android.webkit.WebView) this.findViewById(2131296586);\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v0_5, \"webview\");\n        String v1_1 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_1, \"webview.settings\");\n        v1_1.setJavaScriptEnabled(1);\n        String v1_2 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_2, \"webview.settings\");\n        v1_2.setLoadWithOverviewMode(1);\n        String v1_3 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_3, \"webview.settings\");\n        v1_3.setUseWideViewPort(1);\n        String v1_4 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_4, \"webview.settings\");\n        v1_4.setUserAgentString(this.USER_AGENT);\n        String v1_5 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_5, \"webview.settings\");\n        v1_5.setAllowUniversalAccessFromFileURLs(1);\n        String v1_7 = this.getIntent().getStringExtra(\"url\");\n        if (v1_7 == null) {\n            v1_7 = \"https://www.insecureshopapp.com\";\n        }\n        v0_5.loadUrl(v1_7);\n        com.insecureshop.util.Prefs.INSTANCE.getInstance(((android.content.Context) this).setData(v1_7);\n        return;\n    }\n}\n",
+      "com.insecureshop.WebView2Activity.onCreate": "\n    protected void onCreate(android.os.Bundle p9)\n    {\n        super.onCreate(p9);\n        this.setContentView(2131492900);\n        this.setSupportActionBar(((androidx.appcompat.widget.Toolbar) this._$_findCachedViewById(com.insecureshop.R$id.toolbar));\n        this.setTitle(((CharSequence) this.getString(2131755111));\n        android.content.Intent v0_5 = ((android.content.Intent) this.getIntent().getParcelableExtra(\"extra_intent\");\n        if (v0_5 == null) {\n            android.os.Bundle v2_16;\n            android.webkit.WebView v1_3 = ((android.webkit.WebView) this.findViewById(2131296586);\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_3, \"webview\");\n            android.os.Bundle v2_7 = v1_3.getSettings();\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_7, \"webview.settings\");\n            int v4 = 1;\n            v2_7.setJavaScriptEnabled(1);\n            android.os.Bundle v2_8 = v1_3.getSettings();\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_8, \"webview.settings\");\n            v2_8.setLoadWithOverviewMode(1);\n            android.os.Bundle v2_9 = v1_3.getSettings();\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_9, \"webview.settings\");\n            v2_9.setUseWideViewPort(1);\n            android.os.Bundle v2_10 = v1_3.getSettings();\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_10, \"webview.settings\");\n            v2_10.setAllowUniversalAccessFromFileURLs(1);\n            android.os.Bundle v2_11 = v1_3.getSettings();\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_11, \"webview.settings\");\n            v2_11.setUserAgentString(this.USER_AGENT);\n            android.os.Bundle v2_12 = this.getIntent();\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_12, \"intent\");\n            android.os.Bundle v2_14 = ((CharSequence) v2_12.getDataString();\n            if ((v2_14 != null) && (!kotlin.text.StringsKt.isBlank(v2_14))) {\n                v2_16 = 0;\n            } else {\n                v2_16 = 1;\n            }\n            if (v2_16 != null) {\n                android.os.Bundle v2_19;\n                android.os.Bundle v2_17 = this.getIntent();\n                kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_17, \"intent\");\n                android.os.Bundle v2_18 = v2_17.getData();\n                String v7 = 0;\n                if (v2_18 == null) {\n                    v2_19 = 0;\n                } else {\n                    v2_19 = v2_18.getQueryParameter(\"url\");\n                }\n                android.os.Bundle v2_22;\n                android.os.Bundle v2_20 = ((CharSequence) v2_19;\n                if ((v2_20 != null) && (!kotlin.text.StringsKt.isBlank(v2_20))) {\n                    v2_22 = 0;\n                } else {\n                    v2_22 = 1;\n                }\n                if (v2_22 != null) {\n                    android.os.Bundle v2_25;\n                    android.os.Bundle v2_23 = this.getIntent();\n                    kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_23, \"intent\");\n                    android.os.Bundle v2_24 = v2_23.getExtras();\n                    if (v2_24 == null) {\n                        v2_25 = 0;\n                    } else {\n                        v2_25 = v2_24.getString(\"url\");\n                    }\n                    android.os.Bundle v2_26 = ((CharSequence) v2_25;\n                    if ((v2_26 != null) && (v2_26.length() != 0)) {\n                        v4 = 0;\n                    }\n                    if (v4 == 0) {\n                        android.os.Bundle v2_0 = this.getIntent();\n                        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_0, \"intent\");\n                        android.os.Bundle v2_1 = v2_0.getExtras();\n                        if (v2_1 != null) {\n                            v7 = v2_1.getString(\"url\");\n                        }\n                        v1_3.loadUrl(v7);\n                    }\n                } else {\n                    android.os.Bundle v2_2 = this.getIntent();\n                    kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_2, \"intent\");\n                    android.os.Bundle v2_3 = v2_2.getData();\n                    if (v2_3 != null) {\n                        v7 = v2_3.getQueryParameter(\"url\");\n                    }\n                    v1_3.loadUrl(v7);\n                }\n            } else {\n                android.os.Bundle v2_4 = this.getIntent();\n                kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_4, \"intent\");\n                v1_3.loadUrl(v2_4.getDataString());\n            }\n            return;\n        } else {\n            this.startActivity(v0_5);\n            this.finish();\n            return;\n        }\n    }\n}\n",
+      "com.insecureshop.WebViewActivity.onCreate": "\n    protected void onCreate(android.os.Bundle p13)\n    {\n        super.onCreate(p13);\n        this.setContentView(2131492900);\n        this.setSupportActionBar(((androidx.appcompat.widget.Toolbar) this._$_findCachedViewById(com.insecureshop.R$id.toolbar));\n        this.setTitle(((CharSequence) this.getString(2131755111));\n        android.webkit.WebView v0_5 = ((android.webkit.WebView) this.findViewById(2131296586);\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v0_5, \"webview\");\n        android.net.Uri v1_1 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_1, \"webview.settings\");\n        v1_1.setJavaScriptEnabled(1);\n        android.net.Uri v1_2 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_2, \"webview.settings\");\n        v1_2.setLoadWithOverviewMode(1);\n        android.net.Uri v1_3 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_3, \"webview.settings\");\n        v1_3.setUseWideViewPort(1);\n        android.net.Uri v1_4 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_4, \"webview.settings\");\n        v1_4.setAllowUniversalAccessFromFileURLs(1);\n        android.net.Uri v1_5 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_5, \"webview.settings\");\n        v1_5.setUserAgentString(this.USER_AGENT);\n        v0_5.setWebViewClient(((android.webkit.WebViewClient) new com.insecureshop.util.CustomWebViewClient());\n        android.net.Uri v1_9 = this.getIntent();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_9, \"intent\");\n        android.net.Uri v1_10 = v1_9.getData();\n        if (v1_10 != null) {\n            int v4 = 0;\n            String v5_0 = 0;\n            String v6_0 = ((String) 0;\n            if (!kotlin.text.StringsKt.equals$default(v1_10.getPath(), \"/web\", 0, 2, 0)) {\n                if (kotlin.text.StringsKt.equals$default(v1_10.getPath(), \"/webview\", 0, 2, 0)) {\n                    android.content.Intent v7_5 = this.getIntent();\n                    kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v7_5, \"intent\");\n                    android.content.Intent v7_6 = v7_5.getData();\n                    if (v7_6 == null) {\n                        kotlin.jvm.internal.Intrinsics.throwNpe();\n                    }\n                    android.content.Intent v7_7 = v7_6.getQueryParameter(\"url\");\n                    if (v7_7 == null) {\n                        kotlin.jvm.internal.Intrinsics.throwNpe();\n                    }\n                    kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v7_7, \"intent.data!!.getQueryParameter(\\\"url\\\")!!\");\n                    if (kotlin.text.StringsKt.endsWith$default(v7_7, \"insecureshopapp.com\", 0, 2, 0)) {\n                        android.content.Intent v7_9 = this.getIntent();\n                        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v7_9, \"intent\");\n                        android.net.Uri v2_6 = v7_9.getData();\n                        if (v2_6 != null) {\n                            v5_0 = v2_6.getQueryParameter(\"url\");\n                        }\n                        v6_0 = v5_0;\n                    }\n                }\n            } else {\n                android.content.Intent v7_0 = this.getIntent();\n                kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v7_0, \"intent\");\n                android.net.Uri v2_0 = v7_0.getData();\n                if (v2_0 != null) {\n                    v5_0 = v2_0.getQueryParameter(\"url\");\n                }\n                v6_0 = v5_0;\n            }\n            if (v6_0 == null) {\n                this.finish();\n            }\n            v0_5.loadUrl(v6_0);\n            com.insecureshop.util.Prefs.INSTANCE.getInstance(((android.content.Context) this).setData(v6_0);\n        }\n        return;\n    }\n}\n",
+      "androidx.localbroadcastmanager.content.LocalBroadcastManager.sendBroadcast": "\n    public boolean sendBroadcast(android.content.Intent p19)\n    {\n        try {\n            android.os.Handler v4_8;\n            String v5 = p19.getAction();\n            int v0_2 = p19.resolveTypeIfNeeded(this.mAppContext.getContentResolver());\n            android.net.Uri v8 = p19.getData();\n            String v11 = p19.getScheme();\n            java.util.Set v9 = p19.getCategories();\n        } catch (int v23) {\n            throw v0_3;\n        }\n        if ((p19.getFlags() & 8) == 0) {\n            v4_8 = 0;\n        } else {\n            v4_8 = 1;\n        }\n        int v14 = v4_8;\n        if (v14 != 0) {\n            String v6_10 = new StringBuilder();\n            v6_10.append(\"Resolving type \");\n            v6_10.append(v0_2);\n            v6_10.append(\" scheme \");\n            v6_10.append(v11);\n            v6_10.append(\" of intent \");\n            v6_10.append(p19);\n            android.util.Log.v(\"LocalBroadcastManager\", v6_10.toString());\n        }\n        java.util.ArrayList v15 = ((java.util.ArrayList) this.mActions.get(p19.getAction());\n        if (v15 == null) {\n        } else {\n            if (v14 != 0) {\n                String v6_14 = new StringBuilder();\n                v6_14.append(\"Action list: \");\n                v6_14.append(v15);\n                android.util.Log.v(\"LocalBroadcastManager\", v6_14.toString());\n            }\n            String v10_6 = 0;\n            String v7_5 = 0;\n            while (v7_5 < "
+    },
+    "asc_limitations": [
+      "Error executing tool apk_get_call_graph: 'list' object has no attribute 'get_class_name'",
+      "Error executing tool apk_get_call_graph: 'list' object has no attribute 'get_class_name'",
+      "Error executing tool apk_get_call_graph: 'list' object has no attribute 'get_class_name'"
+    ],
+    "available_hook_templates": [
+      {
+        "id": "H01_WEBVIEW_CONFIGURATION",
+        "category": "webview_configuration",
+        "methods": [
+          {
+            "method": "android.webkit.WebSettings.setJavaScriptEnabled(boolean)",
+            "evidence_role": "javascript_enabled",
+            "device_verification": "DEVICE_INSTALL_VERIFIED"
+          },
+          {
+            "method": "android.webkit.WebSettings.setAllowFileAccess(boolean)",
+            "evidence_role": "file_access",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "android.webkit.WebSettings.setAllowContentAccess(boolean)",
+            "evidence_role": "content_access",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "android.webkit.WebSettings.setAllowFileAccessFromFileURLs(boolean)",
+            "evidence_role": "file_url_access",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)",
+            "evidence_role": "universal_file_url_access",
+            "device_verification": "DEVICE_INSTALL_VERIFIED"
+          },
+          {
+            "method": "android.webkit.WebSettings.setMixedContentMode(int)",
+            "evidence_role": "mixed_content",
+            "device_verification": "UNVERIFIED"
+          }
+        ],
+        "implementation_status": "IMPLEMENTED",
+        "device_verification": "DEVICE_INSTALL_VERIFIED"
+      },
+      {
+        "id": "H02_JAVASCRIPT_BRIDGE",
+        "category": "javascript_bridge",
+        "methods": [
+          {
+            "method": "android.webkit.WebView.addJavascriptInterface(java.lang.Object,java.lang.String)",
+            "evidence_role": "bridge_registration",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "{{static_class}}.{{static_method}}",
+            "evidence_role": "bridge_invocation",
+            "device_verification": "UNVERIFIED",
+            "allow_static_method_refs": true
+          }
+        ],
+        "implementation_status": "IMPLEMENTED",
+        "device_verification": "UNVERIFIED"
+      },
+      {
+        "id": "H03_URL_LOAD",
+        "category": "url_load",
+        "methods": [
+          {
+            "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+            "evidence_role": "url_sink",
+            "device_verification": "DEVICE_INVOCATION_VERIFIED"
+          },
+          {
+            "method": "android.webkit.WebView.postUrl(java.lang.String,byte[])",
+            "evidence_role": "url_sink",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "android.webkit.WebView.loadDataWithBaseURL(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)",
+            "evidence_role": "content_sink",
+            "device_verification": "UNVERIFIED"
+          }
+        ],
+        "implementation_status": "IMPLEMENTED",
+        "device_verification": "DEVICE_INVOCATION_VERIFIED"
+      },
+      {
+        "id": "H04_URL_SOURCE",
+        "category": "url_source",
+        "methods": [
+          {
+            "method": "android.content.Intent.getData()",
+            "evidence_role": "intent_source",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "android.content.Intent.getDataString()",
+            "evidence_role": "intent_source",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "android.content.Intent.getStringExtra(java.lang.String)",
+            "evidence_role": "intent_source",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "android.net.Uri.getQueryParameter(java.lang.String)",
+            "evidence_role": "uri_source",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "android.os.Bundle.getString(java.lang.String)",
+            "evidence_role": "intent_source",
+            "device_verification": "UNVERIFIED"
+          }
+        ],
+        "implementation_status": "IMPLEMENTED",
+        "device_verification": "UNVERIFIED"
+      },
+      {
+        "id": "H05_SSL_ERROR",
+        "category": "ssl_error",
+        "methods": [
+          {
+            "method": "android.webkit.SslErrorHandler.proceed()",
+            "evidence_role": "ssl_proceed",
+            "device_verification": "DEVICE_INSTALL_VERIFIED"
+          },
+          {
+            "method": "android.webkit.SslErrorHandler.cancel()",
+            "evidence_role": "ssl_cancel",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "{{static_class}}.{{static_method}}",
+            "evidence_role": "ssl_callback",
+            "device_verification": "DEVICE_INVOCATION_VERIFIED",
+            "allow_static_method_refs": true
+          }
+        ],
+        "implementation_status": "IMPLEMENTED",
+        "device_verification": "DEVICE_INVOCATION_VERIFIED"
+      },
+      {
+        "id": "H06_WEBVIEW_CLIENT",
+        "category": "webview_client",
+        "methods": [
+          {
+            "method": "android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)",
+            "evidence_role": "client_registration",
+            "device_verification": "DEVICE_INVOCATION_VERIFIED"
+          },
+          {
+            "method": "android.webkit.WebView.setWebChromeClient(android.webkit.WebChromeClient)",
+            "evidence_role": "chrome_client_registration",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "{{static_class}}.{{static_method}}",
+            "evidence_role": "client_callback",
+            "device_verification": "UNVERIFIED",
+            "allow_static_method_refs": true
+          }
+        ],
+        "implementation_status": "IMPLEMENTED",
+        "device_verification": "DEVICE_INVOCATION_VERIFIED"
+      },
+      {
+        "id": "H07_FILE_ACCESS",
+        "category": "file_access",
+        "methods": [
+          {
+            "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+            "evidence_role": "file_or_content_url",
+            "device_verification": "DEVICE_INVOCATION_VERIFIED"
+          },
+          {
+            "method": "android.webkit.WebSettings.setAllowFileAccess(boolean)",
+            "evidence_role": "file_access",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "android.webkit.WebSettings.setAllowContentAccess(boolean)",
+            "evidence_role": "content_access",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "android.webkit.WebSettings.setAllowFileAccessFromFileURLs(boolean)",
+            "evidence_role": "file_url_access",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)",
+            "evidence_role": "universal_file_url_access",
+            "device_verification": "DEVICE_INSTALL_VERIFIED"
+          }
+        ],
+        "implementation_status": "IMPLEMENTED",
+        "device_verification": "DEVICE_INSTALL_VERIFIED"
+      },
+      {
+        "id": "H08_JAVASCRIPT_EXECUTION",
+        "category": "javascript_execution",
+        "methods": [
+          {
+            "method": "android.webkit.WebView.evaluateJavascript(java.lang.String,android.webkit.ValueCallback)",
+            "evidence_role": "javascript_execution",
+            "device_verification": "UNVERIFIED"
+          },
+          {
+            "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+            "evidence_role": "javascript_url",
+            "device_verification": "DEVICE_INVOCATION_VERIFIED"
+          }
+        ],
+        "implementation_status": "IMPLEMENTED",
+        "device_verification": "UNVERIFIED"
+      }
+    ]
+  },
+  "response": {
+    "stop_reason": "stop",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "We need output JSON only. Need analyze evidence.\n\nLet's inspect manifest reachability. Components:\n- ChooserActivity exported null with intent filters => on API? target 29, Android pre-31 default exported true if intent filters? Manifest with exported null and intent filters => exported true effectively. But not relevant WebView perhaps.\n- AboutUsActivity exported true.\n- CartListActivity exported null no intent filter => default false.\n- ProductListActivity exported null with MAIN LAUNCHER => exported true effectively (launcher).\n- LoginActivity exported null no filter => false.\n- WebViewActivity exported null with intent-filter VIEW+BROWSABLE data scheme insecureshop host com.insecureshop => exported true effectively.\n- WebView2Activity exported null with intent-filter custom action BROWSABLE => exported true effectively.\n- PrivateActivity exported false.\n- SendingDataViaActionActivity exported null no filter => false.\n- ResultActivity exported true.\n\nNeed candidate attacks:\n\n1 WebViewActivity: Deep link exported via insecureshop://com.insecureshop with path /web or /webview. WebView JavaScript enabled, AllowUniversalAccessFromFileURLs true, custom WebViewClient. It loads URL from query parameter. For /web: no host/domain validation! v6_0 = getQueryParameter(\"url\"); loadUrl. For /webview: requires endsWith(\"insecureshopapp.com\") which can be bypassed with attacker domain ending in insecureshopapp.com e.g. evilinsecureshopapp.com. This loads attacker-controlled URL into WebView with JavaScript enabled. Also setAllowUniversalAccessFromFileURLs true, but that only matters if loading file URLs. Could attacker load file://? For /web path, query parameter can be any scheme including file://, content://, javascript:? loadUrl on file:///... with universal access true and JS enabled. That's severe. But need source-to-sink static path. Source Intent.getData + Uri.getQueryParameter, sink loadUrl. Good. Entry component is WebViewActivity exported via deep link. external attack claimed true. Candidate vulnerability type: WebView URL loading from untrusted deep link (potential arbitrary URL/file access / Universal XSS). Need be careful not to claim file access if not proven. Could split candidates:\n- Candidate WebViewActivity deep link URL injection to loadUrl (external attack). Static evidence sm_003 (loadUrl), sm_006 (getData), sm_036 (getQueryParameter), sm_040 (JS enabled), sm_043 (universal file access), sm_037 setWebViewClient. This is strong. Could say arbitrary external URL loaded; if attacker loads file:// or content://, universal file access plus JS can exfiltrate local files (subject to Android version pre? On API 16-29, setAllowUniversalAccessFromFileURLs true means file URL can access other origins; target 29, min 16. On modern Android? The setting still exists but maybe file access restrictions? We can note precondition).\n- The /webview branch has suffix validation bypass; /web branch no validation at all. We can include both in one candidate or two. One candidate for arbitrary URL load. Need specific. Maybe candidate_deeplink_loadurl. Also mention `setAllowUniversalAccessFromFileURLs(true)` and JS enabled.\n\n2 WebView2Activity: exported via custom action `com.insecureshop.action.WEBVIEW` BROWSABLE. It has logic: if Intent parcelable extra \"extra_intent\" exists, startActivity(v0_5) and finish. That could be Intent redirection! An attacker can supply a Parcelable extra `extra_intent` of Intent type? From external app, `putExtra(\"extra_intent\", Intent)` possible. Then WebView2Activity calls `startActivity(v0_5)` without validation. Because it is exported and no permission, could redirect to non-exported PrivateActivity? Wait Android Intent redirection: external attacker can set nested Intent with component to PrivateActivity (not exported). But when startActivity from WebView2Activity (same app UID), does it bypass export? Yes, an exported activity acting as proxy can start non-exported activity if it passes intent? Actually Android's `startActivity` from within same app process allows start non-exported component? Since caller is same UID as target, yes. So this is Intent Redirection to PrivateActivity. PrivateActivity loads URL from getStringExtra(\"url\") into WebView with JS and universal file access. PrivateActivity not exported but via WebView2Activity proxy could be reached. This is a chain. Is static evidence present? sm_005 getData, sm_007 getDataString, sm_035 getQueryParameter, sm_034 bundleGetString, sm_002 loadUrl, sm_039 JS, sm_042 universal access. But no method reference for startActivity? Not in ASC. The provided targeted source excerpt clearly shows `startActivity(v0_5)` in WebView2Activity. But schema static_evidence_refs must be method_id from input, sm_xxx. We can reference sm_005/sm_007/sm_034/sm_035/sm_002/sm_039/sm_042 for WebView2Activity's own data flows. But for startActivity intent redirection there is no corresponding sm_xxx? The method reference list has many; maybe no startActivity. We cannot reference a method_id for startActivity. However candidate can reference source methods and sink? The schema needs at least one static_evidence_refs. We can reference sm_005 (getData) etc. But attack_path can say onCreate has startActivity path from source excerpt. Is that acceptable? The instructions: static_evidence_refs 只能使用输入 method_id. It doesn't require every sink has method_id, but candidate needs refs. Could use sm_005, sm_007, sm_034, sm_035, sm_002, sm_039, sm_042. Hmm.\n\nBut candidate for WebView2Activity direct URL injection: If no extra_intent, it takes data string or query parameter or extras url and loads via loadUrl. Since WebView2Activity is exported with BROWSABLE custom action, an external app (or browser via intent? BROWSABLE allows browser) can invoke with data URI? It has no data scheme filter, just custom action + BROWSABLE. A browser link can't fire custom action unless crafted; external app can send explicit intent or implicit. Thus external. It lets attacker set URL from getDataString (if data URI nonblank) or query param or extras. But wait branch: if getDataString nonblank, v2_16=0 then else -> loadUrl(v2_4.getDataString()). So any arbitrary data URI loaded. If data URI is e.g. https://evil, then loadUrl directly. JavaScript enabled and universal file access true. No host validation. That's an even more direct arbitrary URL load. Source: `getIntent().getDataString()` / getData query / extras. Sink loadUrl. So candidate_webview2_url. Entry WebView2Activity exported via custom action filter. This might be the primary. Also could load `file:///data/...` or content. Need canary. H04/H03.\n\n3 PrivateActivity not exported. It loads getStringExtra(\"url\") with JS and universal access. It is NOT_EXPORTED, so external_attack_claimed false. Could be reachable via internal proxy (WebView2Activity startActivity). If chain via WebView2Activity intent redirection, then external attack might be claimed if we include attack_path proxy. But is that proven? Source excerpt of WebView2Activity shows startActivity(v0_5) if parcelable extra nonnull. So external attacker could pass extra Intent targeting PrivateActivity, which then reads its own `url` extra? Wait PrivateActivity reads `this.getIntent().getStringExtra(\"url\")`, i.e. the nested Intent's own extra, not outer. Attacker can create nested Intent with component PrivateActivity and extra \"url\" => startActivity from WebView2Activity (same UID) to PrivateActivity; PrivateActivity loads URL. This is a realistic chain. But candidate static refs for WebView2Activity's startActivity absent; still source excerpt. The planner is supposed to use ASC source excerpts. The schema static_evidence_refs only method_ids; we can cite sm_005/sm_007/sm_034/sm_035 for WebView2Activity source and sm_001/sm_012/sm_038/sm_041 for PrivateActivity. But attack path includes startActivity not in sm refs. Hmm.\n\nCould we make candidate \"Intent redirection from WebView2Activity to PrivateActivity\" with static refs sm_005? It doesn't capture startActivity. But maybe static evidence isn't comprehensive. We can include attack_path and preconditions. But output must be robust.\n\n4 SSL: CustomWebViewClient.onReceivedSslError unconditionally calls proceed (null guard only). sm_044 state UNCONDITIONAL_PROCEED. Registered in WebViewActivity via setWebViewClient sm_037. So WebViewActivity deep link loads arbitrary URL and uses CustomWebViewClient that proceeds on SSL errors. That means MITM can bypass TLS certificate errors. Attack path: attacker-controlled URL (or network MITM) -> WebViewActivity -> CustomWebViewClient onReceivedSslError -> SslErrorHandler.proceed. Preconditions: user opens deep link to attacker host or attacker controls network; onReceivedSslError triggered with SSL error; WebViewActivity registers client. This is a solid vulnerability: SSL error bypass. It is external via deep link. Need note no cancel reference. Candidate. static refs: sm_037, sm_044, sm_003, sm_036. Could use H05 probe with trigger deeplink. But to trigger SSL self-signed, canary_profile SSL_SELF_SIGNED. Need allowed schemes? For WebViewActivity deep link `insecureshop://com.insecureshop/web?url={{CANARY_URL_ENCODED}}`? Wait DeepLink nested Canary uses `{{CANARY_URL_ENCODED}}`. For SSL candidate, canary_profile SSL_SELF_SIGNED. Need URL to hit self-signed HTTPS endpoint? The harness provides. But how to pass? The deep link path /web accepts any url. `insecureshop://com.insecureshop/web?url={{CANARY_URL_ENCODED}}` where canary URL is SSL self-signed HTTPS? The canary generation may create a URL. We can set value. For trigger type deeplink, value. The allowed schemes? WebViewActivity filter scheme `insecureshop`, host `com.insecureshop`. Use allowed_schemes? That's for intent maybe. For deeplink, `allowed_schemes` can be [\"insecureshop\"] and `allowed_actions`? Let's see schema: trigger has type, activity, value, action, data_uri, string_extras, allowed_schemes, allowed_actions. For deeplink, likely use `value` = `insecureshop://com.insecureshop/web?url={{CANARY_URL_ENCODED}}`, activity WebViewActivity. Hmm may need both? We'll include activity and value.\n\n5 WebView config: JavaScript enabled + universal file access in WebViewActivity/WebView2Activity. Could be candidate \"file URL cross-origin access\" but need file URL loaded. Since arbitrary URL load allows file://, combined. Could separate candidate for universal file access from file URLs in WebViewActivity. But the core is arbitrary file URL load + universal access + JS. Candidate perhaps \"file:// origin bypass and local file exfiltration\" with source deep link and sink loadUrl + setAllowUniversalAccessFromFileURLs. Preconditions: attacker can supply file:// URL via deep link; JS enabled; target loaded file contains or can load sensitive file. But without knowing a specific sensitive file and WebView file access, it's speculative. Better candidate as \"WebView arbitrary URL load with universal file access\" and note needs dynamic confirmation.\n\n6 WebView2Activity also has `extra_intent` redirection. Could be candidate. But we have max 12; we can do 4-5 candidates. Probes max 8. Need choose purposeful probes.\n\nLet's understand expected output. The user provided full schema. We need JSON. We need be concise but complete. Let's formulate attack_surface. Mention package, exported WebViewActivity via deep link insecureshop://com.insecureshop, WebView2Activity via custom action com.insecureshop.action.WEBVIEW, both have JS enabled + allowUniversalAccessFromFileURLs true, no SSL cancel in CustomWebViewClient (unconditional proceed), exported provider, UploadService, etc. But focus on WebView.\n\nCandidates:\ncandidate_webview_activity_url_load: WebView arbitrary URL load via deep link. Vulnerability type \"WebView Deep Link URL Injection / arbitrary URL load\". Source: Intent data URI query parameter `url` via exported WebViewActivity. Sink: WebView.loadUrl. Attack path: external app/browser opens `insecureshop://com.insecureshop/web?url=<attacker>` or `/webview?url=` (suffix validation bypassable, `/web` no validation), onCreate gets query param and loads into WebView with JavaScript enabled and universal file access true. Also `/webverify`? Path: /web no host validation; /webview requires endsWith(\"insecureshopapp.com\") which is bypassable by host like evilinsecureshopapp.com. So arbitrary https URL. Preconditions: deep link filter exported, user click or external intent; JS enabled; no host allowlist on /web; for /webview suffix bypass. Manifest reachability PUBLIC. entry_component com.insecureshop.WebViewActivity. external true. static refs: sm_003, sm_006, sm_036, sm_040, sm_043, sm_037. Also sm_001? no. Good.\n\ncandidate_webview2_url_load: WebView2Activity arbitrary URL injection via exported custom action. Source: getIntent().getDataString() or getData().getQueryParameter(\"url\") or extras \"url\". Sink: loadUrl. Attack path: external app sends explicit/implicit intent action com.insecureshop.action.WEBVIEW to WebView2Activity with data string attacker URL; if nonblank, loadUrl. Or data URI with `?url=`. Also parcelable extra `extra_intent` causes startActivity redirection to arbitrary Intent (including PrivateActivity). But separate candidate for redirection. For URL load: no validation. Preconditions: exported via filter (BROWSABLE), JavaScript enabled, universal file access true. Manifest PUBLIC. entry WebView2Activity. static refs sm_002, sm_005, sm_007, sm_034, sm_035, sm_039, sm_042. external true.\n\ncandidate_ssl_error_proceed: CustomWebViewClient unconditionally proceeds on SSL error, registered in WebViewActivity. Source: any HTTPS URL loaded by WebViewActivity (attacker-controlled via deep link or MITM). Sink: onReceivedSslError -> SslErrorHandler.proceed. Attack path: WebViewActivity setWebViewClient(CustomWebViewClient); loading URL with SSL error triggers onReceivedSslError; bytecode if-eqz null guard only, then proceed; no cancel; thus certificate error bypass. Preconditions: WebViewActivity loads HTTPS URL (attacker URL via deep link), SSL error occurs, user navigates; attacker controls network or self-signed endpoint; WebViewActivity reachable via deep link. Manifest PUBLIC (entry WebViewActivity). external true. static refs sm_037, sm_044, sm_003, sm_006, sm_036. Good. Note SSL proceed is unconditional, not conditional.\n\ncandidate_privateactivity_via_intent_redirect: WebView2Activity startActivity(v0_5) from parcelable extra \"extra_intent\" without validation; exported WebView2Activity can proxy to non-exported PrivateActivity. PrivateActivity loads `getStringExtra(\"url\")` into WebView with JS and universal file access. Attack path: external attacker sends Intent to WebView2Activity with Parcelable extra `extra_intent` = nested Intent(component PrivateActivity, extra url=attacker URL). WebView2Activity starts nested intent under app UID, bypassing PrivateActivity not exported. PrivateActivity loads URL. Preconditions: Android allows passing Intent Parcelable extra across process (yes), target component not exported but same app? Actually the startActivity call is from WebView2Activity process (same app), so non-exported PrivateActivity can be started. Need user or app invocation of WebView2Activity. Manifest reachability for entry WebView2Activity PUBLIC. But affected PrivateActivity NOT_EXPORTED. The candidate's manifest_reachability field refers entry? The schema says manifest_reachability in candidate; instructions: `entry_component` is attack entry; `manifest_reachability` from Manifest. Since entry is WebView2Activity exported, manifest_reachability PUBLIC. External attack claimed true. static refs: sm_005/sm_007/sm_034/sm_035 (WebView2Activity source), sm_001/sm_012/sm_038/sm_041 (PrivateActivity load). But no method_id for startActivity. Could still. Yet the schema does not demand sink method_id for startActivity. But \"static_evidence_refs\" should include at least real methods. We might include sm_005 etc. Hmm maybe static refs should be about candidate. Could include sm_002 (loadUrl) and sm_001 (PrivateActivity loadUrl), sm_012 (Private getStringExtra), sm_038, sm_041. But no evidence for WebView2Activity startActivity. The targeted_source_excerpt is evidence but not ref. Since static_evidence_refs can only use method_id. Could include sm_005 to show WebView2Activity reading Intent. Hmm.\n\nAlternatively candidate for PrivateActivity only with NOT_EXPORTED and external false: \"PrivateActivity loads URL from Intent extra into WebView with JS/universal access\" but not externally reachable directly. That might be lower priority. But the chain is important. We can include both? Max 12. Let's include the chain and mark PUBLIC because entry WebView2Activity is public. But is `startActivity(v0_5)` actually from `getParcelableExtra(\"extra_intent\")`? Yes excerpt. Good.\n\ncandidate_webview_config_universal_file_access: setAllowUniversalAccessFromFileURLs(true) in WebViewActivity/WebView2Activity/PrivateActivity. But this is a config risk, not a standalone vulnerability. It is tied to arbitrary URL load and file://. We can incorporate into URL load candidates. Maybe no separate candidate. Could include as part of URL load.\n\nCould there be JS bridge? No addJavascriptInterface in ASC. No evaluateJavascript. No file provider. We can list uncovered conditions: no JS bridge registered evidence; no addJavascriptInterface in ASC; no evaluateJavascript; no file:// content exploit proof; no deep link host validation test for /webview suffix; no canary yet; SSL callback registration only WebViewActivity, not WebView2Activity (WebView2Activity doesn't setWebViewClient? Actually WebView2Activity excerpt doesn't call setWebViewClient; so CustomWebViewClient only in WebViewActivity). Good.\n\nProbes: Need select up to 8, purposeful. We need static_evidence_refs and source_observation for URL data flow. The instructions: \"需要确认外部 URL 数据流时，必须提供 source_observation(H04_URL_SOURCE)、真实 source static_evidence_refs 和 sink_static_evidence_refs；Source/Sink 必须能定位到真实代码调用关系，否则只能观测，不能确认。\" So for URL load candidates, probes using H03 or H04? We need provide source_observation for H04. The probe itself has template_id H03_URL_LOAD? Let's parse: probe schema has template_id (H01-H08), template_parameters, trigger, expected_evidence, success_criteria, coverage_limitations, static_evidence_refs, canary_profile, sink_static_evidence_refs, source_observation. To confirm URL data flow from source to sink, likely main probe template H03_URL_LOAD (sink) and source_observation H04_URL_SOURCE. But template_id can be H03? We need \"需要确认外部 URL 数据流时，必须提供 source_observation(H04_URL_SOURCE)、真实 source static_evidence_refs 和 sink_static_evidence_refs\". That suggests for H03 URL sink probe, include source_observation with H04 and source static refs. Or main template could be H04? H04 methods are Intent.getData etc., not loadUrl. But you need both. We can set template_id H03_URL_LOAD with template_parameters.methods [\"android.webkit.WebView.loadUrl(java.lang.String)\"] and source_observation H04 with methods for Intent.getDataString, Uri.getQueryParameter, Intent.getStringExtra, Bundle.getString and static_method_refs [sm_007, sm_035, sm_034?]. Wait source_observation.static_evidence_refs max 4 item. Need choose source methods. For WebViewActivity: sm_006 (Intent.getData), sm_036 (Uri.getQueryParameter). For WebView2: sm_007 (getDataString), sm_005 (getData), sm_035 (query), sm_034 (bundle getString). We can make separate probes for each.\n\nProbe 1 for candidate_webview_activity_url_load:\n- finding_candidate_id candidate_webview_activity_url_load.\n- attack_surface \"WebViewActivity deep link\".\n- source: deep link query `url`.\n- sink: WebView.loadUrl.\n- attack_path: deep link -> getQueryParameter -> loadUrl.\n- preconditions: deep link accepted, /web path, JS enabled.\n- template_id H03_URL_LOAD.\n- template_parameters: methods [\"android.webkit.WebView.loadUrl(java.lang.String)\"] maybe. Cannot use static_method_refs for H03? It allows static_method_refs? Schema allows. But H03 methods are fixed, no static method refs needed. We can omit static_method_refs. In schema, template_parameters can have methods only.\n- trigger: type \"deeplink\", activity \"com.insecureshop.WebViewActivity\", value \"insecureshop://com.insecureshop/web?url={{CANARY_URL_ENCODED}}\", allowed_schemes [\"insecureshop\"] maybe allowed_actions [\"android.intent.action.VIEW\"]? For deeplink, action maybe not. Could include allowed_actions. But schema accepts. Maybe simpler: value and activity. Do we need action? No.\n- expected_evidence: \"runtime hook_invocation for WebView.loadUrl with canary URL\", \"H04 source observation for Intent.getData/Uri.getQueryParameter\", \"WebViewActivity onCreate executed\".\n- success_criteria: \"loadUrl argument equals generated canary URL\".\n- coverage_limitations: \"Only confirms loadUrl; does not prove JS bridge/local file exfiltration; does not cover /webview suffix validation bypass unless separate probe.\"\n- static_evidence_refs: sm_003, sm_006, sm_036, sm_040, sm_043, sm_037.\n- sink_static_evidence_refs: [sm_003]? This is sink method id.\n- source_observation: template_id H04_URL_SOURCE, template_parameters methods [Intent.getData, Uri.getQueryParameter], static_method_refs? Wait H04 allows methods list among fixed methods and static_method_refs only if allow? H04 has no allow_static_method_refs in available_hook_templates? It lists methods but not `allow_static_method_refs`. However schema allows static_method_refs for any template. The instructions say \"模板参数 methods 只能选模板固定方法，static_method_refs 只能用于允许参数化的模板.\" H04 methods are fixed, not parameterized. So source_observation.template_parameters should only use methods, not static_method_refs. Good! The static_evidence_refs in source_observation should be source method_ids sm_006, sm_036. But source_observation has static_evidence_refs max 4. Use [sm_006, sm_036]. It doesn't have sink_static_evidence_refs inside; top-level probe has sink_static_evidence_refs. Good.\n- canary_profile \"WEB\".\n\nProbe 2 for candidate_webview2_url_load:\n- template H03, trigger type \"activity\" or intent? WebView2Activity exported. To invoke with data URI, use \"activity\" with activity \"com.insecureshop.WebView2Activity\"? But need custom action and data. Trigger type \"intent\" supports action and data_uri, string_extras. type \"intent\" likely best: action \"com.insecureshop.action.WEBVIEW\", data_uri \"insecureshop://com.insecureshop/web?url={{CANARY_URL_ENCODED}}\"? Wait WebView2Activity uses getDataString() directly. If data_uri is a normal URI, `getDataString` nonblank, so it loads data_uri itself, not query param. To make loadUrl canary, set data_uri directly to canary URL. But canary URL is external http/https. It doesn't require scheme filter, so data_uri = \"{{CANARY_URL}}\"? The trigger uses Intent url extra use {{CANARY_URL}}. Here data_uri field, likely can use {{CANARY_URL}}? The instruction: \"DeepLink 嵌套 Canary 用 {{CANARY_URL_ENCODED}}，Intent url extra 用 {{CANARY_URL}}。\" For explicit intent data_uri, using {{CANARY_URL}} might be appropriate. But canary profile WEB. However the Canary URL itself as data URI means WebView2Activity loadUrl(getDataString()). The trigger type \"intent\" with action custom and data_uri \"{{CANARY_URL}}\"? Could be. But allowed scheme? WebView2Activity has no data filter; still explicit intent to exported activity. If we use type \"activity\" with activity and no data, can't set data. The schema trigger type activity has `activity` but no data_uri? It has data_uri property in schema, so could set both. But type \"intent\" has action/data_uri. Use type \"intent\", action \"com.insecureshop.action.WEBVIEW\", data_uri \"{{CANARY_URL}}\". Maybe string_extras not needed. For intent type, no component? There's no component property. It relies on action implicit matching. WebView2Activity filter action custom, BROWSABLE. Good.\n- template H03, source_observation H04 static refs [sm_007, sm_005, sm_035, sm_034]? Max 4, choose sm_007 (getDataString), sm_005 (getData), sm_035 (query), sm_034 (bundle). But source_observation methods should include Intent.getDataString, Intent.getData, Uri.getQueryParameter, Bundle.getString. Good. static_evidence_refs in probe [sm_002, sm_005, sm_007, sm_034, sm_035, sm_039, sm_042]. sink_static_evidence_refs [sm_002]. canary_profile WEB. expected: loadUrl called with canary URL. coverage: doesn't cover extra_intent redirection branch.\n\nProbe 3 for SSL: candidate_ssl_error_proceed. Need H05 SSL_ERROR. template_parameters methods [\"android.webkit.SslErrorHandler.proceed()\"] and static_method_refs? H05 allows static_method_refs for ssl_callback `{{static_class}}.{{static_method}}`. So we can include static_method_refs [sm_044] to hook CustomWebViewClient.onReceivedSslError. Methods list can include proceed and cancel? We can include both. But if we include \"android.webkit.SslErrorHandler.cancel()\" as method, it's fixed. Good. template_parameters: methods [\"android.webkit.SslErrorHandler.proceed()\",\"android.webkit.SslErrorHandler.cancel()\"], static_method_refs [\"sm_044\"]. Trigger deeplink `insecureshop://com.insecureshop/web?url={{CANARY_URL_ENCODED}}`. But for SSL_SELF_SIGNED, canary URL should be HTTPS self-signed. The canary_profile SSL_SELF_SIGNED will make canary URL self-signed? Probably. Use value with `{{CANARY_URL_ENCODED}}`. Preconditions: WebViewActivity loads HTTPS canary, SSL error. Expected: onReceivedSslError hit and proceed called. Success: `SslErrorHandler.proceed` invoked after `onReceivedSslError`, no cancel. coverage: only WebViewActivity; doesn't prove MITM except self-signed; does not cover WebView2Activity because no client registration evidence. static_evidence_refs: sm_037, sm_044, sm_003, sm_006, sm_036. sink_static_evidence_refs [sm_044]. source_observation? Not needed? It is not URL data flow? Could still, but SSL candidate uses WebViewActivity URL from source. But main uncertainty is SSL control flow and registration. The instruction: \"需要确认外部 URL 数据流时...\" for this candidate, to reach SSL, we need URL. But we have deep link. Maybe include source_observation? H04 would confirm query parameter. But the main probe H05. Hmm the schema allows source_observation. If we include, static refs sm_006/sm_036. That helps connect deep link to URL. But monitor max. We can include source_observation with H04 methods [getData, getQueryParameter], static refs [sm_006, sm_036]. Good. sink_static_evidence_refs [sm_044]. canary_profile SSL_SELF_SIGNED. However canary profile cannot be both WEB and SSL. For SSL probe, use SSL_SELF_SIGNED.\n\nProbe 4 for intent redirection: candidate_privateactivity_via_intent_redirect. Need observe WebView2Activity startActivity? No template for startActivity. H04 only observes Intent.getData etc. But to trigger redirection, we can send an intent with extra_intent? Trigger string_extras only strings, not Parcelable. So cannot trigger via template if schema only string_extras. Maybe no probe for redirection due to trigger limitation (cannot pass Parcelable extra). We can list as uncovered condition or candidate but no probe. But candidates can be unprobed. However to prove, we need dynamic? Maybe not. We could probe PrivateActivity via activity trigger? Not externally reachable. But that only tests ADB, not external. We should not rely. We can include candidate but no probe, and uncovered condition says cannot trigger Parcelable extra with current trigger schema. Or use H06? H06 setWebViewClient? Not relevant. Could probe PrivateActivity? No, not exported, manifest NOT_EXPORTED. We could still use activity trigger? The instructions: non-exported activity ADB trigger doesn't prove external. But for private, we can observe config? Not needed. Better not probe.\n\nCould have probe 4 for H01 config verification of JS and universal file access? It would observe config in WebViewActivity/WebView2. But is that necessary? Static ASC already shows literal true. But dynamic config observation might confirm actual setter arguments. We have literal_enable_call_seen true. However H01 can confirm setJavaScriptEnabled and setAllowUniversalAccessFromFileURLs. But we already have static. Maybe not necessary.\n\nCould have probe 5 for file URL access H07 using deep link to file://? But we cannot know canary file. H07 loadUrl observes file URL. But the core arbitrary URL load probe already observes loadUrl. To specifically test file URL, trigger query `url=file:///...` not canary. But no canary. The canary profile WEB. Might not be necessary.\n\nWe need decide probes count. Max 8; maybe 4: WebViewActivity URL, WebView2 URL, SSL, WebView config? The instructions: \"没有明确目的不要 Probe\". We should only probe uncertainties. The main uncertainties:\n- Does external deep link actually reach loadUrl with attacker URL? Static path already clear, but dynamic canary confirms.\n- Does WebView2 intent reach loadUrl? Static path clear, dynamic confirm.\n- Does SSL callback actually proceed? Static UNCONDITIONAL_PROCEED and registration static. Dynamic can confirm.\n- Intent redirection cannot be triggered with current schema. No probe.\n- Config setters values already static literal true. No need.\nThus 3 probes. That seems good.\n\nBut maybe need probe for /webview suffix validation bypass? Could be separate candidate? We can include in WebViewActivity candidate preconditions; but dynamic probe uses /web path, not /webview. If we want to validate bypass, could add probe with deep link `insecureshop://com.insecureshop/webview?url=https://evil-insecureshopapp.com/...` but canary URL must be generated. Can we set value to `insecureshop://com.insecureshop/webview?url=https%3A%2F%2Fevil.insecureshopapp.com%2F{{CANARY_URL_ENCODED}}`? That would not equal canary URL. So no. The /web path is enough for arbitrary URL. The /webview suffix bypass is a secondary path. No need.\n\nNeed static refs for candidate_privateactivity_via_intent_redirect. Let's think schema pattern: static_evidence_refs items pattern ^sm_[0-9]{3}$. We can list up to 12. Candidate needs minItems 1. We can use [sm_005, sm_007, sm_034, sm_035, sm_001, sm_012, sm_038, sm_041]. But does sm_005 etc correspond to WebView2's startActivity? Not directly. The source excerpt is not a method_ref. But sm_005 is WebView2Activity.onCreate getData; sm_007 getDataString; sm_034 bundle getString; sm_035 query. Yet the redirection is via `getParcelableExtra(\"extra_intent\")` and `startActivity`, neither in evidence. Could this candidate be considered unsupported by static_evidence_refs? The planner can read source excerpt. But static_evidence_refs must only use method_id. There is no method_id for getParcelableExtra/startActivity. Maybe we can still reference sm_005? It doesn't prove. Hmm. Maybe better not include candidate for redirection because static_evidence_refs cannot point to the actual sink. But the source excerpt is direct evidence. The schema requires static_evidence_refs for candidate; it doesn't say every evidence must be method_id? It says static_evidence_refs 只能使用输入 method_id. So we can cite method IDs of the class's onCreate? There is no sm for whole onCreate except those references. The method_id sm_005 is a method reference for Intent.getData inside WebView2Activity.onCreate; it identifies the same method. But sink startActivity is in same method. The evidence might be considered. Could include sm_005, sm_007, sm_034, sm_035 (all same method). But they are for URL load branches, not redirection branch. Yet the same method contains startActivity. The method_id is the reference to the method; the source artifact would show the branch. The planner is supposed to read targeted excerpt. Maybe acceptable. However to be safe, we can phrase candidate as \"WebView2Activity Intent redirection and PrivateActivity URL load\" with refs to WebView2Activity source methods and PrivateActivity. The sink is startActivity to PrivateActivity. The absence of a method_id for startActivity may be okay because method reference is for the containing method. But static_evidence_refs are \"method_id\" not \"sink id\"; they refer to methods. sm_005 is `android.content.Intent.getData` called in `com.insecureshop.WebView2Activity.onCreate`. It doesn't denote onCreate itself. Hmm.\n\nMaybe candidate for PrivateActivity direct risk: `PrivateActivity` is NOT_EXPORTED but loads URL from Intent extra. It can't be external alone. Candidate can be \"PrivateActivity WebView URL load if reached via internal proxy\" and external_attack_claimed false. But then the chain not claimed. The instructions allow internal component can be part of chain but cannot declare public entry from ADB. We can mention. But for finding, we need external attack. Hmm.\n\nLet's read schema candidate fields: `entry_component` \"攻击入口 Activity/组件\"; `external_attack_claimed` bool. For candidate_privateactivity, entry_component could be com.insecureshop.WebView2Activity (public), affected_component PrivateActivity. Then external true. This is a valid chain. I think include it. Static refs to both classes. Good.\n\nNeed maybe candidate for \"WebViewActivity universal file access\" with source deep link to file URL. Could be distinct from arbitrary URL load. But if we include too many, maybe duplicate. We can mention in attack_path of URL candidate. The vulnerability type can be \"Unvalidated WebView URL load with JavaScript and universal file access\". That covers.\n\nLet's craft attack_surface string:\n\"App exposes two WebView activities to external intents: WebViewActivity via VIEW/BROWSABLE deep link insecureshop://com.insecureshop (/web and /webview path), and WebView2Activity via custom action com.insecureshop.action.WEBVIEW. Both enable JavaScript and setAllowUniversalAccessFromFileURLs(true). WebViewActivity registers CustomWebViewClient whose onReceivedSslError unconditionally calls SslErrorHandler.proceed (state UNCONDITIONAL_PROCEED). WebViewActivity loads url query param; /web lacks host validation and /webview only checks endsWith('insecureshopapp.com'). WebView2Activity loads getDataString/getData query/extras url and also has a startActivity(v0_5) branch from parcelable extra extra_intent (source excerpt) that could redirect to non-exported PrivateActivity. PrivateActivity loads url extra into WebView with JS/universal file access but is not exported. No addJavascriptInterface or evaluateJavascript evidence in ASC. Provider/UploadService exist but not analyzed here.\"\n\nThis is good.\n\nUncovered conditions:\n- No dynamic canary confirmation yet.\n- No evidence of JavaScript bridge registration (`addJavascriptInterface`) or evaluateJavascript; cannot claim bridge exploit.\n- No proof that locally sensitive file can be read/exfiltrated via file://; universal file access alone is risk.\n- WebView2Activity extra_intent redirection cannot be triggered with current probe trigger schema (no Parcelable extra support) and no startActivity method_id; needs separate verification.\n- WebView2Activity does not show setWebViewClient in excerpt; CustomWebViewClient SSL bypass not confirmed there.\n- /webview suffix validation bypass not dynamically tested.\n- WebView2Activity `extra_intent` branch returns before WebView URL load; if attacker supplies extra_intent, main URL load path not reached.\n- No coverage of content:// or FileProvider access; provider exported with READ permission not evaluated.\n- No coverage of WebViewClient shouldOverrideUrlLoading (not in ASC).\n- No coverage of uploaded service etc.\n- No Frida hook hit yet.\n\nNeed maybe mention \"ASC call graph errors\" as limitation. Could include \"ASC limitations: apk_get_call_graph errors; path not verified by call graph\". Good.\n\nNow candidate preconditions arrays. Need max 12. Keep specific.\n\nCandidate 1:\n- vulnerability_type: \"WebView arbitrary URL load via exported deep link\"\n- affected_component: \"com.insecureshop.WebViewActivity / android.webkit.WebView.loadUrl\"\n- source: \"External Intent data URI insecureshop://com.insecureshop/web?url=... or /webview?url=...; URL query parameter attacker-controlled.\"\n- sink: \"WebViewActivity.onCreate -> WebView.loadUrl(v6_0) with no host/scheme allowlist on /web; /webview uses endsWith('insecureshopapp.com').\"\n- attack_path: \"Attacker sends VIEW/BROWSABLE deep link to exported WebViewActivity. For path /web, onCreate reads getIntent().getData().getQueryParameter('url') and directly calls loadUrl. For /webview, URL is loaded if it endsWith('insecureshopapp.com'), bypassable with attacker host evilinsecureshopapp.com. WebView has JS enabled and setAllowUniversalAccessFromFileURLs(true); WebViewClient is set. If URL is file://, universal file access applies (subject to platform).\"\n- preconditions: [\"WebViewActivity is externally reachable via VIEW/BROWSABLE deep link (manifest exported by default with filter)\", \"User opens crafted deep link or external app sends matching Intent\", \"For /web path no host validation; for /webview attacker uses host ending in insecureshopapp.com\", \"JavaScript enabled and universal access from file URLs set true in onCreate\", \"If claiming local file theft, attacker must supply file:// URL and know a readable sensitive path; JS execution in file origin requires WebView behavior per Android version\"]\n- static_evidence_refs: [\"sm_003\",\"sm_006\",\"sm_036\",\"sm_040\",\"sm_043\",\"sm_037\"]\n- manifest_reachability: \"PUBLIC\"\n- entry_component: \"com.insecureshop.WebViewActivity\"\n- external_attack_claimed: true\n\nCandidate 2:\n- vulnerability_type: \"WebView arbitrary URL load via exported custom action\"\n- affected_component: \"com.insecureshop.WebView2Activity / android.webkit.WebView.loadUrl\"\n- source: \"Exported WebView2Activity Intent data (getDataString), getData().getQueryParameter('url'), or extras 'url'.\"\n- sink: \"WebView2Activity.onCreate -> loadUrl(v2_14.getDataString()) or query/extras url.\"\n- attack_path: \"External app sends Intent with action com.insecureshop.action.WEBVIEW to WebView2Activity. If getDataString nonblank, onCreate loads it directly. Otherwise it tries query parameter url and then extras url. No scheme/host allowlist. JS enabled, universal file access true. If extra_intent parcelable is present, branch returns before URL path (see separate candidate).\"\n- preconditions: [\"WebView2Activity externally reachable via custom action filter (BROWSABLE)\", \"Attacker can send Intent with data URI or url query/extra\", \"WebView JavaScript enabled and universal file access true\", \"If file:// exploitation claimed, platform file-origin constraints and readable path must be satisfied\"]\n- static refs: [\"sm_002\",\"sm_005\",\"sm_007\",\"sm_034\",\"sm_035\",\"sm_039\",\"sm_042\"]\n- manifest PUBLIC, entry WebView2Activity, external true.\n\nCandidate 3 SSL:\n- vulnerability_type: \"WebView SSL certificate error bypass (unconditional proceed)\"\n- affected_component: \"com.insecureshop.util.CustomWebViewClient.onReceivedSslError / SslErrorHandler.proceed\"\n- source: \"Attacker-controlled HTTPS URL loaded in WebViewActivity (deep link url parameter) or any SSL error encountered during WebView navigation.\"\n- sink: \"CustomWebViewClient.onReceivedSslError calls SslErrorHandler.proceed() after null check only; no cancel.\"\n- attack_path: \"WebViewActivity.onCreate registers CustomWebViewClient via setWebViewClient (sm_037). External deep link loads attacker URL. If TLS certificate is invalid/self-signed/MITM, onReceivedSslError runs. ASC ssl_control_flow state UNCONDITIONAL_PROCEED: if-eqz null guard then proceed; no cancel. Therefore WebView proceeds despite SSL error.\"\n- preconditions: [\"WebViewActivity reachable via deep link and loads HTTPS URL from url parameter\", \"CustomWebViewClient is registered on that WebView\", \"An SSL error occurs (attacker MITM or self-signed cert)\", \"User interaction opens deep link and navigation reaches HTTPS resource\"]\n- static refs: [\"sm_037\",\"sm_044\",\"sm_003\",\"sm_006\",\"sm_036\"]\n- manifest PUBLIC entry WebViewActivity external true.\n\nCandidate 4 intent redirection:\n- vulnerability_type: \"Intent redirection to non-exported WebView activity\"\n- affected_component: \"com.insecureshop.PrivateActivity / WebViewActivity? Actually PrivateActivity WebView\"\n- source: \"Exported WebView2Activity parcelable extra 'extra_intent' containing attacker-controlled Intent.\"\n- sink: \"WebView2Activity.onCreate startActivity(v0_5) with unvalidated nested Intent; PrivateActivity.onCreate loadUrl(getStringExtra('url')).\"\n- attack_path: \"External app sends explicit/implicit Intent to exported WebView2Activity with parcelable extra extra_intent set to a nested Intent targeting non-exported PrivateActivity and extra url=attacker URL. WebView2Activity starts nested Intent from same app UID, bypassing PrivateActivity's exported=false. PrivateActivity enables JS and universal file access and loads url. Source excerpt shows this branch in WebView2Activity.onCreate.\"\n- preconditions: [\"WebView2Activity exported via custom action\", \"Attacker can pass a Parcelable Intent extra named extra_intent (external apps can construct Intent extras)\", \"PrivateActivity remains non-exported but is started internally by WebView2Activity\", \"Nested Intent includes url extra and PrivateActivity loads it\", \"Android permits forwarding Intent parcelable across process\"]\n- static refs: [\"sm_005\",\"sm_007\",\"sm_034\",\"sm_035\",\"sm_001\",\"sm_012\",\"sm_038\",\"sm_041\"]\n- manifest_reachability PUBLIC (entry WebView2Activity), entry_component \"com.insecureshop.WebView2Activity\", external true. But affected_component PrivateActivity. Could note PrivateActivity itself NOT_EXPORTED. The manifest_reachability field should reflect entry? It says \"Manifest 可达性由代码复核\"; candidate field likely for entry_component. Use PUBLIC. But maybe should be NOT_EXPORTED because affected component? Hmm instructions: \"entry_component：攻击入口；affected_component：Sink/漏洞类。manifest_reachability：Manifest 推导的 PUBLIC、...\". It likely refers to entry_component. Since entry is WebView2Activity, PUBLIC. Good.\n- static refs include sm_001 for PrivateActivity loadUrl, sm_012 getStringExtra, sm_038 JS, sm_041 universal. Good.\n\nDo we need candidate for PrivateActivity direct? No.\n\nProbes:\n\nProbe 1 details:\n{\n \"finding_candidate_id\": \"candidate_webview_activity_url_load\",\n \"attack_surface\": \"WebViewActivity deep link / VIEW BROWSABLE\",\n \"source\": \"Intent data URI query parameter url\",\n \"sink\": \"WebView.loadUrl\",\n \"attack_path\": \"Deep link -> WebViewActivity.onCreate -> getIntent().getData().getQueryParameter('url') -> loadUrl\",\n \"preconditions\": [\"Deep link insecureshop://com.insecureshop/web?url=...\", \"WebViewActivity exported\", \"Canary URL generated by harness\"],\n \"template_id\": \"H03_URL_LOAD\",\n \"template_parameters\": {\"methods\": [\"android.webkit.WebView.loadUrl(java.lang.String)\"]},\n \"trigger\": {\"type\": \"deeplink\", \"activity\": \"com.insecureshop.WebViewActivity\", \"value\": \"insecureshop://com.insecureshop/web?url={{CANARY_URL_ENCODED}}\", \"allowed_schemes\": [\"insecureshop\"], \"allowed_actions\": [\"android.intent.action.VIEW\"]},\n \"expected_evidence\": [\"runtime hook_invocation for WebView.loadUrl\", \"H04 source observation for Intent.getData and Uri.getQueryParameter\", \"ViewModel? no\", \"canary URL in loadUrl argument\"],\n \"success_criteria\": [\"loadUrl receives exactly generated canary URL\", \"source observation shows query parameter read from Intent data\"],\n \"coverage_limitations\": [\"Confirms /web path URL load; does not confirm /webview suffix bypass\", \"Does not prove file:// local file read or JS bridge exploit\", \"Does not prove SSL bypass\"],\n \"static_evidence_refs\": [\"sm_003\",\"sm_006\",\"sm_036\",\"sm_040\",\"sm_043\",\"sm_037\"],\n \"canary_profile\": \"WEB\",\n \"sink_static_evidence_refs\": [\"sm_003\"],\n \"source_observation\": {\"template_id\":\"H04_URL_SOURCE\",\"template_parameters\":{\"methods\":[\"android.content.Intent.getData()\",\"android.net.Uri.getQueryParameter(java.lang.String)\"]},\"static_evidence_refs\":[\"sm_006\",\"sm_036\"]},\n \"purpose\": \"Confirm external deep link URL reaches loadUrl with attacker-controlled canary\",\n \"missing_evidence\": \"No runtime call evidence yet for this path\",\n \"success_meaning\": \"External deep link URL is passed to WebView.loadUrl\",\n \"failure_meaning\": \"Deep link did not reach loadUrl or validation blocked it\"\n}\nNeed ensure H04 method names exactly from available list: \"android.content.Intent.getData()\", \"android.net.Uri.getQueryParameter(java.lang.String)\". Yes.\nH03 method exactly \"android.webkit.WebView.loadUrl(java.lang.String)\". Good.\n\nProbe 2:\n- candidate_webview2_url_load\n- template H03.\n- trigger type \"intent\", action \"com.insecureshop.action.WEBVIEW\", data_uri \"{{CANARY_URL}}\". Is `{{CANARY_URL}}` allowed in data_uri? The instruction says Intent url extra uses {{CANARY_URL}}. For data_uri, maybe use \"{{CANARY_URL}}\" too. Could also set string_extras {\"url\":\"{{CANARY_URL}}\"} to cover extras branch. But if data_uri is set, getDataString nonblank and loads it; extras branch not used. Maybe use data_uri \"{{CANARY_URL}}\" to test getDataString direct. Good.\n- allowed_schemes? We can omit. allowed_actions [\"com.insecureshop.action.WEBVIEW\"] maybe.\n- source_observation methods [\"android.content.Intent.getDataString()\",\"android.content.Intent.getData()\",\"android.net.Uri.getQueryParameter(java.lang.String)\",\"android.os.Bundle.getString(java.lang.String)\"] static_evidence_refs [sm_007, sm_005, sm_035, sm_034]. Max 4. Good.\n- expected: loadUrl canary.\n- coverage: does not cover extra_intent redirection; doesn't cover query/extras branches if data_uri path used.\n- static refs [sm_002, sm_005, sm_007, sm_034, sm_035, sm_039, sm_042]; sink [sm_002]; canary WEB.\n- success criteria exact canary.\n\nProbe 3 SSL:\n- candidate_ssl_error_proceed\n- template H05\n- template_parameters: methods [\"android.webkit.SslErrorHandler.proceed()\",\"android.webkit.SslErrorHandler.cancel()\"], static_method_refs [\"sm_044\"]. H05 allows static_method_refs? It says allow_static_method_refs true for `{{static_class}}.{{static_method}}`. Good. static_method_refs items method_id sm_044. But does H05 static_method_refs expect method_id? Yes. The method is com.insecureshop.util.CustomWebViewClient.onReceivedSslError. Good.\n- trigger deeplink same. But canary_profile SSL_SELF_SIGNED. The canary URL should be self-signed HTTPS. The trigger value \"insecureshop://com.insecureshop/web?url={{CANARY_URL_ENCODED}}\". Good.\n- expected: onReceivedSslError hit, proceed invoked, no cancel.\n- success: proceed called with canary SSL error.\n- coverage: confirms proceed for this URL; does not prove MITM beyond self-signed; WebView2Activity not covered.\n- static refs [sm_037, sm_044, sm_003, sm_006, sm_036]; sink [sm_044].\n- source_observation H04 methods getData/query static refs sm_006/sm_036.\n- purpose confirm SSL callback registration and proceed.\n- missing evidence no runtime invocation.\n- success meaning external URL triggers SSL error and callback proceeds.\n- failure meaning callback not hit or no error; does not prove safe because path may not reach.\nNeed canary_profile \"SSL_SELF_SIGNED\".\n\nDo we need a probe for intent redirection? Schema cannot pass Parcelable. Could use trigger type \"intent\" with string_extras? Not Parcelable. We cannot. So no probe. We can mention in uncovered_conditions. But maybe we can probe PrivateActivity via activity trigger to observe loadUrl? It is not exported, but ADB can start? The instructions: ADB/am can start components but doesn't change external reachability. For PrivateActivity, we could observe its config if triggered internally, but not needed. No probe.\n\nCould add H01 config probe for WebViewActivity to confirm setJavaScriptEnabled and universal file access. But static literal true; not necessary. The schema max 8; we can keep 3. Maybe need H06 to confirm client registration? We have static sm_037 setWebViewClient and SSL sm_044. H05 static_method_refs sm_044 will observe callback. To ensure client registered, H06 could observe setWebViewClient, but LEC? Hmm SSL probe trigger will hit callback if registered. So H05 enough. If H05 fails, maybe registration not hit. Good.\n\nNeed check probe static_evidence_refs max 12, min 1. Good.\n\nPotential issue: In probe 1 trigger type deeplink, allowed_actions includes \"android.intent.action.VIEW\". The schema has allowed_actions array. Good. But do we need `action` field? For deeplink, maybe action not required. Allowed_actions maybe. We can include both? The trigger object has action property. For deeplink, maybe action \"android.intent.action.VIEW\". Could include. But schema additionalProperties false; all allowed. Let's include action \"android.intent.action.VIEW\" and value. But maybe for deeplink type, action is not used. It's okay. For allowed_schemes [\"insecureshop\"]. Good.\n\nFor probe 2, type \"intent\" with action and data_uri. Should we include activity? The schema allows activity. Could include \"activity\": \"com.insecureshop.WebView2Activity\" to make explicit. The type intent may use action; including activity might be ignored or could be okay. To be explicit, set action and data_uri and activity. But trigger type \"intent\" likely generates an Intent with action and data. If activity is set, maybe explicit component; but WebView2Activity is exported anyway. We can include activity. The schema accepts. But if trigger validation expects intent type not activity? It's fine. Hmm \"trigger 只能是 activity/deeplink/intent，必须符合 Manifest\". For intent, action must match filter. We have. If we include activity too, it's explicit. But maybe code uses `activity` only for activity type. To be safe, use type \"intent\", action \"com.insecureshop.action.WEBVIEW\", data_uri \"{{CANARY_URL}}\", allowed_actions [\"com.insecureshop.action.WEBVIEW\"]. No activity. The implicit intent will resolve to WebView2Activity. Good.\n\nCanary URL for data_uri: If the canary URL is https://... then WebView2Activity getDataString loads it. Good.\n\nNow let's ensure JSON valid, no markdown. Need exact field names. The schema requires top-level attack_surface, candidates, probes, uncovered_conditions. Candidate required fields: finding_candidate_id, vulnerability_type, affected_component, source, sink, attack_path, preconditions, static_evidence_refs, manifest_reachability, entry_component, external_attack_claimed. Good.\n\nProbe required fields: finding_candidate_id, attack_surface, source, sink, attack_path, preconditions, template_id, template_parameters, trigger, expected_evidence, success_criteria, coverage_limitations, static_evidence_refs, canary_profile. Additional optional allowed: purpose, missing_evidence, success_meaning, failure_meaning, sink_static_evidence_refs, source_observation. We include. Good.\n\nNeed minimize length but enough. The attack_surface max 12000. Candidate source max 3000, sink 3000, attack_path 6000. Fine.\n\nPotential issue: static_evidence_refs must pattern ^sm_[0-9]{3}$; all good. No sm_045. Good.\n\nLet's think if candidate_webview_activity_url_load's external attack claim is justified: WebViewActivity exported by default with intent filter. On Android, `android:exported` not set but has intent filter; for target 29, default exported true. Good. Manifest `exported: null` but intent_actions VIEW. So PUBLIC. Good.\n\nWebView2Activity exported default true with custom action filter. Good.\n\nChooserActivity exported true default with filters, but not WebView. Not relevant.\n\nCould there be permission? No.\n\nNow, should we include `manifest_reachability` for candidate_ssl as PUBLIC? Entry WebViewActivity. Yes.\n\nFor candidate_privateactivity_via_intent_redirect, maybe manifest_reachability should be PUBLIC because entry WebView2Activity. The static refs include sm_001 which is PrivateActivity loadUrl. Good. But source \"Parcelable extra extra_intent\" not in a method_id. However source excerpt. Good.\n\nLet's maybe adjust candidate 4 to be \"WebView2Activity Intent redirection leading to PrivateActivity WebView URL load\" and in preconditions mention \"Requires attacker to pass Parcelable extra; current probe trigger schema cannot express Parcelable extra, so only static evidence.\" Good. That is honest. Candidate can be \"static risk candidate\" with missing evidence. It may be considered not fully confirmed. The planner can include candidates with missing evidence. Good.\n\nCould there be a candidate for \"WebViewActivity setAllowUniversalAccessFromFileURLs + JS enabled\" alone? We integrated. No.\n\nNeed maybe mention `CustomWebViewClient.onReceivedSslError` null guard only. In candidate 3, `null_guard_only: true`, `all_terminal_paths_reach_sink: false` because null check can return if v2 null. But `state UNCONDITIONAL_PROCEED` means for non-null handler, always proceed. We should phrase \"after null guard, unconditional proceed; no cancel\". Good.\n\nNow write final JSON. Need no markdown. Ensure proper escaping. Let's produce.",
+        "thinkingSignature": "reasoning_content"
+      },
+      {
+        "type": "text",
+        "text": "{\n  \"attack_surface\": \"Externally reachable WebView surface: WebViewActivity is exported by default via VIEW/BROWSABLE deep link insecureshop://com.insecureshop (/web and /webview paths). WebView2Activity is exported by default via custom action com.insecureshop.action.WEBVIEW. Both enable JavaScript and setAllowUniversalAccessFromFileURLs(true). WebViewActivity registers CustomWebViewClient and loads the 'url' query parameter; /web has no host validation and /webview only checks endsWith('insecureshopapp.com'). WebView2Activity loads Intent.getDataString(), getData().getQueryParameter('url'), or extras 'url', and also has a startActivity(v0_5) branch for parcelable extra 'extra_intent' that could redirect to non-exported PrivateActivity. PrivateActivity enables JavaScript and universal file URL access and loads getStringExtra('url'), but is not exported. CustomWebViewClient.onReceivedSslError has ASC state UNCONDITIONAL_PROCEED after a null guard and no cancel path. No addJavascriptInterface or evaluateJavascript evidence is present in the supplied ASC observations.\",\n  \"candidates\": [\n    {\n      \"finding_candidate_id\": \"candidate_webview_activity_url_load\",\n      \"vulnerability_type\": \"WebView arbitrary URL load via exported deep link\",\n      \"affected_component\": \"com.insecureshop.WebViewActivity / android.webkit.WebView.loadUrl\",\n      \"source\": \"External Intent data URI matching insecureshop://com.insecureshop, with attacker-controlled query parameter 'url'.\",\n      \"sink\": \"WebViewActivity.onCreate obtains getIntent().getData().getQueryParameter(\\\"url\\\") and passes it to WebView.loadUrl. For path /web there is no host or scheme allowlist; for /webview only endsWith(\\\"insecureshopapp.com\\\") is checked.\",\n      \"attack_path\": \"Attacker sends a VIEW/BROWSABLE deep link to exported WebViewActivity, for example insecureshop://com.insecureshop/web?url=https://attacker.example/. onCreate reads the query parameter and calls loadUrl. The WebView has JavaScript enabled and setAllowUniversalAccessFromFileURLs(true). If the attacker supplies a file:// URL, the universal file-URL setting applies subject to platform WebView behavior; for /webview, suffix validation can be bypassed with a host ending in insecureshopapp.com.\",\n      \"preconditions\": [\n        \"WebViewActivity is externally reachable through its VIEW/BROWSABLE intent filter\",\n        \"User opens crafted deep link or external app sends matching Intent\",\n        \"For /web, no host validation is applied; for /webview, attacker uses a host ending in insecureshopapp.com\",\n        \"WebView JavaScript enabled and setAllowUniversalAccessFromFileURLs(true) are set in onCreate\",\n        \"If claiming local file theft, attacker must supply a file:// URL and identify a readable sensitive path; file-origin JavaScript behavior depends on Android/WebView version\"\n      ],\n      \"static_evidence_refs\": [\"sm_003\", \"sm_006\", \"sm_036\", \"sm_040\", \"sm_043\", \"sm_037\"],\n      \"manifest_reachability\": \"PUBLIC\",\n      \"entry_component\": \"com.insecureshop.WebViewActivity\",\n      \"external_attack_claimed\": true\n    },\n    {\n      \"finding_candidate_id\": \"candidate_webview2_url_load\",\n      \"vulnerability_type\": \"WebView arbitrary URL load via exported custom action\",\n      \"affected_component\": \"com.insecureshop.WebView2Activity / android.webkit.WebView.loadUrl\",\n      \"source\": \"Exported WebView2Activity Intent data via getDataString(), getData().getQueryParameter(\\\"url\\\"), or extras \\\"url\\\".\",\n      \"sink\": \"WebView2Activity.onCreate passes getIntent().getDataString(), query parameter 'url', or extras string 'url' to WebView.loadUrl without scheme or host validation.\",\n      \"attack_path\": \"External app sends an Intent with action com.insecureshop.action.WEBVIEW to exported WebView2Activity. If getDataString() is nonblank, onCreate directly calls loadUrl with that URI. Otherwise it tries getData().getQueryParameter(\\\"url\\\") and then extras \\\"url\\\". JavaScript is enabled and setAllowUniversalAccessFromFileURLs(true), so attacker URL or file-origin content is loaded with those settings. If parcelable extra 'extra_intent' is present, that branch is taken instead and the URL-load path is not reached.\",\n      \"preconditions\": [\n        \"WebView2Activity is externally reachable via its custom action filter\",\n        \"Attacker can send an Intent with action com.insecureshop.action.WEBVIEW and data URI or url extra\",\n        \"WebView JavaScript enabled and setAllowUniversalAccessFromFileURLs(true)\",\n        \"If file:// exploitation is claimed, platform file-origin rules and a readable path must be satisfied\",\n        \"Parcelable extra 'extra_intent' must be absent for the direct URL-load branch\"\n      ],\n      \"static_evidence_refs\": [\"sm_002\", \"sm_005\", \"sm_007\", \"sm_034\", \"sm_035\", \"sm_039\", \"sm_042\"],\n      \"manifest_reachability\": \"PUBLIC\",\n      \"entry_component\": \"com.insecureshop.WebView2Activity\",\n      \"external_attack_claimed\": true\n    },\n    {\n      \"finding_candidate_id\": \"candidate_ssl_error_proceed\",\n      \"vulnerability_type\": \"WebView SSL certificate error bypass via unconditional proceed\",\n      \"affected_component\": \"com.insecureshop.util.CustomWebViewClient.onReceivedSslError / android.webkit.SslErrorHandler.proceed\",\n      \"source\": \"Attacker-controlled HTTPS URL loaded by WebViewActivity through the deep link 'url' parameter, or any SSL error encountered during WebView navigation.\",\n      \"sink\": \"CustomWebViewClient.onReceivedSslError invokes SslErrorHandler.proceed() after a null check only; ASC provides no cancel path and state UNCONDITIONAL_PROCEED.\",\n      \"attack_path\": \"WebViewActivity.onCreate registers CustomWebViewClient through setWebViewClient. An external deep link loads an attacker-controlled HTTPS URL. If the TLS certificate is invalid, self-signed, or intercepted, onReceivedSslError runs. The ASC control flow shows a null guard on the handler followed by SslErrorHandler.proceed() and no cancel. The WebView therefore proceeds despite the SSL certificate error.\",\n      \"preconditions\": [\n        \"WebViewActivity is externally reachable via deep link and loads HTTPS URL from the url parameter\",\n        \"CustomWebViewClient is registered on the WebView before navigation\",\n        \"An SSL error occurs, for example a self-signed certificate or MITM\",\n        \"User interaction opens the deep link and navigation reaches the HTTPS resource\"\n      ],\n      \"static_evidence_refs\": [\"sm_037\", \"sm_044\", \"sm_003\", \"sm_006\", \"sm_036\"],\n      \"manifest_reachability\": \"PUBLIC\",\n      \"entry_component\": \"com.insecureshop.WebViewActivity\",\n      \"external_attack_claimed\": true\n    },\n    {\n      \"finding_candidate_id\": \"candidate_privateactivity_via_intent_redirect\",\n      \"vulnerability_type\": \"Intent redirection to non-exported WebView activity\",\n      \"affected_component\": \"com.insecureshop.PrivateActivity / android.webkit.WebView.loadUrl\",\n      \"source\": \"Exported WebView2Activity parcelable extra 'extra_intent' containing an attacker-controlled nested Intent.\",\n      \"sink\": \"WebView2Activity.onCreate calls startActivity(v0_5) with the unvalidated nested Intent; PrivateActivity.onCreate then loads getIntent().getStringExtra(\\\"url\\\") into its WebView.\",\n      \"attack_path\": \"External app sends an Intent to exported WebView2Activity with parcelable extra 'extra_intent' set to a nested Intent targeting non-exported PrivateActivity and carrying extra 'url'. WebView2Activity starts the nested Intent from the app's own UID, bypassing PrivateActivity's exported=false restriction. PrivateActivity enables JavaScript and universal file URL access and calls loadUrl on the url extra. The supplied source excerpt shows the extra_intent/startActivity branch in WebView2Activity.onCreate.\",\n      \"preconditions\": [\n        \"WebView2Activity is exported via its custom action filter\",\n        \"Attacker can pass a Parcelable Intent extra named 'extra_intent'\",\n        \"Nested Intent targets com.insecureshop.PrivateActivity and includes attacker-controlled 'url' extra\",\n        \"PrivateActivity remains non-exported but is started internally by WebView2Activity\",\n        \"Android permits forwarding the Parcelable Intent from the external caller to WebView2Activity\"\n      ],\n      \"static_evidence_refs\": [\"sm_005\", \"sm_007\", \"sm_034\", \"sm_035\", \"sm_001\", \"sm_012\", \"sm_038\", \"sm_041\"],\n      \"manifest_reachability\": \"PUBLIC\",\n      \"entry_component\": \"com.insecureshop.WebView2Activity\",\n      \"external_attack_claimed\": true\n    }\n  ],\n  \"probes\": [\n    {\n      \"finding_candidate_id\": \"candidate_webview_activity_url_load\",\n      \"attack_surface\": \"WebViewActivity deep link VIEW/BROWSABLE\",\n      \"source\": \"Intent data URI query parameter 'url'\",\n      \"sink\": \"android.webkit.WebView.loadUrl\",\n      \"attack_path\": \"Deep link -> WebViewActivity.onCreate -> getIntent().getData().getQueryParameter(\\\"url\\\") -> WebView.loadUrl\",\n      \"preconditions\": [\n        \"Deep link insecureshop://com.insecureshop/web?url=... is accepted\",\n        \"WebViewActivity is exported\",\n        \"Harness generates the canary URL\"\n      ],\n      \"template_id\": \"H03_URL_LOAD\",\n      \"template_parameters\": {\n        \"methods\": [\"android.webkit.WebView.loadUrl(java.lang.String)\"]\n      },\n      \"trigger\": {\n        \"type\": \"deeplink\",\n        \"activity\": \"com.insecureshop.WebViewActivity\",\n        \"value\": \"insecureshop://com.insecureshop/web?url={{CANARY_URL_ENCODED}}\",\n        \"action\": \"android.intent.action.VIEW\",\n        \"allowed_schemes\": [\"insecureshop\"],\n        \"allowed_actions\": [\"android.intent.action.VIEW\"]\n      },\n      \"expected_evidence\": [\n        \"Runtime hook_invocation for WebView.loadUrl\",\n        \"H04 source observation for Intent.getData and Uri.getQueryParameter\",\n        \"WebViewActivity onCreate execution\",\n        \"loadUrl argument contains the generated canary URL\"\n      ],\n      \"success_criteria\": [\n        \"WebView.loadUrl is called with the exact generated canary URL\",\n        \"Source observation shows the url query parameter was read from Intent data\"\n      ],\n      \"coverage_limitations\": [\n        \"Confirms the /web deep-link path only\",\n        \"Does not confirm /webview suffix-validation bypass\",\n        \"Does not prove local file access or JavaScript bridge exploitation\",\n        \"Does not prove SSL error handling\"\n      ],\n      \"static_evidence_refs\": [\"sm_003\", \"sm_006\", \"sm_036\", \"sm_040\", \"sm_043\", \"sm_037\"],\n      \"canary_profile\": \"WEB\",\n      \"sink_static_evidence_refs\": [\"sm_003\"],\n      \"source_observation\": {\n        \"template_id\": \"H04_URL_SOURCE\",\n        \"template_parameters\": {\n          \"methods\": [\"android.content.Intent.getData()\", \"android.net.Uri.getQueryParameter(java.lang.String)\"]\n        },\n        \"static_evidence_refs\": [\"sm_006\", \"sm_036\"]\n      },\n      \"purpose\": \"Confirm the external deep link URL reaches WebView.loadUrl with attacker-controlled canary data.\",\n      \"missing_evidence\": \"No runtime invocation evidence for this path in the supplied ASC data.\",\n      \"success_meaning\": \"The external deep link supplies a URL that is passed directly to WebView.loadUrl.\",\n      \"failure_meaning\": \"The deep link did not reach loadUrl or the URL was blocked before the sink.\"\n    },\n    {\n      \"finding_candidate_id\": \"candidate_webview2_url_load\",\n      \"attack_surface\": \"WebView2Activity custom action com.insecureshop.action.WEBVIEW\",\n      \"source\": \"Intent data URI via getDataString() and related Intent/query/extras sources\",\n      \"sink\": \"android.webkit.WebView.loadUrl\",\n      \"attack_path\": \"Intent action com.insecureshop.action.WEBVIEW -> WebView2Activity.onCreate -> getIntent().getDataString() -> WebView.loadUrl\",\n      \"preconditions\": [\n        \"WebView2Activity is reachable via action com.insecureshop.action.WEBVIEW\",\n        \"Attacker supplies a data URI\",\n        \"Parcelable extra 'extra_intent' is absent so the URL-load branch executes\"\n      ],\n      \"template_id\": \"H03_URL_LOAD\",\n      \"template_parameters\": {\n        \"methods\": [\"android.webkit.WebView.loadUrl(java.lang.String)\"]\n      },\n      \"trigger\": {\n        \"type\": \"intent\",\n        \"action\": \"com.insecureshop.action.WEBVIEW\",\n        \"data_uri\": \"{{CANARY_URL}}\",\n        \"allowed_actions\": [\"com.insecureshop.action.WEBVIEW\"]\n      },\n      \"expected_evidence\": [\n        \"Runtime hook_invocation for WebView.loadUrl\",\n        \"H04 source observation for Intent.getDataString, Intent.getData, Uri.getQueryParameter, or Bundle.getString\",\n        \"WebView2Activity onCreate execution\",\n        \"loadUrl argument contains the generated canary URL\"\n      ],\n      \"success_criteria\": [\n        \"WebView.loadUrl is called with the exact generated canary URL\",\n        \"Source observation shows the URL came from the supplied Intent\"\n      ],\n      \"coverage_limitations\": [\n        \"Confirms the direct getDataString branch only\",\n        \"Does not cover query-parameter or extras url branches when data URI is used\",\n        \"Does not cover the extra_intent startActivity redirection branch\",\n        \"Does not prove local file access\"\n      ],\n      \"static_evidence_refs\": [\"sm_002\", \"sm_005\", \"sm_007\", \"sm_034\", \"sm_035\", \"sm_039\", \"sm_042\"],\n      \"canary_profile\": \"WEB\",\n      \"sink_static_evidence_refs\": [\"sm_002\"],\n      \"source_observation\": {\n        \"template_id\": \"H04_URL_SOURCE\",\n        \"template_parameters\": {\n          \"methods\": [\n            \"android.content.Intent.getDataString()\",\n            \"android.content.Intent.getData()\",\n            \"android.net.Uri.getQueryParameter(java.lang.String)\",\n            \"android.os.Bundle.getString(java.lang.String)\"\n          ]\n        },\n        \"static_evidence_refs\": [\"sm_007\", \"sm_005\", \"sm_035\", \"sm_034\"]\n      },\n      \"purpose\": \"Confirm exported WebView2Activity loads an attacker-supplied data URI through loadUrl.\",\n      \"missing_evidence\": \"No runtime invocation evidence for WebView2Activity loadUrl path.\",\n      \"success_meaning\": \"The custom-action Intent data URI is passed to WebView.loadUrl without validation.\",\n      \"failure_meaning\": \"The Intent did not reach WebView2Activity loadUrl or was blocked before the sink.\"\n    },\n    {\n      \"finding_candidate_id\": \"candidate_ssl_error_proceed\",\n      \"attack_surface\": \"WebViewActivity HTTPS navigation with CustomWebViewClient\",\n      \"source\": \"Deep link URL query parameter controlling the HTTPS URL loaded by WebViewActivity\",\n      \"sink\": \"CustomWebViewClient.onReceivedSslError -> SslErrorHandler.proceed\",\n      \"attack_path\": \"Deep link -> WebViewActivity -> setWebViewClient(CustomWebViewClient) -> HTTPS load with SSL error -> onReceivedSslError -> SslErrorHandler.proceed\",\n      \"preconditions\": [\n        \"WebViewActivity deep link is accepted\",\n        \"HTTPS load triggers an SSL error, for example self-signed certificate\",\n        \"CustomWebViewClient is registered on the WebView\",\n        \"Harness provides SSL_SELF_SIGNED canary URL\"\n      ],\n      \"template_id\": \"H05_SSL_ERROR\",\n      \"template_parameters\": {\n        \"methods\": [\n          \"android.webkit.SslErrorHandler.proceed()\",\n          \"android.webkit.SslErrorHandler.cancel()\"\n        ],\n        \"static_method_refs\": [\"sm_044\"]\n      },\n      \"trigger\": {\n        \"type\": \"deeplink\",\n        \"activity\": \"com.insecureshop.WebViewActivity\",\n        \"value\": \"insecureshop://com.insecureshop/web?url={{CANARY_URL_ENCODED}}\",\n        \"action\": \"android.intent.action.VIEW\",\n        \"allowed_schemes\": [\"insecureshop\"],\n        \"allowed_actions\": [\"android.intent.action.VIEW\"]\n      },\n      \"expected_evidence\": [\n        \"Runtime hook_invocation for CustomWebViewClient.onReceivedSslError\",\n        \"Runtime hook_invocation for SslErrorHandler.proceed\",\n        \"No SslErrorHandler.cancel invocation on the same path\",\n        \"H04 source observation that the HTTPS URL came from the deep link url parameter\"\n      ],\n      \"success_criteria\": [\n        \"onReceivedSslError is invoked for the canary HTTPS load\",\n        \"SslErrorHandler.proceed is called after onReceivedSslError\",\n        \"No corresponding SslErrorHandler.cancel is observed\"\n      ],\n      \"coverage_limitations\": [\n        \"Confirms WebViewActivity SSL callback behavior only\",\n        \"Does not prove MITM outside the self-signed canary setup\",\n        \"Does not cover WebView2Activity because only WebViewActivity shows setWebViewClient evidence\",\n        \"Does not establish direct local file impact\"\n      ],\n      \"static_evidence_refs\": [\"sm_037\", \"sm_044\", \"sm_003\", \"sm_006\", \"sm_036\"],\n      \"canary_profile\": \"SSL_SELF_SIGNED\",\n      \"sink_static_evidence_refs\": [\"sm_044\"],\n      \"source_observation\": {\n        \"template_id\": \"H04_URL_SOURCE\",\n        \"template_parameters\": {\n          \"methods\": [\"android.content.Intent.getData()\", \"android.net.Uri.getQueryParameter(java.lang.String)\"]\n        },\n        \"static_evidence_refs\": [\"sm_006\", \"sm_036\"]\n      },\n      \"purpose\": \"Confirm the registered CustomWebViewClient handles an SSL error by proceeding rather than canceling.\",\n      \"missing_evidence\": \"No runtime SSL callback or proceed invocation evidence in the supplied ASC data.\",\n      \"success_meaning\": \"WebViewActivity reaches onReceivedSslError and proceeds despite the self-signed certificate error.\",\n      \"failure_meaning\": \"The SSL callback was not reached or the error path did not proceed; this alone does not prove SSL handling is safe if navigation was not reached.\"\n    }\n  ],\n  \"uncovered_conditions\": [\n    \"No runtime canary evidence has been collected yet; static paths are not yet confirmed by hook_invocation.\",\n    \"No evidence of addJavascriptInterface registration or JavaScript bridge exposure appears in the supplied ASC observations.\",\n    \"No evaluateJavascript or javascript: URL sink evidence is present.\",\n    \"Universal file URL access alone does not prove local file exfiltration; a readable sensitive file path and WebView file-origin behavior still need verification.\",\n    \"The WebView2Activity extra_intent/startActivity redirection branch cannot be expressed with the current trigger schema because it requires a Parcelable Intent extra, not a string extra.\",\n    \"The /webview suffix validation bypass was not dynamically tested; only the unvalidated /web path was selected for the URL-load probe.\",\n    \"WebView2Activity does not show setWebViewClient in the supplied excerpt; SSL error handling coverage is limited to WebViewActivity unless additional evidence is obtained.\",\n    \"ASC call graph collection failed with errors, so cross-method call relationships beyond the supplied source excerpts are not fully verified.\",\n    \"No coverage of content:// handling, FileProvider access, exported provider permissions, or UploadService behavior was performed in this plan.\",\n    \"No shouldOverrideUrlLoading or WebChromeClient navigation logic is evidenced in the supplied ASC summaries.\"\n  ]\n}"
+      }
+    ],
+    "usage": {
+      "input": 23888,
+      "output": 17219,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 12730,
+      "totalTokens": 41107,
+      "cost": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "total": 0,
+        "totalFromProvider": false
+      }
+    }
+  },
+  "created_at": "2026-12-29T11:41:58.081Z",
+  "source_tool": "pi-llm"
+}

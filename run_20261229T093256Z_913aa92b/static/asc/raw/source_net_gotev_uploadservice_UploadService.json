@@ -1,0 +1,2016 @@
+{
+  "call_id": "053_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "u3Bql9yvNmFz1Svhran34kHV",
+    "class_name": "net.gotev.uploadservice.UploadService"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Lnet/gotev/uploadservice/UploadService;\",\"dex_name\":\"classes.dex\",\"source\":\"package net.gotev.uploadservice;\\npublic final class UploadService extends android.app.Service {\\n    private static final String ACTION_UPLOAD_SUFFIX = \\\".uploadservice.action.upload\\\";\\n    public static int BACKOFF_MULTIPLIER = 0;\\n    private static final String BROADCAST_ACTION_SUFFIX = \\\".uploadservice.broadcast.status\\\";\\n    public static int BUFFER_SIZE = 0;\\n    public static boolean EXECUTE_IN_FOREGROUND = False;\\n    public static net.gotev.uploadservice.http.HttpStack HTTP_STACK = None;\\n    public static int INITIAL_RETRY_WAIT_TIME = 0;\\n    public static int KEEP_ALIVE_TIME_IN_SECONDS = 0;\\n    public static int MAX_RETRY_WAIT_TIME = 0;\\n    public static String NAMESPACE = \\\"\\\";\\n    protected static final String PARAM_BROADCAST_DATA = \\\"broadcastData\\\";\\n    protected static final String PARAM_TASK_CLASS = \\\"taskClass\\\";\\n    protected static final String PARAM_TASK_PARAMETERS = \\\"taskParameters\\\";\\n    protected static final long PROGRESS_REPORT_INTERVAL = 166;\\n    private static final String TAG = \\\"\\\";\\n    protected static final int UPLOAD_NOTIFICATION_BASE_ID = 1234;\\n    public static int UPLOAD_POOL_SIZE;\\n    private static volatile String foregroundUploadId;\\n    private static final java.util.Map uploadDelegates;\\n    private static final java.util.Map uploadTasksMap;\\n    private int notificationIncrementalId;\\n    private final java.util.concurrent.BlockingQueue uploadTasksQueue;\\n    private java.util.concurrent.ThreadPoolExecutor uploadThreadPool;\\n    private android.os.PowerManager$WakeLock wakeLock;\\n\\n    public static declared_synchronized void stopAllUploads()\\n    {\\n        try {\\n            if (!net.gotev.uploadservice.UploadService.uploadTasksMap.isEmpty()) {\\n                java.util.Iterator v1_5 = net.gotev.uploadservice.UploadService.uploadTasksMap.keySet().iterator();\\n                while (v1_5.hasNext()) {\\n                    ((net.gotev.uploadservice.UploadTask) net.gotev.uploadservice.UploadService.uploadTasksMap.get(v1_5.next()).cancel();\\n                }\\n                return;\\n            } else {\\n                return;\\n            }\\n        } catch (java.util.Iterator v5) {\\n            throw v1_1;\\n        }\\n    }\\n\\n    protected static String getActionUpload()\\n    {\\n        String v0_1 = new StringBuilder();\\n        v0_1.append(net.gotev.uploadservice.UploadService.NAMESPACE);\\n        v0_1.append(\\\".uploadservice.action.upload\\\");\\n        return v0_1.toString();\\n    }\\n\\n    private int shutdownIfThereArentAnyActiveTasks()\\n    {\\n        if (!net.gotev.uploadservice.UploadService.uploadTasksMap.isEmpty()) {\\n            return 1;\\n        } else {\\n            this.stopSelf();\\n            return 2;\\n        }\\n    }\\n\\n    static UploadService()\\n    {\\n        net.gotev.uploadservice.UploadService.TAG = net.gotev.uploadservice.UploadService.getSimpleName();\\n        net.gotev.uploadservice.UploadService.UPLOAD_POOL_SIZE = Runtime.getRuntime().availableProcessors();\\n        net.gotev.uploadservice.UploadService.KEEP_ALIVE_TIME_IN_SECONDS = 1;\\n        net.gotev.uploadservice.UploadService.EXECUTE_IN_FOREGROUND = 1;\\n        net.gotev.uploadservice.UploadService.NAMESPACE = \\\"net.gotev\\\";\\n        net.gotev.uploadservice.UploadService.HTTP_STACK = new net.gotev.uploadservice.http.impl.HurlStack();\\n        net.gotev.uploadservice.UploadService.BUFFER_SIZE = 4096;\\n        net.gotev.uploadservice.UploadService.INITIAL_RETRY_WAIT_TIME = 1000;\\n        net.gotev.uploadservice.UploadService.BACKOFF_MULTIPLIER = 10;\\n        net.gotev.uploadservice.UploadService.MAX_RETRY_WAIT_TIME = 600000;\\n        net.gotev.uploadservice.UploadService.uploadTasksMap = new java.util.concurrent.ConcurrentHashMap();\\n        net.gotev.uploadservice.UploadService.uploadDelegates = new java.util.concurrent.ConcurrentHashMap();\\n        net.gotev.uploadservice.UploadService.foregroundUploadId = 0;\\n        return;\\n    }\\n\\n    public UploadService()\\n    {\\n        this.notificationIncrementalId = 0;\\n        this.uploadTasksQueue = new java.util.concurrent.LinkedBlockingQueue();\\n        return;\\n    }\\n\\n    protected static String getActionBroadcast()\\n    {\\n        String v0_1 = new StringBuilder();\\n        v0_1.append(net.gotev.uploadservice.UploadService.NAMESPACE);\\n        v0_1.append(\\\".uploadservice.broadcast.status\\\");\\n        return v0_1.toString();\\n    }\\n\\n    @Signature(value={\\\"()\\\", \\\"Ljava/util/List<\\\", \\\"Ljava/lang/String;\\\", \\\">;\\\"})\\n    public static declared_synchronized java.util.List getTaskList()\\n    {\\n        try {\\n            java.util.ArrayList v1_2;\\n            if (!net.gotev.uploadservice.UploadService.uploadTasksMap.isEmpty()) {\\n                v1_2 = new java.util.ArrayList(net.gotev.uploadservice.UploadService.uploadTasksMap.size());\\n                v1_2.addAll(net.gotev.uploadservice.UploadService.uploadTasksMap.keySet());\\n            } else {\\n                v1_2 = new java.util.ArrayList(1);\\n            }\\n        } catch (java.util.ArrayList v6) {\\n            throw v1_3;\\n        }\\n        return v1_2;\\n    }\\n\\n    protected static net.gotev.uploadservice.UploadStatusDelegate getUploadStatusDelegate(String p1)\\n    {\\n        return ((net.gotev.uploadservice.UploadStatusDelegate) net.gotev.uploadservice.UploadService.uploadDelegates.get(p1);\\n    }\\n\\n    protected static void setUploadStatusDelegate(String p1, net.gotev.uploadservice.UploadStatusDelegate p2)\\n    {\\n        if (p2 != null) {\\n            net.gotev.uploadservice.UploadService.uploadDelegates.put(p1, p2);\\n            return;\\n        } else {\\n            return;\\n        }\\n    }\\n\\n    public static declared_synchronized void stopUpload(String p2)\\n    {\\n        try {\\n            net.gotev.uploadservice.UploadTask v1_2 = ((net.gotev.uploadservice.UploadTask) net.gotev.uploadservice.UploadService.uploadTasksMap.get(p2);\\n        } catch (Throwable v6) {\\n            throw v2_1;\\n        }\\n        if (v1_2 != null) {\\n            v1_2.cancel();\\n        }\\n        return;\\n    }\\n\\n    net.gotev.uploadservice.UploadTask getTask(android.content.Intent p7)\\n    {\\n        String v0_1 = p7.getStringExtra(\\\"taskClass\\\");\\n        if (v0_1 != null) {\\n            net.gotev.uploadservice.UploadTask v1_0 = 0;\\n            try {\\n                Exception v2_1 = Class.forName(v0_1);\\n            } catch (Exception v12) {\\n                net.gotev.uploadservice.Logger.error(net.gotev.uploadservice.UploadService.TAG, \\\"Error while instantiating new task\\\", v2_0);\\n                return v1_0;\\n            }\\n            if (!net.gotev.uploadservice.UploadTask.isAssignableFrom(v2_1)) {\\n                String v4_1 = new StringBuilder();\\n                v4_1.append(v0_1);\\n                v4_1.append(\\\" does not extend UploadTask!\\\");\\n                net.gotev.uploadservice.Logger.error(net.gotev.uploadservice.UploadService.TAG, v4_1.toString());\\n            } else {\\n                v1_0 = ((net.gotev.uploadservice.UploadTask) net.gotev.uploadservice.UploadTask.cast(v2_1.newInstance());\\n                v1_0.init(this, p7);\\n            }\\n            String v4_6 = new StringBuilder();\\n            v4_6.append(\\\"Successfully created new task with class: \\\");\\n            v4_6.append(v0_1);\\n            net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.UploadService.TAG, v4_6.toString());\\n            return v1_0;\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    protected declared_synchronized boolean holdForegroundNotification(String p5, android.app.Notification p6)\\n    {\\n        try {\\n            if (net.gotev.uploadservice.UploadService.EXECUTE_IN_FOREGROUND) {\\n                if (net.gotev.uploadservice.UploadService.foregroundUploadId == null) {\\n                    net.gotev.uploadservice.UploadService.foregroundUploadId = p5;\\n                    String v2_2 = new StringBuilder();\\n                    v2_2.append(p5);\\n                    v2_2.append(\\\" now holds the foreground notification\\\");\\n                    net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.UploadService.TAG, v2_2.toString());\\n                }\\n                if (!p5.equals(net.gotev.uploadservice.UploadService.foregroundUploadId)) {\\n                    return 0;\\n                } else {\\n                    this.startForeground(1234, p6);\\n                    return 1;\\n                }\\n            } else {\\n                return 0;\\n            }\\n        } catch (Throwable v17) {\\n            throw v5_1;\\n        }\\n    }\\n\\n    public android.os.IBinder onBind(android.content.Intent p2)\\n    {\\n        return 0;\\n    }\\n\\n    public void onCreate()\\n    {\\n        super.onCreate();\\n        java.util.concurrent.ThreadPoolExecutor v1_8 = ((android.os.PowerManager) this.getSystemService(\\\"power\\\").newWakeLock(1, net.gotev.uploadservice.UploadService.TAG);\\n        this.wakeLock = v1_8;\\n        v1_8.setReferenceCounted(0);\\n        if (!this.wakeLock.isHeld()) {\\n            this.wakeLock.acquire();\\n        }\\n        if (net.gotev.uploadservice.UploadService.UPLOAD_POOL_SIZE <= 0) {\\n            net.gotev.uploadservice.UploadService.UPLOAD_POOL_SIZE = Runtime.getRuntime().availableProcessors();\\n        }\\n        java.util.concurrent.ThreadPoolExecutor v1_6 = new java.util.concurrent.ThreadPoolExecutor;\\n        int v4 = net.gotev.uploadservice.UploadService.UPLOAD_POOL_SIZE;\\n        v1_6(v4, v4, ((long) net.gotev.uploadservice.UploadService.KEEP_ALIVE_TIME_IN_SECONDS), java.util.concurrent.TimeUnit.SECONDS, this.uploadTasksQueue);\\n        this.uploadThreadPool = v1_6;\\n        return;\\n    }\\n\\n    public void onDestroy()\\n    {\\n        super.onDestroy();\\n        net.gotev.uploadservice.UploadService.stopAllUploads();\\n        this.uploadThreadPool.shutdown();\\n        if (net.gotev.uploadservice.UploadService.EXECUTE_IN_FOREGROUND) {\\n            net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.UploadService.TAG, \\\"Stopping foreground execution\\\");\\n            this.stopForeground(1);\\n        }\\n        if (this.wakeLock.isHeld()) {\\n            this.wakeLock.release();\\n        }\\n        net.gotev.uploadservice.UploadService.uploadTasksMap.clear();\\n        net.gotev.uploadservice.UploadService.uploadDelegates.clear();\\n        net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.UploadService.TAG, \\\"UploadService destroyed\\\");\\n        return;\\n    }\\n\\n    public int onStartCommand(android.content.Intent p8, int p9, int p10)\\n    {\\n        if ((p8 != null) && (net.gotev.uploadservice.UploadService.getActionUpload().equals(p8.getAction()))) {\\n            String v6_1;\\n            java.util.concurrent.ThreadPoolExecutor v1_0 = java.util.Locale.getDefault();\\n            String v2_1 = new Object[4];\\n            v2_1[0] = net.gotev.uploadservice.UploadService.NAMESPACE;\\n            v2_1[1] = Integer.valueOf(net.gotev.uploadservice.UploadService.UPLOAD_POOL_SIZE);\\n            v2_1[2] = Integer.valueOf(net.gotev.uploadservice.UploadService.KEEP_ALIVE_TIME_IN_SECONDS);\\n            if (!net.gotev.uploadservice.UploadService.EXECUTE_IN_FOREGROUND) {\\n                v6_1 = \\\"disabled\\\";\\n            } else {\\n                v6_1 = \\\"enabled\\\";\\n            }\\n            v2_1[3] = v6_1;\\n            net.gotev.uploadservice.Logger.info(net.gotev.uploadservice.UploadService.TAG, String.format(v1_0, \\\"Starting service with namespace: %s, upload pool size: %d, %ds idle thread keep alive time. Foreground execution is %s\\\", v2_1));\\n            net.gotev.uploadservice.UploadTask v0_1 = this.getTask(p8);\\n            if (v0_1 != null) {\\n                if (!net.gotev.uploadservice.UploadService.uploadTasksMap.containsKey(v0_1.params.getId())) {\\n                    this.notificationIncrementalId = (this.notificationIncrementalId + 2);\\n                    v0_1.setLastProgressNotificationTime(0).setNotificationId((this.notificationIncrementalId + 1234));\\n                    net.gotev.uploadservice.UploadService.uploadTasksMap.put(v0_1.params.getId(), v0_1);\\n                    this.uploadThreadPool.execute(v0_1);\\n                    return 1;\\n                } else {\\n                    String v2_9 = new StringBuilder();\\n                    v2_9.append(\\\"Preventing upload with id: \\\");\\n                    v2_9.append(v0_1.params.getId());\\n                    v2_9.append(\\\" to be uploaded twice! Please check your code and fix it!\\\");\\n                    net.gotev.uploadservice.Logger.error(net.gotev.uploadservice.UploadService.TAG, v2_9.toString());\\n                    return this.shutdownIfThereArentAnyActiveTasks();\\n                }\\n            } else {\\n                return this.shutdownIfThereArentAnyActiveTasks();\\n            }\\n        } else {\\n            return this.shutdownIfThereArentAnyActiveTasks();\\n        }\\n    }\\n\\n    protected declared_synchronized void taskCompleted(String p5)\\n    {\\n        try {\\n            net.gotev.uploadservice.UploadTask v0_2 = ((net.gotev.uploadservice.UploadTask) net.gotev.uploadservice.UploadService.uploadTasksMap.remove(p5);\\n            net.gotev.uploadservice.UploadService.uploadDelegates.remove(p5);\\n        } catch (Throwable v26) {\\n            throw v5_1;\\n        }\\n        if ((net.gotev.uploadservice.UploadService.EXECUTE_IN_FOREGROUND) && ((v0_2 != null) && (v0_2.params.getId().equals(net.gotev.uploadservice.UploadService.foregroundUploadId)))) {\\n            String v2_2 = new StringBuilder();\\n            v2_2.append(p5);\\n            v2_2.append(\\\" now un-holded the foreground notification\\\");\\n            net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.UploadService.TAG, v2_2.toString());\\n            net.gotev.uploadservice.UploadService.foregroundUploadId = 0;\\n        }\\n        if ((net.gotev.uploadservice.UploadService.EXECUTE_IN_FOREGROUND) && (net.gotev.uploadservice.UploadService.uploadTasksMap.isEmpty())) {\\n            net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.UploadService.TAG, \\\"All tasks completed, stopping foreground execution\\\");\\n            this.stopForeground(1);\\n        }\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":128,\"end\":148,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"ACTION_UPLOAD_SUFFIX\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":205,\"end\":223,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"BACKOFF_MULTIPLIER\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":261,\"end\":284,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"BROADCAST_ACTION_SUFFIX\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":344,\"end\":355,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"BUFFER_SIZE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":387,\"end\":408,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"EXECUTE_IN_FOREGROUND\",\"descriptor\":\"Z\",\"declaration\":true},{\"start\":475,\"end\":485,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"HTTP_STACK\",\"descriptor\":\"Lnet/gotev/uploadservice/http/HttpStack;\",\"declaration\":true},{\"start\":516,\"end\":539,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"INITIAL_RETRY_WAIT_TIME\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":567,\"end\":593,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"KEEP_ALIVE_TIME_IN_SECONDS\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":621,\"end\":640,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"MAX_RETRY_WAIT_TIME\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":671,\"end\":680,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"NAMESPACE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":721,\"end\":741,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"PARAM_BROADCAST_DATA\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":795,\"end\":811,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"PARAM_TASK_CLASS\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":861,\"end\":882,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"PARAM_TASK_PARAMETERS\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":935,\"end\":959,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"PROGRESS_REPORT_INTERVAL\",\"descriptor\":\"J\",\"declaration\":true},{\"start\":999,\"end\":1002,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1040,\"end\":1067,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"UPLOAD_NOTIFICATION_BASE_ID\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":1098,\"end\":1114,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"UPLOAD_POOL_SIZE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":1151,\"end\":1169,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"foregroundUploadId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1210,\"end\":1225,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadDelegates\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":true},{\"start\":1266,\"end\":1280,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":true},{\"start\":1298,\"end\":1323,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"notificationIncrementalId\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":1378,\"end\":1394,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksQueue\",\"descriptor\":\"Ljava/util/concurrent/BlockingQueue;\",\"declaration\":true},{\"start\":1448,\"end\":1464,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadThreadPool\",\"descriptor\":\"Ljava/util/concurrent/ThreadPoolExecutor;\",\"declaration\":true},{\"start\":1511,\"end\":1519,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"wakeLock\",\"descriptor\":\"Landroid/os/PowerManager$WakeLock;\",\"declaration\":true},{\"start\":1567,\"end\":1581,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"stopAllUploads\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":1659,\"end\":1673,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":1674,\"end\":1681,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":1767,\"end\":1781,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":1782,\"end\":1788,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"keySet\",\"descriptor\":\"()Ljava/util/Set;\",\"declaration\":false},{\"start\":1791,\"end\":1799,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Set;\",\"name\":\"iterator\",\"descriptor\":\"()Ljava/util/Iterator;\",\"declaration\":false},{\"start\":1831,\"end\":1838,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Iterator;\",\"name\":\"hasNext\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":1940,\"end\":1954,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":1955,\"end\":1958,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":1964,\"end\":1968,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Iterator;\",\"name\":\"next\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":1972,\"end\":1978,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTask;\",\"name\":\"cancel\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":2194,\"end\":2209,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"getActionUpload\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":true},{\"start\":2274,\"end\":2280,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2319,\"end\":2328,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"NAMESPACE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":2344,\"end\":2350,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2404,\"end\":2412,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2439,\"end\":2473,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"shutdownIfThereArentAnyActiveTasks\",\"descriptor\":\"()I\",\"declaration\":true},{\"start\":2533,\"end\":2547,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":2548,\"end\":2555,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":2617,\"end\":2625,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"stopSelf\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":2679,\"end\":2692,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"<clinit>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":2747,\"end\":2750,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":2791,\"end\":2804,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Class;\",\"name\":\"getSimpleName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2854,\"end\":2870,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"UPLOAD_POOL_SIZE\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":2881,\"end\":2891,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Runtime;\",\"name\":\"getRuntime\",\"descriptor\":\"()Ljava/lang/Runtime;\",\"declaration\":false},{\"start\":2894,\"end\":2913,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Runtime;\",\"name\":\"availableProcessors\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2963,\"end\":2989,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"KEEP_ALIVE_TIME_IN_SECONDS\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3041,\"end\":3062,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"EXECUTE_IN_FOREGROUND\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":3114,\"end\":3123,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"NAMESPACE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":3185,\"end\":3195,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"HTTP_STACK\",\"descriptor\":\"Lnet/gotev/uploadservice/http/HttpStack;\",\"declaration\":false},{\"start\":3295,\"end\":3306,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"BUFFER_SIZE\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3361,\"end\":3384,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"INITIAL_RETRY_WAIT_TIME\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3439,\"end\":3457,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"BACKOFF_MULTIPLIER\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3510,\"end\":3529,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"MAX_RETRY_WAIT_TIME\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3586,\"end\":3600,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":3695,\"end\":3710,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadDelegates\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":3805,\"end\":3823,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"foregroundUploadId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":3863,\"end\":3876,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":3898,\"end\":3923,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"notificationIncrementalId\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3942,\"end\":3958,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksQueue\",\"descriptor\":\"Ljava/util/concurrent/BlockingQueue;\",\"declaration\":false},{\"start\":4060,\"end\":4078,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"getActionBroadcast\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":true},{\"start\":4143,\"end\":4149,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":4188,\"end\":4197,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"NAMESPACE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":4213,\"end\":4219,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":4276,\"end\":4284,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":4427,\"end\":4438,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"getTaskList\",\"descriptor\":\"()Ljava/util/List;\",\"declaration\":true},{\"start\":4554,\"end\":4568,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":4569,\"end\":4576,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":4667,\"end\":4681,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":4682,\"end\":4686,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":4712,\"end\":4718,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"addAll\",\"descriptor\":\"(Ljava/util/Collection;)Z\",\"declaration\":false},{\"start\":4757,\"end\":4771,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":4772,\"end\":4778,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"keySet\",\"descriptor\":\"()Ljava/util/Set;\",\"declaration\":false},{\"start\":5040,\"end\":5063,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"getUploadStatusDelegate\",\"descriptor\":\"(Ljava/lang/String;)Lnet/gotev/uploadservice/UploadStatusDelegate;\",\"declaration\":true},{\"start\":5182,\"end\":5197,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadDelegates\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":5198,\"end\":5201,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":5240,\"end\":5263,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"setUploadStatusDelegate\",\"descriptor\":\"(Ljava/lang/String;Lnet/gotev/uploadservice/UploadStatusDelegate;)V\",\"declaration\":true},{\"start\":5406,\"end\":5421,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadDelegates\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":5422,\"end\":5425,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"put\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":5554,\"end\":5564,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"stopUpload\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":true},{\"start\":5726,\"end\":5740,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":5741,\"end\":5744,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":5862,\"end\":5868,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTask;\",\"name\":\"cancel\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":5944,\"end\":5951,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"getTask\",\"descriptor\":\"(Landroid/content/Intent;)Lnet/gotev/uploadservice/UploadTask;\",\"declaration\":true},{\"start\":6010,\"end\":6024,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getStringExtra\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":6181,\"end\":6188,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Class;\",\"name\":\"forName\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/Class;\",\"declaration\":false},{\"start\":6281,\"end\":6286,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"error\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V\",\"declaration\":false},{\"start\":6325,\"end\":6328,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":6470,\"end\":6486,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Class;\",\"name\":\"isAssignableFrom\",\"descriptor\":\"(Ljava/lang/Class;)Z\",\"declaration\":false},{\"start\":6568,\"end\":6574,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":6603,\"end\":6609,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":6690,\"end\":6695,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"error\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":6734,\"end\":6737,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":6744,\"end\":6752,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":6874,\"end\":6878,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Class;\",\"name\":\"cast\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":6884,\"end\":6895,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Class;\",\"name\":\"newInstance\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":6921,\"end\":6925,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTask;\",\"name\":\"init\",\"descriptor\":\"(Lnet/gotev/uploadservice/UploadService;Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":7015,\"end\":7021,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":7086,\"end\":7092,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":7143,\"end\":7148,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"debug\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":7187,\"end\":7190,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":7197,\"end\":7205,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":7335,\"end\":7361,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"holdForegroundNotification\",\"descriptor\":\"(Ljava/lang/String;Landroid/app/Notification;)Z\",\"declaration\":true},{\"start\":7476,\"end\":7497,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"EXECUTE_IN_FOREGROUND\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":7559,\"end\":7577,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"foregroundUploadId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":7647,\"end\":7665,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"foregroundUploadId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":7752,\"end\":7758,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":7789,\"end\":7795,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":7890,\"end\":7895,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"debug\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":7934,\"end\":7937,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":7944,\"end\":7952,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":7999,\"end\":8005,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":8044,\"end\":8062,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"foregroundUploadId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":8147,\"end\":8162,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"startForeground\",\"descriptor\":\"(ILandroid/app/Notification;)V\",\"declaration\":false},{\"start\":8388,\"end\":8394,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"onBind\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/os/IBinder;\",\"declaration\":true},{\"start\":8469,\"end\":8477,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"onCreate\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":8500,\"end\":8508,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Service;\",\"name\":\"onCreate\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":8599,\"end\":8615,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"getSystemService\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":8625,\"end\":8636,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PowerManager;\",\"name\":\"newWakeLock\",\"descriptor\":\"(ILjava/lang/String;)Landroid/os/PowerManager$WakeLock;\",\"declaration\":false},{\"start\":8678,\"end\":8681,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":8697,\"end\":8705,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"wakeLock\",\"descriptor\":\"Landroid/os/PowerManager$WakeLock;\",\"declaration\":false},{\"start\":8727,\"end\":8746,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PowerManager$WakeLock;\",\"name\":\"setReferenceCounted\",\"descriptor\":\"(Z)V\",\"declaration\":false},{\"start\":8769,\"end\":8777,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"wakeLock\",\"descriptor\":\"Landroid/os/PowerManager$WakeLock;\",\"declaration\":false},{\"start\":8778,\"end\":8784,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PowerManager$WakeLock;\",\"name\":\"isHeld\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":8807,\"end\":8815,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"wakeLock\",\"descriptor\":\"Landroid/os/PowerManager$WakeLock;\",\"declaration\":false},{\"start\":8816,\"end\":8823,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PowerManager$WakeLock;\",\"name\":\"acquire\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":8887,\"end\":8903,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"UPLOAD_POOL_SIZE\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8962,\"end\":8978,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"UPLOAD_POOL_SIZE\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8989,\"end\":8999,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Runtime;\",\"name\":\"getRuntime\",\"descriptor\":\"()Ljava/lang/Runtime;\",\"declaration\":false},{\"start\":9002,\"end\":9021,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Runtime;\",\"name\":\"availableProcessors\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":9190,\"end\":9206,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"UPLOAD_POOL_SIZE\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9275,\"end\":9301,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"KEEP_ALIVE_TIME_IN_SECONDS\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9334,\"end\":9341,\"kind\":\"field\",\"declaring_class\":\"Ljava/util/concurrent/TimeUnit;\",\"name\":\"SECONDS\",\"descriptor\":\"Ljava/util/concurrent/TimeUnit;\",\"declaration\":false},{\"start\":9348,\"end\":9364,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksQueue\",\"descriptor\":\"Ljava/util/concurrent/BlockingQueue;\",\"declaration\":false},{\"start\":9380,\"end\":9396,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadThreadPool\",\"descriptor\":\"Ljava/util/concurrent/ThreadPoolExecutor;\",\"declaration\":false},{\"start\":9444,\"end\":9453,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"onDestroy\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":9476,\"end\":9485,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Service;\",\"name\":\"onDestroy\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":9535,\"end\":9549,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"stopAllUploads\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":9566,\"end\":9582,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadThreadPool\",\"descriptor\":\"Ljava/util/concurrent/ThreadPoolExecutor;\",\"declaration\":false},{\"start\":9583,\"end\":9591,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/concurrent/ThreadPoolExecutor;\",\"name\":\"shutdown\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":9645,\"end\":9666,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"EXECUTE_IN_FOREGROUND\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":9713,\"end\":9718,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"debug\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":9757,\"end\":9760,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":9813,\"end\":9827,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"stopForeground\",\"descriptor\":\"(Z)V\",\"declaration\":false},{\"start\":9859,\"end\":9867,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"wakeLock\",\"descriptor\":\"Landroid/os/PowerManager$WakeLock;\",\"declaration\":false},{\"start\":9868,\"end\":9874,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PowerManager$WakeLock;\",\"name\":\"isHeld\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":9897,\"end\":9905,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"wakeLock\",\"descriptor\":\"Landroid/os/PowerManager$WakeLock;\",\"declaration\":false},{\"start\":9906,\"end\":9913,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PowerManager$WakeLock;\",\"name\":\"release\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":9973,\"end\":9987,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":9988,\"end\":9993,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"clear\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":10043,\"end\":10058,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadDelegates\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":10059,\"end\":10064,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"clear\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":10107,\"end\":10112,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"debug\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":10151,\"end\":10154,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":10222,\"end\":10236,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"onStartCommand\",\"descriptor\":\"(Landroid/content/Intent;II)I\",\"declaration\":true},{\"start\":10354,\"end\":10369,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"getActionUpload\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":10372,\"end\":10378,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":10382,\"end\":10391,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getAction\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":10500,\"end\":10510,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Locale;\",\"name\":\"getDefault\",\"descriptor\":\"()Ljava/util/Locale;\",\"declaration\":false},{\"start\":10615,\"end\":10624,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"NAMESPACE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":10656,\"end\":10663,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Integer;\",\"name\":\"valueOf\",\"descriptor\":\"(I)Ljava/lang/Integer;\",\"declaration\":false},{\"start\":10702,\"end\":10718,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"UPLOAD_POOL_SIZE\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":10751,\"end\":10758,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Integer;\",\"name\":\"valueOf\",\"descriptor\":\"(I)Ljava/lang/Integer;\",\"declaration\":false},{\"start\":10797,\"end\":10823,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"KEEP_ALIVE_TIME_IN_SECONDS\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":10881,\"end\":10902,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"EXECUTE_IN_FOREGROUND\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":11081,\"end\":11085,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"info\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":11124,\"end\":11127,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":11136,\"end\":11142,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"format\",\"descriptor\":\"(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;\",\"declaration\":false},{\"start\":11338,\"end\":11345,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"getTask\",\"descriptor\":\"(Landroid/content/Intent;)Lnet/gotev/uploadservice/UploadTask;\",\"declaration\":false},{\"start\":11442,\"end\":11456,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":11457,\"end\":11468,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"containsKey\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":11474,\"end\":11480,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTask;\",\"name\":\"params\",\"descriptor\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"declaration\":false},{\"start\":11481,\"end\":11486,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"name\":\"getId\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":11518,\"end\":11543,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"notificationIncrementalId\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11552,\"end\":11577,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"notificationIncrementalId\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11609,\"end\":11640,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTask;\",\"name\":\"setLastProgressNotificationTime\",\"descriptor\":\"(J)Lnet/gotev/uploadservice/UploadTask;\",\"declaration\":false},{\"start\":11644,\"end\":11661,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTask;\",\"name\":\"setNotificationId\",\"descriptor\":\"(I)Lnet/gotev/uploadservice/UploadTask;\",\"declaration\":false},{\"start\":11668,\"end\":11693,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"notificationIncrementalId\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11762,\"end\":11776,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":11777,\"end\":11780,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"put\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":11786,\"end\":11792,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTask;\",\"name\":\"params\",\"descriptor\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"declaration\":false},{\"start\":11793,\"end\":11798,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"name\":\"getId\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":11834,\"end\":11850,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadThreadPool\",\"descriptor\":\"Ljava/util/concurrent/ThreadPoolExecutor;\",\"declaration\":false},{\"start\":11851,\"end\":11858,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/concurrent/ThreadPoolExecutor;\",\"name\":\"execute\",\"descriptor\":\"(Ljava/lang/Runnable;)V\",\"declaration\":false},{\"start\":12001,\"end\":12007,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":12065,\"end\":12071,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":12077,\"end\":12083,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTask;\",\"name\":\"params\",\"descriptor\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"declaration\":false},{\"start\":12084,\"end\":12089,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"name\":\"getId\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":12119,\"end\":12125,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":12239,\"end\":12244,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"error\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":12283,\"end\":12286,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":12293,\"end\":12301,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":12338,\"end\":12372,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"shutdownIfThereArentAnyActiveTasks\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":12443,\"end\":12477,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"shutdownIfThereArentAnyActiveTasks\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":12536,\"end\":12570,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"shutdownIfThereArentAnyActiveTasks\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":12632,\"end\":12645,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"taskCompleted\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":true},{\"start\":12807,\"end\":12821,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":12822,\"end\":12828,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"remove\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":12884,\"end\":12899,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadDelegates\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":12900,\"end\":12906,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"remove\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":13031,\"end\":13052,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"EXECUTE_IN_FOREGROUND\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":13082,\"end\":13088,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTask;\",\"name\":\"params\",\"descriptor\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"declaration\":false},{\"start\":13089,\"end\":13094,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadTaskParameters;\",\"name\":\"getId\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":13097,\"end\":13103,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":13142,\"end\":13160,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"foregroundUploadId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":13231,\"end\":13237,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":13260,\"end\":13266,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":13357,\"end\":13362,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"debug\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":13401,\"end\":13404,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":13411,\"end\":13419,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":13474,\"end\":13492,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"foregroundUploadId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":13559,\"end\":13580,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"EXECUTE_IN_FOREGROUND\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":13624,\"end\":13638,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"uploadTasksMap\",\"descriptor\":\"Ljava/util/Map;\",\"declaration\":false},{\"start\":13639,\"end\":13646,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":13696,\"end\":13701,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/Logger;\",\"name\":\"debug\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":13740,\"end\":13743,\"kind\":\"field\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":13817,\"end\":13831,\"kind\":\"method\",\"declaring_class\":\"Lnet/gotev/uploadservice/UploadService;\",\"name\":\"stopForeground\",\"descriptor\":\"(Z)V\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Lnet/gotev/uploadservice/UploadService;",
+      "dex_name": "classes.dex",
+      "source": "package net.gotev.uploadservice;\npublic final class UploadService extends android.app.Service {\n    private static final String ACTION_UPLOAD_SUFFIX = \".uploadservice.action.upload\";\n    public static int BACKOFF_MULTIPLIER = 0;\n    private static final String BROADCAST_ACTION_SUFFIX = \".uploadservice.broadcast.status\";\n    public static int BUFFER_SIZE = 0;\n    public static boolean EXECUTE_IN_FOREGROUND = False;\n    public static net.gotev.uploadservice.http.HttpStack HTTP_STACK = None;\n    public static int INITIAL_RETRY_WAIT_TIME = 0;\n    public static int KEEP_ALIVE_TIME_IN_SECONDS = 0;\n    public static int MAX_RETRY_WAIT_TIME = 0;\n    public static String NAMESPACE = \"\";\n    protected static final String PARAM_BROADCAST_DATA = \"broadcastData\";\n    protected static final String PARAM_TASK_CLASS = \"taskClass\";\n    protected static final String PARAM_TASK_PARAMETERS = \"taskParameters\";\n    protected static final long PROGRESS_REPORT_INTERVAL = 166;\n    private static final String TAG = \"\";\n    protected static final int UPLOAD_NOTIFICATION_BASE_ID = 1234;\n    public static int UPLOAD_POOL_SIZE;\n    private static volatile String foregroundUploadId;\n    private static final java.util.Map uploadDelegates;\n    private static final java.util.Map uploadTasksMap;\n    private int notificationIncrementalId;\n    private final java.util.concurrent.BlockingQueue uploadTasksQueue;\n    private java.util.concurrent.ThreadPoolExecutor uploadThreadPool;\n    private android.os.PowerManager$WakeLock wakeLock;\n\n    public static declared_synchronized void stopAllUploads()\n    {\n        try {\n            if (!net.gotev.uploadservice.UploadService.uploadTasksMap.isEmpty()) {\n                java.util.Iterator v1_5 = net.gotev.uploadservice.UploadService.uploadTasksMap.keySet().iterator();\n                while (v1_5.hasNext()) {\n                    ((net.gotev.uploadservice.UploadTask) net.gotev.uploadservice.UploadService.uploadTasksMap.get(v1_5.next()).cancel();\n                }\n                return;\n            } else {\n                return;\n            }\n        } catch (java.util.Iterator v5) {\n            throw v1_1;\n        }\n    }\n\n    protected static String getActionUpload()\n    {\n        String v0_1 = new StringBuilder();\n        v0_1.append(net.gotev.uploadservice.UploadService.NAMESPACE);\n        v0_1.append(\".uploadservice.action.upload\");\n        return v0_1.toString();\n    }\n\n    private int shutdownIfThereArentAnyActiveTasks()\n    {\n        if (!net.gotev.uploadservice.UploadService.uploadTasksMap.isEmpty()) {\n            return 1;\n        } else {\n            this.stopSelf();\n            return 2;\n        }\n    }\n\n    static UploadService()\n    {\n        net.gotev.uploadservice.UploadService.TAG = net.gotev.uploadservice.UploadService.getSimpleName();\n        net.gotev.uploadservice.UploadService.UPLOAD_POOL_SIZE = Runtime.getRuntime().availableProcessors();\n        net.gotev.uploadservice.UploadService.KEEP_ALIVE_TIME_IN_SECONDS = 1;\n        net.gotev.uploadservice.UploadService.EXECUTE_IN_FOREGROUND = 1;\n        net.gotev.uploadservice.UploadService.NAMESPACE = \"net.gotev\";\n        net.gotev.uploadservice.UploadService.HTTP_STACK = new net.gotev.uploadservice.http.impl.HurlStack();\n        net.gotev.uploadservice.UploadService.BUFFER_SIZE = 4096;\n        net.gotev.uploadservice.UploadService.INITIAL_RETRY_WAIT_TIME = 1000;\n        net.gotev.uploadservice.UploadService.BACKOFF_MULTIPLIER = 10;\n        net.gotev.uploadservice.UploadService.MAX_RETRY_WAIT_TIME = 600000;\n        net.gotev.uploadservice.UploadService.uploadTasksMap = new java.util.concurrent.ConcurrentHashMap();\n        net.gotev.uploadservice.UploadService.uploadDelegates = new java.util.concurrent.ConcurrentHashMap();\n        net.gotev.uploadservice.UploadService.foregroundUploadId = 0;\n        return;\n    }\n\n    public UploadService()\n    {\n        this.notificationIncrementalId = 0;\n        this.uploadTasksQueue = new java.util.concurrent.LinkedBlockingQueue();\n        return;\n    }\n\n    protected static String getActionBroadcast()\n    {\n        String v0_1 = new StringBuilder();\n        v0_1.append(net.gotev.uploadservice.UploadService.NAMESPACE);\n        v0_1.append(\".uploadservice.broadcast.status\");\n        return v0_1.toString();\n    }\n\n    @Signature(value={\"()\", \"Ljava/util/List<\", \"Ljava/lang/String;\", \">;\"})\n    public static declared_synchronized java.util.List getTaskList()\n    {\n        try {\n            java.util.ArrayList v1_2;\n            if (!net.gotev.uploadservice.UploadService.uploadTasksMap.isEmpty()) {\n                v1_2 = new java.util.ArrayList(net.gotev.uploadservice.UploadService.uploadTasksMap.size());\n                v1_2.addAll(net.gotev.uploadservice.UploadService.uploadTasksMap.keySet());\n            } else {\n                v1_2 = new java.util.ArrayList(1);\n            }\n        } catch (java.util.ArrayList v6) {\n            throw v1_3;\n        }\n        return v1_2;\n    }\n\n    protected static net.gotev.uploadservice.UploadStatusDelegate getUploadStatusDelegate(String p1)\n    {\n        return ((net.gotev.uploadservice.UploadStatusDelegate) net.gotev.uploadservice.UploadService.uploadDelegates.get(p1);\n    }\n\n    protected static void setUploadStatusDelegate(String p1, net.gotev.uploadservice.UploadStatusDelegate p2)\n    {\n        if (p2 != null) {\n            net.gotev.uploadservice.UploadService.uploadDelegates.put(p1, p2);\n            return;\n        } else {\n            return;\n        }\n    }\n\n    public static declared_synchronized void stopUpload(String p2)\n    {\n        try {\n            net.gotev.uploadservice.UploadTask v1_2 = ((net.gotev.uploadservice.UploadTask) net.gotev.uploadservice.UploadService.uploadTasksMap.get(p2);\n        } catch (Throwable v6) {\n            throw v2_1;\n        }\n        if (v1_2 != null) {\n            v1_2.cancel();\n        }\n        return;\n    }\n\n    net.gotev.uploadservice.UploadTask getTask(android.content.Intent p7)\n    {\n        String v0_1 = p7.getStringExtra(\"taskClass\");\n        if (v0_1 != null) {\n            net.gotev.uploadservice.UploadTask v1_0 = 0;\n            try {\n                Exception v2_1 = Class.forName(v0_1);\n            } catch (Exception v12) {\n                net.gotev.uploadservice.Logger.error(net.gotev.uploadservice.UploadService.TAG, \"Error while instantiating new task\", v2_0);\n                return v1_0;\n            }\n            if (!net.gotev.uploadservice.UploadTask.isAssignableFrom(v2_1)) {\n                String v4_1 = new StringBuilder();\n                v4_1.append(v0_1);\n                v4_1.append(\" does not extend UploadTask!\");\n                net.gotev.uploadservice.Logger.error(net.gotev.uploadservice.UploadService.TAG, v4_1.toString());\n            } else {\n                v1_0 = ((net.gotev.uploadservice.UploadTask) net.gotev.uploadservice.UploadTask.cast(v2_1.newInstance());\n                v1_0.init(this, p7);\n            }\n            String v4_6 = new StringBuilder();\n            v4_6.append(\"Successfully created new task with class: \");\n            v4_6.append(v0_1);\n            net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.UploadService.TAG, v4_6.toString());\n            return v1_0;\n        } else {\n            return 0;\n        }\n    }\n\n    protected declared_synchronized boolean holdForegroundNotification(String p5, android.app.Notification p6)\n    {\n        try {\n            if (net.gotev.uploadservice.UploadService.EXECUTE_IN_FOREGROUND) {\n                if (net.gotev.uploadservice.UploadService.foregroundUploadId == null) {\n                    net.gotev.uploadservice.UploadService.foregroundUploadId = p5;\n                    String v2_2 = new StringBuilder();\n                    v2_2.append(p5);\n                    v2_2.append(\" now holds the foreground notification\");\n                    net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.UploadService.TAG, v2_2.toString());\n                }\n                if (!p5.equals(net.gotev.uploadservice.UploadService.foregroundUploadId)) {\n                    return 0;\n                } else {\n                    this.startForeground(1234, p6);\n                    return 1;\n                }\n            } else {\n                return 0;\n            }\n        } catch (Throwable v17) {\n            throw v5_1;\n        }\n    }\n\n    public android.os.IBinder onBind(android.content.Intent p2)\n    {\n        return 0;\n    }\n\n    public void onCreate()\n    {\n        super.onCreate();\n        java.util.concurrent.ThreadPoolExecutor v1_8 = ((android.os.PowerManager) this.getSystemService(\"power\").newWakeLock(1, net.gotev.uploadservice.UploadService.TAG);\n        this.wakeLock = v1_8;\n        v1_8.setReferenceCounted(0);\n        if (!this.wakeLock.isHeld()) {\n            this.wakeLock.acquire();\n        }\n        if (net.gotev.uploadservice.UploadService.UPLOAD_POOL_SIZE <= 0) {\n            net.gotev.uploadservice.UploadService.UPLOAD_POOL_SIZE = Runtime.getRuntime().availableProcessors();\n        }\n        java.util.concurrent.ThreadPoolExecutor v1_6 = new java.util.concurrent.ThreadPoolExecutor;\n        int v4 = net.gotev.uploadservice.UploadService.UPLOAD_POOL_SIZE;\n        v1_6(v4, v4, ((long) net.gotev.uploadservice.UploadService.KEEP_ALIVE_TIME_IN_SECONDS), java.util.concurrent.TimeUnit.SECONDS, this.uploadTasksQueue);\n        this.uploadThreadPool = v1_6;\n        return;\n    }\n\n    public void onDestroy()\n    {\n        super.onDestroy();\n        net.gotev.uploadservice.UploadService.stopAllUploads();\n        this.uploadThreadPool.shutdown();\n        if (net.gotev.uploadservice.UploadService.EXECUTE_IN_FOREGROUND) {\n            net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.UploadService.TAG, \"Stopping foreground execution\");\n            this.stopForeground(1);\n        }\n        if (this.wakeLock.isHeld()) {\n            this.wakeLock.release();\n        }\n        net.gotev.uploadservice.UploadService.uploadTasksMap.clear();\n        net.gotev.uploadservice.UploadService.uploadDelegates.clear();\n        net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.UploadService.TAG, \"UploadService destroyed\");\n        return;\n    }\n\n    public int onStartCommand(android.content.Intent p8, int p9, int p10)\n    {\n        if ((p8 != null) && (net.gotev.uploadservice.UploadService.getActionUpload().equals(p8.getAction()))) {\n            String v6_1;\n            java.util.concurrent.ThreadPoolExecutor v1_0 = java.util.Locale.getDefault();\n            String v2_1 = new Object[4];\n            v2_1[0] = net.gotev.uploadservice.UploadService.NAMESPACE;\n            v2_1[1] = Integer.valueOf(net.gotev.uploadservice.UploadService.UPLOAD_POOL_SIZE);\n            v2_1[2] = Integer.valueOf(net.gotev.uploadservice.UploadService.KEEP_ALIVE_TIME_IN_SECONDS);\n            if (!net.gotev.uploadservice.UploadService.EXECUTE_IN_FOREGROUND) {\n                v6_1 = \"disabled\";\n            } else {\n                v6_1 = \"enabled\";\n            }\n            v2_1[3] = v6_1;\n            net.gotev.uploadservice.Logger.info(net.gotev.uploadservice.UploadService.TAG, String.format(v1_0, \"Starting service with namespace: %s, upload pool size: %d, %ds idle thread keep alive time. Foreground execution is %s\", v2_1));\n            net.gotev.uploadservice.UploadTask v0_1 = this.getTask(p8);\n            if (v0_1 != null) {\n                if (!net.gotev.uploadservice.UploadService.uploadTasksMap.containsKey(v0_1.params.getId())) {\n                    this.notificationIncrementalId = (this.notificationIncrementalId + 2);\n                    v0_1.setLastProgressNotificationTime(0).setNotificationId((this.notificationIncrementalId + 1234));\n                    net.gotev.uploadservice.UploadService.uploadTasksMap.put(v0_1.params.getId(), v0_1);\n                    this.uploadThreadPool.execute(v0_1);\n                    return 1;\n                } else {\n                    String v2_9 = new StringBuilder();\n                    v2_9.append(\"Preventing upload with id: \");\n                    v2_9.append(v0_1.params.getId());\n                    v2_9.append(\" to be uploaded twice! Please check your code and fix it!\");\n                    net.gotev.uploadservice.Logger.error(net.gotev.uploadservice.UploadService.TAG, v2_9.toString());\n                    return this.shutdownIfThereArentAnyActiveTasks();\n                }\n            } else {\n                return this.shutdownIfThereArentAnyActiveTasks();\n            }\n        } else {\n            return this.shutdownIfThereArentAnyActiveTasks();\n        }\n    }\n\n    protected declared_synchronized void taskCompleted(String p5)\n    {\n        try {\n            net.gotev.uploadservice.UploadTask v0_2 = ((net.gotev.uploadservice.UploadTask) net.gotev.uploadservice.UploadService.uploadTasksMap.remove(p5);\n            net.gotev.uploadservice.UploadService.uploadDelegates.remove(p5);\n        } catch (Throwable v26) {\n            throw v5_1;\n        }\n        if ((net.gotev.uploadservice.UploadService.EXECUTE_IN_FOREGROUND) && ((v0_2 != null) && (v0_2.params.getId().equals(net.gotev.uploadservice.UploadService.foregroundUploadId)))) {\n            String v2_2 = new StringBuilder();\n            v2_2.append(p5);\n            v2_2.append(\" now un-holded the foreground notification\");\n            net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.UploadService.TAG, v2_2.toString());\n            net.gotev.uploadservice.UploadService.foregroundUploadId = 0;\n        }\n        if ((net.gotev.uploadservice.UploadService.EXECUTE_IN_FOREGROUND) && (net.gotev.uploadservice.UploadService.uploadTasksMap.isEmpty())) {\n            net.gotev.uploadservice.Logger.debug(net.gotev.uploadservice.UploadService.TAG, \"All tasks completed, stopping foreground execution\");\n            this.stopForeground(1);\n        }\n        return;\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 128,
+          "end": 148,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "ACTION_UPLOAD_SUFFIX",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 205,
+          "end": 223,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "BACKOFF_MULTIPLIER",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 261,
+          "end": 284,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "BROADCAST_ACTION_SUFFIX",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 344,
+          "end": 355,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "BUFFER_SIZE",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 387,
+          "end": 408,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "EXECUTE_IN_FOREGROUND",
+          "descriptor": "Z",
+          "declaration": true
+        },
+        {
+          "start": 475,
+          "end": 485,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "HTTP_STACK",
+          "descriptor": "Lnet/gotev/uploadservice/http/HttpStack;",
+          "declaration": true
+        },
+        {
+          "start": 516,
+          "end": 539,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "INITIAL_RETRY_WAIT_TIME",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 567,
+          "end": 593,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "KEEP_ALIVE_TIME_IN_SECONDS",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 621,
+          "end": 640,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "MAX_RETRY_WAIT_TIME",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 671,
+          "end": 680,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "NAMESPACE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 721,
+          "end": 741,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "PARAM_BROADCAST_DATA",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 795,
+          "end": 811,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "PARAM_TASK_CLASS",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 861,
+          "end": 882,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "PARAM_TASK_PARAMETERS",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 935,
+          "end": 959,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "PROGRESS_REPORT_INTERVAL",
+          "descriptor": "J",
+          "declaration": true
+        },
+        {
+          "start": 999,
+          "end": 1002,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1040,
+          "end": 1067,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "UPLOAD_NOTIFICATION_BASE_ID",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 1098,
+          "end": 1114,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "UPLOAD_POOL_SIZE",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 1151,
+          "end": 1169,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "foregroundUploadId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1210,
+          "end": 1225,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadDelegates",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": true
+        },
+        {
+          "start": 1266,
+          "end": 1280,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": true
+        },
+        {
+          "start": 1298,
+          "end": 1323,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "notificationIncrementalId",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 1378,
+          "end": 1394,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksQueue",
+          "descriptor": "Ljava/util/concurrent/BlockingQueue;",
+          "declaration": true
+        },
+        {
+          "start": 1448,
+          "end": 1464,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadThreadPool",
+          "descriptor": "Ljava/util/concurrent/ThreadPoolExecutor;",
+          "declaration": true
+        },
+        {
+          "start": 1511,
+          "end": 1519,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "wakeLock",
+          "descriptor": "Landroid/os/PowerManager$WakeLock;",
+          "declaration": true
+        },
+        {
+          "start": 1567,
+          "end": 1581,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "stopAllUploads",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 1659,
+          "end": 1673,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 1674,
+          "end": 1681,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "isEmpty",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 1767,
+          "end": 1781,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 1782,
+          "end": 1788,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "keySet",
+          "descriptor": "()Ljava/util/Set;",
+          "declaration": false
+        },
+        {
+          "start": 1791,
+          "end": 1799,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Set;",
+          "name": "iterator",
+          "descriptor": "()Ljava/util/Iterator;",
+          "declaration": false
+        },
+        {
+          "start": 1831,
+          "end": 1838,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Iterator;",
+          "name": "hasNext",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 1940,
+          "end": 1954,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 1955,
+          "end": 1958,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "get",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 1964,
+          "end": 1968,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Iterator;",
+          "name": "next",
+          "descriptor": "()Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 1972,
+          "end": 1978,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTask;",
+          "name": "cancel",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 2194,
+          "end": 2209,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "getActionUpload",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2274,
+          "end": 2280,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2319,
+          "end": 2328,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "NAMESPACE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2344,
+          "end": 2350,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2404,
+          "end": 2412,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2439,
+          "end": 2473,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "shutdownIfThereArentAnyActiveTasks",
+          "descriptor": "()I",
+          "declaration": true
+        },
+        {
+          "start": 2533,
+          "end": 2547,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 2548,
+          "end": 2555,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "isEmpty",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 2617,
+          "end": 2625,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "stopSelf",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 2679,
+          "end": 2692,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 2747,
+          "end": 2750,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2791,
+          "end": 2804,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Class;",
+          "name": "getSimpleName",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2854,
+          "end": 2870,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "UPLOAD_POOL_SIZE",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 2881,
+          "end": 2891,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Runtime;",
+          "name": "getRuntime",
+          "descriptor": "()Ljava/lang/Runtime;",
+          "declaration": false
+        },
+        {
+          "start": 2894,
+          "end": 2913,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Runtime;",
+          "name": "availableProcessors",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 2963,
+          "end": 2989,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "KEEP_ALIVE_TIME_IN_SECONDS",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3041,
+          "end": 3062,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "EXECUTE_IN_FOREGROUND",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 3114,
+          "end": 3123,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "NAMESPACE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3185,
+          "end": 3195,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "HTTP_STACK",
+          "descriptor": "Lnet/gotev/uploadservice/http/HttpStack;",
+          "declaration": false
+        },
+        {
+          "start": 3295,
+          "end": 3306,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "BUFFER_SIZE",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3361,
+          "end": 3384,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "INITIAL_RETRY_WAIT_TIME",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3439,
+          "end": 3457,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "BACKOFF_MULTIPLIER",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3510,
+          "end": 3529,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "MAX_RETRY_WAIT_TIME",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3586,
+          "end": 3600,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 3695,
+          "end": 3710,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadDelegates",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 3805,
+          "end": 3823,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "foregroundUploadId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3863,
+          "end": 3876,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 3898,
+          "end": 3923,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "notificationIncrementalId",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3942,
+          "end": 3958,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksQueue",
+          "descriptor": "Ljava/util/concurrent/BlockingQueue;",
+          "declaration": false
+        },
+        {
+          "start": 4060,
+          "end": 4078,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "getActionBroadcast",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 4143,
+          "end": 4149,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 4188,
+          "end": 4197,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "NAMESPACE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4213,
+          "end": 4219,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 4276,
+          "end": 4284,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4427,
+          "end": 4438,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "getTaskList",
+          "descriptor": "()Ljava/util/List;",
+          "declaration": true
+        },
+        {
+          "start": 4554,
+          "end": 4568,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 4569,
+          "end": 4576,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "isEmpty",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 4667,
+          "end": 4681,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 4682,
+          "end": 4686,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 4712,
+          "end": 4718,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "addAll",
+          "descriptor": "(Ljava/util/Collection;)Z",
+          "declaration": false
+        },
+        {
+          "start": 4757,
+          "end": 4771,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 4772,
+          "end": 4778,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "keySet",
+          "descriptor": "()Ljava/util/Set;",
+          "declaration": false
+        },
+        {
+          "start": 5040,
+          "end": 5063,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "getUploadStatusDelegate",
+          "descriptor": "(Ljava/lang/String;)Lnet/gotev/uploadservice/UploadStatusDelegate;",
+          "declaration": true
+        },
+        {
+          "start": 5182,
+          "end": 5197,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadDelegates",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 5198,
+          "end": 5201,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "get",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 5240,
+          "end": 5263,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "setUploadStatusDelegate",
+          "descriptor": "(Ljava/lang/String;Lnet/gotev/uploadservice/UploadStatusDelegate;)V",
+          "declaration": true
+        },
+        {
+          "start": 5406,
+          "end": 5421,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadDelegates",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 5422,
+          "end": 5425,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "put",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 5554,
+          "end": 5564,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "stopUpload",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": true
+        },
+        {
+          "start": 5726,
+          "end": 5740,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 5741,
+          "end": 5744,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "get",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 5862,
+          "end": 5868,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTask;",
+          "name": "cancel",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 5944,
+          "end": 5951,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "getTask",
+          "descriptor": "(Landroid/content/Intent;)Lnet/gotev/uploadservice/UploadTask;",
+          "declaration": true
+        },
+        {
+          "start": 6010,
+          "end": 6024,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getStringExtra",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 6181,
+          "end": 6188,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Class;",
+          "name": "forName",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/Class;",
+          "declaration": false
+        },
+        {
+          "start": 6281,
+          "end": 6286,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+          "name": "error",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V",
+          "declaration": false
+        },
+        {
+          "start": 6325,
+          "end": 6328,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 6470,
+          "end": 6486,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Class;",
+          "name": "isAssignableFrom",
+          "descriptor": "(Ljava/lang/Class;)Z",
+          "declaration": false
+        },
+        {
+          "start": 6568,
+          "end": 6574,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 6603,
+          "end": 6609,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 6690,
+          "end": 6695,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+          "name": "error",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 6734,
+          "end": 6737,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 6744,
+          "end": 6752,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 6874,
+          "end": 6878,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Class;",
+          "name": "cast",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 6884,
+          "end": 6895,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Class;",
+          "name": "newInstance",
+          "descriptor": "()Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 6921,
+          "end": 6925,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTask;",
+          "name": "init",
+          "descriptor": "(Lnet/gotev/uploadservice/UploadService;Landroid/content/Intent;)V",
+          "declaration": false
+        },
+        {
+          "start": 7015,
+          "end": 7021,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 7086,
+          "end": 7092,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 7143,
+          "end": 7148,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+          "name": "debug",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 7187,
+          "end": 7190,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 7197,
+          "end": 7205,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 7335,
+          "end": 7361,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "holdForegroundNotification",
+          "descriptor": "(Ljava/lang/String;Landroid/app/Notification;)Z",
+          "declaration": true
+        },
+        {
+          "start": 7476,
+          "end": 7497,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "EXECUTE_IN_FOREGROUND",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 7559,
+          "end": 7577,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "foregroundUploadId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 7647,
+          "end": 7665,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "foregroundUploadId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 7752,
+          "end": 7758,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 7789,
+          "end": 7795,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 7890,
+          "end": 7895,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+          "name": "debug",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 7934,
+          "end": 7937,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 7944,
+          "end": 7952,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 7999,
+          "end": 8005,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/String;",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 8044,
+          "end": 8062,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "foregroundUploadId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 8147,
+          "end": 8162,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "startForeground",
+          "descriptor": "(ILandroid/app/Notification;)V",
+          "declaration": false
+        },
+        {
+          "start": 8388,
+          "end": 8394,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "onBind",
+          "descriptor": "(Landroid/content/Intent;)Landroid/os/IBinder;",
+          "declaration": true
+        },
+        {
+          "start": 8469,
+          "end": 8477,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "onCreate",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 8500,
+          "end": 8508,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Service;",
+          "name": "onCreate",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 8599,
+          "end": 8615,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "getSystemService",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 8625,
+          "end": 8636,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PowerManager;",
+          "name": "newWakeLock",
+          "descriptor": "(ILjava/lang/String;)Landroid/os/PowerManager$WakeLock;",
+          "declaration": false
+        },
+        {
+          "start": 8678,
+          "end": 8681,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 8697,
+          "end": 8705,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "wakeLock",
+          "descriptor": "Landroid/os/PowerManager$WakeLock;",
+          "declaration": false
+        },
+        {
+          "start": 8727,
+          "end": 8746,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PowerManager$WakeLock;",
+          "name": "setReferenceCounted",
+          "descriptor": "(Z)V",
+          "declaration": false
+        },
+        {
+          "start": 8769,
+          "end": 8777,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "wakeLock",
+          "descriptor": "Landroid/os/PowerManager$WakeLock;",
+          "declaration": false
+        },
+        {
+          "start": 8778,
+          "end": 8784,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PowerManager$WakeLock;",
+          "name": "isHeld",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 8807,
+          "end": 8815,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "wakeLock",
+          "descriptor": "Landroid/os/PowerManager$WakeLock;",
+          "declaration": false
+        },
+        {
+          "start": 8816,
+          "end": 8823,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PowerManager$WakeLock;",
+          "name": "acquire",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 8887,
+          "end": 8903,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "UPLOAD_POOL_SIZE",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8962,
+          "end": 8978,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "UPLOAD_POOL_SIZE",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8989,
+          "end": 8999,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Runtime;",
+          "name": "getRuntime",
+          "descriptor": "()Ljava/lang/Runtime;",
+          "declaration": false
+        },
+        {
+          "start": 9002,
+          "end": 9021,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Runtime;",
+          "name": "availableProcessors",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 9190,
+          "end": 9206,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "UPLOAD_POOL_SIZE",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 9275,
+          "end": 9301,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "KEEP_ALIVE_TIME_IN_SECONDS",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 9334,
+          "end": 9341,
+          "kind": "field",
+          "declaring_class": "Ljava/util/concurrent/TimeUnit;",
+          "name": "SECONDS",
+          "descriptor": "Ljava/util/concurrent/TimeUnit;",
+          "declaration": false
+        },
+        {
+          "start": 9348,
+          "end": 9364,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksQueue",
+          "descriptor": "Ljava/util/concurrent/BlockingQueue;",
+          "declaration": false
+        },
+        {
+          "start": 9380,
+          "end": 9396,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadThreadPool",
+          "descriptor": "Ljava/util/concurrent/ThreadPoolExecutor;",
+          "declaration": false
+        },
+        {
+          "start": 9444,
+          "end": 9453,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "onDestroy",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 9476,
+          "end": 9485,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Service;",
+          "name": "onDestroy",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 9535,
+          "end": 9549,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "stopAllUploads",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 9566,
+          "end": 9582,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadThreadPool",
+          "descriptor": "Ljava/util/concurrent/ThreadPoolExecutor;",
+          "declaration": false
+        },
+        {
+          "start": 9583,
+          "end": 9591,
+          "kind": "method",
+          "declaring_class": "Ljava/util/concurrent/ThreadPoolExecutor;",
+          "name": "shutdown",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 9645,
+          "end": 9666,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "EXECUTE_IN_FOREGROUND",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 9713,
+          "end": 9718,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+          "name": "debug",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 9757,
+          "end": 9760,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 9813,
+          "end": 9827,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "stopForeground",
+          "descriptor": "(Z)V",
+          "declaration": false
+        },
+        {
+          "start": 9859,
+          "end": 9867,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "wakeLock",
+          "descriptor": "Landroid/os/PowerManager$WakeLock;",
+          "declaration": false
+        },
+        {
+          "start": 9868,
+          "end": 9874,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PowerManager$WakeLock;",
+          "name": "isHeld",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 9897,
+          "end": 9905,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "wakeLock",
+          "descriptor": "Landroid/os/PowerManager$WakeLock;",
+          "declaration": false
+        },
+        {
+          "start": 9906,
+          "end": 9913,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PowerManager$WakeLock;",
+          "name": "release",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 9973,
+          "end": 9987,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 9988,
+          "end": 9993,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "clear",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 10043,
+          "end": 10058,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadDelegates",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 10059,
+          "end": 10064,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "clear",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 10107,
+          "end": 10112,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+          "name": "debug",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 10151,
+          "end": 10154,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 10222,
+          "end": 10236,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "onStartCommand",
+          "descriptor": "(Landroid/content/Intent;II)I",
+          "declaration": true
+        },
+        {
+          "start": 10354,
+          "end": 10369,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "getActionUpload",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 10372,
+          "end": 10378,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/String;",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 10382,
+          "end": 10391,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getAction",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 10500,
+          "end": 10510,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Locale;",
+          "name": "getDefault",
+          "descriptor": "()Ljava/util/Locale;",
+          "declaration": false
+        },
+        {
+          "start": 10615,
+          "end": 10624,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "NAMESPACE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 10656,
+          "end": 10663,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Integer;",
+          "name": "valueOf",
+          "descriptor": "(I)Ljava/lang/Integer;",
+          "declaration": false
+        },
+        {
+          "start": 10702,
+          "end": 10718,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "UPLOAD_POOL_SIZE",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 10751,
+          "end": 10758,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Integer;",
+          "name": "valueOf",
+          "descriptor": "(I)Ljava/lang/Integer;",
+          "declaration": false
+        },
+        {
+          "start": 10797,
+          "end": 10823,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "KEEP_ALIVE_TIME_IN_SECONDS",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 10881,
+          "end": 10902,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "EXECUTE_IN_FOREGROUND",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 11081,
+          "end": 11085,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+          "name": "info",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 11124,
+          "end": 11127,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 11136,
+          "end": 11142,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/String;",
+          "name": "format",
+          "descriptor": "(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 11338,
+          "end": 11345,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "getTask",
+          "descriptor": "(Landroid/content/Intent;)Lnet/gotev/uploadservice/UploadTask;",
+          "declaration": false
+        },
+        {
+          "start": 11442,
+          "end": 11456,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 11457,
+          "end": 11468,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "containsKey",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 11474,
+          "end": 11480,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTask;",
+          "name": "params",
+          "descriptor": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+          "declaration": false
+        },
+        {
+          "start": 11481,
+          "end": 11486,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+          "name": "getId",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 11518,
+          "end": 11543,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "notificationIncrementalId",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11552,
+          "end": 11577,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "notificationIncrementalId",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11609,
+          "end": 11640,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTask;",
+          "name": "setLastProgressNotificationTime",
+          "descriptor": "(J)Lnet/gotev/uploadservice/UploadTask;",
+          "declaration": false
+        },
+        {
+          "start": 11644,
+          "end": 11661,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTask;",
+          "name": "setNotificationId",
+          "descriptor": "(I)Lnet/gotev/uploadservice/UploadTask;",
+          "declaration": false
+        },
+        {
+          "start": 11668,
+          "end": 11693,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "notificationIncrementalId",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11762,
+          "end": 11776,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 11777,
+          "end": 11780,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "put",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 11786,
+          "end": 11792,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTask;",
+          "name": "params",
+          "descriptor": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+          "declaration": false
+        },
+        {
+          "start": 11793,
+          "end": 11798,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+          "name": "getId",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 11834,
+          "end": 11850,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadThreadPool",
+          "descriptor": "Ljava/util/concurrent/ThreadPoolExecutor;",
+          "declaration": false
+        },
+        {
+          "start": 11851,
+          "end": 11858,
+          "kind": "method",
+          "declaring_class": "Ljava/util/concurrent/ThreadPoolExecutor;",
+          "name": "execute",
+          "descriptor": "(Ljava/lang/Runnable;)V",
+          "declaration": false
+        },
+        {
+          "start": 12001,
+          "end": 12007,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 12065,
+          "end": 12071,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 12077,
+          "end": 12083,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTask;",
+          "name": "params",
+          "descriptor": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+          "declaration": false
+        },
+        {
+          "start": 12084,
+          "end": 12089,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+          "name": "getId",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 12119,
+          "end": 12125,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 12239,
+          "end": 12244,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+          "name": "error",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 12283,
+          "end": 12286,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 12293,
+          "end": 12301,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 12338,
+          "end": 12372,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "shutdownIfThereArentAnyActiveTasks",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 12443,
+          "end": 12477,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "shutdownIfThereArentAnyActiveTasks",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 12536,
+          "end": 12570,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "shutdownIfThereArentAnyActiveTasks",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 12632,
+          "end": 12645,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "taskCompleted",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": true
+        },
+        {
+          "start": 12807,
+          "end": 12821,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 12822,
+          "end": 12828,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "remove",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 12884,
+          "end": 12899,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadDelegates",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 12900,
+          "end": 12906,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "remove",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 13031,
+          "end": 13052,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "EXECUTE_IN_FOREGROUND",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 13082,
+          "end": 13088,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTask;",
+          "name": "params",
+          "descriptor": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+          "declaration": false
+        },
+        {
+          "start": 13089,
+          "end": 13094,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadTaskParameters;",
+          "name": "getId",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 13097,
+          "end": 13103,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/String;",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 13142,
+          "end": 13160,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "foregroundUploadId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 13231,
+          "end": 13237,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 13260,
+          "end": 13266,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 13357,
+          "end": 13362,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+          "name": "debug",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 13401,
+          "end": 13404,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 13411,
+          "end": 13419,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 13474,
+          "end": 13492,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "foregroundUploadId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 13559,
+          "end": 13580,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "EXECUTE_IN_FOREGROUND",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 13624,
+          "end": 13638,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "uploadTasksMap",
+          "descriptor": "Ljava/util/Map;",
+          "declaration": false
+        },
+        {
+          "start": 13639,
+          "end": 13646,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Map;",
+          "name": "isEmpty",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 13696,
+          "end": 13701,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/Logger;",
+          "name": "debug",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 13740,
+          "end": 13743,
+          "kind": "field",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 13817,
+          "end": 13831,
+          "kind": "method",
+          "declaring_class": "Lnet/gotev/uploadservice/UploadService;",
+          "name": "stopForeground",
+          "descriptor": "(Z)V",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-29T09:33:05.380Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

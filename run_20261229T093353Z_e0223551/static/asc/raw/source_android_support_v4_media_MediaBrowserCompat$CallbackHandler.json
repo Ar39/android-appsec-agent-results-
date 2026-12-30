@@ -1,0 +1,414 @@
+{
+  "call_id": "026_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "JKKWuZurSFYfIcvV-V1R8cCf",
+    "class_name": "android.support.v4.media.MediaBrowserCompat$CallbackHandler"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;\",\"dex_name\":\"classes.dex\",\"source\":\"package android.support.v4.media;\\n class MediaBrowserCompat$CallbackHandler extends android.os.Handler {\\n    private final ref.WeakReference mCallbackImplRef;\\n    private ref.WeakReference mCallbacksMessengerRef;\\n\\n    MediaBrowserCompat$CallbackHandler(android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl p2)\\n    {\\n        this.mCallbackImplRef = new ref.WeakReference(p2);\\n        return;\\n    }\\n\\n    public void handleMessage(android.os.Message p12)\\n    {\\n        android.os.Bundle v1_0 = this.mCallbacksMessengerRef;\\n        if ((v1_0 != null) && ((v1_0.get() != null) && (this.mCallbackImplRef.get() != null))) {\\n            android.os.Bundle v1_1 = p12.getData();\\n            android.support.v4.media.session.MediaSessionCompat.ensureClassLoader(v1_1);\\n            android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl v2_2 = ((android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl) this.mCallbackImplRef.get();\\n            android.os.Messenger v9_1 = ((android.os.Messenger) this.mCallbacksMessengerRef.get();\\n            try {\\n                android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl v3_2 = p12.what;\\n            } catch (android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl v3) {\\n                android.util.Log.e(\\\"MediaBrowserCompat\\\", \\\"Could not unparcel the data.\\\");\\n                if (p12.what != 1) {\\n                    return;\\n                } else {\\n                    v2_2.onConnectionFailed(v9_1);\\n                    return;\\n                }\\n            }\\n            if (v3_2 == 1) {\\n                android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl v3_4 = v1_1.getBundle(\\\"data_root_hints\\\");\\n                android.support.v4.media.session.MediaSessionCompat.ensureClassLoader(v3_4);\\n                v2_2.onServiceConnected(v9_1, v1_1.getString(\\\"data_media_item_id\\\"), ((android.support.v4.media.session.MediaSessionCompat$Token) v1_1.getParcelable(\\\"data_media_session_token\\\"), v3_4);\\n                return;\\n            } else {\\n                if (v3_2 == 2) {\\n                    v2_2.onConnectionFailed(v9_1);\\n                    return;\\n                } else {\\n                    if (v3_2 == 3) {\\n                        android.os.Bundle v7 = v1_1.getBundle(\\\"data_options\\\");\\n                        android.support.v4.media.session.MediaSessionCompat.ensureClassLoader(v7);\\n                        android.os.Bundle v8 = v1_1.getBundle(\\\"data_notify_children_changed_options\\\");\\n                        android.support.v4.media.session.MediaSessionCompat.ensureClassLoader(v8);\\n                        v2_2.onLoadChildren(v9_1, v1_1.getString(\\\"data_media_item_id\\\"), v1_1.getParcelableArrayList(\\\"data_media_item_list\\\"), v7, v8);\\n                        return;\\n                    } else {\\n                        android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl v3_10 = new StringBuilder();\\n                        v3_10.append(\\\"Unhandled message: \\\");\\n                        v3_10.append(p12);\\n                        v3_10.append(\\\"\\\\n  Client version: \\\");\\n                        v3_10.append(1);\\n                        v3_10.append(\\\"\\\\n  Service version: \\\");\\n                        v3_10.append(p12.arg1);\\n                        android.util.Log.w(\\\"MediaBrowserCompat\\\", v3_10.toString());\\n                        return;\\n                    }\\n                }\\n            }\\n        } else {\\n            return;\\n        }\\n    }\\n\\n    void setCallbacksMessenger(android.os.Messenger p2)\\n    {\\n        this.mCallbacksMessengerRef = new ref.WeakReference(p2);\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":141,\"end\":157,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;\",\"name\":\"mCallbackImplRef\",\"descriptor\":\"Ljava/lang/ref/WeakReference;\",\"declaration\":true},{\"start\":189,\"end\":211,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;\",\"name\":\"mCallbacksMessengerRef\",\"descriptor\":\"Ljava/lang/ref/WeakReference;\",\"declaration\":true},{\"start\":218,\"end\":252,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;\",\"name\":\"<init>\",\"descriptor\":\"(Landroid/support/v4/media/MediaBrowserCompat$MediaBrowserServiceCallbackImpl;)V\",\"declaration\":true},{\"start\":352,\"end\":368,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;\",\"name\":\"mCallbackImplRef\",\"descriptor\":\"Ljava/lang/ref/WeakReference;\",\"declaration\":false},{\"start\":437,\"end\":450,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;\",\"name\":\"handleMessage\",\"descriptor\":\"(Landroid/os/Message;)V\",\"declaration\":true},{\"start\":519,\"end\":541,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;\",\"name\":\"mCallbacksMessengerRef\",\"descriptor\":\"Ljava/lang/ref/WeakReference;\",\"declaration\":false},{\"start\":580,\"end\":583,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/ref/WeakReference;\",\"name\":\"get\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":604,\"end\":620,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;\",\"name\":\"mCallbackImplRef\",\"descriptor\":\"Ljava/lang/ref/WeakReference;\",\"declaration\":false},{\"start\":621,\"end\":624,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/ref/WeakReference;\",\"name\":\"get\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":681,\"end\":688,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Message;\",\"name\":\"getData\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":756,\"end\":773,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat;\",\"name\":\"ensureClassLoader\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":960,\"end\":976,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;\",\"name\":\"mCallbackImplRef\",\"descriptor\":\"Ljava/lang/ref/WeakReference;\",\"declaration\":false},{\"start\":977,\"end\":980,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/ref/WeakReference;\",\"name\":\"get\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":1053,\"end\":1075,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;\",\"name\":\"mCallbacksMessengerRef\",\"descriptor\":\"Ljava/lang/ref/WeakReference;\",\"declaration\":false},{\"start\":1076,\"end\":1079,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/ref/WeakReference;\",\"name\":\"get\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":1204,\"end\":1208,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Message;\",\"name\":\"what\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1346,\"end\":1347,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"e\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":1427,\"end\":1431,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Message;\",\"name\":\"what\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1518,\"end\":1536,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$MediaBrowserServiceCallbackImpl;\",\"name\":\"onConnectionFailed\",\"descriptor\":\"(Landroid/os/Messenger;)V\",\"declaration\":false},{\"start\":1737,\"end\":1746,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBundle\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":1835,\"end\":1852,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat;\",\"name\":\"ensureClassLoader\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":1881,\"end\":1899,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$MediaBrowserServiceCallbackImpl;\",\"name\":\"onServiceConnected\",\"descriptor\":\"(Landroid/os/Messenger;Ljava/lang/String;Landroid/support/v4/media/session/MediaSessionCompat$Token;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":1911,\"end\":1920,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":2010,\"end\":2023,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":2163,\"end\":2181,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$MediaBrowserServiceCallbackImpl;\",\"name\":\"onConnectionFailed\",\"descriptor\":\"(Landroid/os/Messenger;)V\",\"declaration\":false},{\"start\":2331,\"end\":2340,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBundle\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":2434,\"end\":2451,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat;\",\"name\":\"ensureClassLoader\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":2509,\"end\":2518,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBundle\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":2636,\"end\":2653,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat;\",\"name\":\"ensureClassLoader\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":2688,\"end\":2702,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$MediaBrowserServiceCallbackImpl;\",\"name\":\"onLoadChildren\",\"descriptor\":\"(Landroid/os/Messenger;Ljava/lang/String;Ljava/util/List;Landroid/os/Bundle;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":2714,\"end\":2723,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":2752,\"end\":2774,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelableArrayList\",\"descriptor\":\"(Ljava/lang/String;)Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":3029,\"end\":3035,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3090,\"end\":3096,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3133,\"end\":3139,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3195,\"end\":3201,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(I)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3236,\"end\":3242,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3299,\"end\":3305,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(I)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3310,\"end\":3314,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Message;\",\"name\":\"arg1\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3358,\"end\":3359,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"w\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":3388,\"end\":3396,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3550,\"end\":3571,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;\",\"name\":\"setCallbacksMessenger\",\"descriptor\":\"(Landroid/os/Messenger;)V\",\"declaration\":true},{\"start\":3616,\"end\":3638,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;\",\"name\":\"mCallbacksMessengerRef\",\"descriptor\":\"Ljava/lang/ref/WeakReference;\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;",
+      "dex_name": "classes.dex",
+      "source": "package android.support.v4.media;\n class MediaBrowserCompat$CallbackHandler extends android.os.Handler {\n    private final ref.WeakReference mCallbackImplRef;\n    private ref.WeakReference mCallbacksMessengerRef;\n\n    MediaBrowserCompat$CallbackHandler(android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl p2)\n    {\n        this.mCallbackImplRef = new ref.WeakReference(p2);\n        return;\n    }\n\n    public void handleMessage(android.os.Message p12)\n    {\n        android.os.Bundle v1_0 = this.mCallbacksMessengerRef;\n        if ((v1_0 != null) && ((v1_0.get() != null) && (this.mCallbackImplRef.get() != null))) {\n            android.os.Bundle v1_1 = p12.getData();\n            android.support.v4.media.session.MediaSessionCompat.ensureClassLoader(v1_1);\n            android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl v2_2 = ((android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl) this.mCallbackImplRef.get();\n            android.os.Messenger v9_1 = ((android.os.Messenger) this.mCallbacksMessengerRef.get();\n            try {\n                android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl v3_2 = p12.what;\n            } catch (android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl v3) {\n                android.util.Log.e(\"MediaBrowserCompat\", \"Could not unparcel the data.\");\n                if (p12.what != 1) {\n                    return;\n                } else {\n                    v2_2.onConnectionFailed(v9_1);\n                    return;\n                }\n            }\n            if (v3_2 == 1) {\n                android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl v3_4 = v1_1.getBundle(\"data_root_hints\");\n                android.support.v4.media.session.MediaSessionCompat.ensureClassLoader(v3_4);\n                v2_2.onServiceConnected(v9_1, v1_1.getString(\"data_media_item_id\"), ((android.support.v4.media.session.MediaSessionCompat$Token) v1_1.getParcelable(\"data_media_session_token\"), v3_4);\n                return;\n            } else {\n                if (v3_2 == 2) {\n                    v2_2.onConnectionFailed(v9_1);\n                    return;\n                } else {\n                    if (v3_2 == 3) {\n                        android.os.Bundle v7 = v1_1.getBundle(\"data_options\");\n                        android.support.v4.media.session.MediaSessionCompat.ensureClassLoader(v7);\n                        android.os.Bundle v8 = v1_1.getBundle(\"data_notify_children_changed_options\");\n                        android.support.v4.media.session.MediaSessionCompat.ensureClassLoader(v8);\n                        v2_2.onLoadChildren(v9_1, v1_1.getString(\"data_media_item_id\"), v1_1.getParcelableArrayList(\"data_media_item_list\"), v7, v8);\n                        return;\n                    } else {\n                        android.support.v4.media.MediaBrowserCompat$MediaBrowserServiceCallbackImpl v3_10 = new StringBuilder();\n                        v3_10.append(\"Unhandled message: \");\n                        v3_10.append(p12);\n                        v3_10.append(\"\\n  Client version: \");\n                        v3_10.append(1);\n                        v3_10.append(\"\\n  Service version: \");\n                        v3_10.append(p12.arg1);\n                        android.util.Log.w(\"MediaBrowserCompat\", v3_10.toString());\n                        return;\n                    }\n                }\n            }\n        } else {\n            return;\n        }\n    }\n\n    void setCallbacksMessenger(android.os.Messenger p2)\n    {\n        this.mCallbacksMessengerRef = new ref.WeakReference(p2);\n        return;\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 141,
+          "end": 157,
+          "kind": "field",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;",
+          "name": "mCallbackImplRef",
+          "descriptor": "Ljava/lang/ref/WeakReference;",
+          "declaration": true
+        },
+        {
+          "start": 189,
+          "end": 211,
+          "kind": "field",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;",
+          "name": "mCallbacksMessengerRef",
+          "descriptor": "Ljava/lang/ref/WeakReference;",
+          "declaration": true
+        },
+        {
+          "start": 218,
+          "end": 252,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;",
+          "name": "<init>",
+          "descriptor": "(Landroid/support/v4/media/MediaBrowserCompat$MediaBrowserServiceCallbackImpl;)V",
+          "declaration": true
+        },
+        {
+          "start": 352,
+          "end": 368,
+          "kind": "field",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;",
+          "name": "mCallbackImplRef",
+          "descriptor": "Ljava/lang/ref/WeakReference;",
+          "declaration": false
+        },
+        {
+          "start": 437,
+          "end": 450,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;",
+          "name": "handleMessage",
+          "descriptor": "(Landroid/os/Message;)V",
+          "declaration": true
+        },
+        {
+          "start": 519,
+          "end": 541,
+          "kind": "field",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;",
+          "name": "mCallbacksMessengerRef",
+          "descriptor": "Ljava/lang/ref/WeakReference;",
+          "declaration": false
+        },
+        {
+          "start": 580,
+          "end": 583,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/ref/WeakReference;",
+          "name": "get",
+          "descriptor": "()Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 604,
+          "end": 620,
+          "kind": "field",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;",
+          "name": "mCallbackImplRef",
+          "descriptor": "Ljava/lang/ref/WeakReference;",
+          "declaration": false
+        },
+        {
+          "start": 621,
+          "end": 624,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/ref/WeakReference;",
+          "name": "get",
+          "descriptor": "()Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 681,
+          "end": 688,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Message;",
+          "name": "getData",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 756,
+          "end": 773,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat;",
+          "name": "ensureClassLoader",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 960,
+          "end": 976,
+          "kind": "field",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;",
+          "name": "mCallbackImplRef",
+          "descriptor": "Ljava/lang/ref/WeakReference;",
+          "declaration": false
+        },
+        {
+          "start": 977,
+          "end": 980,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/ref/WeakReference;",
+          "name": "get",
+          "descriptor": "()Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 1053,
+          "end": 1075,
+          "kind": "field",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;",
+          "name": "mCallbacksMessengerRef",
+          "descriptor": "Ljava/lang/ref/WeakReference;",
+          "declaration": false
+        },
+        {
+          "start": 1076,
+          "end": 1079,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/ref/WeakReference;",
+          "name": "get",
+          "descriptor": "()Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 1204,
+          "end": 1208,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Message;",
+          "name": "what",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 1346,
+          "end": 1347,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "e",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 1427,
+          "end": 1431,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Message;",
+          "name": "what",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 1518,
+          "end": 1536,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$MediaBrowserServiceCallbackImpl;",
+          "name": "onConnectionFailed",
+          "descriptor": "(Landroid/os/Messenger;)V",
+          "declaration": false
+        },
+        {
+          "start": 1737,
+          "end": 1746,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBundle",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 1835,
+          "end": 1852,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat;",
+          "name": "ensureClassLoader",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 1881,
+          "end": 1899,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$MediaBrowserServiceCallbackImpl;",
+          "name": "onServiceConnected",
+          "descriptor": "(Landroid/os/Messenger;Ljava/lang/String;Landroid/support/v4/media/session/MediaSessionCompat$Token;Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 1911,
+          "end": 1920,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2010,
+          "end": 2023,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getParcelable",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+          "declaration": false
+        },
+        {
+          "start": 2163,
+          "end": 2181,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$MediaBrowserServiceCallbackImpl;",
+          "name": "onConnectionFailed",
+          "descriptor": "(Landroid/os/Messenger;)V",
+          "declaration": false
+        },
+        {
+          "start": 2331,
+          "end": 2340,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBundle",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 2434,
+          "end": 2451,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat;",
+          "name": "ensureClassLoader",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 2509,
+          "end": 2518,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBundle",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 2636,
+          "end": 2653,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat;",
+          "name": "ensureClassLoader",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 2688,
+          "end": 2702,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$MediaBrowserServiceCallbackImpl;",
+          "name": "onLoadChildren",
+          "descriptor": "(Landroid/os/Messenger;Ljava/lang/String;Ljava/util/List;Landroid/os/Bundle;Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 2714,
+          "end": 2723,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2752,
+          "end": 2774,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getParcelableArrayList",
+          "descriptor": "(Ljava/lang/String;)Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 3029,
+          "end": 3035,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3090,
+          "end": 3096,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3133,
+          "end": 3139,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3195,
+          "end": 3201,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(I)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3236,
+          "end": 3242,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3299,
+          "end": 3305,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(I)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3310,
+          "end": 3314,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Message;",
+          "name": "arg1",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3358,
+          "end": 3359,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "w",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 3388,
+          "end": 3396,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3550,
+          "end": 3571,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;",
+          "name": "setCallbacksMessenger",
+          "descriptor": "(Landroid/os/Messenger;)V",
+          "declaration": true
+        },
+        {
+          "start": 3616,
+          "end": 3638,
+          "kind": "field",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat$CallbackHandler;",
+          "name": "mCallbacksMessengerRef",
+          "descriptor": "Ljava/lang/ref/WeakReference;",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-29T09:33:59.842Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

@@ -1,0 +1,366 @@
+{
+  "run_id": "run_20261229T082624Z_6b077afe",
+  "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+  "package_name": "com.insecureshop",
+  "attackSurface": "Executor fixture; not LLM attack analysis",
+  "candidates": [
+    {
+      "finding_candidate_id": "candidate_url",
+      "vulnerability_type": "executor_url_observation",
+      "affected_component": "com.insecureshop.WebViewActivity",
+      "entry_component": "com.insecureshop.WebViewActivity",
+      "external_attack_claimed": true,
+      "source": "DeepLink url",
+      "sink": "loadUrl",
+      "attack_path": "fixture only",
+      "preconditions": [],
+      "static_evidence_refs": [
+        "sm_003"
+      ],
+      "manifest_reachability": "PUBLIC",
+      "model_manifest_reachability": "PUBLIC",
+      "reachability": {
+        "component": "com.insecureshop.WebViewActivity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      }
+    },
+    {
+      "finding_candidate_id": "candidate_url2",
+      "vulnerability_type": "executor_url_observation",
+      "affected_component": "com.insecureshop.WebView2Activity",
+      "entry_component": "com.insecureshop.WebView2Activity",
+      "external_attack_claimed": true,
+      "source": "Intent url extra",
+      "sink": "loadUrl",
+      "attack_path": "fixture only",
+      "preconditions": [],
+      "static_evidence_refs": [
+        "sm_002"
+      ],
+      "manifest_reachability": "PUBLIC",
+      "model_manifest_reachability": "PUBLIC",
+      "reachability": {
+        "component": "com.insecureshop.WebView2Activity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      }
+    },
+    {
+      "finding_candidate_id": "candidate_ssl",
+      "vulnerability_type": "executor_ssl_observation",
+      "affected_component": "com.insecureshop.util.CustomWebViewClient",
+      "entry_component": "com.insecureshop.WebViewActivity",
+      "external_attack_claimed": true,
+      "source": "invalid TLS URL",
+      "sink": "SSL callback",
+      "attack_path": "fixture only",
+      "preconditions": [],
+      "static_evidence_refs": [
+        "sm_011",
+        "sm_004"
+      ],
+      "manifest_reachability": "PUBLIC",
+      "model_manifest_reachability": "PUBLIC",
+      "reachability": {
+        "component": "com.insecureshop.WebViewActivity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      }
+    }
+  ],
+  "probes": [
+    {
+      "finding_candidate_id": "candidate_url",
+      "attack_surface": "executor fixture",
+      "source": "fixture input",
+      "sink": "fixture observation",
+      "attack_path": "fixture only",
+      "preconditions": [],
+      "static_evidence_refs": [
+        "sm_003"
+      ],
+      "template_id": "H03_URL_LOAD",
+      "template_parameters": {
+        "methods": [
+          "android.webkit.WebView.loadUrl(java.lang.String)"
+        ]
+      },
+      "canary_profile": "WEB",
+      "trigger": {
+        "type": "deeplink",
+        "activity": "com.insecureshop.WebViewActivity",
+        "value": "insecureshop://com.insecureshop/web?url=https%3A%2F%2Fexample.com%2Fandroid-appsec-canary%2Fafd1357907ad114b6921cede%3Frun_id%3Drun_20261229T082624Z_6b077afe%26probe_id%3Dprobe_001%26nonce%3Dafd1357907ad114b6921cede",
+        "allowed_schemes": [
+          "insecureshop"
+        ]
+      },
+      "expected_evidence": [
+        "structured hook_invocation"
+      ],
+      "success_criteria": [
+        "objective evidence validation"
+      ],
+      "coverage_limitations": [
+        "fixture path only"
+      ],
+      "probe_id": "probe_001",
+      "run_id": "run_20261229T082624Z_6b077afe",
+      "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+      "vulnerability_type": "executor_url_observation",
+      "target_class": "com.insecureshop.WebViewActivity",
+      "target_method": "fixture observation",
+      "manifest_reachability": "PUBLIC",
+      "externally_reachable": true,
+      "reachability": {
+        "component": "com.insecureshop.WebViewActivity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      },
+      "test_triggerable": true,
+      "trigger_evidence": [
+        "Static trigger plan has a declared component and a validated action/scheme"
+      ],
+      "trigger_limitations": [
+        "Planned ADB trigger capability only; runtime permission, app state and device policy remain unverified"
+      ],
+      "triggered": null,
+      "canary_url": "https://example.com/android-appsec-canary/afd1357907ad114b6921cede?run_id=run_20261229T082624Z_6b077afe&probe_id=probe_001&nonce=afd1357907ad114b6921cede",
+      "canary_nonce": "afd1357907ad114b6921cede",
+      "canary_required": true,
+      "hook_targets": [
+        {
+          "template_id": "H03_URL_LOAD",
+          "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "url_sink"
+        }
+      ],
+      "supplemental_round": 0
+    },
+    {
+      "finding_candidate_id": "candidate_url2",
+      "attack_surface": "executor fixture",
+      "source": "fixture input",
+      "sink": "fixture observation",
+      "attack_path": "fixture only",
+      "preconditions": [],
+      "static_evidence_refs": [
+        "sm_002"
+      ],
+      "template_id": "H03_URL_LOAD",
+      "template_parameters": {
+        "methods": [
+          "android.webkit.WebView.loadUrl(java.lang.String)"
+        ]
+      },
+      "canary_profile": "WEB",
+      "trigger": {
+        "type": "intent",
+        "activity": "com.insecureshop.WebView2Activity",
+        "action": "com.insecureshop.action.WEBVIEW",
+        "string_extras": {
+          "url": "https://example.com/android-appsec-canary/2588356ee1435e70ed4992ad?run_id=run_20261229T082624Z_6b077afe&probe_id=probe_002&nonce=2588356ee1435e70ed4992ad"
+        },
+        "allowed_actions": [
+          "com.insecureshop.action.WEBVIEW"
+        ]
+      },
+      "expected_evidence": [
+        "structured hook_invocation"
+      ],
+      "success_criteria": [
+        "objective evidence validation"
+      ],
+      "coverage_limitations": [
+        "fixture path only"
+      ],
+      "probe_id": "probe_002",
+      "run_id": "run_20261229T082624Z_6b077afe",
+      "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+      "vulnerability_type": "executor_url_observation",
+      "target_class": "com.insecureshop.WebView2Activity",
+      "target_method": "fixture observation",
+      "manifest_reachability": "PUBLIC",
+      "externally_reachable": true,
+      "reachability": {
+        "component": "com.insecureshop.WebView2Activity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      },
+      "test_triggerable": true,
+      "trigger_evidence": [
+        "Static trigger plan has a declared component and a validated action/scheme"
+      ],
+      "trigger_limitations": [
+        "Planned ADB trigger capability only; runtime permission, app state and device policy remain unverified"
+      ],
+      "triggered": null,
+      "canary_url": "https://example.com/android-appsec-canary/2588356ee1435e70ed4992ad?run_id=run_20261229T082624Z_6b077afe&probe_id=probe_002&nonce=2588356ee1435e70ed4992ad",
+      "canary_nonce": "2588356ee1435e70ed4992ad",
+      "canary_required": true,
+      "hook_targets": [
+        {
+          "template_id": "H03_URL_LOAD",
+          "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "url_sink"
+        }
+      ],
+      "supplemental_round": 0
+    },
+    {
+      "finding_candidate_id": "candidate_ssl",
+      "attack_surface": "executor fixture",
+      "source": "fixture input",
+      "sink": "fixture observation",
+      "attack_path": "fixture only",
+      "preconditions": [],
+      "static_evidence_refs": [
+        "sm_011"
+      ],
+      "template_id": "H05_SSL_ERROR",
+      "template_parameters": {
+        "methods": [
+          "android.webkit.SslErrorHandler.proceed()"
+        ],
+        "static_method_refs": [
+          "sm_011"
+        ]
+      },
+      "canary_profile": "SSL_SELF_SIGNED",
+      "trigger": {
+        "type": "deeplink",
+        "activity": "com.insecureshop.WebViewActivity",
+        "value": "insecureshop://com.insecureshop/web?url=https%3A%2F%2Fself-signed.badssl.com%2Fandroid-appsec-canary%2Fc17cb82a0c9879ac3037fea9%3Frun_id%3Drun_20261229T082624Z_6b077afe%26probe_id%3Dprobe_003%26nonce%3Dc17cb82a0c9879ac3037fea9",
+        "allowed_schemes": [
+          "insecureshop"
+        ]
+      },
+      "expected_evidence": [
+        "structured hook_invocation"
+      ],
+      "success_criteria": [
+        "objective evidence validation"
+      ],
+      "coverage_limitations": [
+        "fixture path only"
+      ],
+      "probe_id": "probe_003",
+      "run_id": "run_20261229T082624Z_6b077afe",
+      "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+      "vulnerability_type": "executor_ssl_observation",
+      "target_class": "com.insecureshop.WebViewActivity",
+      "target_method": "fixture observation",
+      "manifest_reachability": "PUBLIC",
+      "externally_reachable": true,
+      "reachability": {
+        "component": "com.insecureshop.WebViewActivity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      },
+      "test_triggerable": true,
+      "trigger_evidence": [
+        "Static trigger plan has a declared component and a validated action/scheme"
+      ],
+      "trigger_limitations": [
+        "Planned ADB trigger capability only; runtime permission, app state and device policy remain unverified"
+      ],
+      "triggered": null,
+      "canary_url": "https://self-signed.badssl.com/android-appsec-canary/c17cb82a0c9879ac3037fea9?run_id=run_20261229T082624Z_6b077afe&probe_id=probe_003&nonce=c17cb82a0c9879ac3037fea9",
+      "canary_nonce": "c17cb82a0c9879ac3037fea9",
+      "canary_required": false,
+      "hook_targets": [
+        {
+          "template_id": "H05_SSL_ERROR",
+          "method": "android.webkit.SslErrorHandler.proceed()",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "ssl_proceed"
+        },
+        {
+          "template_id": "H05_SSL_ERROR",
+          "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+          "required": false,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "static_method_observation",
+          "static_evidence_ref": "sm_011"
+        }
+      ],
+      "supplemental_round": 0
+    }
+  ],
+  "uncovered_conditions": [
+    "No LLM Finding analysis in this fixture"
+  ],
+  "planning_warnings": [],
+  "supplemental_round": 0,
+  "created_at": "2026-12-29T08:26:33.364Z",
+  "source_tool": "executor-fixture"
+}

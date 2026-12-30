@@ -1,0 +1,101 @@
+{
+  "run_id": "run_20261228T160320Z_ae43344b",
+  "findings": [
+    {
+      "finding_id": "finding_001",
+      "status": "VULNERABLE",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "ASC direct loadUrl reference and Intent source context",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": [
+        {
+          "kind": "frida_hook_hit",
+          "summary": "Runtime loadUrl received canary URL https://example.com/android-appsec-canary?run_id=run_20261228T160320Z_ae43344b&probe_id=probe_001",
+          "artifact_path": "runtime/probes/probe_001_attempt_0.json",
+          "pointer": "hook_hits[2]",
+          "probe_id": "probe_001"
+        }
+      ]
+    },
+    {
+      "finding_id": "finding_002",
+      "status": "VULNERABLE",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "ASC direct loadUrl reference and Intent source context",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": [
+        {
+          "kind": "frida_hook_hit",
+          "summary": "Runtime loadUrl received canary URL https://example.com/android-appsec-canary?run_id=run_20261228T160320Z_ae43344b&probe_id=probe_002",
+          "artifact_path": "runtime/probes/probe_002_attempt_0.json",
+          "pointer": "hook_hits[4]",
+          "probe_id": "probe_002"
+        }
+      ]
+    },
+    {
+      "finding_id": "finding_003",
+      "status": "VULNERABLE",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "SslErrorHandler.proceed direct reference inside onReceivedSslError",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_util_CustomWebViewClient.json",
+          "pointer": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V"
+        }
+      ],
+      "dynamic_evidence": []
+    },
+    {
+      "finding_id": "finding_004",
+      "status": "INCONCLUSIVE",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "Enabled WebView file URL configuration",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+          "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": []
+    },
+    {
+      "finding_id": "finding_005",
+      "status": "INCONCLUSIVE",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "Enabled WebView file URL configuration",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": []
+    },
+    {
+      "finding_id": "finding_006",
+      "status": "INCONCLUSIVE",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "Enabled WebView file URL configuration",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": []
+    }
+  ],
+  "created_at": "2026-12-28T16:04:03.817Z",
+  "source_tool": "pi-planner"
+}

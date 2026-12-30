@@ -1,0 +1,65 @@
+{
+  "call_id": "039_frida_resume_process",
+  "tool": "mcp__frida_mobile_mcp__resume_process",
+  "args": {
+    "pid": 18038,
+    "device": "9B071FFBA005TL",
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "55b255b0-b939-4c24-95e2-3b496b08de66"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"pid\": 18038,\n    \"status\": \"resumed\"\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"d0feb86d-074f-4aed-b07e-2859e339146b\",\n        \"target\": \"com.insecureshop\",\n        \"pid\": 18038\n      },\n      {\n        \"id\": \"ba72f6bf-8e5a-448c-9dea-d3e12b0550c8\",\n        \"target\": \"18038\",\n        \"pid\": 18038\n      }\n    ],\n    \"active_hooks\": 4,\n    \"active_oracles\": 0,\n    \"active_scripts\": 4,\n    \"last_detach\": {\n      \"target\": \"com.insecureshop\",\n      \"reason\": \"process-crashed\",\n      \"crash_summary\": \"Bad access due to protection failure\",\n      \"timestamp\": 1798473460206\n    }\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"get_messages\",\n      \"reason\": \"Check for hook/script output\"\n    }\n  ],\n  \"evidence_id\": \"55b255b0-b939-4c24-95e2-3b496b08de66\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "pid": 18038,
+        "status": "resumed"
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [
+          {
+            "id": "d0feb86d-074f-4aed-b07e-2859e339146b",
+            "target": "com.insecureshop",
+            "pid": 18038
+          },
+          {
+            "id": "ba72f6bf-8e5a-448c-9dea-d3e12b0550c8",
+            "target": "18038",
+            "pid": 18038
+          }
+        ],
+        "active_hooks": 4,
+        "active_oracles": 0,
+        "active_scripts": 4,
+        "last_detach": {
+          "target": "com.insecureshop",
+          "reason": "process-crashed",
+          "crash_summary": "Bad access due to protection failure",
+          "timestamp": 1798473460206
+        }
+      },
+      "suggested_next": [
+        {
+          "tool": "get_messages",
+          "reason": "Check for hook/script output"
+        }
+      ],
+      "evidence_id": "55b255b0-b939-4c24-95e2-3b496b08de66",
+      "limitations": [],
+      "coverage": {
+        "status": "unknown"
+      }
+    }
+  },
+  "created_at": "2026-12-28T15:57:44.741Z",
+  "source_tool": "mcp__frida_mobile_mcp__resume_process"
+}

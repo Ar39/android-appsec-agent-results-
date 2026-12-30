@@ -1,0 +1,79 @@
+{
+  "call_id": "052_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "8Qrhl_847d-4lmuIfPZOGY1X",
+    "class_name": "com.insecureshop.util.CustomWebViewClient"
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_00_qoz4amdib2167w613bwo2am8/52",
+      "name": "mcp__asc_mcp__apk_get_class_source",
+      "arguments": {
+        "analysis_id": "8Qrhl_847d-4lmuIfPZOGY1X",
+        "class_name": "com.insecureshop.util.CustomWebViewClient"
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"class_name\":\"Lcom/insecureshop/util/CustomWebViewClient;\",\"dex_name\":\"classes.dex\",\"source\":\"package com.insecureshop.util;\\npublic final class CustomWebViewClient extends android.webkit.WebViewClient {\\n\\n    public CustomWebViewClient()\\n    {\\n        return;\\n    }\\n\\n    public void onReceivedSslError(android.webkit.WebView p1, android.webkit.SslErrorHandler p2, android.net.http.SslError p3)\\n    {\\n        if (p2 != null) {\\n            p2.proceed();\\n        }\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":121,\"end\":140,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/CustomWebViewClient;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":188,\"end\":206,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/CustomWebViewClient;\",\"name\":\"onReceivedSslError\",\"descriptor\":\"(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V\",\"declaration\":true},{\"start\":346,\"end\":353,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/SslErrorHandler;\",\"name\":\"proceed\",\"descriptor\":\"()V\",\"declaration\":false}]}"
+        }
+      ],
+      "details": {
+        "server": "asc-mcp",
+        "tool": "apk_get_class_source"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "text": "{\"class_name\":\"Lcom/insecureshop/util/CustomWebViewClient;\",\"dex_name\":\"classes.dex\",\"source\":\"package com.insecureshop.util;\\npublic final class CustomWebViewClient extends android.webkit.WebViewClient {\\n\\n    public CustomWebViewClient()\\n    {\\n        return;\\n    }\\n\\n    public void onReceivedSslError(android.webkit.WebView p1, android.webkit.SslErrorHandler p2, android.net.http.SslError p3)\\n    {\\n        if (p2 != null) {\\n            p2.proceed();\\n        }\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":121,\"end\":140,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/CustomWebViewClient;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":188,\"end\":206,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/CustomWebViewClient;\",\"name\":\"onReceivedSslError\",\"descriptor\":\"(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V\",\"declaration\":true},{\"start\":346,\"end\":353,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/SslErrorHandler;\",\"name\":\"proceed\",\"descriptor\":\"()V\",\"declaration\":false}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "class_name": "Lcom/insecureshop/util/CustomWebViewClient;",
+          "dex_name": "classes.dex",
+          "source": "package com.insecureshop.util;\npublic final class CustomWebViewClient extends android.webkit.WebViewClient {\n\n    public CustomWebViewClient()\n    {\n        return;\n    }\n\n    public void onReceivedSslError(android.webkit.WebView p1, android.webkit.SslErrorHandler p2, android.net.http.SslError p3)\n    {\n        if (p2 != null) {\n            p2.proceed();\n        }\n        return;\n    }\n}\n",
+          "member_references": [
+            {
+              "start": 121,
+              "end": 140,
+              "kind": "method",
+              "declaring_class": "Lcom/insecureshop/util/CustomWebViewClient;",
+              "name": "<init>",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 188,
+              "end": 206,
+              "kind": "method",
+              "declaring_class": "Lcom/insecureshop/util/CustomWebViewClient;",
+              "name": "onReceivedSslError",
+              "descriptor": "(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V",
+              "declaration": true
+            },
+            {
+              "start": 346,
+              "end": 353,
+              "kind": "method",
+              "declaring_class": "Landroid/webkit/SslErrorHandler;",
+              "name": "proceed",
+              "descriptor": "()V",
+              "declaration": false
+            }
+          ]
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 7
+  },
+  "created_at": "2026-12-29T11:36:35.164Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

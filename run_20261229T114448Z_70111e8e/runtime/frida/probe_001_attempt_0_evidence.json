@@ -1,0 +1,751 @@
+{
+  "generated_at": "2026-12-29T11:46:58.507Z",
+  "server": {
+    "name": "frida-mobile-mcp",
+    "version": "0.7.3"
+  },
+  "count": 7,
+  "records": [
+    {
+      "evidence_id": "83e09156-8f88-426a-9384-cf022db58a85",
+      "timestamp": "2026-12-29T11:46:53.149Z",
+      "tool": "attach_process",
+      "status": "success",
+      "params": {
+        "target": 18393,
+        "device": "9B071FFBA005TL",
+        "response_format": "json"
+      },
+      "duration_ms": 485,
+      "structured": {
+        "result": {
+          "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+          "pid": 18393,
+          "realm": "native",
+          "message": "Attached to process (PID: 18393)."
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 0,
+          "active_oracles": 0,
+          "active_scripts": 0,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "hook_method",
+            "args": {
+              "target": "18393"
+            },
+            "reason": "Hook methods"
+          },
+          {
+            "tool": "search_classes_and_methods",
+            "args": {
+              "target": "18393"
+            },
+            "reason": "Search for classes"
+          }
+        ],
+        "evidence_id": "83e09156-8f88-426a-9384-cf022db58a85",
+        "limitations": [],
+        "coverage": {
+          "status": "unknown"
+        }
+      },
+      "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)"
+    },
+    {
+      "evidence_id": "d5982cdc-12bc-49a1-9d2d-c90a8de7e29c",
+      "timestamp": "2026-12-29T11:46:53.803Z",
+      "tool": "hook_method",
+      "status": "success",
+      "params": {
+        "target": "com.insecureshop",
+        "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+        "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+        "device": "9B071FFBA005TL",
+        "log_args": true,
+        "log_retval": false,
+        "log_backtrace": true,
+        "spawn": false,
+        "response_format": "json"
+      },
+      "duration_ms": 647,
+      "structured": {
+        "result": {
+          "hook_id": "6ea505f7-9614-4726-b059-351503990d25",
+          "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+          "script_id": "e5b73dbf-0e36-4f74-a60c-b9d1a3eb2e5f",
+          "source_sha256": "3bd3dd471e7944039662802b20d5973d7b15fbfb62910604aa7a89d1870a03b0",
+          "pid": 18393,
+          "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+          "hook_type": "java",
+          "status": "active",
+          "arg_types": [
+            "java.lang.String"
+          ],
+          "interceptor_options": null,
+          "message": "Hook installed on android.webkit.WebView.loadUrl(java.lang.String). Use get_messages to retrieve intercepted calls."
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 1,
+          "active_oracles": 0,
+          "active_scripts": 1,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "get_messages",
+            "args": {
+              "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1"
+            },
+            "reason": "Check for intercepted method calls"
+          },
+          {
+            "tool": "mobile_action",
+            "args": {
+              "action": "mobile_take_screenshot"
+            },
+            "reason": "See app state before triggering the hooked method"
+          },
+          {
+            "tool": "hook_method",
+            "reason": "Hook additional methods"
+          },
+          {
+            "tool": "stop_instrumentation",
+            "args": {
+              "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1"
+            },
+            "reason": "Remove all hooks when done"
+          }
+        ],
+        "evidence_id": "d5982cdc-12bc-49a1-9d2d-c90a8de7e29c",
+        "limitations": [],
+        "coverage": {
+          "status": "unknown"
+        }
+      },
+      "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+      "script_sha256": "3bd3dd471e7944039662802b20d5973d7b15fbfb62910604aa7a89d1870a03b0"
+    },
+    {
+      "evidence_id": "f28e4feb-3adb-413c-bdf3-cffb02478aaa",
+      "timestamp": "2026-12-29T11:46:54.118Z",
+      "tool": "hook_method",
+      "status": "success",
+      "params": {
+        "target": "com.insecureshop",
+        "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+        "method": "android.content.Intent.getData()",
+        "device": "9B071FFBA005TL",
+        "log_args": true,
+        "log_retval": true,
+        "log_backtrace": true,
+        "spawn": false,
+        "response_format": "json"
+      },
+      "duration_ms": 312,
+      "structured": {
+        "result": {
+          "hook_id": "2a15855f-5e61-4c7e-9180-f8e1214bb457",
+          "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+          "script_id": "3629102c-e9d8-4669-9c55-1af6a15eab67",
+          "source_sha256": "005c42354e50f6fb74f53508834cb0b3ce14bfb8bf2963df80ae19ba045f0be5",
+          "pid": 18393,
+          "method": "android.content.Intent.getData()",
+          "hook_type": "java",
+          "status": "active",
+          "arg_types": [],
+          "interceptor_options": null,
+          "message": "Hook installed on android.content.Intent.getData(). Use get_messages to retrieve intercepted calls."
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 2,
+          "active_oracles": 0,
+          "active_scripts": 2,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "get_messages",
+            "args": {
+              "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1"
+            },
+            "reason": "Check for intercepted method calls"
+          },
+          {
+            "tool": "mobile_action",
+            "args": {
+              "action": "mobile_take_screenshot"
+            },
+            "reason": "See app state before triggering the hooked method"
+          },
+          {
+            "tool": "hook_method",
+            "reason": "Hook additional methods"
+          },
+          {
+            "tool": "stop_instrumentation",
+            "args": {
+              "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1"
+            },
+            "reason": "Remove all hooks when done"
+          }
+        ],
+        "evidence_id": "f28e4feb-3adb-413c-bdf3-cffb02478aaa",
+        "limitations": [],
+        "coverage": {
+          "status": "unknown"
+        }
+      },
+      "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+      "script_sha256": "005c42354e50f6fb74f53508834cb0b3ce14bfb8bf2963df80ae19ba045f0be5"
+    },
+    {
+      "evidence_id": "c638bf80-367c-47e6-b406-35a678b9b259",
+      "timestamp": "2026-12-29T11:46:54.434Z",
+      "tool": "hook_method",
+      "status": "success",
+      "params": {
+        "target": "com.insecureshop",
+        "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+        "method": "android.net.Uri.getQueryParameter(java.lang.String)",
+        "device": "9B071FFBA005TL",
+        "log_args": true,
+        "log_retval": true,
+        "log_backtrace": true,
+        "spawn": false,
+        "response_format": "json"
+      },
+      "duration_ms": 312,
+      "structured": {
+        "result": {
+          "hook_id": "3f579a19-31b8-41a5-a673-c09c80ed460b",
+          "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+          "script_id": "6774ba47-7418-43f7-8332-cb88f460b26e",
+          "source_sha256": "e646d199ec890d1744f210ce86e9a4a291fefd122938f5d0b68fc216c9fb5377",
+          "pid": 18393,
+          "method": "android.net.Uri.getQueryParameter(java.lang.String)",
+          "hook_type": "java",
+          "status": "active",
+          "arg_types": [
+            "java.lang.String"
+          ],
+          "interceptor_options": null,
+          "message": "Hook installed on android.net.Uri.getQueryParameter(java.lang.String). Use get_messages to retrieve intercepted calls."
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 3,
+          "active_oracles": 0,
+          "active_scripts": 3,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "get_messages",
+            "args": {
+              "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1"
+            },
+            "reason": "Check for intercepted method calls"
+          },
+          {
+            "tool": "mobile_action",
+            "args": {
+              "action": "mobile_take_screenshot"
+            },
+            "reason": "See app state before triggering the hooked method"
+          },
+          {
+            "tool": "hook_method",
+            "reason": "Hook additional methods"
+          },
+          {
+            "tool": "stop_instrumentation",
+            "args": {
+              "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1"
+            },
+            "reason": "Remove all hooks when done"
+          }
+        ],
+        "evidence_id": "c638bf80-367c-47e6-b406-35a678b9b259",
+        "limitations": [],
+        "coverage": {
+          "status": "unknown"
+        }
+      },
+      "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+      "script_sha256": "e646d199ec890d1744f210ce86e9a4a291fefd122938f5d0b68fc216c9fb5377"
+    },
+    {
+      "evidence_id": "df7d4de1-44fa-48d2-998c-24597832dd53",
+      "timestamp": "2026-12-29T11:46:54.440Z",
+      "tool": "get_messages",
+      "status": "success",
+      "params": {
+        "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+        "limit": 1,
+        "response_format": "json"
+      },
+      "duration_ms": 1,
+      "structured": {
+        "result": {
+          "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+          "messages_count": 1,
+          "messages": [
+            {
+              "script_id": "e5b73dbf-0e36-4f74-a60c-b9d1a3eb2e5f",
+              "script_name": "hook:android.webkit.WebView.loadUrl(java.lang.String)",
+              "index": 0,
+              "seq": 1,
+              "timestamp": 1798544813800,
+              "type": "hook_status",
+              "payload": {
+                "status": "hook_installed",
+                "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+                "classResolved": true,
+                "overloads": 1
+              }
+            }
+          ],
+          "last_index": 1,
+          "truncated": true,
+          "remaining": 2,
+          "active_scripts": [
+            {
+              "id": "e5b73dbf-0e36-4f74-a60c-b9d1a3eb2e5f",
+              "name": "hook:android.webkit.WebView.loadUrl(java.lang.String)",
+              "message_count": 1
+            },
+            {
+              "id": "3629102c-e9d8-4669-9c55-1af6a15eab67",
+              "name": "hook:android.content.Intent.getData()",
+              "message_count": 1
+            },
+            {
+              "id": "6774ba47-7418-43f7-8332-cb88f460b26e",
+              "name": "hook:android.net.Uri.getQueryParameter(java.lang.String)",
+              "message_count": 1
+            }
+          ]
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 3,
+          "active_oracles": 0,
+          "active_scripts": 3,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "get_messages",
+            "args": {
+              "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+              "since": 1
+            },
+            "reason": "Get the 2 remaining messages"
+          },
+          {
+            "tool": "hook_method",
+            "reason": "Add more hooks to capture more data"
+          },
+          {
+            "tool": "stop_instrumentation",
+            "args": {
+              "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1"
+            },
+            "reason": "Clean up when done"
+          }
+        ],
+        "evidence_id": "df7d4de1-44fa-48d2-998c-24597832dd53",
+        "limitations": [],
+        "coverage": {
+          "status": "partial",
+          "scope": "session:d2299e47-dc2b-4739-a8df-f965b34b07a1",
+          "next_offset": 1,
+          "truncated": true
+        }
+      },
+      "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)"
+    },
+    {
+      "evidence_id": "f53a77f1-1342-4e97-b8c0-34a1605f6272",
+      "timestamp": "2026-12-29T11:46:57.285Z",
+      "tool": "get_messages",
+      "status": "success",
+      "params": {
+        "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+        "since": 1,
+        "limit": 500,
+        "response_format": "json"
+      },
+      "duration_ms": 0,
+      "structured": {
+        "result": {
+          "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+          "messages_count": 6,
+          "messages": [
+            {
+              "script_id": "3629102c-e9d8-4669-9c55-1af6a15eab67",
+              "script_name": "hook:android.content.Intent.getData()",
+              "index": 0,
+              "seq": 2,
+              "timestamp": 1798544814117,
+              "type": "hook_status",
+              "payload": {
+                "status": "hook_installed",
+                "method": "android.content.Intent.getData()",
+                "classResolved": true,
+                "overloads": 1
+              }
+            },
+            {
+              "script_id": "6774ba47-7418-43f7-8332-cb88f460b26e",
+              "script_name": "hook:android.net.Uri.getQueryParameter(java.lang.String)",
+              "index": 0,
+              "seq": 3,
+              "timestamp": 1798544814433,
+              "type": "hook_status",
+              "payload": {
+                "status": "hook_installed",
+                "method": "android.net.Uri.getQueryParameter(java.lang.String)",
+                "classResolved": true,
+                "overloads": 1
+              }
+            },
+            {
+              "script_id": "3629102c-e9d8-4669-9c55-1af6a15eab67",
+              "script_name": "hook:android.content.Intent.getData()",
+              "index": 1,
+              "seq": 4,
+              "timestamp": 1798544814697,
+              "type": "hook_invocation",
+              "payload": {
+                "method": "android.content.Intent.getData()",
+                "type": "java",
+                "threadId": 18393,
+                "args": [],
+                "retval": "insecureshop://com.insecureshop/web?url=https%3A%2F%2Fexample.com%2Fandroid-appsec-canary%2Fb71b8d49deba36407b51b653%3Frun_id%3Drun_20261229T114448Z_70111e8e%26probe_id%3Dprobe_001%26nonce%3Db71b8d49deba36407b51b653",
+                "backtrace": [
+                  "java.lang.Exception",
+                  "at android.content.Intent.getData(Native Method)",
+                  "at com.insecureshop.WebViewActivity.onCreate(WebViewActivity.kt:31)",
+                  "at android.app.Activity.performCreate(Activity.java:8290)",
+                  "at android.app.Activity.performCreate(Activity.java:8269)",
+                  "at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)",
+                  "at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3657)",
+                  "at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3813)",
+                  "at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)",
+                  "at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)",
+                  "at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)",
+                  "at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2308)",
+                  "at android.os.Handler.dispatchMessage(Handler.java:106)",
+                  "at android.os.Looper.loopOnce(Looper.java:201)",
+                  "at android.os.Looper.loop(Looper.java:288)",
+                  "at android.app.ActivityThread.main(ActivityThread.java:7898)",
+                  "at java.lang.reflect.Method.invoke(Native Method)",
+                  "at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)",
+                  "at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)"
+                ]
+              }
+            },
+            {
+              "script_id": "3629102c-e9d8-4669-9c55-1af6a15eab67",
+              "script_name": "hook:android.content.Intent.getData()",
+              "index": 2,
+              "seq": 5,
+              "timestamp": 1798544814698,
+              "type": "hook_invocation",
+              "payload": {
+                "method": "android.content.Intent.getData()",
+                "type": "java",
+                "threadId": 18393,
+                "args": [],
+                "retval": "insecureshop://com.insecureshop/web?url=https%3A%2F%2Fexample.com%2Fandroid-appsec-canary%2Fb71b8d49deba36407b51b653%3Frun_id%3Drun_20261229T114448Z_70111e8e%26probe_id%3Dprobe_001%26nonce%3Db71b8d49deba36407b51b653",
+                "backtrace": [
+                  "java.lang.Exception",
+                  "at android.content.Intent.getData(Native Method)",
+                  "at com.insecureshop.WebViewActivity.onCreate(WebViewActivity.kt:35)",
+                  "at android.app.Activity.performCreate(Activity.java:8290)",
+                  "at android.app.Activity.performCreate(Activity.java:8269)",
+                  "at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)",
+                  "at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3657)",
+                  "at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3813)",
+                  "at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)",
+                  "at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)",
+                  "at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)",
+                  "at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2308)",
+                  "at android.os.Handler.dispatchMessage(Handler.java:106)",
+                  "at android.os.Looper.loopOnce(Looper.java:201)",
+                  "at android.os.Looper.loop(Looper.java:288)",
+                  "at android.app.ActivityThread.main(ActivityThread.java:7898)",
+                  "at java.lang.reflect.Method.invoke(Native Method)",
+                  "at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)",
+                  "at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)"
+                ]
+              }
+            },
+            {
+              "script_id": "6774ba47-7418-43f7-8332-cb88f460b26e",
+              "script_name": "hook:android.net.Uri.getQueryParameter(java.lang.String)",
+              "index": 1,
+              "seq": 6,
+              "timestamp": 1798544814700,
+              "type": "hook_invocation",
+              "payload": {
+                "method": "android.net.Uri.getQueryParameter(java.lang.String)",
+                "type": "java",
+                "threadId": 18393,
+                "args": [
+                  "url"
+                ],
+                "retval": "https://example.com/android-appsec-canary/b71b8d49deba36407b51b653?run_id=run_20261229T114448Z_70111e8e&probe_id=probe_001&nonce=b71b8d49deba36407b51b653",
+                "backtrace": [
+                  "java.lang.Exception",
+                  "at android.net.Uri.getQueryParameter(Native Method)",
+                  "at com.insecureshop.WebViewActivity.onCreate(WebViewActivity.kt:35)",
+                  "at android.app.Activity.performCreate(Activity.java:8290)",
+                  "at android.app.Activity.performCreate(Activity.java:8269)",
+                  "at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)",
+                  "at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3657)",
+                  "at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3813)",
+                  "at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)",
+                  "at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)",
+                  "at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)",
+                  "at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2308)",
+                  "at android.os.Handler.dispatchMessage(Handler.java:106)",
+                  "at android.os.Looper.loopOnce(Looper.java:201)",
+                  "at android.os.Looper.loop(Looper.java:288)",
+                  "at android.app.ActivityThread.main(ActivityThread.java:7898)",
+                  "at java.lang.reflect.Method.invoke(Native Method)",
+                  "at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)",
+                  "at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)"
+                ]
+              }
+            },
+            {
+              "script_id": "e5b73dbf-0e36-4f74-a60c-b9d1a3eb2e5f",
+              "script_name": "hook:android.webkit.WebView.loadUrl(java.lang.String)",
+              "index": 1,
+              "seq": 7,
+              "timestamp": 1798544814710,
+              "type": "hook_invocation",
+              "payload": {
+                "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+                "type": "java",
+                "threadId": 18393,
+                "args": [
+                  "https://example.com/android-appsec-canary/b71b8d49deba36407b51b653?run_id=run_20261229T114448Z_70111e8e&probe_id=probe_001&nonce=b71b8d49deba36407b51b653"
+                ],
+                "backtrace": [
+                  "java.lang.Exception",
+                  "at android.webkit.WebView.loadUrl(Native Method)",
+                  "at com.insecureshop.WebViewActivity.onCreate(WebViewActivity.kt:45)",
+                  "at android.app.Activity.performCreate(Activity.java:8290)",
+                  "at android.app.Activity.performCreate(Activity.java:8269)",
+                  "at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)",
+                  "at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3657)",
+                  "at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3813)",
+                  "at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)",
+                  "at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)",
+                  "at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)",
+                  "at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2308)",
+                  "at android.os.Handler.dispatchMessage(Handler.java:106)",
+                  "at android.os.Looper.loopOnce(Looper.java:201)",
+                  "at android.os.Looper.loop(Looper.java:288)",
+                  "at android.app.ActivityThread.main(ActivityThread.java:7898)",
+                  "at java.lang.reflect.Method.invoke(Native Method)",
+                  "at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)",
+                  "at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)"
+                ]
+              }
+            }
+          ],
+          "last_index": 7,
+          "truncated": false,
+          "remaining": 0,
+          "active_scripts": [
+            {
+              "id": "e5b73dbf-0e36-4f74-a60c-b9d1a3eb2e5f",
+              "name": "hook:android.webkit.WebView.loadUrl(java.lang.String)",
+              "message_count": 2
+            },
+            {
+              "id": "3629102c-e9d8-4669-9c55-1af6a15eab67",
+              "name": "hook:android.content.Intent.getData()",
+              "message_count": 3
+            },
+            {
+              "id": "6774ba47-7418-43f7-8332-cb88f460b26e",
+              "name": "hook:android.net.Uri.getQueryParameter(java.lang.String)",
+              "message_count": 2
+            }
+          ]
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 3,
+          "active_oracles": 0,
+          "active_scripts": 3,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "hook_method",
+            "reason": "Add more hooks to capture more data"
+          },
+          {
+            "tool": "stop_instrumentation",
+            "args": {
+              "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1"
+            },
+            "reason": "Clean up when done"
+          }
+        ],
+        "evidence_id": "f53a77f1-1342-4e97-b8c0-34a1605f6272",
+        "limitations": [],
+        "coverage": {
+          "status": "complete",
+          "scope": "session:d2299e47-dc2b-4739-a8df-f965b34b07a1",
+          "next_offset": 7
+        }
+      },
+      "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)"
+    },
+    {
+      "evidence_id": "a90adb5b-ec73-4c4f-8861-5c606b7ee52a",
+      "timestamp": "2026-12-29T11:46:58.040Z",
+      "tool": "get_messages",
+      "status": "success",
+      "params": {
+        "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+        "since": 7,
+        "limit": 500,
+        "response_format": "json"
+      },
+      "duration_ms": 0,
+      "structured": {
+        "result": {
+          "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+          "messages_count": 0,
+          "messages": [],
+          "last_index": 7,
+          "truncated": false,
+          "remaining": 0,
+          "active_scripts": [
+            {
+              "id": "e5b73dbf-0e36-4f74-a60c-b9d1a3eb2e5f",
+              "name": "hook:android.webkit.WebView.loadUrl(java.lang.String)",
+              "message_count": 2
+            },
+            {
+              "id": "3629102c-e9d8-4669-9c55-1af6a15eab67",
+              "name": "hook:android.content.Intent.getData()",
+              "message_count": 3
+            },
+            {
+              "id": "6774ba47-7418-43f7-8332-cb88f460b26e",
+              "name": "hook:android.net.Uri.getQueryParameter(java.lang.String)",
+              "message_count": 2
+            }
+          ]
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 3,
+          "active_oracles": 0,
+          "active_scripts": 3,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "hook_method",
+            "reason": "Add more hooks to capture more data"
+          },
+          {
+            "tool": "stop_instrumentation",
+            "args": {
+              "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1"
+            },
+            "reason": "Clean up when done"
+          }
+        ],
+        "evidence_id": "a90adb5b-ec73-4c4f-8861-5c606b7ee52a",
+        "limitations": [],
+        "coverage": {
+          "status": "complete",
+          "scope": "session:d2299e47-dc2b-4739-a8df-f965b34b07a1",
+          "next_offset": 7
+        }
+      },
+      "session_id": "d2299e47-dc2b-4739-a8df-f965b34b07a1",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)"
+    }
+  ]
+}

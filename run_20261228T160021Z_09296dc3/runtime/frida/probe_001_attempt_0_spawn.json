@@ -1,0 +1,68 @@
+{
+  "call_id": "022_frida_spawn_process",
+  "tool": "mcp__frida_mobile_mcp__spawn_process",
+  "args": {
+    "program": "com.insecureshop",
+    "device": "9B071FFBA005TL",
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "52fe676a-260f-482a-9fb9-8948ebaf8e62"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"session_id\": \"cada906a-2b4d-4020-9962-6c6072efba8a\",\n    \"pid\": 18358,\n    \"realm\": \"native\",\n    \"status\": \"suspended\",\n    \"message\": \"Process spawned (PID: 18358). Use resume_process to start execution.\"\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"cada906a-2b4d-4020-9962-6c6072efba8a\",\n        \"target\": \"com.insecureshop\",\n        \"pid\": 18358\n      }\n    ],\n    \"active_hooks\": 0,\n    \"active_oracles\": 0,\n    \"active_scripts\": 0,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"resume_process\",\n      \"args\": {\n        \"pid\": 18358\n      },\n      \"reason\": \"Resume the process\"\n    },\n    {\n      \"tool\": \"hook_method\",\n      \"args\": {\n        \"target\": \"com.insecureshop\"\n      },\n      \"reason\": \"Hook methods before resuming\"\n    }\n  ],\n  \"evidence_id\": \"52fe676a-260f-482a-9fb9-8948ebaf8e62\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "session_id": "cada906a-2b4d-4020-9962-6c6072efba8a",
+        "pid": 18358,
+        "realm": "native",
+        "status": "suspended",
+        "message": "Process spawned (PID: 18358). Use resume_process to start execution."
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [
+          {
+            "id": "cada906a-2b4d-4020-9962-6c6072efba8a",
+            "target": "com.insecureshop",
+            "pid": 18358
+          }
+        ],
+        "active_hooks": 0,
+        "active_oracles": 0,
+        "active_scripts": 0,
+        "last_detach": null
+      },
+      "suggested_next": [
+        {
+          "tool": "resume_process",
+          "args": {
+            "pid": 18358
+          },
+          "reason": "Resume the process"
+        },
+        {
+          "tool": "hook_method",
+          "args": {
+            "target": "com.insecureshop"
+          },
+          "reason": "Hook methods before resuming"
+        }
+      ],
+      "evidence_id": "52fe676a-260f-482a-9fb9-8948ebaf8e62",
+      "limitations": [],
+      "coverage": {
+        "status": "unknown"
+      }
+    }
+  },
+  "created_at": "2026-12-28T16:00:29.830Z",
+  "source_tool": "mcp__frida_mobile_mcp__spawn_process"
+}

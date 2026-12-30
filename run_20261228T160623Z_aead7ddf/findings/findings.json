@@ -1,0 +1,188 @@
+{
+  "run_id": "run_20261228T160623Z_aead7ddf",
+  "findings": [
+    {
+      "finding_id": "finding_001",
+      "vulnerability_type": "untrusted_webview_url",
+      "title": "外部输入驱动的 WebView URL 加载：com.insecureshop.WebView2Activity",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "affected_component": "com.insecureshop.WebView2Activity",
+      "description": "静态代码将 Intent/DeepLink 数据传递到 WebView.loadUrl，运行时又捕获到测试 canary URL，形成静态与动态互证。",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "ASC direct loadUrl reference and Intent source context",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": [
+        {
+          "kind": "frida_hook_hit",
+          "summary": "Runtime loadUrl received canary URL https://example.com/android-appsec-canary?run_id=run_20261228T160623Z_aead7ddf",
+          "artifact_path": "runtime/probes/probe_001_attempt_0.json",
+          "pointer": "hook_hits[2]",
+          "probe_id": "probe_001"
+        }
+      ],
+      "verification_steps": [
+        "使用 intent 触发 com.insecureshop.WebView2Activity",
+        "触发输入：{\"type\":\"intent\",\"activity\":\"com.insecureshop.WebView2Activity\",\"action\":\"com.insecureshop.action.WEBVIEW\",\"allowed_actions\":[\"com.insecureshop.action.WEBVIEW\"],\"string_extras\":{\"url\":\"https://example.com/android-appsec-canary?run_id=run_20261228T160623Z_aead7ddf&probe_id=probe_001\"}}",
+        "Frida 捕获到 canary：https://example.com/android-appsec-canary?run_id=run_20261228T160623Z_aead7ddf"
+      ],
+      "limitations": [],
+      "status": "VULNERABLE",
+      "probe_id": "probe_001"
+    },
+    {
+      "finding_id": "finding_002",
+      "vulnerability_type": "untrusted_webview_url",
+      "title": "外部输入驱动的 WebView URL 加载：com.insecureshop.WebViewActivity",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "affected_component": "com.insecureshop.WebViewActivity",
+      "description": "静态代码将 Intent/DeepLink 数据传递到 WebView.loadUrl，运行时又捕获到测试 canary URL，形成静态与动态互证。",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "ASC direct loadUrl reference and Intent source context",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": [
+        {
+          "kind": "frida_hook_hit",
+          "summary": "Runtime loadUrl received canary URL https://example.com/android-appsec-canary?run_id=run_20261228T160623Z_aead7ddf&probe_id=probe_002",
+          "artifact_path": "runtime/probes/probe_002_attempt_0.json",
+          "pointer": "hook_hits[4]",
+          "probe_id": "probe_002"
+        }
+      ],
+      "verification_steps": [
+        "使用 deeplink 触发 com.insecureshop.WebViewActivity",
+        "触发输入：{\"type\":\"deeplink\",\"value\":\"insecureshop://com.insecureshop/web?url=https%3A%2F%2Fexample.com%2Fandroid-appsec-canary%3Frun_id%3Drun_20261228T160623Z_aead7ddf%26probe_id%3Dprobe_002\",\"activity\":\"com.insecureshop.WebViewActivity\",\"allowed_schemes\":[\"insecureshop\"]}",
+        "Frida 捕获到 canary：https://example.com/android-appsec-canary?run_id=run_20261228T160623Z_aead7ddf&probe_id=probe_002"
+      ],
+      "limitations": [],
+      "status": "VULNERABLE",
+      "probe_id": "probe_002"
+    },
+    {
+      "finding_id": "finding_003",
+      "vulnerability_type": "webview_ssl_error_bypass",
+      "title": "WebView SSL 错误被忽略：com.insecureshop.util.CustomWebViewClient",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "affected_component": "com.insecureshop.util.CustomWebViewClient",
+      "description": "onReceivedSslError 无条件调用 proceed，且该 WebViewClient 在可达 Activity 中注册；即使本次未触发证书错误，静态代码路径已足以确认不安全处理。",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "SslErrorHandler.proceed direct reference inside onReceivedSslError",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_util_CustomWebViewClient.json",
+          "pointer": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V"
+        }
+      ],
+      "dynamic_evidence": [
+        {
+          "kind": "frida_hook_hit",
+          "summary": "Runtime CustomWebViewClient registration observed",
+          "artifact_path": "runtime/probes/probe_002_attempt_0.json",
+          "pointer": "hook_hits[3]",
+          "probe_id": "probe_002"
+        }
+      ],
+      "verification_steps": [
+        "运行时确认 Custom WebViewClient 被注册到 WebView",
+        "运行时未覆盖有效证书错误回调；未据此反判安全"
+      ],
+      "limitations": [
+        "SSL error runtime path was not reached; dynamic coverage is incomplete."
+      ],
+      "status": "VULNERABLE",
+      "probe_id": "probe_003"
+    },
+    {
+      "finding_id": "finding_004",
+      "vulnerability_type": "webview_unsafe_file_url_configuration",
+      "title": "WebView file URL 跨域配置需要进一步利用验证：com.insecureshop.PrivateActivity",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "affected_component": "com.insecureshop.PrivateActivity",
+      "description": "静态代码出现启用 file URL 访问的配置；该配置本身不足以证明数据可被窃取，因此保持 INCONCLUSIVE。",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "Enabled WebView file URL configuration",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+          "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": [],
+      "verification_steps": [
+        "需要进一步验证攻击者可控 file:// 内容、JS 执行和跨域读取/exfiltration 条件"
+      ],
+      "limitations": [
+        "V1 未执行任意 file:// 利用或数据 exfiltration；危险配置不直接升级为 VULNERABLE。"
+      ],
+      "status": "INCONCLUSIVE",
+      "probe_id": null
+    },
+    {
+      "finding_id": "finding_005",
+      "vulnerability_type": "webview_unsafe_file_url_configuration",
+      "title": "WebView file URL 跨域配置需要进一步利用验证：com.insecureshop.WebView2Activity",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "affected_component": "com.insecureshop.WebView2Activity",
+      "description": "静态代码出现启用 file URL 访问的配置；该配置本身不足以证明数据可被窃取，因此保持 INCONCLUSIVE。",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "Enabled WebView file URL configuration",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": [],
+      "verification_steps": [
+        "需要进一步验证攻击者可控 file:// 内容、JS 执行和跨域读取/exfiltration 条件"
+      ],
+      "limitations": [
+        "V1 未执行任意 file:// 利用或数据 exfiltration；危险配置不直接升级为 VULNERABLE。"
+      ],
+      "status": "INCONCLUSIVE",
+      "probe_id": "probe_001"
+    },
+    {
+      "finding_id": "finding_006",
+      "vulnerability_type": "webview_unsafe_file_url_configuration",
+      "title": "WebView file URL 跨域配置需要进一步利用验证：com.insecureshop.WebViewActivity",
+      "severity": "MEDIUM",
+      "confidence": "LOW",
+      "affected_component": "com.insecureshop.WebViewActivity",
+      "description": "静态代码出现启用 file URL 访问的配置；该配置本身不足以证明数据可被窃取，因此保持 INCONCLUSIVE。",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "Enabled WebView file URL configuration",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": [],
+      "verification_steps": [
+        "需要进一步验证攻击者可控 file:// 内容、JS 执行和跨域读取/exfiltration 条件"
+      ],
+      "limitations": [
+        "V1 未执行任意 file:// 利用或数据 exfiltration；危险配置不直接升级为 VULNERABLE。"
+      ],
+      "status": "INCONCLUSIVE",
+      "probe_id": "probe_002"
+    }
+  ],
+  "created_at": "2026-12-28T16:07:08.175Z",
+  "source_tool": "pi-planner"
+}

@@ -1,0 +1,53 @@
+{
+  "call_id": "058_frida_detach_session",
+  "tool": "mcp__frida_mobile_mcp__detach_session",
+  "args": {
+    "session_id": "f51dac21-cae5-4b23-9595-638f24c14f27",
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "5f8c3d96-16c7-4ea8-ba16-620942c06cea"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"session_id\": \"f51dac21-cae5-4b23-9595-638f24c14f27\",\n    \"status\": \"detached\"\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [],\n    \"active_hooks\": 0,\n    \"active_oracles\": 0,\n    \"active_scripts\": 0,\n    \"last_detach\": {\n      \"target\": \"com.insecureshop\",\n      \"reason\": \"process-crashed\",\n      \"crash_summary\": \"Bad access due to protection failure\",\n      \"timestamp\": 1798473631696\n    }\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"get_status\",\n      \"reason\": \"Check state\"\n    }\n  ],\n  \"evidence_id\": \"5f8c3d96-16c7-4ea8-ba16-620942c06cea\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "session_id": "f51dac21-cae5-4b23-9595-638f24c14f27",
+        "status": "detached"
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [],
+        "active_hooks": 0,
+        "active_oracles": 0,
+        "active_scripts": 0,
+        "last_detach": {
+          "target": "com.insecureshop",
+          "reason": "process-crashed",
+          "crash_summary": "Bad access due to protection failure",
+          "timestamp": 1798473631696
+        }
+      },
+      "suggested_next": [
+        {
+          "tool": "get_status",
+          "reason": "Check state"
+        }
+      ],
+      "evidence_id": "5f8c3d96-16c7-4ea8-ba16-620942c06cea",
+      "limitations": [],
+      "coverage": {
+        "status": "unknown"
+      }
+    }
+  },
+  "created_at": "2026-12-28T16:01:11.392Z",
+  "source_tool": "mcp__frida_mobile_mcp__detach_session"
+}

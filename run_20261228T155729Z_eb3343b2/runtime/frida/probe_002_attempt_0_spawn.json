@@ -1,0 +1,73 @@
+{
+  "call_id": "032_frida_spawn_process",
+  "tool": "mcp__frida_mobile_mcp__spawn_process",
+  "args": {
+    "program": "com.insecureshop",
+    "device": "9B071FFBA005TL",
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "81f0b85a-904d-4872-896d-4fe49449ca6a"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"session_id\": \"d0feb86d-074f-4aed-b07e-2859e339146b\",\n    \"pid\": 18038,\n    \"realm\": \"native\",\n    \"status\": \"suspended\",\n    \"message\": \"Process spawned (PID: 18038). Use resume_process to start execution.\"\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"d0feb86d-074f-4aed-b07e-2859e339146b\",\n        \"target\": \"com.insecureshop\",\n        \"pid\": 18038\n      }\n    ],\n    \"active_hooks\": 0,\n    \"active_oracles\": 0,\n    \"active_scripts\": 0,\n    \"last_detach\": {\n      \"target\": \"com.insecureshop\",\n      \"reason\": \"process-crashed\",\n      \"crash_summary\": \"Bad access due to protection failure\",\n      \"timestamp\": 1798473460206\n    }\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"resume_process\",\n      \"args\": {\n        \"pid\": 18038\n      },\n      \"reason\": \"Resume the process\"\n    },\n    {\n      \"tool\": \"hook_method\",\n      \"args\": {\n        \"target\": \"com.insecureshop\"\n      },\n      \"reason\": \"Hook methods before resuming\"\n    }\n  ],\n  \"evidence_id\": \"81f0b85a-904d-4872-896d-4fe49449ca6a\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "session_id": "d0feb86d-074f-4aed-b07e-2859e339146b",
+        "pid": 18038,
+        "realm": "native",
+        "status": "suspended",
+        "message": "Process spawned (PID: 18038). Use resume_process to start execution."
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [
+          {
+            "id": "d0feb86d-074f-4aed-b07e-2859e339146b",
+            "target": "com.insecureshop",
+            "pid": 18038
+          }
+        ],
+        "active_hooks": 0,
+        "active_oracles": 0,
+        "active_scripts": 0,
+        "last_detach": {
+          "target": "com.insecureshop",
+          "reason": "process-crashed",
+          "crash_summary": "Bad access due to protection failure",
+          "timestamp": 1798473460206
+        }
+      },
+      "suggested_next": [
+        {
+          "tool": "resume_process",
+          "args": {
+            "pid": 18038
+          },
+          "reason": "Resume the process"
+        },
+        {
+          "tool": "hook_method",
+          "args": {
+            "target": "com.insecureshop"
+          },
+          "reason": "Hook methods before resuming"
+        }
+      ],
+      "evidence_id": "81f0b85a-904d-4872-896d-4fe49449ca6a",
+      "limitations": [],
+      "coverage": {
+        "status": "unknown"
+      }
+    }
+  },
+  "created_at": "2026-12-28T15:57:43.430Z",
+  "source_tool": "mcp__frida_mobile_mcp__spawn_process"
+}

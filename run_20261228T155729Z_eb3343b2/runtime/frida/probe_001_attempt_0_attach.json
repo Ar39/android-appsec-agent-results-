@@ -1,0 +1,72 @@
+{
+  "call_id": "023_frida_attach_process",
+  "tool": "mcp__frida_mobile_mcp__attach_process",
+  "args": {
+    "target": 17641,
+    "device": "9B071FFBA005TL",
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "2754c1b5-7852-4cff-92fb-d82bdabc5933"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"session_id\": \"43c7a7f0-8631-4eb7-acc1-a30f2367be9d\",\n    \"pid\": 17641,\n    \"realm\": \"native\",\n    \"message\": \"Attached to process (PID: 17641).\"\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"ae7bb489-a03c-4dfb-806d-6a895a4abcd0\",\n        \"target\": \"com.insecureshop\",\n        \"pid\": 17641\n      },\n      {\n        \"id\": \"43c7a7f0-8631-4eb7-acc1-a30f2367be9d\",\n        \"target\": \"17641\",\n        \"pid\": 17641\n      }\n    ],\n    \"active_hooks\": 0,\n    \"active_oracles\": 0,\n    \"active_scripts\": 0,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"hook_method\",\n      \"args\": {\n        \"target\": \"17641\"\n      },\n      \"reason\": \"Hook methods\"\n    },\n    {\n      \"tool\": \"search_classes_and_methods\",\n      \"args\": {\n        \"target\": \"17641\"\n      },\n      \"reason\": \"Search for classes\"\n    }\n  ],\n  \"evidence_id\": \"2754c1b5-7852-4cff-92fb-d82bdabc5933\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "session_id": "43c7a7f0-8631-4eb7-acc1-a30f2367be9d",
+        "pid": 17641,
+        "realm": "native",
+        "message": "Attached to process (PID: 17641)."
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [
+          {
+            "id": "ae7bb489-a03c-4dfb-806d-6a895a4abcd0",
+            "target": "com.insecureshop",
+            "pid": 17641
+          },
+          {
+            "id": "43c7a7f0-8631-4eb7-acc1-a30f2367be9d",
+            "target": "17641",
+            "pid": 17641
+          }
+        ],
+        "active_hooks": 0,
+        "active_oracles": 0,
+        "active_scripts": 0,
+        "last_detach": null
+      },
+      "suggested_next": [
+        {
+          "tool": "hook_method",
+          "args": {
+            "target": "17641"
+          },
+          "reason": "Hook methods"
+        },
+        {
+          "tool": "search_classes_and_methods",
+          "args": {
+            "target": "17641"
+          },
+          "reason": "Search for classes"
+        }
+      ],
+      "evidence_id": "2754c1b5-7852-4cff-92fb-d82bdabc5933",
+      "limitations": [],
+      "coverage": {
+        "status": "unknown"
+      }
+    }
+  },
+  "created_at": "2026-12-28T15:57:38.074Z",
+  "source_tool": "mcp__frida_mobile_mcp__attach_process"
+}

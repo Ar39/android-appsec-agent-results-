@@ -1,0 +1,105 @@
+{
+  "call_id": "030_frida_get_status",
+  "tool": "mcp__frida_mobile_mcp__get_status",
+  "args": {
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "385e5387-39db-4728-93bb-ccc834078fc1"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"devices\": [\n      {\n        \"id\": \"local\",\n        \"name\": \"Local System\",\n        \"type\": \"local\"\n      },\n      {\n        \"id\": \"socket\",\n        \"name\": \"Local Socket\",\n        \"type\": \"remote\"\n      },\n      {\n        \"id\": \"barebone\",\n        \"name\": \"GDB Remote Stub\",\n        \"type\": \"remote\"\n      },\n      {\n        \"id\": \"9B071FFBA005TL\",\n        \"name\": \"Pixel 4 XL\",\n        \"type\": \"usb\"\n      }\n    ],\n    \"current_device\": {\n      \"id\": \"9B071FFBA005TL\",\n      \"name\": \"Pixel 4 XL\",\n      \"type\": \"usb\",\n      \"platform\": \"linux\",\n      \"os\": \"{\\\"version\\\":\\\"13\\\",\\\"id\\\":\\\"android\\\",\\\"name\\\":\\\"Android\\\"}\",\n      \"arch\": \"arm64\"\n    },\n    \"sessions\": [],\n    \"hooks\": [],\n    \"traces\": [],\n    \"coverage\": [],\n    \"oracles\": [],\n    \"recent_detaches\": [\n      {\n        \"session_id\": \"cada906a-2b4d-4020-9962-6c6072efba8a\",\n        \"target\": \"com.insecureshop\",\n        \"pid\": 18358,\n        \"device\": \"9B071FFBA005TL\",\n        \"reason\": \"process-crashed\",\n        \"crash_summary\": \"Bad access due to protection failure\",\n        \"timestamp\": \"2026-12-28T16:00:31.696Z\"\n      }\n    ],\n    \"hidden_tools\": 0,\n    \"hidden_tool_names\": [],\n    \"config\": {\n      \"custom_scripts_enabled\": false,\n      \"memory_write_enabled\": false,\n      \"native_injection_enabled\": false,\n      \"mobile_mcp_enabled\": true,\n      \"max_sessions\": 4\n    }\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [],\n    \"active_hooks\": 0,\n    \"active_oracles\": 0,\n    \"active_scripts\": 0,\n    \"last_detach\": {\n      \"target\": \"com.insecureshop\",\n      \"reason\": \"process-crashed\",\n      \"crash_summary\": \"Bad access due to protection failure\",\n      \"timestamp\": 1798473631696\n    }\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"explore_app\",\n      \"reason\": \"Last target crashed; re-attach after inspecting recent_detaches\"\n    }\n  ],\n  \"evidence_id\": \"385e5387-39db-4728-93bb-ccc834078fc1\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "devices": [
+          {
+            "id": "local",
+            "name": "Local System",
+            "type": "local"
+          },
+          {
+            "id": "socket",
+            "name": "Local Socket",
+            "type": "remote"
+          },
+          {
+            "id": "barebone",
+            "name": "GDB Remote Stub",
+            "type": "remote"
+          },
+          {
+            "id": "9B071FFBA005TL",
+            "name": "Pixel 4 XL",
+            "type": "usb"
+          }
+        ],
+        "current_device": {
+          "id": "9B071FFBA005TL",
+          "name": "Pixel 4 XL",
+          "type": "usb",
+          "platform": "linux",
+          "os": "{\"version\":\"13\",\"id\":\"android\",\"name\":\"Android\"}",
+          "arch": "arm64"
+        },
+        "sessions": [],
+        "hooks": [],
+        "traces": [],
+        "coverage": [],
+        "oracles": [],
+        "recent_detaches": [
+          {
+            "session_id": "cada906a-2b4d-4020-9962-6c6072efba8a",
+            "target": "com.insecureshop",
+            "pid": 18358,
+            "device": "9B071FFBA005TL",
+            "reason": "process-crashed",
+            "crash_summary": "Bad access due to protection failure",
+            "timestamp": "2026-12-28T16:00:31.696Z"
+          }
+        ],
+        "hidden_tools": 0,
+        "hidden_tool_names": [],
+        "config": {
+          "custom_scripts_enabled": false,
+          "memory_write_enabled": false,
+          "native_injection_enabled": false,
+          "mobile_mcp_enabled": true,
+          "max_sessions": 4
+        }
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [],
+        "active_hooks": 0,
+        "active_oracles": 0,
+        "active_scripts": 0,
+        "last_detach": {
+          "target": "com.insecureshop",
+          "reason": "process-crashed",
+          "crash_summary": "Bad access due to protection failure",
+          "timestamp": 1798473631696
+        }
+      },
+      "suggested_next": [
+        {
+          "tool": "explore_app",
+          "reason": "Last target crashed; re-attach after inspecting recent_detaches"
+        }
+      ],
+      "evidence_id": "385e5387-39db-4728-93bb-ccc834078fc1",
+      "limitations": [],
+      "coverage": {
+        "status": "unknown"
+      }
+    }
+  },
+  "created_at": "2026-12-28T16:00:37.171Z",
+  "source_tool": "mcp__frida_mobile_mcp__get_status"
+}

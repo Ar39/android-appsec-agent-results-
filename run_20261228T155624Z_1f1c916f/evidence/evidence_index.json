@@ -1,0 +1,85 @@
+{
+  "run_id": "run_20261228T155624Z_1f1c916f",
+  "findings": [
+    {
+      "finding_id": "finding_001",
+      "status": "BLOCKED",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "ASC direct loadUrl reference and Intent source context",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": []
+    },
+    {
+      "finding_id": "finding_002",
+      "status": "BLOCKED",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "ASC direct loadUrl reference and Intent source context",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": []
+    },
+    {
+      "finding_id": "finding_003",
+      "status": "VULNERABLE",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "SslErrorHandler.proceed direct reference inside onReceivedSslError",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_util_CustomWebViewClient.json",
+          "pointer": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V"
+        }
+      ],
+      "dynamic_evidence": []
+    },
+    {
+      "finding_id": "finding_004",
+      "status": "INCONCLUSIVE",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "Enabled WebView file URL configuration",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+          "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": []
+    },
+    {
+      "finding_id": "finding_005",
+      "status": "INCONCLUSIVE",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "Enabled WebView file URL configuration",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": []
+    },
+    {
+      "finding_id": "finding_006",
+      "status": "INCONCLUSIVE",
+      "static_evidence": [
+        {
+          "kind": "asc_method_reference",
+          "summary": "Enabled WebView file URL configuration",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+        }
+      ],
+      "dynamic_evidence": []
+    }
+  ],
+  "created_at": "2026-12-28T15:56:31.761Z",
+  "source_tool": "pi-planner"
+}

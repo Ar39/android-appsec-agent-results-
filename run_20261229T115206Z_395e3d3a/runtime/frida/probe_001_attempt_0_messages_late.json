@@ -1,0 +1,110 @@
+{
+  "call_id": "070_frida_get_messages",
+  "tool": "mcp__frida__get_messages",
+  "args": {
+    "session_id": "7fd1a531-7fdc-4914-a30f-e58cb4044c10",
+    "since": 7,
+    "limit": 500,
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_00_79bdu91rzfu9azip0lyrfurb/70",
+      "name": "mcp__frida__get_messages",
+      "arguments": {
+        "session_id": "7fd1a531-7fdc-4914-a30f-e58cb4044c10",
+        "since": 7,
+        "limit": 500,
+        "response_format": "json"
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"result\": {\n    \"session_id\": \"7fd1a531-7fdc-4914-a30f-e58cb4044c10\",\n    \"messages_count\": 0,\n    \"messages\": [],\n    \"last_index\": 7,\n    \"truncated\": false,\n    \"remaining\": 0,\n    \"active_scripts\": [\n      {\n        \"id\": \"df692356-fa58-4117-8a03-e4bc892862d8\",\n        \"name\": \"hook:android.webkit.WebView.loadUrl(java.lang.String)\",\n        \"message_count\": 2\n      },\n      {\n        \"id\": \"b614f2e6-f530-428a-8c5f-91bd3d030241\",\n        \"name\": \"hook:android.content.Intent.getData()\",\n        \"message_count\": 3\n      },\n      {\n        \"id\": \"d2c65950-f3bd-445c-8165-6fdb14264306\",\n        \"name\": \"hook:android.net.Uri.getQueryParameter(java.lang.String)\",\n        \"message_count\": 2\n      }\n    ]\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"7fd1a531-7fdc-4914-a30f-e58cb4044c10\",\n        \"target\": \"18393\",\n        \"pid\": 18393\n      }\n    ],\n    \"active_hooks\": 3,\n    \"active_oracles\": 0,\n    \"active_scripts\": 3,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"hook_method\",\n      \"reason\": \"Add more hooks to capture more data\"\n    },\n    {\n      \"tool\": \"stop_instrumentation\",\n      \"args\": {\n        \"session_id\": \"7fd1a531-7fdc-4914-a30f-e58cb4044c10\"\n      },\n      \"reason\": \"Clean up when done\"\n    }\n  ],\n  \"evidence_id\": \"c0bf02d1-a714-4260-b049-174145262217\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"complete\",\n    \"scope\": \"session:7fd1a531-7fdc-4914-a30f-e58cb4044c10\",\n    \"next_offset\": 7\n  }\n}"
+        }
+      ],
+      "details": {
+        "server": "frida",
+        "tool": "get_messages"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"result\": {\n    \"session_id\": \"7fd1a531-7fdc-4914-a30f-e58cb4044c10\",\n    \"messages_count\": 0,\n    \"messages\": [],\n    \"last_index\": 7,\n    \"truncated\": false,\n    \"remaining\": 0,\n    \"active_scripts\": [\n      {\n        \"id\": \"df692356-fa58-4117-8a03-e4bc892862d8\",\n        \"name\": \"hook:android.webkit.WebView.loadUrl(java.lang.String)\",\n        \"message_count\": 2\n      },\n      {\n        \"id\": \"b614f2e6-f530-428a-8c5f-91bd3d030241\",\n        \"name\": \"hook:android.content.Intent.getData()\",\n        \"message_count\": 3\n      },\n      {\n        \"id\": \"d2c65950-f3bd-445c-8165-6fdb14264306\",\n        \"name\": \"hook:android.net.Uri.getQueryParameter(java.lang.String)\",\n        \"message_count\": 2\n      }\n    ]\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"7fd1a531-7fdc-4914-a30f-e58cb4044c10\",\n        \"target\": \"18393\",\n        \"pid\": 18393\n      }\n    ],\n    \"active_hooks\": 3,\n    \"active_oracles\": 0,\n    \"active_scripts\": 3,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"hook_method\",\n      \"reason\": \"Add more hooks to capture more data\"\n    },\n    {\n      \"tool\": \"stop_instrumentation\",\n      \"args\": {\n        \"session_id\": \"7fd1a531-7fdc-4914-a30f-e58cb4044c10\"\n      },\n      \"reason\": \"Clean up when done\"\n    }\n  ],\n  \"evidence_id\": \"c0bf02d1-a714-4260-b049-174145262217\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"complete\",\n    \"scope\": \"session:7fd1a531-7fdc-4914-a30f-e58cb4044c10\",\n    \"next_offset\": 7\n  }\n}"
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "session_id": "7fd1a531-7fdc-4914-a30f-e58cb4044c10",
+            "messages_count": 0,
+            "messages": [],
+            "last_index": 7,
+            "truncated": false,
+            "remaining": 0,
+            "active_scripts": [
+              {
+                "id": "df692356-fa58-4117-8a03-e4bc892862d8",
+                "name": "hook:android.webkit.WebView.loadUrl(java.lang.String)",
+                "message_count": 2
+              },
+              {
+                "id": "b614f2e6-f530-428a-8c5f-91bd3d030241",
+                "name": "hook:android.content.Intent.getData()",
+                "message_count": 3
+              },
+              {
+                "id": "d2c65950-f3bd-445c-8165-6fdb14264306",
+                "name": "hook:android.net.Uri.getQueryParameter(java.lang.String)",
+                "message_count": 2
+              }
+            ]
+          },
+          "session_context": {
+            "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+            "platform": "android",
+            "active_sessions": [
+              {
+                "id": "7fd1a531-7fdc-4914-a30f-e58cb4044c10",
+                "target": "18393",
+                "pid": 18393
+              }
+            ],
+            "active_hooks": 3,
+            "active_oracles": 0,
+            "active_scripts": 3,
+            "last_detach": null
+          },
+          "suggested_next": [
+            {
+              "tool": "hook_method",
+              "reason": "Add more hooks to capture more data"
+            },
+            {
+              "tool": "stop_instrumentation",
+              "args": {
+                "session_id": "7fd1a531-7fdc-4914-a30f-e58cb4044c10"
+              },
+              "reason": "Clean up when done"
+            }
+          ],
+          "evidence_id": "c0bf02d1-a714-4260-b049-174145262217",
+          "limitations": [],
+          "coverage": {
+            "status": "complete",
+            "scope": "session:7fd1a531-7fdc-4914-a30f-e58cb4044c10",
+            "next_offset": 7
+          }
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 3
+  },
+  "created_at": "2026-12-29T11:54:37.050Z",
+  "source_tool": "mcp__frida__get_messages"
+}

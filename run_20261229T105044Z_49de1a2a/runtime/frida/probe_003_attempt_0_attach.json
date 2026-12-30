@@ -1,0 +1,67 @@
+{
+  "call_id": "082_frida_attach_process",
+  "tool": "mcp__frida_mobile_mcp__attach_process",
+  "args": {
+    "target": 18393,
+    "device": "9B071FFBA005TL",
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "8be39a6f-fde2-4f01-b378-b7a6ba5b0eaa"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"session_id\": \"7be4377c-b32e-47d4-b436-e2a0a0182801\",\n    \"pid\": 18393,\n    \"realm\": \"native\",\n    \"message\": \"Attached to process (PID: 18393).\"\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"7be4377c-b32e-47d4-b436-e2a0a0182801\",\n        \"target\": \"18393\",\n        \"pid\": 18393\n      }\n    ],\n    \"active_hooks\": 0,\n    \"active_oracles\": 0,\n    \"active_scripts\": 0,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"hook_method\",\n      \"args\": {\n        \"target\": \"18393\"\n      },\n      \"reason\": \"Hook methods\"\n    },\n    {\n      \"tool\": \"search_classes_and_methods\",\n      \"args\": {\n        \"target\": \"18393\"\n      },\n      \"reason\": \"Search for classes\"\n    }\n  ],\n  \"evidence_id\": \"8be39a6f-fde2-4f01-b378-b7a6ba5b0eaa\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "session_id": "7be4377c-b32e-47d4-b436-e2a0a0182801",
+        "pid": 18393,
+        "realm": "native",
+        "message": "Attached to process (PID: 18393)."
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [
+          {
+            "id": "7be4377c-b32e-47d4-b436-e2a0a0182801",
+            "target": "18393",
+            "pid": 18393
+          }
+        ],
+        "active_hooks": 0,
+        "active_oracles": 0,
+        "active_scripts": 0,
+        "last_detach": null
+      },
+      "suggested_next": [
+        {
+          "tool": "hook_method",
+          "args": {
+            "target": "18393"
+          },
+          "reason": "Hook methods"
+        },
+        {
+          "tool": "search_classes_and_methods",
+          "args": {
+            "target": "18393"
+          },
+          "reason": "Search for classes"
+        }
+      ],
+      "evidence_id": "8be39a6f-fde2-4f01-b378-b7a6ba5b0eaa",
+      "limitations": [],
+      "coverage": {
+        "status": "unknown"
+      }
+    }
+  },
+  "created_at": "2026-12-29T10:52:01.004Z",
+  "source_tool": "mcp__frida_mobile_mcp__attach_process"
+}

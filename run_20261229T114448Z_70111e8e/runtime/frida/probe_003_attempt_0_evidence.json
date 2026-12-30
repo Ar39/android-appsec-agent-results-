@@ -1,0 +1,599 @@
+{
+  "generated_at": "2026-12-29T11:47:10.791Z",
+  "server": {
+    "name": "frida-mobile-mcp",
+    "version": "0.7.3"
+  },
+  "count": 7,
+  "records": [
+    {
+      "evidence_id": "2be13a46-1c18-409f-bda5-2299b6eda412",
+      "timestamp": "2026-12-29T11:47:05.602Z",
+      "tool": "attach_process",
+      "status": "success",
+      "params": {
+        "target": 18393,
+        "device": "9B071FFBA005TL",
+        "response_format": "json"
+      },
+      "duration_ms": 377,
+      "structured": {
+        "result": {
+          "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+          "pid": 18393,
+          "realm": "native",
+          "message": "Attached to process (PID: 18393)."
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 0,
+          "active_oracles": 0,
+          "active_scripts": 0,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "hook_method",
+            "args": {
+              "target": "18393"
+            },
+            "reason": "Hook methods"
+          },
+          {
+            "tool": "search_classes_and_methods",
+            "args": {
+              "target": "18393"
+            },
+            "reason": "Search for classes"
+          }
+        ],
+        "evidence_id": "2be13a46-1c18-409f-bda5-2299b6eda412",
+        "limitations": [],
+        "coverage": {
+          "status": "unknown"
+        }
+      },
+      "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)"
+    },
+    {
+      "evidence_id": "3dbbcc04-193b-456b-8fe9-90c325fc6186",
+      "timestamp": "2026-12-29T11:47:06.159Z",
+      "tool": "hook_method",
+      "status": "success",
+      "params": {
+        "target": "com.insecureshop",
+        "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+        "method": "android.webkit.SslErrorHandler.proceed()",
+        "device": "9B071FFBA005TL",
+        "log_args": true,
+        "log_retval": false,
+        "log_backtrace": true,
+        "spawn": false,
+        "response_format": "json"
+      },
+      "duration_ms": 553,
+      "structured": {
+        "result": {
+          "hook_id": "ab0fefcf-c515-4878-a1e7-c0635d23dfd7",
+          "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+          "script_id": "341a25d2-67d2-4219-9621-55a012eccfc4",
+          "source_sha256": "e7ab40b35a1662f9d6be909099a53dabbcbaf19fc0c70012c3e18f04a2e01842",
+          "pid": 18393,
+          "method": "android.webkit.SslErrorHandler.proceed()",
+          "hook_type": "java",
+          "status": "active",
+          "arg_types": [],
+          "interceptor_options": null,
+          "message": "Hook installed on android.webkit.SslErrorHandler.proceed(). Use get_messages to retrieve intercepted calls."
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 1,
+          "active_oracles": 0,
+          "active_scripts": 1,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "get_messages",
+            "args": {
+              "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da"
+            },
+            "reason": "Check for intercepted method calls"
+          },
+          {
+            "tool": "mobile_action",
+            "args": {
+              "action": "mobile_take_screenshot"
+            },
+            "reason": "See app state before triggering the hooked method"
+          },
+          {
+            "tool": "hook_method",
+            "reason": "Hook additional methods"
+          },
+          {
+            "tool": "stop_instrumentation",
+            "args": {
+              "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da"
+            },
+            "reason": "Remove all hooks when done"
+          }
+        ],
+        "evidence_id": "3dbbcc04-193b-456b-8fe9-90c325fc6186",
+        "limitations": [],
+        "coverage": {
+          "status": "unknown"
+        }
+      },
+      "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+      "script_sha256": "e7ab40b35a1662f9d6be909099a53dabbcbaf19fc0c70012c3e18f04a2e01842"
+    },
+    {
+      "evidence_id": "575c31f3-2245-4fb9-a3c2-0959454c61a4",
+      "timestamp": "2026-12-29T11:47:06.462Z",
+      "tool": "hook_method",
+      "status": "success",
+      "params": {
+        "target": "com.insecureshop",
+        "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+        "method": "android.webkit.SslErrorHandler.cancel()",
+        "device": "9B071FFBA005TL",
+        "log_args": true,
+        "log_retval": false,
+        "log_backtrace": true,
+        "spawn": false,
+        "response_format": "json"
+      },
+      "duration_ms": 300,
+      "structured": {
+        "result": {
+          "hook_id": "a421d036-4921-4fd2-bb0f-ce2afec34c89",
+          "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+          "script_id": "8696afae-0a43-4a61-976b-fc363bedaee8",
+          "source_sha256": "dd570732d8c466c9d1b0ab40a2ad2b5284e131632e4303446cc372be41a4ca14",
+          "pid": 18393,
+          "method": "android.webkit.SslErrorHandler.cancel()",
+          "hook_type": "java",
+          "status": "active",
+          "arg_types": [],
+          "interceptor_options": null,
+          "message": "Hook installed on android.webkit.SslErrorHandler.cancel(). Use get_messages to retrieve intercepted calls."
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 2,
+          "active_oracles": 0,
+          "active_scripts": 2,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "get_messages",
+            "args": {
+              "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da"
+            },
+            "reason": "Check for intercepted method calls"
+          },
+          {
+            "tool": "mobile_action",
+            "args": {
+              "action": "mobile_take_screenshot"
+            },
+            "reason": "See app state before triggering the hooked method"
+          },
+          {
+            "tool": "hook_method",
+            "reason": "Hook additional methods"
+          },
+          {
+            "tool": "stop_instrumentation",
+            "args": {
+              "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da"
+            },
+            "reason": "Remove all hooks when done"
+          }
+        ],
+        "evidence_id": "575c31f3-2245-4fb9-a3c2-0959454c61a4",
+        "limitations": [],
+        "coverage": {
+          "status": "unknown"
+        }
+      },
+      "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+      "script_sha256": "dd570732d8c466c9d1b0ab40a2ad2b5284e131632e4303446cc372be41a4ca14"
+    },
+    {
+      "evidence_id": "1c3d2cef-0bfd-4d37-a6ac-708df0a172e1",
+      "timestamp": "2026-12-29T11:47:06.771Z",
+      "tool": "hook_method",
+      "status": "success",
+      "params": {
+        "target": "com.insecureshop",
+        "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+        "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+        "device": "9B071FFBA005TL",
+        "log_args": true,
+        "log_retval": false,
+        "log_backtrace": true,
+        "spawn": false,
+        "response_format": "json"
+      },
+      "duration_ms": 304,
+      "structured": {
+        "result": {
+          "hook_id": "28a2d8c3-ba16-4917-8876-195317565c22",
+          "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+          "script_id": "625338f4-1c49-4879-ab05-9a4f3943ce02",
+          "source_sha256": "d3de5080d9b9baaab011695e143cd77509bc6a2523c38b03a702ad50d07a392b",
+          "pid": 18393,
+          "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+          "hook_type": "java",
+          "status": "active",
+          "interceptor_options": null,
+          "message": "Hook installed on com.insecureshop.util.CustomWebViewClient.onReceivedSslError. Use get_messages to retrieve intercepted calls."
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 3,
+          "active_oracles": 0,
+          "active_scripts": 3,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "get_messages",
+            "args": {
+              "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da"
+            },
+            "reason": "Check for intercepted method calls"
+          },
+          {
+            "tool": "mobile_action",
+            "args": {
+              "action": "mobile_take_screenshot"
+            },
+            "reason": "See app state before triggering the hooked method"
+          },
+          {
+            "tool": "hook_method",
+            "reason": "Hook additional methods"
+          },
+          {
+            "tool": "stop_instrumentation",
+            "args": {
+              "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da"
+            },
+            "reason": "Remove all hooks when done"
+          }
+        ],
+        "evidence_id": "1c3d2cef-0bfd-4d37-a6ac-708df0a172e1",
+        "limitations": [],
+        "coverage": {
+          "status": "unknown"
+        }
+      },
+      "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+      "script_sha256": "d3de5080d9b9baaab011695e143cd77509bc6a2523c38b03a702ad50d07a392b"
+    },
+    {
+      "evidence_id": "904f6cce-0c89-4352-a564-c7faeab92d96",
+      "timestamp": "2026-12-29T11:47:06.774Z",
+      "tool": "get_messages",
+      "status": "success",
+      "params": {
+        "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+        "limit": 1,
+        "response_format": "json"
+      },
+      "duration_ms": 0,
+      "structured": {
+        "result": {
+          "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+          "messages_count": 1,
+          "messages": [
+            {
+              "script_id": "341a25d2-67d2-4219-9621-55a012eccfc4",
+              "script_name": "hook:android.webkit.SslErrorHandler.proceed()",
+              "index": 0,
+              "seq": 13,
+              "timestamp": 1798544826157,
+              "type": "hook_status",
+              "payload": {
+                "status": "hook_installed",
+                "method": "android.webkit.SslErrorHandler.proceed()",
+                "classResolved": true,
+                "overloads": 1
+              }
+            }
+          ],
+          "last_index": 13,
+          "truncated": true,
+          "remaining": 2,
+          "active_scripts": [
+            {
+              "id": "341a25d2-67d2-4219-9621-55a012eccfc4",
+              "name": "hook:android.webkit.SslErrorHandler.proceed()",
+              "message_count": 1
+            },
+            {
+              "id": "8696afae-0a43-4a61-976b-fc363bedaee8",
+              "name": "hook:android.webkit.SslErrorHandler.cancel()",
+              "message_count": 1
+            },
+            {
+              "id": "625338f4-1c49-4879-ab05-9a4f3943ce02",
+              "name": "hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+              "message_count": 1
+            }
+          ]
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 3,
+          "active_oracles": 0,
+          "active_scripts": 3,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "get_messages",
+            "args": {
+              "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+              "since": 13
+            },
+            "reason": "Get the 2 remaining messages"
+          },
+          {
+            "tool": "hook_method",
+            "reason": "Add more hooks to capture more data"
+          },
+          {
+            "tool": "stop_instrumentation",
+            "args": {
+              "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da"
+            },
+            "reason": "Clean up when done"
+          }
+        ],
+        "evidence_id": "904f6cce-0c89-4352-a564-c7faeab92d96",
+        "limitations": [],
+        "coverage": {
+          "status": "partial",
+          "scope": "session:104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+          "next_offset": 13,
+          "truncated": true
+        }
+      },
+      "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)"
+    },
+    {
+      "evidence_id": "fefcca63-09a8-4962-b76a-f525d268d0e9",
+      "timestamp": "2026-12-29T11:47:09.540Z",
+      "tool": "get_messages",
+      "status": "success",
+      "params": {
+        "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+        "since": 13,
+        "limit": 500,
+        "response_format": "json"
+      },
+      "duration_ms": 0,
+      "structured": {
+        "result": {
+          "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+          "messages_count": 2,
+          "messages": [
+            {
+              "script_id": "8696afae-0a43-4a61-976b-fc363bedaee8",
+              "script_name": "hook:android.webkit.SslErrorHandler.cancel()",
+              "index": 0,
+              "seq": 14,
+              "timestamp": 1798544826462,
+              "type": "hook_status",
+              "payload": {
+                "status": "hook_installed",
+                "method": "android.webkit.SslErrorHandler.cancel()",
+                "classResolved": true,
+                "overloads": 1
+              }
+            },
+            {
+              "script_id": "625338f4-1c49-4879-ab05-9a4f3943ce02",
+              "script_name": "hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+              "index": 0,
+              "seq": 15,
+              "timestamp": 1798544826770,
+              "type": "hook_status",
+              "payload": {
+                "status": "hook_installed",
+                "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+                "classResolved": true,
+                "overloads": 1
+              }
+            }
+          ],
+          "last_index": 15,
+          "truncated": false,
+          "remaining": 0,
+          "active_scripts": [
+            {
+              "id": "341a25d2-67d2-4219-9621-55a012eccfc4",
+              "name": "hook:android.webkit.SslErrorHandler.proceed()",
+              "message_count": 1
+            },
+            {
+              "id": "8696afae-0a43-4a61-976b-fc363bedaee8",
+              "name": "hook:android.webkit.SslErrorHandler.cancel()",
+              "message_count": 1
+            },
+            {
+              "id": "625338f4-1c49-4879-ab05-9a4f3943ce02",
+              "name": "hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+              "message_count": 1
+            }
+          ]
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 3,
+          "active_oracles": 0,
+          "active_scripts": 3,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "hook_method",
+            "reason": "Add more hooks to capture more data"
+          },
+          {
+            "tool": "stop_instrumentation",
+            "args": {
+              "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da"
+            },
+            "reason": "Clean up when done"
+          }
+        ],
+        "evidence_id": "fefcca63-09a8-4962-b76a-f525d268d0e9",
+        "limitations": [],
+        "coverage": {
+          "status": "complete",
+          "scope": "session:104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+          "next_offset": 15
+        }
+      },
+      "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)"
+    },
+    {
+      "evidence_id": "a239b63f-f3ce-4957-94c1-f78fa1471e8c",
+      "timestamp": "2026-12-29T11:47:10.295Z",
+      "tool": "get_messages",
+      "status": "success",
+      "params": {
+        "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+        "since": 15,
+        "limit": 500,
+        "response_format": "json"
+      },
+      "duration_ms": 0,
+      "structured": {
+        "result": {
+          "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+          "messages_count": 0,
+          "messages": [],
+          "last_index": 15,
+          "truncated": false,
+          "remaining": 0,
+          "active_scripts": [
+            {
+              "id": "341a25d2-67d2-4219-9621-55a012eccfc4",
+              "name": "hook:android.webkit.SslErrorHandler.proceed()",
+              "message_count": 1
+            },
+            {
+              "id": "8696afae-0a43-4a61-976b-fc363bedaee8",
+              "name": "hook:android.webkit.SslErrorHandler.cancel()",
+              "message_count": 1
+            },
+            {
+              "id": "625338f4-1c49-4879-ab05-9a4f3943ce02",
+              "name": "hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+              "message_count": 1
+            }
+          ]
+        },
+        "session_context": {
+          "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+          "platform": "android",
+          "active_sessions": [
+            {
+              "id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+              "target": "18393",
+              "pid": 18393
+            }
+          ],
+          "active_hooks": 3,
+          "active_oracles": 0,
+          "active_scripts": 3,
+          "last_detach": null
+        },
+        "suggested_next": [
+          {
+            "tool": "hook_method",
+            "reason": "Add more hooks to capture more data"
+          },
+          {
+            "tool": "stop_instrumentation",
+            "args": {
+              "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da"
+            },
+            "reason": "Clean up when done"
+          }
+        ],
+        "evidence_id": "a239b63f-f3ce-4957-94c1-f78fa1471e8c",
+        "limitations": [],
+        "coverage": {
+          "status": "complete",
+          "scope": "session:104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+          "next_offset": 15
+        }
+      },
+      "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+      "device": "Pixel 4 XL (usb:9B071FFBA005TL)"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "call_id": "037_frida_hook_method",
+  "tool": "mcp__frida_mobile_mcp__hook_method",
+  "args": {
+    "target": "com.insecureshop",
+    "session_id": "ba72f6bf-8e5a-448c-9dea-d3e12b0550c8",
+    "device": "9B071FFBA005TL",
+    "method": "android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)",
+    "log_args": true,
+    "log_retval": false,
+    "log_backtrace": false,
+    "spawn": false,
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "a9a46b2c-768c-4a5d-a49a-5d8a5ebaabc3",
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"hook_id\": \"4b0d71ed-c5e2-47b1-a2cc-43dea22fc47c\",\n    \"session_id\": \"ba72f6bf-8e5a-448c-9dea-d3e12b0550c8\",\n    \"script_id\": \"66e65cef-4e34-4706-aaab-330966dd5291\",\n    \"source_sha256\": \"4a2e4b69e033fc3c82b3d3681d65b076d120c3d2d8a74c88ebb4799908eb1d70\",\n    \"pid\": 18038,\n    \"method\": \"android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)\",\n    \"hook_type\": \"java\",\n    \"status\": \"active\",\n    \"arg_types\": [\n      \"android.webkit.WebViewClient\"\n    ],\n    \"interceptor_options\": null,\n    \"message\": \"Hook installed on android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient). Use get_messages to retrieve intercepted calls.\"\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"d0feb86d-074f-4aed-b07e-2859e339146b\",\n        \"target\": \"com.insecureshop\",\n        \"pid\": 18038\n      },\n      {\n        \"id\": \"ba72f6bf-8e5a-448c-9dea-d3e12b0550c8\",\n        \"target\": \"18038\",\n        \"pid\": 18038\n      }\n    ],\n    \"active_hooks\": 4,\n    \"active_oracles\": 0,\n    \"active_scripts\": 4,\n    \"last_detach\": {\n      \"target\": \"com.insecureshop\",\n      \"reason\": \"process-crashed\",\n      \"crash_summary\": \"Bad access due to protection failure\",\n      \"timestamp\": 1798473460206\n    }\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"get_messages\",\n      \"args\": {\n        \"session_id\": \"ba72f6bf-8e5a-448c-9dea-d3e12b0550c8\"\n      },\n      \"reason\": \"Check for intercepted method calls\"\n    },\n    {\n      \"tool\": \"mobile_action\",\n      \"args\": {\n        \"action\": \"mobile_take_screenshot\"\n      },\n      \"reason\": \"See app state before triggering the hooked method\"\n    },\n    {\n      \"tool\": \"hook_method\",\n      \"reason\": \"Hook additional methods\"\n    },\n    {\n      \"tool\": \"stop_instrumentation\",\n      \"args\": {\n        \"session_id\": \"ba72f6bf-8e5a-448c-9dea-d3e12b0550c8\"\n      },\n      \"reason\": \"Remove all hooks when done\"\n    }\n  ],\n  \"evidence_id\": \"a9a46b2c-768c-4a5d-a49a-5d8a5ebaabc3\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "hook_id": "4b0d71ed-c5e2-47b1-a2cc-43dea22fc47c",
+        "session_id": "ba72f6bf-8e5a-448c-9dea-d3e12b0550c8",
+        "script_id": "66e65cef-4e34-4706-aaab-330966dd5291",
+        "source_sha256": "4a2e4b69e033fc3c82b3d3681d65b076d120c3d2d8a74c88ebb4799908eb1d70",
+        "pid": 18038,
+        "method": "android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)",
+        "hook_type": "java",
+        "status": "active",
+        "arg_types": [
+          "android.webkit.WebViewClient"
+        ],
+        "interceptor_options": null,
+        "message": "Hook installed on android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient). Use get_messages to retrieve intercepted calls."
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [
+          {
+            "id": "d0feb86d-074f-4aed-b07e-2859e339146b",
+            "target": "com.insecureshop",
+            "pid": 18038
+          },
+          {
+            "id": "ba72f6bf-8e5a-448c-9dea-d3e12b0550c8",
+            "target": "18038",
+            "pid": 18038
+          }
+        ],
+        "active_hooks": 4,
+        "active_oracles": 0,
+        "active_scripts": 4,
+        "last_detach": {
+          "target": "com.insecureshop",
+          "reason": "process-crashed",
+          "crash_summary": "Bad access due to protection failure",
+          "timestamp": 1798473460206
+        }
+      },
+      "suggested_next": [
+        {
+          "tool": "get_messages",
+          "args": {
+            "session_id": "ba72f6bf-8e5a-448c-9dea-d3e12b0550c8"
+          },
+          "reason": "Check for intercepted method calls"
+        },
+        {
+          "tool": "mobile_action",
+          "args": {
+            "action": "mobile_take_screenshot"
+          },
+          "reason": "See app state before triggering the hooked method"
+        },
+        {
+          "tool": "hook_method",
+          "reason": "Hook additional methods"
+        },
+        {
+          "tool": "stop_instrumentation",
+          "args": {
+            "session_id": "ba72f6bf-8e5a-448c-9dea-d3e12b0550c8"
+          },
+          "reason": "Remove all hooks when done"
+        }
+      ],
+      "evidence_id": "a9a46b2c-768c-4a5d-a49a-5d8a5ebaabc3",
+      "limitations": [],
+      "coverage": {
+        "status": "unknown"
+      }
+    }
+  },
+  "created_at": "2026-12-28T15:57:44.732Z",
+  "source_tool": "mcp__frida_mobile_mcp__hook_method"
+}

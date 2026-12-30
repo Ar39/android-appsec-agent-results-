@@ -1,0 +1,621 @@
+{
+  "call_id": "031_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "aLkoSR4vzzGC9Qm2HM1_5rQ_",
+    "class_name": "androidx.core.app.NavUtils"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Landroidx/core/app/NavUtils;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.app;\\npublic final class NavUtils {\\n    public static final String PARENT_ACTIVITY = \\\"android.support.PARENT_ACTIVITY\\\";\\n    private static final String TAG = \\\"NavUtils\\\";\\n\\n    public static String getParentActivityName(android.app.Activity p2)\\n    {\\n        try {\\n            return androidx.core.app.NavUtils.getParentActivityName(p2, p2.getComponentName());\\n        } catch (android.content.pm.PackageManager$NameNotFoundException v5) {\\n            throw new IllegalArgumentException(v0_2);\\n        }\\n    }\\n\\n    @Throws(value={PackageManager.NameNotFoundException.class})\\n    public static String getParentActivityName(android.content.Context p6, android.content.ComponentName p7)\\n    {\\n        int v1_0;\\n        android.content.pm.PackageManager v0 = p6.getPackageManager();\\n        if (android.os.Build$VERSION.SDK_INT < 24) {\\n            v1_0 = (128 | 512);\\n        } else {\\n            v1_0 = (128 | 512);\\n        }\\n        if (android.os.Build$VERSION.SDK_INT < 29) {\\n            if (android.os.Build$VERSION.SDK_INT >= 24) {\\n                v1_0 |= 786432;\\n            }\\n        } else {\\n            v1_0 |= 269221888;\\n        }\\n        int v2_3 = v0.getActivityInfo(p7, v1_0);\\n        if (android.os.Build$VERSION.SDK_INT >= 16) {\\n            String v3_1 = v2_3.parentActivityName;\\n            if (v3_1 != null) {\\n                return v3_1;\\n            }\\n        }\\n        if (v2_3.metaData != null) {\\n            String v3_4 = v2_3.metaData.getString(\\\"android.support.PARENT_ACTIVITY\\\");\\n            if (v3_4 != null) {\\n                if (v3_4.charAt(0) == 46) {\\n                    StringBuilder v4_5 = new StringBuilder();\\n                    v4_5.append(p6.getPackageName());\\n                    v4_5.append(v3_4);\\n                    v3_4 = v4_5.toString();\\n                }\\n                return v3_4;\\n            } else {\\n                return 0;\\n            }\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    public static android.content.Intent getParentActivityIntent(android.app.Activity p6)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT >= 16) {\\n            String v0_1 = p6.getParentActivityIntent();\\n            if (v0_1 != null) {\\n                return v0_1;\\n            }\\n        }\\n        String v0_2 = androidx.core.app.NavUtils.getParentActivityName(p6);\\n        android.content.Intent v1_1 = 0;\\n        if (v0_2 != null) {\\n            android.content.ComponentName v2_1 = new android.content.ComponentName(p6, v0_2);\\n            try {\\n                if (androidx.core.app.NavUtils.getParentActivityName(p6, v2_1) != null) {\\n                    v1_1 = new android.content.Intent().setComponent(v2_1);\\n                } else {\\n                    v1_1 = android.content.Intent.makeMainActivity(v2_1);\\n                }\\n            } catch (android.content.pm.PackageManager$NameNotFoundException v3) {\\n                android.content.Intent v4_3 = new StringBuilder();\\n                v4_3.append(\\\"getParentActivityIntent: bad parentActivityName \\\\'\\\");\\n                v4_3.append(v0_2);\\n                v4_3.append(\\\"\\\\' in manifest\\\");\\n                android.util.Log.e(\\\"NavUtils\\\", v4_3.toString());\\n                return v1_1;\\n            }\\n            return v1_1;\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    public static void navigateUpTo(android.app.Activity p2, android.content.Intent p3)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 16) {\\n            p3.addFlags(67108864);\\n            p2.startActivity(p3);\\n            p2.finish();\\n        } else {\\n            p2.navigateUpTo(p3);\\n        }\\n        return;\\n    }\\n\\n    private NavUtils()\\n    {\\n        return;\\n    }\\n\\n    @Throws(value={PackageManager.NameNotFoundException.class})\\n    public static android.content.Intent getParentActivityIntent(android.content.Context p4, android.content.ComponentName p5)\\n    {\\n        String v0 = androidx.core.app.NavUtils.getParentActivityName(p4, p5);\\n        if (v0 != null) {\\n            android.content.Intent v3_2;\\n            android.content.ComponentName v1_2 = new android.content.ComponentName(p5.getPackageName(), v0);\\n            if (androidx.core.app.NavUtils.getParentActivityName(p4, v1_2) != null) {\\n                v3_2 = new android.content.Intent().setComponent(v1_2);\\n            } else {\\n                v3_2 = android.content.Intent.makeMainActivity(v1_2);\\n            }\\n            return v3_2;\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    @Throws(value={PackageManager.NameNotFoundException.class})\\n    @Signature(value={\\\"(\\\", \\\"Landroid/content/Context;\\\", \\\"Ljava/lang/Class<\\\", \\\"*>;)\\\", \\\"Landroid/content/Intent;\\\"})\\n    public static android.content.Intent getParentActivityIntent(android.content.Context p4, Class p5)\\n    {\\n        String v0_2 = androidx.core.app.NavUtils.getParentActivityName(p4, new android.content.ComponentName(p4, p5));\\n        if (v0_2 != null) {\\n            android.content.Intent v3_2;\\n            android.content.ComponentName v1_2 = new android.content.ComponentName(p4, v0_2);\\n            if (androidx.core.app.NavUtils.getParentActivityName(p4, v1_2) != null) {\\n                v3_2 = new android.content.Intent().setComponent(v1_2);\\n            } else {\\n                v3_2 = android.content.Intent.makeMainActivity(v1_2);\\n            }\\n            return v3_2;\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    public static void navigateUpFromSameTask(android.app.Activity p4)\\n    {\\n        android.content.Intent v0 = androidx.core.app.NavUtils.getParentActivityIntent(p4);\\n        if (v0 == null) {\\n            String v2_2 = new StringBuilder();\\n            v2_2.append(\\\"Activity \\\");\\n            v2_2.append(p4.getClass().getSimpleName());\\n            v2_2.append(\\\" does not have a parent activity name specified. (Did you forget to add the android.support.PARENT_ACTIVITY <meta-data>  element in your manifest?)\\\");\\n            throw new IllegalArgumentException(v2_2.toString());\\n        } else {\\n            androidx.core.app.NavUtils.navigateUpTo(p4, v0);\\n            return;\\n        }\\n    }\\n\\n    public static boolean shouldUpRecreateTask(android.app.Activity p2, android.content.Intent p3)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 16) {\\n            int v1_2;\\n            String v0_3 = p2.getIntent().getAction();\\n            if ((v0_3 == null) || (v0_3.equals(\\\"android.intent.action.MAIN\\\"))) {\\n                v1_2 = 0;\\n            } else {\\n                v1_2 = 1;\\n            }\\n            return v1_2;\\n        } else {\\n            return p2.shouldUpRecreateTask(p3);\\n        }\\n    }\\n}\\n\",\"member_references\":[{\"start\":88,\"end\":103,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"PARENT_ACTIVITY\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":173,\"end\":176,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":217,\"end\":238,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityName\",\"descriptor\":\"(Landroid/app/Activity;)Ljava/lang/String;\",\"declaration\":true},{\"start\":330,\"end\":351,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityName\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;\",\"declaration\":false},{\"start\":359,\"end\":375,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"getComponentName\",\"descriptor\":\"()Landroid/content/ComponentName;\",\"declaration\":false},{\"start\":619,\"end\":640,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityName\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;\",\"declaration\":true},{\"start\":777,\"end\":794,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getPackageManager\",\"descriptor\":\"()Landroid/content/pm/PackageManager;\",\"declaration\":false},{\"start\":835,\"end\":842,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":979,\"end\":986,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1036,\"end\":1043,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1179,\"end\":1194,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/pm/PackageManager;\",\"name\":\"getActivityInfo\",\"descriptor\":\"(Landroid/content/ComponentName;I)Landroid/content/pm/ActivityInfo;\",\"declaration\":false},{\"start\":1243,\"end\":1250,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1291,\"end\":1309,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/ActivityInfo;\",\"name\":\"parentActivityName\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":1413,\"end\":1421,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/ActivityInfo;\",\"name\":\"metaData\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":1464,\"end\":1472,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/ActivityInfo;\",\"name\":\"metaData\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":1473,\"end\":1482,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":1576,\"end\":1582,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"charAt\",\"descriptor\":\"(I)C\",\"declaration\":false},{\"start\":1682,\"end\":1688,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":1692,\"end\":1706,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getPackageName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1736,\"end\":1742,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":1782,\"end\":1790,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1999,\"end\":2022,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityIntent\",\"descriptor\":\"(Landroid/app/Activity;)Landroid/content/Intent;\",\"declaration\":true},{\"start\":2091,\"end\":2098,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":2137,\"end\":2160,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"getParentActivityIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":2298,\"end\":2319,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityName\",\"descriptor\":\"(Landroid/app/Activity;)Ljava/lang/String;\",\"declaration\":false},{\"start\":2553,\"end\":2574,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityName\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;\",\"declaration\":false},{\"start\":2652,\"end\":2664,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setComponent\",\"descriptor\":\"(Landroid/content/ComponentName;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":2747,\"end\":2763,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"makeMainActivity\",\"descriptor\":\"(Landroid/content/ComponentName;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":2960,\"end\":2966,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3043,\"end\":3049,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3078,\"end\":3084,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3137,\"end\":3138,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"e\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":3156,\"end\":3164,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3316,\"end\":3328,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"navigateUpTo\",\"descriptor\":\"(Landroid/app/Activity;Landroid/content/Intent;)V\",\"declaration\":true},{\"start\":3424,\"end\":3431,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3455,\"end\":3463,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"addFlags\",\"descriptor\":\"(I)Landroid/content/Intent;\",\"declaration\":false},{\"start\":3490,\"end\":3503,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"startActivity\",\"descriptor\":\"(Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":3524,\"end\":3530,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":3566,\"end\":3578,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"navigateUpTo\",\"descriptor\":\"(Landroid/content/Intent;)Z\",\"declaration\":false},{\"start\":3629,\"end\":3637,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":3774,\"end\":3797,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityIntent\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;)Landroid/content/Intent;\",\"declaration\":true},{\"start\":3913,\"end\":3934,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityName\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;\",\"declaration\":false},{\"start\":4097,\"end\":4111,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/ComponentName;\",\"name\":\"getPackageName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":4163,\"end\":4184,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityName\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;\",\"declaration\":false},{\"start\":4258,\"end\":4270,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setComponent\",\"descriptor\":\"(Landroid/content/ComponentName;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":4345,\"end\":4361,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"makeMainActivity\",\"descriptor\":\"(Landroid/content/ComponentName;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":4683,\"end\":4706,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityIntent\",\"descriptor\":\"(Landroid/content/Context;Ljava/lang/Class;)Landroid/content/Intent;\",\"declaration\":true},{\"start\":4800,\"end\":4821,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityName\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;\",\"declaration\":false},{\"start\":5076,\"end\":5097,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityName\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;\",\"declaration\":false},{\"start\":5171,\"end\":5183,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setComponent\",\"descriptor\":\"(Landroid/content/ComponentName;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":5258,\"end\":5274,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"makeMainActivity\",\"descriptor\":\"(Landroid/content/ComponentName;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":5400,\"end\":5422,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"navigateUpFromSameTask\",\"descriptor\":\"(Landroid/app/Activity;)V\",\"declaration\":true},{\"start\":5517,\"end\":5540,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"getParentActivityIntent\",\"descriptor\":\"(Landroid/app/Activity;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":5636,\"end\":5642,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":5674,\"end\":5680,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":5684,\"end\":5692,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Object;\",\"name\":\"getClass\",\"descriptor\":\"()Ljava/lang/Class;\",\"declaration\":false},{\"start\":5695,\"end\":5708,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Class;\",\"name\":\"getSimpleName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":5730,\"end\":5736,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":5941,\"end\":5949,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":6010,\"end\":6022,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"navigateUpTo\",\"descriptor\":\"(Landroid/app/Activity;Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":6095,\"end\":6115,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NavUtils;\",\"name\":\"shouldUpRecreateTask\",\"descriptor\":\"(Landroid/app/Activity;Landroid/content/Intent;)Z\",\"declaration\":true},{\"start\":6211,\"end\":6218,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":6278,\"end\":6287,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":6290,\"end\":6299,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getAction\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":6343,\"end\":6349,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":6535,\"end\":6555,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"shouldUpRecreateTask\",\"descriptor\":\"(Landroid/content/Intent;)Z\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Landroidx/core/app/NavUtils;",
+      "dex_name": "classes.dex",
+      "source": "package androidx.core.app;\npublic final class NavUtils {\n    public static final String PARENT_ACTIVITY = \"android.support.PARENT_ACTIVITY\";\n    private static final String TAG = \"NavUtils\";\n\n    public static String getParentActivityName(android.app.Activity p2)\n    {\n        try {\n            return androidx.core.app.NavUtils.getParentActivityName(p2, p2.getComponentName());\n        } catch (android.content.pm.PackageManager$NameNotFoundException v5) {\n            throw new IllegalArgumentException(v0_2);\n        }\n    }\n\n    @Throws(value={PackageManager.NameNotFoundException.class})\n    public static String getParentActivityName(android.content.Context p6, android.content.ComponentName p7)\n    {\n        int v1_0;\n        android.content.pm.PackageManager v0 = p6.getPackageManager();\n        if (android.os.Build$VERSION.SDK_INT < 24) {\n            v1_0 = (128 | 512);\n        } else {\n            v1_0 = (128 | 512);\n        }\n        if (android.os.Build$VERSION.SDK_INT < 29) {\n            if (android.os.Build$VERSION.SDK_INT >= 24) {\n                v1_0 |= 786432;\n            }\n        } else {\n            v1_0 |= 269221888;\n        }\n        int v2_3 = v0.getActivityInfo(p7, v1_0);\n        if (android.os.Build$VERSION.SDK_INT >= 16) {\n            String v3_1 = v2_3.parentActivityName;\n            if (v3_1 != null) {\n                return v3_1;\n            }\n        }\n        if (v2_3.metaData != null) {\n            String v3_4 = v2_3.metaData.getString(\"android.support.PARENT_ACTIVITY\");\n            if (v3_4 != null) {\n                if (v3_4.charAt(0) == 46) {\n                    StringBuilder v4_5 = new StringBuilder();\n                    v4_5.append(p6.getPackageName());\n                    v4_5.append(v3_4);\n                    v3_4 = v4_5.toString();\n                }\n                return v3_4;\n            } else {\n                return 0;\n            }\n        } else {\n            return 0;\n        }\n    }\n\n    public static android.content.Intent getParentActivityIntent(android.app.Activity p6)\n    {\n        if (android.os.Build$VERSION.SDK_INT >= 16) {\n            String v0_1 = p6.getParentActivityIntent();\n            if (v0_1 != null) {\n                return v0_1;\n            }\n        }\n        String v0_2 = androidx.core.app.NavUtils.getParentActivityName(p6);\n        android.content.Intent v1_1 = 0;\n        if (v0_2 != null) {\n            android.content.ComponentName v2_1 = new android.content.ComponentName(p6, v0_2);\n            try {\n                if (androidx.core.app.NavUtils.getParentActivityName(p6, v2_1) != null) {\n                    v1_1 = new android.content.Intent().setComponent(v2_1);\n                } else {\n                    v1_1 = android.content.Intent.makeMainActivity(v2_1);\n                }\n            } catch (android.content.pm.PackageManager$NameNotFoundException v3) {\n                android.content.Intent v4_3 = new StringBuilder();\n                v4_3.append(\"getParentActivityIntent: bad parentActivityName \\'\");\n                v4_3.append(v0_2);\n                v4_3.append(\"\\' in manifest\");\n                android.util.Log.e(\"NavUtils\", v4_3.toString());\n                return v1_1;\n            }\n            return v1_1;\n        } else {\n            return 0;\n        }\n    }\n\n    public static void navigateUpTo(android.app.Activity p2, android.content.Intent p3)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 16) {\n            p3.addFlags(67108864);\n            p2.startActivity(p3);\n            p2.finish();\n        } else {\n            p2.navigateUpTo(p3);\n        }\n        return;\n    }\n\n    private NavUtils()\n    {\n        return;\n    }\n\n    @Throws(value={PackageManager.NameNotFoundException.class})\n    public static android.content.Intent getParentActivityIntent(android.content.Context p4, android.content.ComponentName p5)\n    {\n        String v0 = androidx.core.app.NavUtils.getParentActivityName(p4, p5);\n        if (v0 != null) {\n            android.content.Intent v3_2;\n            android.content.ComponentName v1_2 = new android.content.ComponentName(p5.getPackageName(), v0);\n            if (androidx.core.app.NavUtils.getParentActivityName(p4, v1_2) != null) {\n                v3_2 = new android.content.Intent().setComponent(v1_2);\n            } else {\n                v3_2 = android.content.Intent.makeMainActivity(v1_2);\n            }\n            return v3_2;\n        } else {\n            return 0;\n        }\n    }\n\n    @Throws(value={PackageManager.NameNotFoundException.class})\n    @Signature(value={\"(\", \"Landroid/content/Context;\", \"Ljava/lang/Class<\", \"*>;)\", \"Landroid/content/Intent;\"})\n    public static android.content.Intent getParentActivityIntent(android.content.Context p4, Class p5)\n    {\n        String v0_2 = androidx.core.app.NavUtils.getParentActivityName(p4, new android.content.ComponentName(p4, p5));\n        if (v0_2 != null) {\n            android.content.Intent v3_2;\n            android.content.ComponentName v1_2 = new android.content.ComponentName(p4, v0_2);\n            if (androidx.core.app.NavUtils.getParentActivityName(p4, v1_2) != null) {\n                v3_2 = new android.content.Intent().setComponent(v1_2);\n            } else {\n                v3_2 = android.content.Intent.makeMainActivity(v1_2);\n            }\n            return v3_2;\n        } else {\n            return 0;\n        }\n    }\n\n    public static void navigateUpFromSameTask(android.app.Activity p4)\n    {\n        android.content.Intent v0 = androidx.core.app.NavUtils.getParentActivityIntent(p4);\n        if (v0 == null) {\n            String v2_2 = new StringBuilder();\n            v2_2.append(\"Activity \");\n            v2_2.append(p4.getClass().getSimpleName());\n            v2_2.append(\" does not have a parent activity name specified. (Did you forget to add the android.support.PARENT_ACTIVITY <meta-data>  element in your manifest?)\");\n            throw new IllegalArgumentException(v2_2.toString());\n        } else {\n            androidx.core.app.NavUtils.navigateUpTo(p4, v0);\n            return;\n        }\n    }\n\n    public static boolean shouldUpRecreateTask(android.app.Activity p2, android.content.Intent p3)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 16) {\n            int v1_2;\n            String v0_3 = p2.getIntent().getAction();\n            if ((v0_3 == null) || (v0_3.equals(\"android.intent.action.MAIN\"))) {\n                v1_2 = 0;\n            } else {\n                v1_2 = 1;\n            }\n            return v1_2;\n        } else {\n            return p2.shouldUpRecreateTask(p3);\n        }\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 88,
+          "end": 103,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "PARENT_ACTIVITY",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 173,
+          "end": 176,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 217,
+          "end": 238,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityName",
+          "descriptor": "(Landroid/app/Activity;)Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 330,
+          "end": 351,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityName",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 359,
+          "end": 375,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "getComponentName",
+          "descriptor": "()Landroid/content/ComponentName;",
+          "declaration": false
+        },
+        {
+          "start": 619,
+          "end": 640,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityName",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 777,
+          "end": 794,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getPackageManager",
+          "descriptor": "()Landroid/content/pm/PackageManager;",
+          "declaration": false
+        },
+        {
+          "start": 835,
+          "end": 842,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 979,
+          "end": 986,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 1036,
+          "end": 1043,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 1179,
+          "end": 1194,
+          "kind": "method",
+          "declaring_class": "Landroid/content/pm/PackageManager;",
+          "name": "getActivityInfo",
+          "descriptor": "(Landroid/content/ComponentName;I)Landroid/content/pm/ActivityInfo;",
+          "declaration": false
+        },
+        {
+          "start": 1243,
+          "end": 1250,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 1291,
+          "end": 1309,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/ActivityInfo;",
+          "name": "parentActivityName",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1413,
+          "end": 1421,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/ActivityInfo;",
+          "name": "metaData",
+          "descriptor": "Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 1464,
+          "end": 1472,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/ActivityInfo;",
+          "name": "metaData",
+          "descriptor": "Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 1473,
+          "end": 1482,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1576,
+          "end": 1582,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/String;",
+          "name": "charAt",
+          "descriptor": "(I)C",
+          "declaration": false
+        },
+        {
+          "start": 1682,
+          "end": 1688,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 1692,
+          "end": 1706,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getPackageName",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1736,
+          "end": 1742,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 1782,
+          "end": 1790,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1999,
+          "end": 2022,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityIntent",
+          "descriptor": "(Landroid/app/Activity;)Landroid/content/Intent;",
+          "declaration": true
+        },
+        {
+          "start": 2091,
+          "end": 2098,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 2137,
+          "end": 2160,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "getParentActivityIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 2298,
+          "end": 2319,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityName",
+          "descriptor": "(Landroid/app/Activity;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2553,
+          "end": 2574,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityName",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2652,
+          "end": 2664,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "setComponent",
+          "descriptor": "(Landroid/content/ComponentName;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 2747,
+          "end": 2763,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "makeMainActivity",
+          "descriptor": "(Landroid/content/ComponentName;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 2960,
+          "end": 2966,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3043,
+          "end": 3049,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3078,
+          "end": 3084,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3137,
+          "end": 3138,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "e",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 3156,
+          "end": 3164,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3316,
+          "end": 3328,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "navigateUpTo",
+          "descriptor": "(Landroid/app/Activity;Landroid/content/Intent;)V",
+          "declaration": true
+        },
+        {
+          "start": 3424,
+          "end": 3431,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3455,
+          "end": 3463,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "addFlags",
+          "descriptor": "(I)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 3490,
+          "end": 3503,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "startActivity",
+          "descriptor": "(Landroid/content/Intent;)V",
+          "declaration": false
+        },
+        {
+          "start": 3524,
+          "end": 3530,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "finish",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 3566,
+          "end": 3578,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "navigateUpTo",
+          "descriptor": "(Landroid/content/Intent;)Z",
+          "declaration": false
+        },
+        {
+          "start": 3629,
+          "end": 3637,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 3774,
+          "end": 3797,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityIntent",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)Landroid/content/Intent;",
+          "declaration": true
+        },
+        {
+          "start": 3913,
+          "end": 3934,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityName",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4097,
+          "end": 4111,
+          "kind": "method",
+          "declaring_class": "Landroid/content/ComponentName;",
+          "name": "getPackageName",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4163,
+          "end": 4184,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityName",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4258,
+          "end": 4270,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "setComponent",
+          "descriptor": "(Landroid/content/ComponentName;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4345,
+          "end": 4361,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "makeMainActivity",
+          "descriptor": "(Landroid/content/ComponentName;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4683,
+          "end": 4706,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityIntent",
+          "descriptor": "(Landroid/content/Context;Ljava/lang/Class;)Landroid/content/Intent;",
+          "declaration": true
+        },
+        {
+          "start": 4800,
+          "end": 4821,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityName",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 5076,
+          "end": 5097,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityName",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 5171,
+          "end": 5183,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "setComponent",
+          "descriptor": "(Landroid/content/ComponentName;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 5258,
+          "end": 5274,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "makeMainActivity",
+          "descriptor": "(Landroid/content/ComponentName;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 5400,
+          "end": 5422,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "navigateUpFromSameTask",
+          "descriptor": "(Landroid/app/Activity;)V",
+          "declaration": true
+        },
+        {
+          "start": 5517,
+          "end": 5540,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "getParentActivityIntent",
+          "descriptor": "(Landroid/app/Activity;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 5636,
+          "end": 5642,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 5674,
+          "end": 5680,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 5684,
+          "end": 5692,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Object;",
+          "name": "getClass",
+          "descriptor": "()Ljava/lang/Class;",
+          "declaration": false
+        },
+        {
+          "start": 5695,
+          "end": 5708,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Class;",
+          "name": "getSimpleName",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 5730,
+          "end": 5736,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 5941,
+          "end": 5949,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 6010,
+          "end": 6022,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "navigateUpTo",
+          "descriptor": "(Landroid/app/Activity;Landroid/content/Intent;)V",
+          "declaration": false
+        },
+        {
+          "start": 6095,
+          "end": 6115,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NavUtils;",
+          "name": "shouldUpRecreateTask",
+          "descriptor": "(Landroid/app/Activity;Landroid/content/Intent;)Z",
+          "declaration": true
+        },
+        {
+          "start": 6211,
+          "end": 6218,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 6278,
+          "end": 6287,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "getIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 6290,
+          "end": 6299,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getAction",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 6343,
+          "end": 6349,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/String;",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 6535,
+          "end": 6555,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "shouldUpRecreateTask",
+          "descriptor": "(Landroid/content/Intent;)Z",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-29T10:51:08.920Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

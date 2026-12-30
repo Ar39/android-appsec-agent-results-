@@ -1,0 +1,693 @@
+{
+  "call_id": "015_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "nkUxEXDePL_AKjWpe0flGsjG",
+    "class_name": "com.insecureshop.WebViewActivity"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Lcom/insecureshop/WebViewActivity;\",\"dex_name\":\"classes.dex\",\"source\":\"package com.insecureshop;\\npublic final class WebViewActivity extends androidx.appcompat.app.AppCompatActivity {\\n    private final String USER_AGENT;\\n    private java.util.HashMap _$_findViewCache;\\n\\n    public WebViewActivity()\\n    {\\n        this.USER_AGENT = \\\"Mozilla/5.0 (Linux; Android 4.1.1; Galaxy Nexus Build/JRO03C) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/43.0.2357.65 Mobile Safari/537.36\\\";\\n        return;\\n    }\\n\\n    public android.view.View _$_findCachedViewById(int p3)\\n    {\\n        if (this._$_findViewCache == null) {\\n            this._$_findViewCache = new java.util.HashMap();\\n        }\\n        android.view.View v0_1 = ((android.view.View) this._$_findViewCache.get(Integer.valueOf(p3));\\n        if (v0_1 == null) {\\n            v0_1 = this.findViewById(p3);\\n            this._$_findViewCache.put(Integer.valueOf(p3), v0_1);\\n        }\\n        return v0_1;\\n    }\\n\\n    public void _$_clearFindViewByIdCache()\\n    {\\n        java.util.HashMap v0 = this._$_findViewCache;\\n        if (v0 != null) {\\n            v0.clear();\\n        }\\n        return;\\n    }\\n\\n    public final String getUSER_AGENT()\\n    {\\n        return this.USER_AGENT;\\n    }\\n\\n    protected void onCreate(android.os.Bundle p13)\\n    {\\n        super.onCreate(p13);\\n        this.setContentView(2131492900);\\n        this.setSupportActionBar(((androidx.appcompat.widget.Toolbar) this._$_findCachedViewById(com.insecureshop.R$id.toolbar));\\n        this.setTitle(((CharSequence) this.getString(2131755111));\\n        android.webkit.WebView v0_5 = ((android.webkit.WebView) this.findViewById(2131296586);\\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v0_5, \\\"webview\\\");\\n        android.net.Uri v1_1 = v0_5.getSettings();\\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_1, \\\"webview.settings\\\");\\n        v1_1.setJavaScriptEnabled(1);\\n        android.net.Uri v1_2 = v0_5.getSettings();\\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_2, \\\"webview.settings\\\");\\n        v1_2.setLoadWithOverviewMode(1);\\n        android.net.Uri v1_3 = v0_5.getSettings();\\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_3, \\\"webview.settings\\\");\\n        v1_3.setUseWideViewPort(1);\\n        android.net.Uri v1_4 = v0_5.getSettings();\\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_4, \\\"webview.settings\\\");\\n        v1_4.setAllowUniversalAccessFromFileURLs(1);\\n        android.net.Uri v1_5 = v0_5.getSettings();\\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_5, \\\"webview.settings\\\");\\n        v1_5.setUserAgentString(this.USER_AGENT);\\n        v0_5.setWebViewClient(((android.webkit.WebViewClient) new com.insecureshop.util.CustomWebViewClient());\\n        android.net.Uri v1_9 = this.getIntent();\\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_9, \\\"intent\\\");\\n        android.net.Uri v1_10 = v1_9.getData();\\n        if (v1_10 != null) {\\n            int v4 = 0;\\n            String v5_0 = 0;\\n            String v6_0 = ((String) 0;\\n            if (!kotlin.text.StringsKt.equals$default(v1_10.getPath(), \\\"/web\\\", 0, 2, 0)) {\\n                if (kotlin.text.StringsKt.equals$default(v1_10.getPath(), \\\"/webview\\\", 0, 2, 0)) {\\n                    android.content.Intent v7_5 = this.getIntent();\\n                    kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v7_5, \\\"intent\\\");\\n                    android.content.Intent v7_6 = v7_5.getData();\\n                    if (v7_6 == null) {\\n                        kotlin.jvm.internal.Intrinsics.throwNpe();\\n                    }\\n                    android.content.Intent v7_7 = v7_6.getQueryParameter(\\\"url\\\");\\n                    if (v7_7 == null) {\\n                        kotlin.jvm.internal.Intrinsics.throwNpe();\\n                    }\\n                    kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v7_7, \\\"intent.data!!.getQueryParameter(\\\\\\\"url\\\\\\\")!!\\\");\\n                    if (kotlin.text.StringsKt.endsWith$default(v7_7, \\\"insecureshopapp.com\\\", 0, 2, 0)) {\\n                        android.content.Intent v7_9 = this.getIntent();\\n                        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v7_9, \\\"intent\\\");\\n                        android.net.Uri v2_6 = v7_9.getData();\\n                        if (v2_6 != null) {\\n                            v5_0 = v2_6.getQueryParameter(\\\"url\\\");\\n                        }\\n                        v6_0 = v5_0;\\n                    }\\n                }\\n            } else {\\n                android.content.Intent v7_0 = this.getIntent();\\n                kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v7_0, \\\"intent\\\");\\n                android.net.Uri v2_0 = v7_0.getData();\\n                if (v2_0 != null) {\\n                    v5_0 = v2_0.getQueryParameter(\\\"url\\\");\\n                }\\n                v6_0 = v5_0;\\n            }\\n            if (v6_0 == null) {\\n                this.finish();\\n            }\\n            v0_5.loadUrl(v6_0);\\n            com.insecureshop.util.Prefs.INSTANCE.getInstance(((android.content.Context) this).setData(v6_0);\\n        }\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":137,\"end\":147,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"USER_AGENT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":179,\"end\":195,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":true},{\"start\":209,\"end\":224,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":246,\"end\":256,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"USER_AGENT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":456,\"end\":477,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"_$_findCachedViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":true},{\"start\":509,\"end\":525,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":554,\"end\":570,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":667,\"end\":683,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":684,\"end\":687,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":696,\"end\":703,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Integer;\",\"name\":\"valueOf\",\"descriptor\":\"(I)Ljava/lang/Integer;\",\"declaration\":false},{\"start\":762,\"end\":774,\"kind\":\"method\",\"declaring_class\":\"Landroidx/fragment/app/FragmentActivity;\",\"name\":\"findViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":false},{\"start\":797,\"end\":813,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":814,\"end\":817,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"put\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":826,\"end\":833,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Integer;\",\"name\":\"valueOf\",\"descriptor\":\"(I)Ljava/lang/Integer;\",\"declaration\":false},{\"start\":900,\"end\":925,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"_$_clearFindViewByIdCache\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":970,\"end\":986,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":1029,\"end\":1034,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"clear\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":1095,\"end\":1108,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"getUSER_AGENT\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":true},{\"start\":1137,\"end\":1147,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"USER_AGENT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":1175,\"end\":1183,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":1227,\"end\":1235,\"kind\":\"method\",\"declaring_class\":\"Landroidx/appcompat/app/AppCompatActivity;\",\"name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":1255,\"end\":1269,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"setContentView\",\"descriptor\":\"(I)V\",\"declaration\":false},{\"start\":1296,\"end\":1315,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"setSupportActionBar\",\"descriptor\":\"(Landroidx/appcompat/widget/Toolbar;)V\",\"declaration\":false},{\"start\":1358,\"end\":1379,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"_$_findCachedViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":false},{\"start\":1402,\"end\":1409,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/R$id;\",\"name\":\"toolbar\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1426,\"end\":1434,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"setTitle\",\"descriptor\":\"(Ljava/lang/CharSequence;)V\",\"declaration\":false},{\"start\":1456,\"end\":1465,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"getString\",\"descriptor\":\"(I)Ljava/lang/String;\",\"declaration\":false},{\"start\":1549,\"end\":1561,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"findViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":false},{\"start\":1614,\"end\":1643,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":1698,\"end\":1709,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/WebView;\",\"name\":\"getSettings\",\"descriptor\":\"()Landroid/webkit/WebSettings;\",\"declaration\":false},{\"start\":1752,\"end\":1781,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":1822,\"end\":1842,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/WebSettings;\",\"name\":\"setJavaScriptEnabled\",\"descriptor\":\"(Z)V\",\"declaration\":false},{\"start\":1883,\"end\":1894,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/WebView;\",\"name\":\"getSettings\",\"descriptor\":\"()Landroid/webkit/WebSettings;\",\"declaration\":false},{\"start\":1937,\"end\":1966,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2007,\"end\":2030,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/WebSettings;\",\"name\":\"setLoadWithOverviewMode\",\"descriptor\":\"(Z)V\",\"declaration\":false},{\"start\":2071,\"end\":2082,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/WebView;\",\"name\":\"getSettings\",\"descriptor\":\"()Landroid/webkit/WebSettings;\",\"declaration\":false},{\"start\":2125,\"end\":2154,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2195,\"end\":2213,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/WebSettings;\",\"name\":\"setUseWideViewPort\",\"descriptor\":\"(Z)V\",\"declaration\":false},{\"start\":2254,\"end\":2265,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/WebView;\",\"name\":\"getSettings\",\"descriptor\":\"()Landroid/webkit/WebSettings;\",\"declaration\":false},{\"start\":2308,\"end\":2337,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2378,\"end\":2413,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/WebSettings;\",\"name\":\"setAllowUniversalAccessFromFileURLs\",\"descriptor\":\"(Z)V\",\"declaration\":false},{\"start\":2454,\"end\":2465,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/WebView;\",\"name\":\"getSettings\",\"descriptor\":\"()Landroid/webkit/WebSettings;\",\"declaration\":false},{\"start\":2508,\"end\":2537,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2578,\"end\":2596,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/WebSettings;\",\"name\":\"setUserAgentString\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2602,\"end\":2612,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"USER_AGENT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":2628,\"end\":2644,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/WebView;\",\"name\":\"setWebViewClient\",\"descriptor\":\"(Landroid/webkit/WebViewClient;)V\",\"declaration\":false},{\"start\":2763,\"end\":2772,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":2815,\"end\":2844,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2899,\"end\":2906,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getData\",\"descriptor\":\"()Landroid/net/Uri;\",\"declaration\":false},{\"start\":3070,\"end\":3084,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/text/StringsKt;\",\"name\":\"equals$default\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Z\",\"declaration\":false},{\"start\":3091,\"end\":3098,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/Uri;\",\"name\":\"getPath\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3164,\"end\":3178,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/text/StringsKt;\",\"name\":\"equals$default\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Z\",\"declaration\":false},{\"start\":3185,\"end\":3192,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/Uri;\",\"name\":\"getPath\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3275,\"end\":3284,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":3339,\"end\":3368,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":3441,\"end\":3448,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getData\",\"descriptor\":\"()Landroid/net/Uri;\",\"declaration\":false},{\"start\":3547,\"end\":3555,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"throwNpe\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":3636,\"end\":3653,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/Uri;\",\"name\":\"getQueryParameter\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":3757,\"end\":3765,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"throwNpe\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":3842,\"end\":3871,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":3971,\"end\":3987,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/text/StringsKt;\",\"name\":\"endsWith$default\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Z\",\"declaration\":false},{\"start\":4088,\"end\":4097,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":4156,\"end\":4185,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":4255,\"end\":4262,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getData\",\"descriptor\":\"()Landroid/net/Uri;\",\"declaration\":false},{\"start\":4350,\"end\":4367,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/Uri;\",\"name\":\"getQueryParameter\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":4551,\"end\":4560,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":4611,\"end\":4640,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":4702,\"end\":4709,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getData\",\"descriptor\":\"()Landroid/net/Uri;\",\"declaration\":false},{\"start\":4781,\"end\":4798,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/Uri;\",\"name\":\"getQueryParameter\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":4921,\"end\":4927,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/WebViewActivity;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":4962,\"end\":4969,\"kind\":\"method\",\"declaring_class\":\"Landroid/webkit/WebView;\",\"name\":\"loadUrl\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":5017,\"end\":5025,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"INSTANCE\",\"descriptor\":\"Lcom/insecureshop/util/Prefs;\",\"declaration\":false},{\"start\":5026,\"end\":5037,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"getInstance\",\"descriptor\":\"(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;\",\"declaration\":false},{\"start\":5071,\"end\":5078,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"setData\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Lcom/insecureshop/WebViewActivity;",
+      "dex_name": "classes.dex",
+      "source": "package com.insecureshop;\npublic final class WebViewActivity extends androidx.appcompat.app.AppCompatActivity {\n    private final String USER_AGENT;\n    private java.util.HashMap _$_findViewCache;\n\n    public WebViewActivity()\n    {\n        this.USER_AGENT = \"Mozilla/5.0 (Linux; Android 4.1.1; Galaxy Nexus Build/JRO03C) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/43.0.2357.65 Mobile Safari/537.36\";\n        return;\n    }\n\n    public android.view.View _$_findCachedViewById(int p3)\n    {\n        if (this._$_findViewCache == null) {\n            this._$_findViewCache = new java.util.HashMap();\n        }\n        android.view.View v0_1 = ((android.view.View) this._$_findViewCache.get(Integer.valueOf(p3));\n        if (v0_1 == null) {\n            v0_1 = this.findViewById(p3);\n            this._$_findViewCache.put(Integer.valueOf(p3), v0_1);\n        }\n        return v0_1;\n    }\n\n    public void _$_clearFindViewByIdCache()\n    {\n        java.util.HashMap v0 = this._$_findViewCache;\n        if (v0 != null) {\n            v0.clear();\n        }\n        return;\n    }\n\n    public final String getUSER_AGENT()\n    {\n        return this.USER_AGENT;\n    }\n\n    protected void onCreate(android.os.Bundle p13)\n    {\n        super.onCreate(p13);\n        this.setContentView(2131492900);\n        this.setSupportActionBar(((androidx.appcompat.widget.Toolbar) this._$_findCachedViewById(com.insecureshop.R$id.toolbar));\n        this.setTitle(((CharSequence) this.getString(2131755111));\n        android.webkit.WebView v0_5 = ((android.webkit.WebView) this.findViewById(2131296586);\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v0_5, \"webview\");\n        android.net.Uri v1_1 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_1, \"webview.settings\");\n        v1_1.setJavaScriptEnabled(1);\n        android.net.Uri v1_2 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_2, \"webview.settings\");\n        v1_2.setLoadWithOverviewMode(1);\n        android.net.Uri v1_3 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_3, \"webview.settings\");\n        v1_3.setUseWideViewPort(1);\n        android.net.Uri v1_4 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_4, \"webview.settings\");\n        v1_4.setAllowUniversalAccessFromFileURLs(1);\n        android.net.Uri v1_5 = v0_5.getSettings();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_5, \"webview.settings\");\n        v1_5.setUserAgentString(this.USER_AGENT);\n        v0_5.setWebViewClient(((android.webkit.WebViewClient) new com.insecureshop.util.CustomWebViewClient());\n        android.net.Uri v1_9 = this.getIntent();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_9, \"intent\");\n        android.net.Uri v1_10 = v1_9.getData();\n        if (v1_10 != null) {\n            int v4 = 0;\n            String v5_0 = 0;\n            String v6_0 = ((String) 0;\n            if (!kotlin.text.StringsKt.equals$default(v1_10.getPath(), \"/web\", 0, 2, 0)) {\n                if (kotlin.text.StringsKt.equals$default(v1_10.getPath(), \"/webview\", 0, 2, 0)) {\n                    android.content.Intent v7_5 = this.getIntent();\n                    kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v7_5, \"intent\");\n                    android.content.Intent v7_6 = v7_5.getData();\n                    if (v7_6 == null) {\n                        kotlin.jvm.internal.Intrinsics.throwNpe();\n                    }\n                    android.content.Intent v7_7 = v7_6.getQueryParameter(\"url\");\n                    if (v7_7 == null) {\n                        kotlin.jvm.internal.Intrinsics.throwNpe();\n                    }\n                    kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v7_7, \"intent.data!!.getQueryParameter(\\\"url\\\")!!\");\n                    if (kotlin.text.StringsKt.endsWith$default(v7_7, \"insecureshopapp.com\", 0, 2, 0)) {\n                        android.content.Intent v7_9 = this.getIntent();\n                        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v7_9, \"intent\");\n                        android.net.Uri v2_6 = v7_9.getData();\n                        if (v2_6 != null) {\n                            v5_0 = v2_6.getQueryParameter(\"url\");\n                        }\n                        v6_0 = v5_0;\n                    }\n                }\n            } else {\n                android.content.Intent v7_0 = this.getIntent();\n                kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v7_0, \"intent\");\n                android.net.Uri v2_0 = v7_0.getData();\n                if (v2_0 != null) {\n                    v5_0 = v2_0.getQueryParameter(\"url\");\n                }\n                v6_0 = v5_0;\n            }\n            if (v6_0 == null) {\n                this.finish();\n            }\n            v0_5.loadUrl(v6_0);\n            com.insecureshop.util.Prefs.INSTANCE.getInstance(((android.content.Context) this).setData(v6_0);\n        }\n        return;\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 137,
+          "end": 147,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "USER_AGENT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 179,
+          "end": 195,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": true
+        },
+        {
+          "start": 209,
+          "end": 224,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 246,
+          "end": 256,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "USER_AGENT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 456,
+          "end": 477,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "_$_findCachedViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": true
+        },
+        {
+          "start": 509,
+          "end": 525,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 554,
+          "end": 570,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 667,
+          "end": 683,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 684,
+          "end": 687,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "get",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 696,
+          "end": 703,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Integer;",
+          "name": "valueOf",
+          "descriptor": "(I)Ljava/lang/Integer;",
+          "declaration": false
+        },
+        {
+          "start": 762,
+          "end": 774,
+          "kind": "method",
+          "declaring_class": "Landroidx/fragment/app/FragmentActivity;",
+          "name": "findViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": false
+        },
+        {
+          "start": 797,
+          "end": 813,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 814,
+          "end": 817,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "put",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 826,
+          "end": 833,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Integer;",
+          "name": "valueOf",
+          "descriptor": "(I)Ljava/lang/Integer;",
+          "declaration": false
+        },
+        {
+          "start": 900,
+          "end": 925,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "_$_clearFindViewByIdCache",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 970,
+          "end": 986,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 1029,
+          "end": 1034,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "clear",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 1095,
+          "end": 1108,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "getUSER_AGENT",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1137,
+          "end": 1147,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "USER_AGENT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1175,
+          "end": 1183,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": true
+        },
+        {
+          "start": 1227,
+          "end": 1235,
+          "kind": "method",
+          "declaring_class": "Landroidx/appcompat/app/AppCompatActivity;",
+          "name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 1255,
+          "end": 1269,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "setContentView",
+          "descriptor": "(I)V",
+          "declaration": false
+        },
+        {
+          "start": 1296,
+          "end": 1315,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "setSupportActionBar",
+          "descriptor": "(Landroidx/appcompat/widget/Toolbar;)V",
+          "declaration": false
+        },
+        {
+          "start": 1358,
+          "end": 1379,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "_$_findCachedViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": false
+        },
+        {
+          "start": 1402,
+          "end": 1409,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/R$id;",
+          "name": "toolbar",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 1426,
+          "end": 1434,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "setTitle",
+          "descriptor": "(Ljava/lang/CharSequence;)V",
+          "declaration": false
+        },
+        {
+          "start": 1456,
+          "end": 1465,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "getString",
+          "descriptor": "(I)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1549,
+          "end": 1561,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "findViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": false
+        },
+        {
+          "start": 1614,
+          "end": 1643,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 1698,
+          "end": 1709,
+          "kind": "method",
+          "declaring_class": "Landroid/webkit/WebView;",
+          "name": "getSettings",
+          "descriptor": "()Landroid/webkit/WebSettings;",
+          "declaration": false
+        },
+        {
+          "start": 1752,
+          "end": 1781,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 1822,
+          "end": 1842,
+          "kind": "method",
+          "declaring_class": "Landroid/webkit/WebSettings;",
+          "name": "setJavaScriptEnabled",
+          "descriptor": "(Z)V",
+          "declaration": false
+        },
+        {
+          "start": 1883,
+          "end": 1894,
+          "kind": "method",
+          "declaring_class": "Landroid/webkit/WebView;",
+          "name": "getSettings",
+          "descriptor": "()Landroid/webkit/WebSettings;",
+          "declaration": false
+        },
+        {
+          "start": 1937,
+          "end": 1966,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2007,
+          "end": 2030,
+          "kind": "method",
+          "declaring_class": "Landroid/webkit/WebSettings;",
+          "name": "setLoadWithOverviewMode",
+          "descriptor": "(Z)V",
+          "declaration": false
+        },
+        {
+          "start": 2071,
+          "end": 2082,
+          "kind": "method",
+          "declaring_class": "Landroid/webkit/WebView;",
+          "name": "getSettings",
+          "descriptor": "()Landroid/webkit/WebSettings;",
+          "declaration": false
+        },
+        {
+          "start": 2125,
+          "end": 2154,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2195,
+          "end": 2213,
+          "kind": "method",
+          "declaring_class": "Landroid/webkit/WebSettings;",
+          "name": "setUseWideViewPort",
+          "descriptor": "(Z)V",
+          "declaration": false
+        },
+        {
+          "start": 2254,
+          "end": 2265,
+          "kind": "method",
+          "declaring_class": "Landroid/webkit/WebView;",
+          "name": "getSettings",
+          "descriptor": "()Landroid/webkit/WebSettings;",
+          "declaration": false
+        },
+        {
+          "start": 2308,
+          "end": 2337,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2378,
+          "end": 2413,
+          "kind": "method",
+          "declaring_class": "Landroid/webkit/WebSettings;",
+          "name": "setAllowUniversalAccessFromFileURLs",
+          "descriptor": "(Z)V",
+          "declaration": false
+        },
+        {
+          "start": 2454,
+          "end": 2465,
+          "kind": "method",
+          "declaring_class": "Landroid/webkit/WebView;",
+          "name": "getSettings",
+          "descriptor": "()Landroid/webkit/WebSettings;",
+          "declaration": false
+        },
+        {
+          "start": 2508,
+          "end": 2537,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2578,
+          "end": 2596,
+          "kind": "method",
+          "declaring_class": "Landroid/webkit/WebSettings;",
+          "name": "setUserAgentString",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2602,
+          "end": 2612,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "USER_AGENT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2628,
+          "end": 2644,
+          "kind": "method",
+          "declaring_class": "Landroid/webkit/WebView;",
+          "name": "setWebViewClient",
+          "descriptor": "(Landroid/webkit/WebViewClient;)V",
+          "declaration": false
+        },
+        {
+          "start": 2763,
+          "end": 2772,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "getIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 2815,
+          "end": 2844,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2899,
+          "end": 2906,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getData",
+          "descriptor": "()Landroid/net/Uri;",
+          "declaration": false
+        },
+        {
+          "start": 3070,
+          "end": 3084,
+          "kind": "method",
+          "declaring_class": "Lkotlin/text/StringsKt;",
+          "name": "equals$default",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 3091,
+          "end": 3098,
+          "kind": "method",
+          "declaring_class": "Landroid/net/Uri;",
+          "name": "getPath",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3164,
+          "end": 3178,
+          "kind": "method",
+          "declaring_class": "Lkotlin/text/StringsKt;",
+          "name": "equals$default",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 3185,
+          "end": 3192,
+          "kind": "method",
+          "declaring_class": "Landroid/net/Uri;",
+          "name": "getPath",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3275,
+          "end": 3284,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "getIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 3339,
+          "end": 3368,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 3441,
+          "end": 3448,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getData",
+          "descriptor": "()Landroid/net/Uri;",
+          "declaration": false
+        },
+        {
+          "start": 3547,
+          "end": 3555,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "throwNpe",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 3636,
+          "end": 3653,
+          "kind": "method",
+          "declaring_class": "Landroid/net/Uri;",
+          "name": "getQueryParameter",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3757,
+          "end": 3765,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "throwNpe",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 3842,
+          "end": 3871,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 3971,
+          "end": 3987,
+          "kind": "method",
+          "declaring_class": "Lkotlin/text/StringsKt;",
+          "name": "endsWith$default",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 4088,
+          "end": 4097,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "getIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4156,
+          "end": 4185,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 4255,
+          "end": 4262,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getData",
+          "descriptor": "()Landroid/net/Uri;",
+          "declaration": false
+        },
+        {
+          "start": 4350,
+          "end": 4367,
+          "kind": "method",
+          "declaring_class": "Landroid/net/Uri;",
+          "name": "getQueryParameter",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4551,
+          "end": 4560,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "getIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4611,
+          "end": 4640,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 4702,
+          "end": 4709,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getData",
+          "descriptor": "()Landroid/net/Uri;",
+          "declaration": false
+        },
+        {
+          "start": 4781,
+          "end": 4798,
+          "kind": "method",
+          "declaring_class": "Landroid/net/Uri;",
+          "name": "getQueryParameter",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4921,
+          "end": 4927,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/WebViewActivity;",
+          "name": "finish",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 4962,
+          "end": 4969,
+          "kind": "method",
+          "declaring_class": "Landroid/webkit/WebView;",
+          "name": "loadUrl",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 5017,
+          "end": 5025,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "INSTANCE",
+          "descriptor": "Lcom/insecureshop/util/Prefs;",
+          "declaration": false
+        },
+        {
+          "start": 5026,
+          "end": 5037,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "getInstance",
+          "descriptor": "(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;",
+          "declaration": false
+        },
+        {
+          "start": 5071,
+          "end": 5078,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "setData",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-28T15:57:33.014Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

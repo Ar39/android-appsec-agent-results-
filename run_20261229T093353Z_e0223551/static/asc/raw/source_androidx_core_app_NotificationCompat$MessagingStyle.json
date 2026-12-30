@@ -1,0 +1,2124 @@
+{
+  "call_id": "034_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "JKKWuZurSFYfIcvV-V1R8cCf",
+    "class_name": "androidx.core.app.NotificationCompat$MessagingStyle"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.app;\\npublic class NotificationCompat$MessagingStyle extends androidx.core.app.NotificationCompat$Style {\\n    public static final int MAXIMUM_RETAINED_MESSAGES = 25;\\n    private CharSequence mConversationTitle;\\n    private Boolean mIsGroupConversation;\\n    private final java.util.List mMessages;\\n    private androidx.core.app.Person mUser;\\n\\n    private NotificationCompat$MessagingStyle()\\n    {\\n        this.mMessages = new java.util.ArrayList();\\n        return;\\n    }\\n\\n    private android.text.style.TextAppearanceSpan makeFontColorSpan(int p8)\\n    {\\n        android.text.style.TextAppearanceSpan v6 = new android.text.style.TextAppearanceSpan;\\n        v6(0, 0, 0, android.content.res.ColorStateList.valueOf(p8), 0);\\n        return v6;\\n    }\\n\\n    private androidx.core.app.NotificationCompat$MessagingStyle$Message findLatestIncomingMessage()\\n    {\\n        int v0_5 = (this.mMessages.size() - 1);\\n        while (v0_5 >= 0) {\\n            int v1_4 = ((androidx.core.app.NotificationCompat$MessagingStyle$Message) this.mMessages.get(v0_5);\\n            if ((v1_4.getPerson() == null) || (android.text.TextUtils.isEmpty(v1_4.getPerson().getName()))) {\\n                v0_5--;\\n            } else {\\n                return v1_4;\\n            }\\n        }\\n        if (this.mMessages.isEmpty()) {\\n            return 0;\\n        } else {\\n            int v0_1 = this.mMessages;\\n            return ((androidx.core.app.NotificationCompat$MessagingStyle$Message) v0_1.get((v0_1.size() - 1));\\n        }\\n    }\\n\\n    private CharSequence makeMessageLine(androidx.core.app.NotificationCompat$MessagingStyle$Message p12)\\n    {\\n        int v2_1;\\n        androidx.core.text.BidiFormatter v0 = androidx.core.text.BidiFormatter.getInstance();\\n        android.text.SpannableStringBuilder v1_1 = new android.text.SpannableStringBuilder();\\n        if (android.os.Build$VERSION.SDK_INT < 21) {\\n            v2_1 = 0;\\n        } else {\\n            v2_1 = 1;\\n        }\\n        int v3_0;\\n        if (v2_1 == 0) {\\n            v3_0 = -1;\\n        } else {\\n            v3_0 = -16777216;\\n        }\\n        CharSequence v4_2;\\n        CharSequence v5 = \\\"\\\";\\n        if (p12.getPerson() != null) {\\n            v4_2 = p12.getPerson().getName();\\n        } else {\\n            v4_2 = \\\"\\\";\\n        }\\n        if (android.text.TextUtils.isEmpty(v4_2)) {\\n            int v6_4;\\n            v4_2 = this.mUser.getName();\\n            if ((v2_1 == 0) || (this.mBuilder.getColor() == 0)) {\\n                v6_4 = v3_0;\\n            } else {\\n                v6_4 = this.mBuilder.getColor();\\n            }\\n            v3_0 = v6_4;\\n        }\\n        int v6_6 = v0.unicodeWrap(v4_2);\\n        v1_1.append(v6_6);\\n        v1_1.setSpan(this.makeFontColorSpan(v3_0), (v1_1.length() - v6_6.length()), v1_1.length(), 33);\\n        if (p12.getText() != null) {\\n            v5 = p12.getText();\\n        }\\n        v1_1.append(\\\"  \\\").append(v0.unicodeWrap(v5));\\n        return v1_1;\\n    }\\n\\n    private boolean hasMessagesWithoutSender()\\n    {\\n        int v0_2 = (this.mMessages.size() - 1);\\n        while (v0_2 >= 0) {\\n            androidx.core.app.NotificationCompat$MessagingStyle$Message v2_1 = ((androidx.core.app.NotificationCompat$MessagingStyle$Message) this.mMessages.get(v0_2);\\n            if ((v2_1.getPerson() == null) || (v2_1.getPerson().getName() != null)) {\\n                v0_2--;\\n            } else {\\n                return 1;\\n            }\\n        }\\n        return 0;\\n    }\\n\\n    public NotificationCompat$MessagingStyle(androidx.core.app.Person p3)\\n    {\\n        this.mMessages = new java.util.ArrayList();\\n        if (android.text.TextUtils.isEmpty(p3.getName())) {\\n            throw new IllegalArgumentException(\\\"User\\\\'s name must not be empty.\\\");\\n        } else {\\n            this.mUser = p3;\\n            return;\\n        }\\n    }\\n\\n    @Deprecated\\n    public NotificationCompat$MessagingStyle(CharSequence p2)\\n    {\\n        this.mMessages = new java.util.ArrayList();\\n        this.mUser = new androidx.core.app.Person$Builder().setName(p2).build();\\n        return;\\n    }\\n\\n    public static androidx.core.app.NotificationCompat$MessagingStyle extractMessagingStyleFromNotification(android.app.Notification p3)\\n    {\\n        android.os.Bundle v0 = androidx.core.app.NotificationCompat.getExtras(p3);\\n        if ((v0 == null) || ((v0.containsKey(\\\"android.selfDisplayName\\\")) || (v0.containsKey(\\\"android.messagingStyleUser\\\")))) {\\n            try {\\n                ClassCastException v2_2 = new androidx.core.app.NotificationCompat$MessagingStyle();\\n                v2_2.restoreFromCompatExtras(v0);\\n                return v2_2;\\n            } catch (ClassCastException v2) {\\n                return 0;\\n            }\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    protected void restoreFromCompatExtras(android.os.Bundle p4)\\n    {\\n        this.mMessages.clear();\\n        if (!p4.containsKey(\\\"android.messagingStyleUser\\\")) {\\n            this.mUser = new androidx.core.app.Person$Builder().setName(p4.getString(\\\"android.selfDisplayName\\\")).build();\\n        } else {\\n            this.mUser = androidx.core.app.Person.fromBundle(p4.getBundle(\\\"android.messagingStyleUser\\\"));\\n        }\\n        android.os.Parcelable[] v0_7 = p4.getCharSequence(\\\"android.conversationTitle\\\");\\n        this.mConversationTitle = v0_7;\\n        if (v0_7 == null) {\\n            this.mConversationTitle = p4.getCharSequence(\\\"android.hiddenConversationTitle\\\");\\n        }\\n        android.os.Parcelable[] v0_11 = p4.getParcelableArray(\\\"android.messages\\\");\\n        if (v0_11 != null) {\\n            this.mMessages.addAll(androidx.core.app.NotificationCompat$MessagingStyle$Message.getMessagesFromBundleArray(v0_11));\\n        }\\n        if (p4.containsKey(\\\"android.isGroupConversation\\\")) {\\n            this.mIsGroupConversation = Boolean.valueOf(p4.getBoolean(\\\"android.isGroupConversation\\\"));\\n        }\\n        return;\\n    }\\n\\n    public androidx.core.app.NotificationCompat$MessagingStyle addMessage(androidx.core.app.NotificationCompat$MessagingStyle$Message p3)\\n    {\\n        this.mMessages.add(p3);\\n        if (this.mMessages.size() > 25) {\\n            this.mMessages.remove(0);\\n        }\\n        return this;\\n    }\\n\\n    public boolean isGroupConversation()\\n    {\\n        int v1 = 0;\\n        if ((this.mBuilder == null) || ((this.mBuilder.mContext.getApplicationInfo().targetSdkVersion >= 28) || (this.mIsGroupConversation != null))) {\\n            CharSequence v0_2 = this.mIsGroupConversation;\\n            if (v0_2 != null) {\\n                v1 = v0_2.booleanValue();\\n            }\\n            return v1;\\n        } else {\\n            if (this.mConversationTitle != null) {\\n                v1 = 1;\\n            }\\n            return v1;\\n        }\\n    }\\n\\n    public androidx.core.app.NotificationCompat$MessagingStyle setGroupConversation(boolean p2)\\n    {\\n        this.mIsGroupConversation = Boolean.valueOf(p2);\\n        return this;\\n    }\\n\\n    public void addCompatExtras(android.os.Bundle p3)\\n    {\\n        super.addCompatExtras(p3);\\n        p3.putCharSequence(\\\"android.selfDisplayName\\\", this.mUser.getName());\\n        p3.putBundle(\\\"android.messagingStyleUser\\\", this.mUser.toBundle());\\n        p3.putCharSequence(\\\"android.hiddenConversationTitle\\\", this.mConversationTitle);\\n        if ((this.mConversationTitle != null) && (this.mIsGroupConversation.booleanValue())) {\\n            p3.putCharSequence(\\\"android.conversationTitle\\\", this.mConversationTitle);\\n        }\\n        if (!this.mMessages.isEmpty()) {\\n            p3.putParcelableArray(\\\"android.messages\\\", androidx.core.app.NotificationCompat$MessagingStyle$Message.getBundleArrayForMessages(this.mMessages));\\n        }\\n        boolean v0_11 = this.mIsGroupConversation;\\n        if (v0_11) {\\n            p3.putBoolean(\\\"android.isGroupConversation\\\", v0_11.booleanValue());\\n        }\\n        return;\\n    }\\n\\n    public androidx.core.app.NotificationCompat$MessagingStyle addMessage(CharSequence p2, long p3, androidx.core.app.Person p5)\\n    {\\n        this.addMessage(new androidx.core.app.NotificationCompat$MessagingStyle$Message(p2, p3, p5));\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$MessagingStyle addMessage(CharSequence p4, long p5, CharSequence p7)\\n    {\\n        this.mMessages.add(new androidx.core.app.NotificationCompat$MessagingStyle$Message(p4, p5, new androidx.core.app.Person$Builder().setName(p7).build()));\\n        if (this.mMessages.size() > 25) {\\n            this.mMessages.remove(0);\\n        }\\n        return this;\\n    }\\n\\n    public void apply(androidx.core.app.NotificationBuilderWithBuilderAccessor p12)\\n    {\\n        this.setGroupConversation(this.isGroupConversation());\\n        if (android.os.Build$VERSION.SDK_INT < 24) {\\n            android.app.Notification$MessagingStyle v0_3 = this.findLatestIncomingMessage();\\n            if ((this.mConversationTitle == null) || (!this.mIsGroupConversation.booleanValue())) {\\n                if (v0_3 != null) {\\n                    p12.getBuilder().setContentTitle(\\\"\\\");\\n                    if (v0_3.getPerson() != null) {\\n                        p12.getBuilder().setContentTitle(v0_3.getPerson().getName());\\n                    }\\n                }\\n            } else {\\n                p12.getBuilder().setContentTitle(this.mConversationTitle);\\n            }\\n            if (v0_3 != null) {\\n                int v3_14;\\n                android.text.SpannableStringBuilder v2_6 = p12.getBuilder();\\n                if (this.mConversationTitle == null) {\\n                    v3_14 = v0_3.getText();\\n                } else {\\n                    v3_14 = this.makeMessageLine(v0_3);\\n                }\\n                v2_6.setContentText(v3_14);\\n            }\\n            if (android.os.Build$VERSION.SDK_INT >= 16) {\\n                int v3_18;\\n                android.text.SpannableStringBuilder v2_9 = new android.text.SpannableStringBuilder();\\n                if ((this.mConversationTitle == null) && (!this.hasMessagesWithoutSender())) {\\n                    v3_18 = 0;\\n                } else {\\n                    v3_18 = 1;\\n                }\\n                int v6_10 = (this.mMessages.size() - 1);\\n                while (v6_10 >= 0) {\\n                    CharSequence v8_2;\\n                    android.net.Uri v7_5 = ((androidx.core.app.NotificationCompat$MessagingStyle$Message) this.mMessages.get(v6_10);\\n                    if (v3_18 == 0) {\\n                        v8_2 = v7_5.getText();\\n                    } else {\\n                        v8_2 = this.makeMessageLine(v7_5);\\n                    }\\n                    if (v6_10 != (this.mMessages.size() - 1)) {\\n                        v2_9.insert(0, \\\"\\\\n\\\");\\n                    }\\n                    v2_9.insert(0, v8_2);\\n                    v6_10--;\\n                }\\n                new android.app.Notification$BigTextStyle(p12.getBuilder()).setBigContentTitle(0).bigText(v2_9);\\n            }\\n        } else {\\n            android.app.Notification$MessagingStyle v0_1;\\n            if (android.os.Build$VERSION.SDK_INT < 28) {\\n                v0_1 = new android.app.Notification$MessagingStyle(this.mUser.getName());\\n            } else {\\n                v0_1 = new android.app.Notification$MessagingStyle(this.mUser.toAndroidPerson());\\n            }\\n            if ((this.mIsGroupConversation.booleanValue()) || (android.os.Build$VERSION.SDK_INT >= 28)) {\\n                v0_1.setConversationTitle(this.mConversationTitle);\\n            }\\n            if (android.os.Build$VERSION.SDK_INT >= 28) {\\n                v0_1.setGroupConversation(this.mIsGroupConversation.booleanValue());\\n            }\\n            int v3_8 = this.mMessages.iterator();\\n            while (v3_8.hasNext()) {\\n                android.app.Notification$MessagingStyle$Message v5_2;\\n                android.app.Notification$BigTextStyle v4_2 = ((androidx.core.app.NotificationCompat$MessagingStyle$Message) v3_8.next();\\n                if (android.os.Build$VERSION.SDK_INT < 28) {\\n                    android.app.Notification$MessagingStyle$Message v5_1 = 0;\\n                    if (v4_2.getPerson() != null) {\\n                        v5_1 = v4_2.getPerson().getName();\\n                    }\\n                    v5_2 = new android.app.Notification$MessagingStyle$Message(v4_2.getText(), v4_2.getTimestamp(), v5_1);\\n                } else {\\n                    android.app.Person v10;\\n                    android.app.Notification$MessagingStyle$Message v5_3 = v4_2.getPerson();\\n                    android.net.Uri v7_1 = v4_2.getText();\\n                    CharSequence v8_1 = v4_2.getTimestamp();\\n                    if (v5_3 != null) {\\n                        v10 = v5_3.toAndroidPerson();\\n                    } else {\\n                        v10 = 0;\\n                    }\\n                    v5_2 = new android.app.Notification$MessagingStyle$Message(v7_1, v8_1, v10);\\n                }\\n                if (v4_2.getDataMimeType() != null) {\\n                    v5_2.setData(v4_2.getDataMimeType(), v4_2.getDataUri());\\n                }\\n                v0_1.addMessage(v5_2);\\n            }\\n            v0_1.setBuilder(p12.getBuilder());\\n        }\\n        return;\\n    }\\n\\n    public CharSequence getConversationTitle()\\n    {\\n        return this.mConversationTitle;\\n    }\\n\\n    @Signature(value={\\\"()\\\", \\\"Ljava/util/List<\\\", \\\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\\\", \\\">;\\\"})\\n    public java.util.List getMessages()\\n    {\\n        return this.mMessages;\\n    }\\n\\n    public androidx.core.app.Person getUser()\\n    {\\n        return this.mUser;\\n    }\\n\\n    @Deprecated\\n    public CharSequence getUserDisplayName()\\n    {\\n        return this.mUser.getName();\\n    }\\n\\n    public androidx.core.app.NotificationCompat$MessagingStyle setConversationTitle(CharSequence p1)\\n    {\\n        this.mConversationTitle = p1;\\n        return this;\\n    }\\n}\\n\",\"member_references\":[{\"start\":155,\"end\":180,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"MAXIMUM_RETAINED_MESSAGES\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":212,\"end\":230,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":252,\"end\":272,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mIsGroupConversation\",\"descriptor\":\"Ljava/lang/Boolean;\",\"declaration\":true},{\"start\":307,\"end\":316,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":true},{\"start\":355,\"end\":360,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mUser\",\"descriptor\":\"Landroidx/core/app/Person;\",\"declaration\":true},{\"start\":375,\"end\":408,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":430,\"end\":439,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":542,\"end\":559,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"makeFontColorSpan\",\"descriptor\":\"(I)Landroid/text/style/TextAppearanceSpan;\",\"declaration\":true},{\"start\":723,\"end\":730,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/res/ColorStateList;\",\"name\":\"valueOf\",\"descriptor\":\"(I)Landroid/content/res/ColorStateList;\",\"declaration\":false},{\"start\":838,\"end\":863,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"findLatestIncomingMessage\",\"descriptor\":\"()Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"declaration\":true},{\"start\":897,\"end\":906,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":907,\"end\":911,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":1039,\"end\":1048,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":1049,\"end\":1052,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":1082,\"end\":1091,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getPerson\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":1130,\"end\":1137,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/TextUtils;\",\"name\":\"isEmpty\",\"descriptor\":\"(Ljava/lang/CharSequence;)Z\",\"declaration\":false},{\"start\":1143,\"end\":1152,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getPerson\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":1155,\"end\":1162,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":1285,\"end\":1294,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":1295,\"end\":1302,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":1375,\"end\":1384,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":1473,\"end\":1476,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":1483,\"end\":1487,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":1539,\"end\":1554,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"makeMessageLine\",\"descriptor\":\"(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":1723,\"end\":1734,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/text/BidiFormatter;\",\"name\":\"getInstance\",\"descriptor\":\"()Landroidx/core/text/BidiFormatter;\",\"declaration\":false},{\"start\":1869,\"end\":1876,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":2152,\"end\":2161,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getPerson\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":2198,\"end\":2207,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getPerson\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":2210,\"end\":2217,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":2306,\"end\":2313,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/TextUtils;\",\"name\":\"isEmpty\",\"descriptor\":\"(Ljava/lang/CharSequence;)Z\",\"declaration\":false},{\"start\":2369,\"end\":2374,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mUser\",\"descriptor\":\"Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":2375,\"end\":2382,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":2423,\"end\":2431,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mBuilder\",\"descriptor\":\"Landroidx/core/app/NotificationCompat$Builder;\",\"declaration\":false},{\"start\":2432,\"end\":2440,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Builder;\",\"name\":\"getColor\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2530,\"end\":2538,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mBuilder\",\"descriptor\":\"Landroidx/core/app/NotificationCompat$Builder;\",\"declaration\":false},{\"start\":2539,\"end\":2547,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Builder;\",\"name\":\"getColor\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2622,\"end\":2633,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/text/BidiFormatter;\",\"name\":\"unicodeWrap\",\"descriptor\":\"(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":2654,\"end\":2660,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/SpannableStringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;\",\"declaration\":false},{\"start\":2681,\"end\":2688,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/SpannableStringBuilder;\",\"name\":\"setSpan\",\"descriptor\":\"(Ljava/lang/Object;III)V\",\"declaration\":false},{\"start\":2694,\"end\":2711,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"makeFontColorSpan\",\"descriptor\":\"(I)Landroid/text/style/TextAppearanceSpan;\",\"declaration\":false},{\"start\":2725,\"end\":2731,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/SpannableStringBuilder;\",\"name\":\"length\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2741,\"end\":2747,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/CharSequence;\",\"name\":\"length\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2757,\"end\":2763,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/SpannableStringBuilder;\",\"name\":\"length\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2788,\"end\":2795,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getText\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":2830,\"end\":2837,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getText\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":2864,\"end\":2870,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/SpannableStringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;\",\"declaration\":false},{\"start\":2877,\"end\":2883,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/SpannableStringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;\",\"declaration\":false},{\"start\":2887,\"end\":2898,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/text/BidiFormatter;\",\"name\":\"unicodeWrap\",\"descriptor\":\"(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":2953,\"end\":2977,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"hasMessagesWithoutSender\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":3011,\"end\":3020,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":3021,\"end\":3025,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":3209,\"end\":3218,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":3219,\"end\":3222,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":3252,\"end\":3261,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getPerson\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":3282,\"end\":3291,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getPerson\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":3294,\"end\":3301,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":3447,\"end\":3480,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"<init>\",\"descriptor\":\"(Landroidx/core/app/Person;)V\",\"declaration\":true},{\"start\":3529,\"end\":3538,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":3603,\"end\":3610,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/TextUtils;\",\"name\":\"isEmpty\",\"descriptor\":\"(Ljava/lang/CharSequence;)Z\",\"declaration\":false},{\"start\":3614,\"end\":3621,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":3745,\"end\":3750,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mUser\",\"descriptor\":\"Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":3821,\"end\":3854,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"<init>\",\"descriptor\":\"(Ljava/lang/CharSequence;)V\",\"declaration\":true},{\"start\":3891,\"end\":3900,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":3943,\"end\":3948,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mUser\",\"descriptor\":\"Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":3990,\"end\":3997,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setName\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":4002,\"end\":4007,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"build\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":4104,\"end\":4141,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"extractMessagingStyleFromNotification\",\"descriptor\":\"(Landroid/app/Notification;)Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"declaration\":true},{\"start\":4245,\"end\":4254,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getExtras\",\"descriptor\":\"(Landroid/app/Notification;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":4293,\"end\":4304,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"containsKey\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":4340,\"end\":4351,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"containsKey\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":4527,\"end\":4550,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"restoreFromCompatExtras\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":4746,\"end\":4769,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"restoreFromCompatExtras\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":4811,\"end\":4820,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":4821,\"end\":4826,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"clear\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":4846,\"end\":4857,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"containsKey\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":4908,\"end\":4913,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mUser\",\"descriptor\":\"Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":4955,\"end\":4962,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setName\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":4966,\"end\":4975,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":5004,\"end\":5009,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"build\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":5047,\"end\":5052,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mUser\",\"descriptor\":\"Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":5080,\"end\":5090,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"fromBundle\",\"descriptor\":\"(Landroid/os/Bundle;)Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":5094,\"end\":5103,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBundle\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":5188,\"end\":5203,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getCharSequence\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":5247,\"end\":5265,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":5319,\"end\":5337,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":5343,\"end\":5358,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getCharSequence\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":5448,\"end\":5466,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelableArray\",\"descriptor\":\"(Ljava/lang/String;)[Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":5534,\"end\":5543,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":5544,\"end\":5550,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"addAll\",\"descriptor\":\"(Ljava/util/Collection;)Z\",\"declaration\":false},{\"start\":5611,\"end\":5637,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getMessagesFromBundleArray\",\"descriptor\":\"([Landroid/os/Parcelable;)Ljava/util/List;\",\"declaration\":false},{\"start\":5672,\"end\":5683,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"containsKey\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":5735,\"end\":5755,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mIsGroupConversation\",\"descriptor\":\"Ljava/lang/Boolean;\",\"declaration\":false},{\"start\":5766,\"end\":5773,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Boolean;\",\"name\":\"valueOf\",\"descriptor\":\"(Z)Ljava/lang/Boolean;\",\"declaration\":false},{\"start\":5777,\"end\":5787,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":5917,\"end\":5927,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"addMessage\",\"descriptor\":\"(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"declaration\":true},{\"start\":6011,\"end\":6020,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":6021,\"end\":6024,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":6047,\"end\":6056,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":6057,\"end\":6061,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":6089,\"end\":6098,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":6099,\"end\":6105,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"remove\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":6167,\"end\":6186,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"isGroupConversation\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":6233,\"end\":6241,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mBuilder\",\"descriptor\":\"Landroidx/core/app/NotificationCompat$Builder;\",\"declaration\":false},{\"start\":6261,\"end\":6269,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mBuilder\",\"descriptor\":\"Landroidx/core/app/NotificationCompat$Builder;\",\"declaration\":false},{\"start\":6270,\"end\":6278,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Builder;\",\"name\":\"mContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":false},{\"start\":6279,\"end\":6297,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getApplicationInfo\",\"descriptor\":\"()Landroid/content/pm/ApplicationInfo;\",\"declaration\":false},{\"start\":6300,\"end\":6316,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/ApplicationInfo;\",\"name\":\"targetSdkVersion\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":6333,\"end\":6353,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mIsGroupConversation\",\"descriptor\":\"Ljava/lang/Boolean;\",\"declaration\":false},{\"start\":6404,\"end\":6424,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mIsGroupConversation\",\"descriptor\":\"Ljava/lang/Boolean;\",\"declaration\":false},{\"start\":6484,\"end\":6496,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Boolean;\",\"name\":\"booleanValue\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":6575,\"end\":6593,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":6746,\"end\":6766,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"setGroupConversation\",\"descriptor\":\"(Z)Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"declaration\":true},{\"start\":6798,\"end\":6818,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mIsGroupConversation\",\"descriptor\":\"Ljava/lang/Boolean;\",\"declaration\":false},{\"start\":6829,\"end\":6836,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Boolean;\",\"name\":\"valueOf\",\"descriptor\":\"(Z)Ljava/lang/Boolean;\",\"declaration\":false},{\"start\":6886,\"end\":6901,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"addCompatExtras\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":6944,\"end\":6959,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Style;\",\"name\":\"addCompatExtras\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":6976,\"end\":6991,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putCharSequence\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/CharSequence;)V\",\"declaration\":false},{\"start\":7024,\"end\":7029,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mUser\",\"descriptor\":\"Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":7030,\"end\":7037,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":7053,\"end\":7062,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putBundle\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":7098,\"end\":7103,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mUser\",\"descriptor\":\"Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":7104,\"end\":7112,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"toBundle\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":7128,\"end\":7143,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putCharSequence\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/CharSequence;)V\",\"declaration\":false},{\"start\":7184,\"end\":7202,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":7223,\"end\":7241,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":7260,\"end\":7280,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mIsGroupConversation\",\"descriptor\":\"Ljava/lang/Boolean;\",\"declaration\":false},{\"start\":7281,\"end\":7293,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Boolean;\",\"name\":\"booleanValue\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":7315,\"end\":7330,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putCharSequence\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/CharSequence;)V\",\"declaration\":false},{\"start\":7365,\"end\":7383,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":7414,\"end\":7423,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":7424,\"end\":7431,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":7452,\"end\":7470,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putParcelableArray\",\"descriptor\":\"(Ljava/lang/String;[Landroid/os/Parcelable;)V\",\"declaration\":false},{\"start\":7551,\"end\":7576,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getBundleArrayForMessages\",\"descriptor\":\"(Ljava/util/List;)[Landroid/os/Bundle;\",\"declaration\":false},{\"start\":7582,\"end\":7591,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":7634,\"end\":7654,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mIsGroupConversation\",\"descriptor\":\"Ljava/lang/Boolean;\",\"declaration\":false},{\"start\":7692,\"end\":7702,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putBoolean\",\"descriptor\":\"(Ljava/lang/String;Z)V\",\"declaration\":false},{\"start\":7740,\"end\":7752,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Boolean;\",\"name\":\"booleanValue\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":7853,\"end\":7863,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"addMessage\",\"descriptor\":\"(Ljava/lang/CharSequence;JLandroidx/core/app/Person;)Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"declaration\":true},{\"start\":7938,\"end\":7948,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"addMessage\",\"descriptor\":\"(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"declaration\":false},{\"start\":8134,\"end\":8144,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"addMessage\",\"descriptor\":\"(Ljava/lang/CharSequence;JLjava/lang/CharSequence;)Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"declaration\":true},{\"start\":8207,\"end\":8216,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":8217,\"end\":8220,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":8332,\"end\":8339,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setName\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":8344,\"end\":8349,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"build\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":8372,\"end\":8381,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":8382,\"end\":8386,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":8414,\"end\":8423,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":8424,\"end\":8430,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"remove\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":8489,\"end\":8494,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"apply\",\"descriptor\":\"(Landroidx/core/app/NotificationBuilderWithBuilderAccessor;)V\",\"declaration\":true},{\"start\":8576,\"end\":8596,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"setGroupConversation\",\"descriptor\":\"(Z)Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"declaration\":false},{\"start\":8602,\"end\":8621,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"isGroupConversation\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":8663,\"end\":8670,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8743,\"end\":8768,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"findLatestIncomingMessage\",\"descriptor\":\"()Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"declaration\":false},{\"start\":8794,\"end\":8812,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":8832,\"end\":8852,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mIsGroupConversation\",\"descriptor\":\"Ljava/lang/Boolean;\",\"declaration\":false},{\"start\":8853,\"end\":8865,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Boolean;\",\"name\":\"booleanValue\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":8932,\"end\":8942,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationBuilderWithBuilderAccessor;\",\"name\":\"getBuilder\",\"descriptor\":\"()Landroid/app/Notification$Builder;\",\"declaration\":false},{\"start\":8945,\"end\":8960,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Builder;\",\"name\":\"setContentTitle\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;\",\"declaration\":false},{\"start\":8995,\"end\":9004,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getPerson\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":9046,\"end\":9056,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationBuilderWithBuilderAccessor;\",\"name\":\"getBuilder\",\"descriptor\":\"()Landroid/app/Notification$Builder;\",\"declaration\":false},{\"start\":9059,\"end\":9074,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Builder;\",\"name\":\"setContentTitle\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;\",\"declaration\":false},{\"start\":9080,\"end\":9089,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getPerson\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":9092,\"end\":9099,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":9185,\"end\":9195,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationBuilderWithBuilderAccessor;\",\"name\":\"getBuilder\",\"descriptor\":\"()Landroid/app/Notification$Builder;\",\"declaration\":false},{\"start\":9198,\"end\":9213,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Builder;\",\"name\":\"setContentTitle\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;\",\"declaration\":false},{\"start\":9219,\"end\":9237,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":9376,\"end\":9386,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationBuilderWithBuilderAccessor;\",\"name\":\"getBuilder\",\"descriptor\":\"()Landroid/app/Notification$Builder;\",\"declaration\":false},{\"start\":9415,\"end\":9433,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":9478,\"end\":9485,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getText\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":9547,\"end\":9562,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"makeMessageLine\",\"descriptor\":\"(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":9609,\"end\":9623,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Builder;\",\"name\":\"setContentText\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;\",\"declaration\":false},{\"start\":9687,\"end\":9694,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9859,\"end\":9877,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":9897,\"end\":9921,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"hasMessagesWithoutSender\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":10067,\"end\":10076,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":10077,\"end\":10081,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":10277,\"end\":10286,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":10287,\"end\":10290,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":10373,\"end\":10380,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getText\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":10449,\"end\":10464,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"makeMessageLine\",\"descriptor\":\"(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":10533,\"end\":10542,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":10543,\"end\":10547,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":10587,\"end\":10593,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/SpannableStringBuilder;\",\"name\":\"insert\",\"descriptor\":\"(ILjava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;\",\"declaration\":false},{\"start\":10651,\"end\":10657,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/SpannableStringBuilder;\",\"name\":\"insert\",\"descriptor\":\"(ILjava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;\",\"declaration\":false},{\"start\":10777,\"end\":10787,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationBuilderWithBuilderAccessor;\",\"name\":\"getBuilder\",\"descriptor\":\"()Landroid/app/Notification$Builder;\",\"declaration\":false},{\"start\":10791,\"end\":10809,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$BigTextStyle;\",\"name\":\"setBigContentTitle\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;\",\"declaration\":false},{\"start\":10813,\"end\":10820,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$BigTextStyle;\",\"name\":\"bigText\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;\",\"declaration\":false},{\"start\":10958,\"end\":10965,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11046,\"end\":11051,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mUser\",\"descriptor\":\"Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":11052,\"end\":11059,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":11157,\"end\":11162,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mUser\",\"descriptor\":\"Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":11163,\"end\":11178,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"toAndroidPerson\",\"descriptor\":\"()Landroid/app/Person;\",\"declaration\":false},{\"start\":11219,\"end\":11239,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mIsGroupConversation\",\"descriptor\":\"Ljava/lang/Boolean;\",\"declaration\":false},{\"start\":11240,\"end\":11252,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Boolean;\",\"name\":\"booleanValue\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":11285,\"end\":11292,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11324,\"end\":11344,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$MessagingStyle;\",\"name\":\"setConversationTitle\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroid/app/Notification$MessagingStyle;\",\"declaration\":false},{\"start\":11350,\"end\":11368,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":11426,\"end\":11433,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11464,\"end\":11484,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$MessagingStyle;\",\"name\":\"setGroupConversation\",\"descriptor\":\"(Z)Landroid/app/Notification$MessagingStyle;\",\"declaration\":false},{\"start\":11490,\"end\":11510,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mIsGroupConversation\",\"descriptor\":\"Ljava/lang/Boolean;\",\"declaration\":false},{\"start\":11511,\"end\":11523,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Boolean;\",\"name\":\"booleanValue\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":11570,\"end\":11579,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":11580,\"end\":11588,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"iterator\",\"descriptor\":\"()Ljava/util/Iterator;\",\"declaration\":false},{\"start\":11616,\"end\":11623,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Iterator;\",\"name\":\"hasNext\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":11828,\"end\":11832,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Iterator;\",\"name\":\"next\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":11881,\"end\":11888,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":12004,\"end\":12013,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getPerson\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":12063,\"end\":12072,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getPerson\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":12075,\"end\":12082,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":12192,\"end\":12199,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getText\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":12208,\"end\":12220,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getTimestamp\",\"descriptor\":\"()J\",\"declaration\":false},{\"start\":12380,\"end\":12389,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getPerson\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":12441,\"end\":12448,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getText\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":12497,\"end\":12509,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getTimestamp\",\"descriptor\":\"()J\",\"declaration\":false},{\"start\":12588,\"end\":12603,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"toAndroidPerson\",\"descriptor\":\"()Landroid/app/Person;\",\"declaration\":false},{\"start\":12831,\"end\":12846,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getDataMimeType\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":12885,\"end\":12892,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$MessagingStyle$Message;\",\"name\":\"setData\",\"descriptor\":\"(Ljava/lang/String;Landroid/net/Uri;)Landroid/app/Notification$MessagingStyle$Message;\",\"declaration\":false},{\"start\":12898,\"end\":12913,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getDataMimeType\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":12922,\"end\":12932,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\",\"name\":\"getDataUri\",\"descriptor\":\"()Landroid/net/Uri;\",\"declaration\":false},{\"start\":12976,\"end\":12986,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$MessagingStyle;\",\"name\":\"addMessage\",\"descriptor\":\"(Landroid/app/Notification$MessagingStyle$Message;)Landroid/app/Notification$MessagingStyle;\",\"declaration\":false},{\"start\":13025,\"end\":13035,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$MessagingStyle;\",\"name\":\"setBuilder\",\"descriptor\":\"(Landroid/app/Notification$Builder;)V\",\"declaration\":false},{\"start\":13040,\"end\":13050,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationBuilderWithBuilderAccessor;\",\"name\":\"getBuilder\",\"descriptor\":\"()Landroid/app/Notification$Builder;\",\"declaration\":false},{\"start\":13112,\"end\":13132,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"getConversationTitle\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":13161,\"end\":13179,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":13334,\"end\":13345,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"getMessages\",\"descriptor\":\"()Ljava/util/List;\",\"declaration\":true},{\"start\":13374,\"end\":13383,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mMessages\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":13428,\"end\":13435,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"getUser\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":true},{\"start\":13464,\"end\":13469,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mUser\",\"descriptor\":\"Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":13518,\"end\":13536,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"getUserDisplayName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":13565,\"end\":13570,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mUser\",\"descriptor\":\"Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":13571,\"end\":13578,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":13652,\"end\":13672,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"setConversationTitle\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"declaration\":true},{\"start\":13709,\"end\":13727,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$MessagingStyle;\",\"name\":\"mConversationTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+      "dex_name": "classes.dex",
+      "source": "package androidx.core.app;\npublic class NotificationCompat$MessagingStyle extends androidx.core.app.NotificationCompat$Style {\n    public static final int MAXIMUM_RETAINED_MESSAGES = 25;\n    private CharSequence mConversationTitle;\n    private Boolean mIsGroupConversation;\n    private final java.util.List mMessages;\n    private androidx.core.app.Person mUser;\n\n    private NotificationCompat$MessagingStyle()\n    {\n        this.mMessages = new java.util.ArrayList();\n        return;\n    }\n\n    private android.text.style.TextAppearanceSpan makeFontColorSpan(int p8)\n    {\n        android.text.style.TextAppearanceSpan v6 = new android.text.style.TextAppearanceSpan;\n        v6(0, 0, 0, android.content.res.ColorStateList.valueOf(p8), 0);\n        return v6;\n    }\n\n    private androidx.core.app.NotificationCompat$MessagingStyle$Message findLatestIncomingMessage()\n    {\n        int v0_5 = (this.mMessages.size() - 1);\n        while (v0_5 >= 0) {\n            int v1_4 = ((androidx.core.app.NotificationCompat$MessagingStyle$Message) this.mMessages.get(v0_5);\n            if ((v1_4.getPerson() == null) || (android.text.TextUtils.isEmpty(v1_4.getPerson().getName()))) {\n                v0_5--;\n            } else {\n                return v1_4;\n            }\n        }\n        if (this.mMessages.isEmpty()) {\n            return 0;\n        } else {\n            int v0_1 = this.mMessages;\n            return ((androidx.core.app.NotificationCompat$MessagingStyle$Message) v0_1.get((v0_1.size() - 1));\n        }\n    }\n\n    private CharSequence makeMessageLine(androidx.core.app.NotificationCompat$MessagingStyle$Message p12)\n    {\n        int v2_1;\n        androidx.core.text.BidiFormatter v0 = androidx.core.text.BidiFormatter.getInstance();\n        android.text.SpannableStringBuilder v1_1 = new android.text.SpannableStringBuilder();\n        if (android.os.Build$VERSION.SDK_INT < 21) {\n            v2_1 = 0;\n        } else {\n            v2_1 = 1;\n        }\n        int v3_0;\n        if (v2_1 == 0) {\n            v3_0 = -1;\n        } else {\n            v3_0 = -16777216;\n        }\n        CharSequence v4_2;\n        CharSequence v5 = \"\";\n        if (p12.getPerson() != null) {\n            v4_2 = p12.getPerson().getName();\n        } else {\n            v4_2 = \"\";\n        }\n        if (android.text.TextUtils.isEmpty(v4_2)) {\n            int v6_4;\n            v4_2 = this.mUser.getName();\n            if ((v2_1 == 0) || (this.mBuilder.getColor() == 0)) {\n                v6_4 = v3_0;\n            } else {\n                v6_4 = this.mBuilder.getColor();\n            }\n            v3_0 = v6_4;\n        }\n        int v6_6 = v0.unicodeWrap(v4_2);\n        v1_1.append(v6_6);\n        v1_1.setSpan(this.makeFontColorSpan(v3_0), (v1_1.length() - v6_6.length()), v1_1.length(), 33);\n        if (p12.getText() != null) {\n            v5 = p12.getText();\n        }\n        v1_1.append(\"  \").append(v0.unicodeWrap(v5));\n        return v1_1;\n    }\n\n    private boolean hasMessagesWithoutSender()\n    {\n        int v0_2 = (this.mMessages.size() - 1);\n        while (v0_2 >= 0) {\n            androidx.core.app.NotificationCompat$MessagingStyle$Message v2_1 = ((androidx.core.app.NotificationCompat$MessagingStyle$Message) this.mMessages.get(v0_2);\n            if ((v2_1.getPerson() == null) || (v2_1.getPerson().getName() != null)) {\n                v0_2--;\n            } else {\n                return 1;\n            }\n        }\n        return 0;\n    }\n\n    public NotificationCompat$MessagingStyle(androidx.core.app.Person p3)\n    {\n        this.mMessages = new java.util.ArrayList();\n        if (android.text.TextUtils.isEmpty(p3.getName())) {\n            throw new IllegalArgumentException(\"User\\'s name must not be empty.\");\n        } else {\n            this.mUser = p3;\n            return;\n        }\n    }\n\n    @Deprecated\n    public NotificationCompat$MessagingStyle(CharSequence p2)\n    {\n        this.mMessages = new java.util.ArrayList();\n        this.mUser = new androidx.core.app.Person$Builder().setName(p2).build();\n        return;\n    }\n\n    public static androidx.core.app.NotificationCompat$MessagingStyle extractMessagingStyleFromNotification(android.app.Notification p3)\n    {\n        android.os.Bundle v0 = androidx.core.app.NotificationCompat.getExtras(p3);\n        if ((v0 == null) || ((v0.containsKey(\"android.selfDisplayName\")) || (v0.containsKey(\"android.messagingStyleUser\")))) {\n            try {\n                ClassCastException v2_2 = new androidx.core.app.NotificationCompat$MessagingStyle();\n                v2_2.restoreFromCompatExtras(v0);\n                return v2_2;\n            } catch (ClassCastException v2) {\n                return 0;\n            }\n        } else {\n            return 0;\n        }\n    }\n\n    protected void restoreFromCompatExtras(android.os.Bundle p4)\n    {\n        this.mMessages.clear();\n        if (!p4.containsKey(\"android.messagingStyleUser\")) {\n            this.mUser = new androidx.core.app.Person$Builder().setName(p4.getString(\"android.selfDisplayName\")).build();\n        } else {\n            this.mUser = androidx.core.app.Person.fromBundle(p4.getBundle(\"android.messagingStyleUser\"));\n        }\n        android.os.Parcelable[] v0_7 = p4.getCharSequence(\"android.conversationTitle\");\n        this.mConversationTitle = v0_7;\n        if (v0_7 == null) {\n            this.mConversationTitle = p4.getCharSequence(\"android.hiddenConversationTitle\");\n        }\n        android.os.Parcelable[] v0_11 = p4.getParcelableArray(\"android.messages\");\n        if (v0_11 != null) {\n            this.mMessages.addAll(androidx.core.app.NotificationCompat$MessagingStyle$Message.getMessagesFromBundleArray(v0_11));\n        }\n        if (p4.containsKey(\"android.isGroupConversation\")) {\n            this.mIsGroupConversation = Boolean.valueOf(p4.getBoolean(\"android.isGroupConversation\"));\n        }\n        return;\n    }\n\n    public androidx.core.app.NotificationCompat$MessagingStyle addMessage(androidx.core.app.NotificationCompat$MessagingStyle$Message p3)\n    {\n        this.mMessages.add(p3);\n        if (this.mMessages.size() > 25) {\n            this.mMessages.remove(0);\n        }\n        return this;\n    }\n\n    public boolean isGroupConversation()\n    {\n        int v1 = 0;\n        if ((this.mBuilder == null) || ((this.mBuilder.mContext.getApplicationInfo().targetSdkVersion >= 28) || (this.mIsGroupConversation != null))) {\n            CharSequence v0_2 = this.mIsGroupConversation;\n            if (v0_2 != null) {\n                v1 = v0_2.booleanValue();\n            }\n            return v1;\n        } else {\n            if (this.mConversationTitle != null) {\n                v1 = 1;\n            }\n            return v1;\n        }\n    }\n\n    public androidx.core.app.NotificationCompat$MessagingStyle setGroupConversation(boolean p2)\n    {\n        this.mIsGroupConversation = Boolean.valueOf(p2);\n        return this;\n    }\n\n    public void addCompatExtras(android.os.Bundle p3)\n    {\n        super.addCompatExtras(p3);\n        p3.putCharSequence(\"android.selfDisplayName\", this.mUser.getName());\n        p3.putBundle(\"android.messagingStyleUser\", this.mUser.toBundle());\n        p3.putCharSequence(\"android.hiddenConversationTitle\", this.mConversationTitle);\n        if ((this.mConversationTitle != null) && (this.mIsGroupConversation.booleanValue())) {\n            p3.putCharSequence(\"android.conversationTitle\", this.mConversationTitle);\n        }\n        if (!this.mMessages.isEmpty()) {\n            p3.putParcelableArray(\"android.messages\", androidx.core.app.NotificationCompat$MessagingStyle$Message.getBundleArrayForMessages(this.mMessages));\n        }\n        boolean v0_11 = this.mIsGroupConversation;\n        if (v0_11) {\n            p3.putBoolean(\"android.isGroupConversation\", v0_11.booleanValue());\n        }\n        return;\n    }\n\n    public androidx.core.app.NotificationCompat$MessagingStyle addMessage(CharSequence p2, long p3, androidx.core.app.Person p5)\n    {\n        this.addMessage(new androidx.core.app.NotificationCompat$MessagingStyle$Message(p2, p3, p5));\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$MessagingStyle addMessage(CharSequence p4, long p5, CharSequence p7)\n    {\n        this.mMessages.add(new androidx.core.app.NotificationCompat$MessagingStyle$Message(p4, p5, new androidx.core.app.Person$Builder().setName(p7).build()));\n        if (this.mMessages.size() > 25) {\n            this.mMessages.remove(0);\n        }\n        return this;\n    }\n\n    public void apply(androidx.core.app.NotificationBuilderWithBuilderAccessor p12)\n    {\n        this.setGroupConversation(this.isGroupConversation());\n        if (android.os.Build$VERSION.SDK_INT < 24) {\n            android.app.Notification$MessagingStyle v0_3 = this.findLatestIncomingMessage();\n            if ((this.mConversationTitle == null) || (!this.mIsGroupConversation.booleanValue())) {\n                if (v0_3 != null) {\n                    p12.getBuilder().setContentTitle(\"\");\n                    if (v0_3.getPerson() != null) {\n                        p12.getBuilder().setContentTitle(v0_3.getPerson().getName());\n                    }\n                }\n            } else {\n                p12.getBuilder().setContentTitle(this.mConversationTitle);\n            }\n            if (v0_3 != null) {\n                int v3_14;\n                android.text.SpannableStringBuilder v2_6 = p12.getBuilder();\n                if (this.mConversationTitle == null) {\n                    v3_14 = v0_3.getText();\n                } else {\n                    v3_14 = this.makeMessageLine(v0_3);\n                }\n                v2_6.setContentText(v3_14);\n            }\n            if (android.os.Build$VERSION.SDK_INT >= 16) {\n                int v3_18;\n                android.text.SpannableStringBuilder v2_9 = new android.text.SpannableStringBuilder();\n                if ((this.mConversationTitle == null) && (!this.hasMessagesWithoutSender())) {\n                    v3_18 = 0;\n                } else {\n                    v3_18 = 1;\n                }\n                int v6_10 = (this.mMessages.size() - 1);\n                while (v6_10 >= 0) {\n                    CharSequence v8_2;\n                    android.net.Uri v7_5 = ((androidx.core.app.NotificationCompat$MessagingStyle$Message) this.mMessages.get(v6_10);\n                    if (v3_18 == 0) {\n                        v8_2 = v7_5.getText();\n                    } else {\n                        v8_2 = this.makeMessageLine(v7_5);\n                    }\n                    if (v6_10 != (this.mMessages.size() - 1)) {\n                        v2_9.insert(0, \"\\n\");\n                    }\n                    v2_9.insert(0, v8_2);\n                    v6_10--;\n                }\n                new android.app.Notification$BigTextStyle(p12.getBuilder()).setBigContentTitle(0).bigText(v2_9);\n            }\n        } else {\n            android.app.Notification$MessagingStyle v0_1;\n            if (android.os.Build$VERSION.SDK_INT < 28) {\n                v0_1 = new android.app.Notification$MessagingStyle(this.mUser.getName());\n            } else {\n                v0_1 = new android.app.Notification$MessagingStyle(this.mUser.toAndroidPerson());\n            }\n            if ((this.mIsGroupConversation.booleanValue()) || (android.os.Build$VERSION.SDK_INT >= 28)) {\n                v0_1.setConversationTitle(this.mConversationTitle);\n            }\n            if (android.os.Build$VERSION.SDK_INT >= 28) {\n                v0_1.setGroupConversation(this.mIsGroupConversation.booleanValue());\n            }\n            int v3_8 = this.mMessages.iterator();\n            while (v3_8.hasNext()) {\n                android.app.Notification$MessagingStyle$Message v5_2;\n                android.app.Notification$BigTextStyle v4_2 = ((androidx.core.app.NotificationCompat$MessagingStyle$Message) v3_8.next();\n                if (android.os.Build$VERSION.SDK_INT < 28) {\n                    android.app.Notification$MessagingStyle$Message v5_1 = 0;\n                    if (v4_2.getPerson() != null) {\n                        v5_1 = v4_2.getPerson().getName();\n                    }\n                    v5_2 = new android.app.Notification$MessagingStyle$Message(v4_2.getText(), v4_2.getTimestamp(), v5_1);\n                } else {\n                    android.app.Person v10;\n                    android.app.Notification$MessagingStyle$Message v5_3 = v4_2.getPerson();\n                    android.net.Uri v7_1 = v4_2.getText();\n                    CharSequence v8_1 = v4_2.getTimestamp();\n                    if (v5_3 != null) {\n                        v10 = v5_3.toAndroidPerson();\n                    } else {\n                        v10 = 0;\n                    }\n                    v5_2 = new android.app.Notification$MessagingStyle$Message(v7_1, v8_1, v10);\n                }\n                if (v4_2.getDataMimeType() != null) {\n                    v5_2.setData(v4_2.getDataMimeType(), v4_2.getDataUri());\n                }\n                v0_1.addMessage(v5_2);\n            }\n            v0_1.setBuilder(p12.getBuilder());\n        }\n        return;\n    }\n\n    public CharSequence getConversationTitle()\n    {\n        return this.mConversationTitle;\n    }\n\n    @Signature(value={\"()\", \"Ljava/util/List<\", \"Landroidx/core/app/NotificationCompat$MessagingStyle$Message;\", \">;\"})\n    public java.util.List getMessages()\n    {\n        return this.mMessages;\n    }\n\n    public androidx.core.app.Person getUser()\n    {\n        return this.mUser;\n    }\n\n    @Deprecated\n    public CharSequence getUserDisplayName()\n    {\n        return this.mUser.getName();\n    }\n\n    public androidx.core.app.NotificationCompat$MessagingStyle setConversationTitle(CharSequence p1)\n    {\n        this.mConversationTitle = p1;\n        return this;\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 155,
+          "end": 180,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "MAXIMUM_RETAINED_MESSAGES",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 212,
+          "end": 230,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": true
+        },
+        {
+          "start": 252,
+          "end": 272,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mIsGroupConversation",
+          "descriptor": "Ljava/lang/Boolean;",
+          "declaration": true
+        },
+        {
+          "start": 307,
+          "end": 316,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": true
+        },
+        {
+          "start": 355,
+          "end": 360,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mUser",
+          "descriptor": "Landroidx/core/app/Person;",
+          "declaration": true
+        },
+        {
+          "start": 375,
+          "end": 408,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 430,
+          "end": 439,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 542,
+          "end": 559,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "makeFontColorSpan",
+          "descriptor": "(I)Landroid/text/style/TextAppearanceSpan;",
+          "declaration": true
+        },
+        {
+          "start": 723,
+          "end": 730,
+          "kind": "method",
+          "declaring_class": "Landroid/content/res/ColorStateList;",
+          "name": "valueOf",
+          "descriptor": "(I)Landroid/content/res/ColorStateList;",
+          "declaration": false
+        },
+        {
+          "start": 838,
+          "end": 863,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "findLatestIncomingMessage",
+          "descriptor": "()Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "declaration": true
+        },
+        {
+          "start": 897,
+          "end": 906,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 907,
+          "end": 911,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 1039,
+          "end": 1048,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 1049,
+          "end": 1052,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 1082,
+          "end": 1091,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getPerson",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 1130,
+          "end": 1137,
+          "kind": "method",
+          "declaring_class": "Landroid/text/TextUtils;",
+          "name": "isEmpty",
+          "descriptor": "(Ljava/lang/CharSequence;)Z",
+          "declaration": false
+        },
+        {
+          "start": 1143,
+          "end": 1152,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getPerson",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 1155,
+          "end": 1162,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 1285,
+          "end": 1294,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 1295,
+          "end": 1302,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "isEmpty",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 1375,
+          "end": 1384,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 1473,
+          "end": 1476,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 1483,
+          "end": 1487,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 1539,
+          "end": 1554,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "makeMessageLine",
+          "descriptor": "(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Ljava/lang/CharSequence;",
+          "declaration": true
+        },
+        {
+          "start": 1723,
+          "end": 1734,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/text/BidiFormatter;",
+          "name": "getInstance",
+          "descriptor": "()Landroidx/core/text/BidiFormatter;",
+          "declaration": false
+        },
+        {
+          "start": 1869,
+          "end": 1876,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 2152,
+          "end": 2161,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getPerson",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 2198,
+          "end": 2207,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getPerson",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 2210,
+          "end": 2217,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 2306,
+          "end": 2313,
+          "kind": "method",
+          "declaring_class": "Landroid/text/TextUtils;",
+          "name": "isEmpty",
+          "descriptor": "(Ljava/lang/CharSequence;)Z",
+          "declaration": false
+        },
+        {
+          "start": 2369,
+          "end": 2374,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mUser",
+          "descriptor": "Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 2375,
+          "end": 2382,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 2423,
+          "end": 2431,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mBuilder",
+          "descriptor": "Landroidx/core/app/NotificationCompat$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 2432,
+          "end": 2440,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Builder;",
+          "name": "getColor",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 2530,
+          "end": 2538,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mBuilder",
+          "descriptor": "Landroidx/core/app/NotificationCompat$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 2539,
+          "end": 2547,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Builder;",
+          "name": "getColor",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 2622,
+          "end": 2633,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/text/BidiFormatter;",
+          "name": "unicodeWrap",
+          "descriptor": "(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 2654,
+          "end": 2660,
+          "kind": "method",
+          "declaring_class": "Landroid/text/SpannableStringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2681,
+          "end": 2688,
+          "kind": "method",
+          "declaring_class": "Landroid/text/SpannableStringBuilder;",
+          "name": "setSpan",
+          "descriptor": "(Ljava/lang/Object;III)V",
+          "declaration": false
+        },
+        {
+          "start": 2694,
+          "end": 2711,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "makeFontColorSpan",
+          "descriptor": "(I)Landroid/text/style/TextAppearanceSpan;",
+          "declaration": false
+        },
+        {
+          "start": 2725,
+          "end": 2731,
+          "kind": "method",
+          "declaring_class": "Landroid/text/SpannableStringBuilder;",
+          "name": "length",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 2741,
+          "end": 2747,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/CharSequence;",
+          "name": "length",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 2757,
+          "end": 2763,
+          "kind": "method",
+          "declaring_class": "Landroid/text/SpannableStringBuilder;",
+          "name": "length",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 2788,
+          "end": 2795,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getText",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 2830,
+          "end": 2837,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getText",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 2864,
+          "end": 2870,
+          "kind": "method",
+          "declaring_class": "Landroid/text/SpannableStringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2877,
+          "end": 2883,
+          "kind": "method",
+          "declaring_class": "Landroid/text/SpannableStringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2887,
+          "end": 2898,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/text/BidiFormatter;",
+          "name": "unicodeWrap",
+          "descriptor": "(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 2953,
+          "end": 2977,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "hasMessagesWithoutSender",
+          "descriptor": "()Z",
+          "declaration": true
+        },
+        {
+          "start": 3011,
+          "end": 3020,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 3021,
+          "end": 3025,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 3209,
+          "end": 3218,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 3219,
+          "end": 3222,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 3252,
+          "end": 3261,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getPerson",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 3282,
+          "end": 3291,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getPerson",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 3294,
+          "end": 3301,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 3447,
+          "end": 3480,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "<init>",
+          "descriptor": "(Landroidx/core/app/Person;)V",
+          "declaration": true
+        },
+        {
+          "start": 3529,
+          "end": 3538,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 3603,
+          "end": 3610,
+          "kind": "method",
+          "declaring_class": "Landroid/text/TextUtils;",
+          "name": "isEmpty",
+          "descriptor": "(Ljava/lang/CharSequence;)Z",
+          "declaration": false
+        },
+        {
+          "start": 3614,
+          "end": 3621,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 3745,
+          "end": 3750,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mUser",
+          "descriptor": "Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 3821,
+          "end": 3854,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/CharSequence;)V",
+          "declaration": true
+        },
+        {
+          "start": 3891,
+          "end": 3900,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 3943,
+          "end": 3948,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mUser",
+          "descriptor": "Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 3990,
+          "end": 3997,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setName",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 4002,
+          "end": 4007,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "build",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 4104,
+          "end": 4141,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "extractMessagingStyleFromNotification",
+          "descriptor": "(Landroid/app/Notification;)Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "declaration": true
+        },
+        {
+          "start": 4245,
+          "end": 4254,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getExtras",
+          "descriptor": "(Landroid/app/Notification;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 4293,
+          "end": 4304,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "containsKey",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 4340,
+          "end": 4351,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "containsKey",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 4527,
+          "end": 4550,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "restoreFromCompatExtras",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 4746,
+          "end": 4769,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "restoreFromCompatExtras",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": true
+        },
+        {
+          "start": 4811,
+          "end": 4820,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 4821,
+          "end": 4826,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "clear",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 4846,
+          "end": 4857,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "containsKey",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 4908,
+          "end": 4913,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mUser",
+          "descriptor": "Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 4955,
+          "end": 4962,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setName",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 4966,
+          "end": 4975,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 5004,
+          "end": 5009,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "build",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 5047,
+          "end": 5052,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mUser",
+          "descriptor": "Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 5080,
+          "end": 5090,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "fromBundle",
+          "descriptor": "(Landroid/os/Bundle;)Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 5094,
+          "end": 5103,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBundle",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 5188,
+          "end": 5203,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getCharSequence",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 5247,
+          "end": 5265,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 5319,
+          "end": 5337,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 5343,
+          "end": 5358,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getCharSequence",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 5448,
+          "end": 5466,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getParcelableArray",
+          "descriptor": "(Ljava/lang/String;)[Landroid/os/Parcelable;",
+          "declaration": false
+        },
+        {
+          "start": 5534,
+          "end": 5543,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 5544,
+          "end": 5550,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "addAll",
+          "descriptor": "(Ljava/util/Collection;)Z",
+          "declaration": false
+        },
+        {
+          "start": 5611,
+          "end": 5637,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getMessagesFromBundleArray",
+          "descriptor": "([Landroid/os/Parcelable;)Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 5672,
+          "end": 5683,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "containsKey",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 5735,
+          "end": 5755,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mIsGroupConversation",
+          "descriptor": "Ljava/lang/Boolean;",
+          "declaration": false
+        },
+        {
+          "start": 5766,
+          "end": 5773,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Boolean;",
+          "name": "valueOf",
+          "descriptor": "(Z)Ljava/lang/Boolean;",
+          "declaration": false
+        },
+        {
+          "start": 5777,
+          "end": 5787,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBoolean",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 5917,
+          "end": 5927,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "addMessage",
+          "descriptor": "(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "declaration": true
+        },
+        {
+          "start": 6011,
+          "end": 6020,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 6021,
+          "end": 6024,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 6047,
+          "end": 6056,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 6057,
+          "end": 6061,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 6089,
+          "end": 6098,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 6099,
+          "end": 6105,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "remove",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 6167,
+          "end": 6186,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "isGroupConversation",
+          "descriptor": "()Z",
+          "declaration": true
+        },
+        {
+          "start": 6233,
+          "end": 6241,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mBuilder",
+          "descriptor": "Landroidx/core/app/NotificationCompat$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 6261,
+          "end": 6269,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mBuilder",
+          "descriptor": "Landroidx/core/app/NotificationCompat$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 6270,
+          "end": 6278,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Builder;",
+          "name": "mContext",
+          "descriptor": "Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 6279,
+          "end": 6297,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getApplicationInfo",
+          "descriptor": "()Landroid/content/pm/ApplicationInfo;",
+          "declaration": false
+        },
+        {
+          "start": 6300,
+          "end": 6316,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/ApplicationInfo;",
+          "name": "targetSdkVersion",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 6333,
+          "end": 6353,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mIsGroupConversation",
+          "descriptor": "Ljava/lang/Boolean;",
+          "declaration": false
+        },
+        {
+          "start": 6404,
+          "end": 6424,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mIsGroupConversation",
+          "descriptor": "Ljava/lang/Boolean;",
+          "declaration": false
+        },
+        {
+          "start": 6484,
+          "end": 6496,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Boolean;",
+          "name": "booleanValue",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 6575,
+          "end": 6593,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 6746,
+          "end": 6766,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "setGroupConversation",
+          "descriptor": "(Z)Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "declaration": true
+        },
+        {
+          "start": 6798,
+          "end": 6818,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mIsGroupConversation",
+          "descriptor": "Ljava/lang/Boolean;",
+          "declaration": false
+        },
+        {
+          "start": 6829,
+          "end": 6836,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Boolean;",
+          "name": "valueOf",
+          "descriptor": "(Z)Ljava/lang/Boolean;",
+          "declaration": false
+        },
+        {
+          "start": 6886,
+          "end": 6901,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "addCompatExtras",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": true
+        },
+        {
+          "start": 6944,
+          "end": 6959,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Style;",
+          "name": "addCompatExtras",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 6976,
+          "end": 6991,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putCharSequence",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/CharSequence;)V",
+          "declaration": false
+        },
+        {
+          "start": 7024,
+          "end": 7029,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mUser",
+          "descriptor": "Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 7030,
+          "end": 7037,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 7053,
+          "end": 7062,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putBundle",
+          "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 7098,
+          "end": 7103,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mUser",
+          "descriptor": "Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 7104,
+          "end": 7112,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "toBundle",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 7128,
+          "end": 7143,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putCharSequence",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/CharSequence;)V",
+          "declaration": false
+        },
+        {
+          "start": 7184,
+          "end": 7202,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 7223,
+          "end": 7241,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 7260,
+          "end": 7280,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mIsGroupConversation",
+          "descriptor": "Ljava/lang/Boolean;",
+          "declaration": false
+        },
+        {
+          "start": 7281,
+          "end": 7293,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Boolean;",
+          "name": "booleanValue",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 7315,
+          "end": 7330,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putCharSequence",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/CharSequence;)V",
+          "declaration": false
+        },
+        {
+          "start": 7365,
+          "end": 7383,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 7414,
+          "end": 7423,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 7424,
+          "end": 7431,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "isEmpty",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 7452,
+          "end": 7470,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putParcelableArray",
+          "descriptor": "(Ljava/lang/String;[Landroid/os/Parcelable;)V",
+          "declaration": false
+        },
+        {
+          "start": 7551,
+          "end": 7576,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getBundleArrayForMessages",
+          "descriptor": "(Ljava/util/List;)[Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 7582,
+          "end": 7591,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 7634,
+          "end": 7654,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mIsGroupConversation",
+          "descriptor": "Ljava/lang/Boolean;",
+          "declaration": false
+        },
+        {
+          "start": 7692,
+          "end": 7702,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putBoolean",
+          "descriptor": "(Ljava/lang/String;Z)V",
+          "declaration": false
+        },
+        {
+          "start": 7740,
+          "end": 7752,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Boolean;",
+          "name": "booleanValue",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 7853,
+          "end": 7863,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "addMessage",
+          "descriptor": "(Ljava/lang/CharSequence;JLandroidx/core/app/Person;)Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "declaration": true
+        },
+        {
+          "start": 7938,
+          "end": 7948,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "addMessage",
+          "descriptor": "(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "declaration": false
+        },
+        {
+          "start": 8134,
+          "end": 8144,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "addMessage",
+          "descriptor": "(Ljava/lang/CharSequence;JLjava/lang/CharSequence;)Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "declaration": true
+        },
+        {
+          "start": 8207,
+          "end": 8216,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 8217,
+          "end": 8220,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 8332,
+          "end": 8339,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setName",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 8344,
+          "end": 8349,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "build",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 8372,
+          "end": 8381,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 8382,
+          "end": 8386,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 8414,
+          "end": 8423,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 8424,
+          "end": 8430,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "remove",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 8489,
+          "end": 8494,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "apply",
+          "descriptor": "(Landroidx/core/app/NotificationBuilderWithBuilderAccessor;)V",
+          "declaration": true
+        },
+        {
+          "start": 8576,
+          "end": 8596,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "setGroupConversation",
+          "descriptor": "(Z)Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "declaration": false
+        },
+        {
+          "start": 8602,
+          "end": 8621,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "isGroupConversation",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 8663,
+          "end": 8670,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8743,
+          "end": 8768,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "findLatestIncomingMessage",
+          "descriptor": "()Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "declaration": false
+        },
+        {
+          "start": 8794,
+          "end": 8812,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 8832,
+          "end": 8852,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mIsGroupConversation",
+          "descriptor": "Ljava/lang/Boolean;",
+          "declaration": false
+        },
+        {
+          "start": 8853,
+          "end": 8865,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Boolean;",
+          "name": "booleanValue",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 8932,
+          "end": 8942,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationBuilderWithBuilderAccessor;",
+          "name": "getBuilder",
+          "descriptor": "()Landroid/app/Notification$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 8945,
+          "end": 8960,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Builder;",
+          "name": "setContentTitle",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 8995,
+          "end": 9004,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getPerson",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 9046,
+          "end": 9056,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationBuilderWithBuilderAccessor;",
+          "name": "getBuilder",
+          "descriptor": "()Landroid/app/Notification$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 9059,
+          "end": 9074,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Builder;",
+          "name": "setContentTitle",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 9080,
+          "end": 9089,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getPerson",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 9092,
+          "end": 9099,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 9185,
+          "end": 9195,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationBuilderWithBuilderAccessor;",
+          "name": "getBuilder",
+          "descriptor": "()Landroid/app/Notification$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 9198,
+          "end": 9213,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Builder;",
+          "name": "setContentTitle",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 9219,
+          "end": 9237,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 9376,
+          "end": 9386,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationBuilderWithBuilderAccessor;",
+          "name": "getBuilder",
+          "descriptor": "()Landroid/app/Notification$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 9415,
+          "end": 9433,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 9478,
+          "end": 9485,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getText",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 9547,
+          "end": 9562,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "makeMessageLine",
+          "descriptor": "(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 9609,
+          "end": 9623,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Builder;",
+          "name": "setContentText",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 9687,
+          "end": 9694,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 9859,
+          "end": 9877,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 9897,
+          "end": 9921,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "hasMessagesWithoutSender",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 10067,
+          "end": 10076,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 10077,
+          "end": 10081,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 10277,
+          "end": 10286,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 10287,
+          "end": 10290,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 10373,
+          "end": 10380,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getText",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 10449,
+          "end": 10464,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "makeMessageLine",
+          "descriptor": "(Landroidx/core/app/NotificationCompat$MessagingStyle$Message;)Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 10533,
+          "end": 10542,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 10543,
+          "end": 10547,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 10587,
+          "end": 10593,
+          "kind": "method",
+          "declaring_class": "Landroid/text/SpannableStringBuilder;",
+          "name": "insert",
+          "descriptor": "(ILjava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 10651,
+          "end": 10657,
+          "kind": "method",
+          "declaring_class": "Landroid/text/SpannableStringBuilder;",
+          "name": "insert",
+          "descriptor": "(ILjava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 10777,
+          "end": 10787,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationBuilderWithBuilderAccessor;",
+          "name": "getBuilder",
+          "descriptor": "()Landroid/app/Notification$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 10791,
+          "end": 10809,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$BigTextStyle;",
+          "name": "setBigContentTitle",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;",
+          "declaration": false
+        },
+        {
+          "start": 10813,
+          "end": 10820,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$BigTextStyle;",
+          "name": "bigText",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroid/app/Notification$BigTextStyle;",
+          "declaration": false
+        },
+        {
+          "start": 10958,
+          "end": 10965,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11046,
+          "end": 11051,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mUser",
+          "descriptor": "Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 11052,
+          "end": 11059,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 11157,
+          "end": 11162,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mUser",
+          "descriptor": "Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 11163,
+          "end": 11178,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "toAndroidPerson",
+          "descriptor": "()Landroid/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 11219,
+          "end": 11239,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mIsGroupConversation",
+          "descriptor": "Ljava/lang/Boolean;",
+          "declaration": false
+        },
+        {
+          "start": 11240,
+          "end": 11252,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Boolean;",
+          "name": "booleanValue",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 11285,
+          "end": 11292,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11324,
+          "end": 11344,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$MessagingStyle;",
+          "name": "setConversationTitle",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroid/app/Notification$MessagingStyle;",
+          "declaration": false
+        },
+        {
+          "start": 11350,
+          "end": 11368,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 11426,
+          "end": 11433,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11464,
+          "end": 11484,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$MessagingStyle;",
+          "name": "setGroupConversation",
+          "descriptor": "(Z)Landroid/app/Notification$MessagingStyle;",
+          "declaration": false
+        },
+        {
+          "start": 11490,
+          "end": 11510,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mIsGroupConversation",
+          "descriptor": "Ljava/lang/Boolean;",
+          "declaration": false
+        },
+        {
+          "start": 11511,
+          "end": 11523,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Boolean;",
+          "name": "booleanValue",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 11570,
+          "end": 11579,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 11580,
+          "end": 11588,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "iterator",
+          "descriptor": "()Ljava/util/Iterator;",
+          "declaration": false
+        },
+        {
+          "start": 11616,
+          "end": 11623,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Iterator;",
+          "name": "hasNext",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 11828,
+          "end": 11832,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Iterator;",
+          "name": "next",
+          "descriptor": "()Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 11881,
+          "end": 11888,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 12004,
+          "end": 12013,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getPerson",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 12063,
+          "end": 12072,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getPerson",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 12075,
+          "end": 12082,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 12192,
+          "end": 12199,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getText",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 12208,
+          "end": 12220,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getTimestamp",
+          "descriptor": "()J",
+          "declaration": false
+        },
+        {
+          "start": 12380,
+          "end": 12389,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getPerson",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 12441,
+          "end": 12448,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getText",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 12497,
+          "end": 12509,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getTimestamp",
+          "descriptor": "()J",
+          "declaration": false
+        },
+        {
+          "start": 12588,
+          "end": 12603,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "toAndroidPerson",
+          "descriptor": "()Landroid/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 12831,
+          "end": 12846,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getDataMimeType",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 12885,
+          "end": 12892,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$MessagingStyle$Message;",
+          "name": "setData",
+          "descriptor": "(Ljava/lang/String;Landroid/net/Uri;)Landroid/app/Notification$MessagingStyle$Message;",
+          "declaration": false
+        },
+        {
+          "start": 12898,
+          "end": 12913,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getDataMimeType",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 12922,
+          "end": 12932,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+          "name": "getDataUri",
+          "descriptor": "()Landroid/net/Uri;",
+          "declaration": false
+        },
+        {
+          "start": 12976,
+          "end": 12986,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$MessagingStyle;",
+          "name": "addMessage",
+          "descriptor": "(Landroid/app/Notification$MessagingStyle$Message;)Landroid/app/Notification$MessagingStyle;",
+          "declaration": false
+        },
+        {
+          "start": 13025,
+          "end": 13035,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$MessagingStyle;",
+          "name": "setBuilder",
+          "descriptor": "(Landroid/app/Notification$Builder;)V",
+          "declaration": false
+        },
+        {
+          "start": 13040,
+          "end": 13050,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationBuilderWithBuilderAccessor;",
+          "name": "getBuilder",
+          "descriptor": "()Landroid/app/Notification$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 13112,
+          "end": 13132,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "getConversationTitle",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": true
+        },
+        {
+          "start": 13161,
+          "end": 13179,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 13334,
+          "end": 13345,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "getMessages",
+          "descriptor": "()Ljava/util/List;",
+          "declaration": true
+        },
+        {
+          "start": 13374,
+          "end": 13383,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mMessages",
+          "descriptor": "Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 13428,
+          "end": 13435,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "getUser",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": true
+        },
+        {
+          "start": 13464,
+          "end": 13469,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mUser",
+          "descriptor": "Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 13518,
+          "end": 13536,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "getUserDisplayName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": true
+        },
+        {
+          "start": 13565,
+          "end": 13570,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mUser",
+          "descriptor": "Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 13571,
+          "end": 13578,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 13652,
+          "end": 13672,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "setConversationTitle",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "declaration": true
+        },
+        {
+          "start": 13709,
+          "end": 13727,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$MessagingStyle;",
+          "name": "mConversationTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-29T09:34:00.261Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

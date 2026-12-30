@@ -1,0 +1,139 @@
+{
+  "call_id": "088_frida_get_messages",
+  "tool": "mcp__frida__get_messages",
+  "args": {
+    "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+    "since": 13,
+    "limit": 500,
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_00_ppcdr1b36j09qvfq9hpen57h/88",
+      "name": "mcp__frida__get_messages",
+      "arguments": {
+        "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+        "since": 13,
+        "limit": 500,
+        "response_format": "json"
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"result\": {\n    \"session_id\": \"104f33c7-39a8-48fb-b49b-d2a6065cf6da\",\n    \"messages_count\": 2,\n    \"messages\": [\n      {\n        \"script_id\": \"8696afae-0a43-4a61-976b-fc363bedaee8\",\n        \"script_name\": \"hook:android.webkit.SslErrorHandler.cancel()\",\n        \"index\": 0,\n        \"seq\": 14,\n        \"timestamp\": 1798544826462,\n        \"type\": \"hook_status\",\n        \"payload\": {\n          \"status\": \"hook_installed\",\n          \"method\": \"android.webkit.SslErrorHandler.cancel()\",\n          \"classResolved\": true,\n          \"overloads\": 1\n        }\n      },\n      {\n        \"script_id\": \"625338f4-1c49-4879-ab05-9a4f3943ce02\",\n        \"script_name\": \"hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n        \"index\": 0,\n        \"seq\": 15,\n        \"timestamp\": 1798544826770,\n        \"type\": \"hook_status\",\n        \"payload\": {\n          \"status\": \"hook_installed\",\n          \"method\": \"com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n          \"classResolved\": true,\n          \"overloads\": 1\n        }\n      }\n    ],\n    \"last_index\": 15,\n    \"truncated\": false,\n    \"remaining\": 0,\n    \"active_scripts\": [\n      {\n        \"id\": \"341a25d2-67d2-4219-9621-55a012eccfc4\",\n        \"name\": \"hook:android.webkit.SslErrorHandler.proceed()\",\n        \"message_count\": 1\n      },\n      {\n        \"id\": \"8696afae-0a43-4a61-976b-fc363bedaee8\",\n        \"name\": \"hook:android.webkit.SslErrorHandler.cancel()\",\n        \"message_count\": 1\n      },\n      {\n        \"id\": \"625338f4-1c49-4879-ab05-9a4f3943ce02\",\n        \"name\": \"hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n        \"message_count\": 1\n      }\n    ]\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"104f33c7-39a8-48fb-b49b-d2a6065cf6da\",\n        \"target\": \"18393\",\n        \"pid\": 18393\n      }\n    ],\n    \"active_hooks\": 3,\n    \"active_oracles\": 0,\n    \"active_scripts\": 3,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"hook_method\",\n      \"reason\": \"Add more hooks to capture more data\"\n    },\n    {\n      \"tool\": \"stop_instrumentation\",\n      \"args\": {\n        \"session_id\": \"104f33c7-39a8-48fb-b49b-d2a6065cf6da\"\n      },\n      \"reason\": \"Clean up when done\"\n    }\n  ],\n  \"evidence_id\": \"fefcca63-09a8-4962-b76a-f525d268d0e9\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"complete\",\n    \"scope\": \"session:104f33c7-39a8-48fb-b49b-d2a6065cf6da\",\n    \"next_offset\": 15\n  }\n}"
+        }
+      ],
+      "details": {
+        "server": "frida",
+        "tool": "get_messages"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"result\": {\n    \"session_id\": \"104f33c7-39a8-48fb-b49b-d2a6065cf6da\",\n    \"messages_count\": 2,\n    \"messages\": [\n      {\n        \"script_id\": \"8696afae-0a43-4a61-976b-fc363bedaee8\",\n        \"script_name\": \"hook:android.webkit.SslErrorHandler.cancel()\",\n        \"index\": 0,\n        \"seq\": 14,\n        \"timestamp\": 1798544826462,\n        \"type\": \"hook_status\",\n        \"payload\": {\n          \"status\": \"hook_installed\",\n          \"method\": \"android.webkit.SslErrorHandler.cancel()\",\n          \"classResolved\": true,\n          \"overloads\": 1\n        }\n      },\n      {\n        \"script_id\": \"625338f4-1c49-4879-ab05-9a4f3943ce02\",\n        \"script_name\": \"hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n        \"index\": 0,\n        \"seq\": 15,\n        \"timestamp\": 1798544826770,\n        \"type\": \"hook_status\",\n        \"payload\": {\n          \"status\": \"hook_installed\",\n          \"method\": \"com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n          \"classResolved\": true,\n          \"overloads\": 1\n        }\n      }\n    ],\n    \"last_index\": 15,\n    \"truncated\": false,\n    \"remaining\": 0,\n    \"active_scripts\": [\n      {\n        \"id\": \"341a25d2-67d2-4219-9621-55a012eccfc4\",\n        \"name\": \"hook:android.webkit.SslErrorHandler.proceed()\",\n        \"message_count\": 1\n      },\n      {\n        \"id\": \"8696afae-0a43-4a61-976b-fc363bedaee8\",\n        \"name\": \"hook:android.webkit.SslErrorHandler.cancel()\",\n        \"message_count\": 1\n      },\n      {\n        \"id\": \"625338f4-1c49-4879-ab05-9a4f3943ce02\",\n        \"name\": \"hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n        \"message_count\": 1\n      }\n    ]\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"104f33c7-39a8-48fb-b49b-d2a6065cf6da\",\n        \"target\": \"18393\",\n        \"pid\": 18393\n      }\n    ],\n    \"active_hooks\": 3,\n    \"active_oracles\": 0,\n    \"active_scripts\": 3,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"hook_method\",\n      \"reason\": \"Add more hooks to capture more data\"\n    },\n    {\n      \"tool\": \"stop_instrumentation\",\n      \"args\": {\n        \"session_id\": \"104f33c7-39a8-48fb-b49b-d2a6065cf6da\"\n      },\n      \"reason\": \"Clean up when done\"\n    }\n  ],\n  \"evidence_id\": \"fefcca63-09a8-4962-b76a-f525d268d0e9\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"complete\",\n    \"scope\": \"session:104f33c7-39a8-48fb-b49b-d2a6065cf6da\",\n    \"next_offset\": 15\n  }\n}"
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+            "messages_count": 2,
+            "messages": [
+              {
+                "script_id": "8696afae-0a43-4a61-976b-fc363bedaee8",
+                "script_name": "hook:android.webkit.SslErrorHandler.cancel()",
+                "index": 0,
+                "seq": 14,
+                "timestamp": 1798544826462,
+                "type": "hook_status",
+                "payload": {
+                  "status": "hook_installed",
+                  "method": "android.webkit.SslErrorHandler.cancel()",
+                  "classResolved": true,
+                  "overloads": 1
+                }
+              },
+              {
+                "script_id": "625338f4-1c49-4879-ab05-9a4f3943ce02",
+                "script_name": "hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+                "index": 0,
+                "seq": 15,
+                "timestamp": 1798544826770,
+                "type": "hook_status",
+                "payload": {
+                  "status": "hook_installed",
+                  "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+                  "classResolved": true,
+                  "overloads": 1
+                }
+              }
+            ],
+            "last_index": 15,
+            "truncated": false,
+            "remaining": 0,
+            "active_scripts": [
+              {
+                "id": "341a25d2-67d2-4219-9621-55a012eccfc4",
+                "name": "hook:android.webkit.SslErrorHandler.proceed()",
+                "message_count": 1
+              },
+              {
+                "id": "8696afae-0a43-4a61-976b-fc363bedaee8",
+                "name": "hook:android.webkit.SslErrorHandler.cancel()",
+                "message_count": 1
+              },
+              {
+                "id": "625338f4-1c49-4879-ab05-9a4f3943ce02",
+                "name": "hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+                "message_count": 1
+              }
+            ]
+          },
+          "session_context": {
+            "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+            "platform": "android",
+            "active_sessions": [
+              {
+                "id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+                "target": "18393",
+                "pid": 18393
+              }
+            ],
+            "active_hooks": 3,
+            "active_oracles": 0,
+            "active_scripts": 3,
+            "last_detach": null
+          },
+          "suggested_next": [
+            {
+              "tool": "hook_method",
+              "reason": "Add more hooks to capture more data"
+            },
+            {
+              "tool": "stop_instrumentation",
+              "args": {
+                "session_id": "104f33c7-39a8-48fb-b49b-d2a6065cf6da"
+              },
+              "reason": "Clean up when done"
+            }
+          ],
+          "evidence_id": "fefcca63-09a8-4962-b76a-f525d268d0e9",
+          "limitations": [],
+          "coverage": {
+            "status": "complete",
+            "scope": "session:104f33c7-39a8-48fb-b49b-d2a6065cf6da",
+            "next_offset": 15
+          }
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 1
+  },
+  "created_at": "2026-12-29T11:47:09.541Z",
+  "source_tool": "mcp__frida__get_messages"
+}

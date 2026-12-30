@@ -1,0 +1,136 @@
+{
+  "call_id": "056_frida_get_messages",
+  "tool": "mcp__frida_mobile_mcp__get_messages",
+  "args": {
+    "session_id": "f51dac21-cae5-4b23-9595-638f24c14f27",
+    "since": 11,
+    "limit": 500,
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "19be91fc-e6bd-4f83-8047-cbbfe8230269",
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"session_id\": \"f51dac21-cae5-4b23-9595-638f24c14f27\",\n    \"messages_count\": 2,\n    \"messages\": [\n      {\n        \"script_id\": \"7b2cbc2f-010a-409e-8304-dd5d2259b178\",\n        \"script_name\": \"hook:android.webkit.SslErrorHandler.proceed()\",\n        \"index\": 0,\n        \"seq\": 12,\n        \"timestamp\": 1798473665040,\n        \"type\": \"hook_status\",\n        \"payload\": {\n          \"status\": \"hook_installed\",\n          \"method\": \"android.webkit.SslErrorHandler.proceed()\",\n          \"classResolved\": true,\n          \"overloads\": 1\n        }\n      },\n      {\n        \"script_id\": \"596ab639-4a07-4c51-9830-5d91f33b0edb\",\n        \"script_name\": \"hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n        \"index\": 1,\n        \"seq\": 13,\n        \"timestamp\": 1798473665798,\n        \"type\": \"hook_invocation\",\n        \"payload\": {\n          \"method\": \"com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n          \"type\": \"java\",\n          \"threadId\": 18393,\n          \"args\": [\n            \"android.webkit.WebView{963bf17 VFEDHVC.. ......ID 0,196-1440,2942 #7f09014a app:id/webview}\",\n            \"Handler (WV.q23) {67b8f04}\",\n            \"primary error: 3 certificate: Issued to: CN=*.badssl.com,O=BadSSL,L=San Francisco,ST=California,C=US;\\nIssued by: CN=*.badssl.com,O=BadSSL,L=San Francisco,ST=California,C=US;\\n on URL: https://self-signed.badssl.com/android-appsec-canary?run_id=run_20261228T160021Z_09296dc3&probe_id=probe_003\"\n          ],\n          \"backtrace\": [\n            \"java.lang.Exception\",\n            \"at com.insecureshop.util.CustomWebViewClient.onReceivedSslError(Native Method)\",\n            \"at WV.fg.run(chromium-SystemWebViewGoogle6432.aab-stable-792219903:182)\",\n            \"at android.os.Handler.handleCallback(Handler.java:942)\",\n            \"at android.os.Handler.dispatchMessage(Handler.java:99)\",\n            \"at android.os.Looper.loopOnce(Looper.java:201)\",\n            \"at android.os.Looper.loop(Looper.java:288)\",\n            \"at android.app.ActivityThread.main(ActivityThread.java:7898)\",\n            \"at java.lang.reflect.Method.invoke(Native Method)\",\n            \"at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)\",\n            \"at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)\"\n          ]\n        }\n      }\n    ],\n    \"last_index\": 13,\n    \"truncated\": false,\n    \"remaining\": 0,\n    \"active_scripts\": [\n      {\n        \"id\": \"596ab639-4a07-4c51-9830-5d91f33b0edb\",\n        \"name\": \"hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n        \"message_count\": 2\n      },\n      {\n        \"id\": \"7b2cbc2f-010a-409e-8304-dd5d2259b178\",\n        \"name\": \"hook:android.webkit.SslErrorHandler.proceed()\",\n        \"message_count\": 1\n      }\n    ]\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"f51dac21-cae5-4b23-9595-638f24c14f27\",\n        \"target\": \"18393\",\n        \"pid\": 18393\n      }\n    ],\n    \"active_hooks\": 2,\n    \"active_oracles\": 0,\n    \"active_scripts\": 2,\n    \"last_detach\": {\n      \"target\": \"com.insecureshop\",\n      \"reason\": \"process-crashed\",\n      \"crash_summary\": \"Bad access due to protection failure\",\n      \"timestamp\": 1798473631696\n    }\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"hook_method\",\n      \"reason\": \"Add more hooks to capture more data\"\n    },\n    {\n      \"tool\": \"stop_instrumentation\",\n      \"args\": {\n        \"session_id\": \"f51dac21-cae5-4b23-9595-638f24c14f27\"\n      },\n      \"reason\": \"Clean up when done\"\n    }\n  ],\n  \"evidence_id\": \"19be91fc-e6bd-4f83-8047-cbbfe8230269\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"complete\",\n    \"scope\": \"session:f51dac21-cae5-4b23-9595-638f24c14f27\",\n    \"next_offset\": 13\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "session_id": "f51dac21-cae5-4b23-9595-638f24c14f27",
+        "messages_count": 2,
+        "messages": [
+          {
+            "script_id": "7b2cbc2f-010a-409e-8304-dd5d2259b178",
+            "script_name": "hook:android.webkit.SslErrorHandler.proceed()",
+            "index": 0,
+            "seq": 12,
+            "timestamp": 1798473665040,
+            "type": "hook_status",
+            "payload": {
+              "status": "hook_installed",
+              "method": "android.webkit.SslErrorHandler.proceed()",
+              "classResolved": true,
+              "overloads": 1
+            }
+          },
+          {
+            "script_id": "596ab639-4a07-4c51-9830-5d91f33b0edb",
+            "script_name": "hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+            "index": 1,
+            "seq": 13,
+            "timestamp": 1798473665798,
+            "type": "hook_invocation",
+            "payload": {
+              "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+              "type": "java",
+              "threadId": 18393,
+              "args": [
+                "android.webkit.WebView{963bf17 VFEDHVC.. ......ID 0,196-1440,2942 #7f09014a app:id/webview}",
+                "Handler (WV.q23) {67b8f04}",
+                "primary error: 3 certificate: Issued to: CN=*.badssl.com,O=BadSSL,L=San Francisco,ST=California,C=US;\nIssued by: CN=*.badssl.com,O=BadSSL,L=San Francisco,ST=California,C=US;\n on URL: https://self-signed.badssl.com/android-appsec-canary?run_id=run_20261228T160021Z_09296dc3&probe_id=probe_003"
+              ],
+              "backtrace": [
+                "java.lang.Exception",
+                "at com.insecureshop.util.CustomWebViewClient.onReceivedSslError(Native Method)",
+                "at WV.fg.run(chromium-SystemWebViewGoogle6432.aab-stable-792219903:182)",
+                "at android.os.Handler.handleCallback(Handler.java:942)",
+                "at android.os.Handler.dispatchMessage(Handler.java:99)",
+                "at android.os.Looper.loopOnce(Looper.java:201)",
+                "at android.os.Looper.loop(Looper.java:288)",
+                "at android.app.ActivityThread.main(ActivityThread.java:7898)",
+                "at java.lang.reflect.Method.invoke(Native Method)",
+                "at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)",
+                "at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)"
+              ]
+            }
+          }
+        ],
+        "last_index": 13,
+        "truncated": false,
+        "remaining": 0,
+        "active_scripts": [
+          {
+            "id": "596ab639-4a07-4c51-9830-5d91f33b0edb",
+            "name": "hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+            "message_count": 2
+          },
+          {
+            "id": "7b2cbc2f-010a-409e-8304-dd5d2259b178",
+            "name": "hook:android.webkit.SslErrorHandler.proceed()",
+            "message_count": 1
+          }
+        ]
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [
+          {
+            "id": "f51dac21-cae5-4b23-9595-638f24c14f27",
+            "target": "18393",
+            "pid": 18393
+          }
+        ],
+        "active_hooks": 2,
+        "active_oracles": 0,
+        "active_scripts": 2,
+        "last_detach": {
+          "target": "com.insecureshop",
+          "reason": "process-crashed",
+          "crash_summary": "Bad access due to protection failure",
+          "timestamp": 1798473631696
+        }
+      },
+      "suggested_next": [
+        {
+          "tool": "hook_method",
+          "reason": "Add more hooks to capture more data"
+        },
+        {
+          "tool": "stop_instrumentation",
+          "args": {
+            "session_id": "f51dac21-cae5-4b23-9595-638f24c14f27"
+          },
+          "reason": "Clean up when done"
+        }
+      ],
+      "evidence_id": "19be91fc-e6bd-4f83-8047-cbbfe8230269",
+      "limitations": [],
+      "coverage": {
+        "status": "complete",
+        "scope": "session:f51dac21-cae5-4b23-9595-638f24c14f27",
+        "next_offset": 13
+      }
+    }
+  },
+  "created_at": "2026-12-28T16:01:10.759Z",
+  "source_tool": "mcp__frida_mobile_mcp__get_messages"
+}

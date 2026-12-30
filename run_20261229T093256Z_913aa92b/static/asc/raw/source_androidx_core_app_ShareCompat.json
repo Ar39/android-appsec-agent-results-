@@ -1,0 +1,423 @@
+{
+  "call_id": "040_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "u3Bql9yvNmFz1Svhran34kHV",
+    "class_name": "androidx.core.app.ShareCompat"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Landroidx/core/app/ShareCompat;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.app;\\npublic final class ShareCompat {\\n    public static final String EXTRA_CALLING_ACTIVITY = \\\"androidx.core.app.EXTRA_CALLING_ACTIVITY\\\";\\n    public static final String EXTRA_CALLING_ACTIVITY_INTEROP = \\\"android.support.v4.app.EXTRA_CALLING_ACTIVITY\\\";\\n    public static final String EXTRA_CALLING_PACKAGE = \\\"androidx.core.app.EXTRA_CALLING_PACKAGE\\\";\\n    public static final String EXTRA_CALLING_PACKAGE_INTEROP = \\\"android.support.v4.app.EXTRA_CALLING_PACKAGE\\\";\\n    private static final String HISTORY_FILENAME_PREFIX = \\\".sharecompat_\\\";\\n\\n    public static void configureMenuItem(android.view.MenuItem p4, androidx.core.app.ShareCompat$IntentBuilder p5)\\n    {\\n        android.widget.ShareActionProvider v1_2;\\n        android.view.ActionProvider v0 = p4.getActionProvider();\\n        if ((v0 instanceof android.widget.ShareActionProvider)) {\\n            v1_2 = ((android.widget.ShareActionProvider) v0;\\n        } else {\\n            v1_2 = new android.widget.ShareActionProvider(p5.getContext());\\n        }\\n        android.content.Intent v2_1 = new StringBuilder();\\n        v2_1.append(\\\".sharecompat_\\\");\\n        v2_1.append(p5.getContext().getClass().getName());\\n        v1_2.setShareHistoryFileName(v2_1.toString());\\n        v1_2.setShareIntent(p5.getIntent());\\n        p4.setActionProvider(v1_2);\\n        if ((android.os.Build$VERSION.SDK_INT < 16) && (!p4.hasSubMenu())) {\\n            p4.setIntent(p5.createChooserIntent());\\n        }\\n        return;\\n    }\\n\\n    static android.content.ComponentName getCallingActivity(android.content.Intent p2)\\n    {\\n        android.content.ComponentName v0_2 = ((android.content.ComponentName) p2.getParcelableExtra(\\\"androidx.core.app.EXTRA_CALLING_ACTIVITY\\\");\\n        if (v0_2 == null) {\\n            v0_2 = ((android.content.ComponentName) p2.getParcelableExtra(\\\"android.support.v4.app.EXTRA_CALLING_ACTIVITY\\\");\\n        }\\n        return v0_2;\\n    }\\n\\n    static String getCallingPackage(android.content.Intent p2)\\n    {\\n        String v0_1 = p2.getStringExtra(\\\"androidx.core.app.EXTRA_CALLING_PACKAGE\\\");\\n        if (v0_1 == null) {\\n            v0_1 = p2.getStringExtra(\\\"android.support.v4.app.EXTRA_CALLING_PACKAGE\\\");\\n        }\\n        return v0_1;\\n    }\\n\\n    private ShareCompat()\\n    {\\n        return;\\n    }\\n\\n    public static void configureMenuItem(android.view.Menu p4, int p5, androidx.core.app.ShareCompat$IntentBuilder p6)\\n    {\\n        android.view.MenuItem v0 = p4.findItem(p5);\\n        if (v0 == null) {\\n            String v2_2 = new StringBuilder();\\n            v2_2.append(\\\"Could not find menu item with id \\\");\\n            v2_2.append(p5);\\n            v2_2.append(\\\" in the supplied menu\\\");\\n            throw new IllegalArgumentException(v2_2.toString());\\n        } else {\\n            androidx.core.app.ShareCompat.configureMenuItem(v0, p6);\\n            return;\\n        }\\n    }\\n\\n    public static android.content.ComponentName getCallingActivity(android.app.Activity p2)\\n    {\\n        android.content.Intent v0 = p2.getIntent();\\n        android.content.ComponentName v1 = p2.getCallingActivity();\\n        if (v1 == null) {\\n            v1 = androidx.core.app.ShareCompat.getCallingActivity(v0);\\n        }\\n        return v1;\\n    }\\n\\n    public static String getCallingPackage(android.app.Activity p2)\\n    {\\n        android.content.Intent v0 = p2.getIntent();\\n        String v1 = p2.getCallingPackage();\\n        if ((v1 == null) && (v0 != null)) {\\n            v1 = androidx.core.app.ShareCompat.getCallingPackage(v0);\\n        }\\n        return v1;\\n    }\\n}\\n\",\"member_references\":[{\"start\":91,\"end\":113,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"EXTRA_CALLING_ACTIVITY\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":191,\"end\":221,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"EXTRA_CALLING_ACTIVITY_INTEROP\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":304,\"end\":325,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"EXTRA_CALLING_PACKAGE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":402,\"end\":431,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"EXTRA_CALLING_PACKAGE_INTEROP\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":514,\"end\":537,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"HISTORY_FILENAME_PREFIX\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":581,\"end\":598,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"configureMenuItem\",\"descriptor\":\"(Landroid/view/MenuItem;Landroidx/core/app/ShareCompat$IntentBuilder;)V\",\"declaration\":true},{\"start\":772,\"end\":789,\"kind\":\"method\",\"declaring_class\":\"Landroid/view/MenuItem;\",\"name\":\"getActionProvider\",\"descriptor\":\"()Landroid/view/ActionProvider;\",\"declaration\":false},{\"start\":998,\"end\":1008,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"getContext\",\"descriptor\":\"()Landroid/content/Context;\",\"declaration\":false},{\"start\":1095,\"end\":1101,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":1133,\"end\":1139,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":1143,\"end\":1153,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"getContext\",\"descriptor\":\"()Landroid/content/Context;\",\"declaration\":false},{\"start\":1156,\"end\":1164,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Object;\",\"name\":\"getClass\",\"descriptor\":\"()Ljava/lang/Class;\",\"declaration\":false},{\"start\":1167,\"end\":1174,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Class;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1192,\"end\":1215,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ShareActionProvider;\",\"name\":\"setShareHistoryFileName\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":1221,\"end\":1229,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1247,\"end\":1261,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ShareActionProvider;\",\"name\":\"setShareIntent\",\"descriptor\":\"(Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":1265,\"end\":1274,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":1290,\"end\":1307,\"kind\":\"method\",\"declaring_class\":\"Landroid/view/MenuItem;\",\"name\":\"setActionProvider\",\"descriptor\":\"(Landroid/view/ActionProvider;)Landroid/view/MenuItem;\",\"declaration\":false},{\"start\":1353,\"end\":1360,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1375,\"end\":1385,\"kind\":\"method\",\"declaring_class\":\"Landroid/view/MenuItem;\",\"name\":\"hasSubMenu\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":1407,\"end\":1416,\"kind\":\"method\",\"declaring_class\":\"Landroid/view/MenuItem;\",\"name\":\"setIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/view/MenuItem;\",\"declaration\":false},{\"start\":1420,\"end\":1439,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"createChooserIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":1518,\"end\":1536,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"getCallingActivity\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/content/ComponentName;\",\"declaration\":true},{\"start\":1651,\"end\":1669,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getParcelableExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":1798,\"end\":1816,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getParcelableExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":1923,\"end\":1940,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"getCallingPackage\",\"descriptor\":\"(Landroid/content/Intent;)Ljava/lang/String;\",\"declaration\":true},{\"start\":1999,\"end\":2013,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getStringExtra\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":2108,\"end\":2122,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getStringExtra\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":2222,\"end\":2233,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":2288,\"end\":2305,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"configureMenuItem\",\"descriptor\":\"(Landroid/view/Menu;ILandroidx/core/app/ShareCompat$IntentBuilder;)V\",\"declaration\":true},{\"start\":2428,\"end\":2436,\"kind\":\"method\",\"declaring_class\":\"Landroid/view/Menu;\",\"name\":\"findItem\",\"descriptor\":\"(I)Landroid/view/MenuItem;\",\"declaration\":false},{\"start\":2532,\"end\":2538,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2594,\"end\":2600,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(I)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2623,\"end\":2629,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2708,\"end\":2716,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2780,\"end\":2797,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"configureMenuItem\",\"descriptor\":\"(Landroid/view/MenuItem;Landroidx/core/app/ShareCompat$IntentBuilder;)V\",\"declaration\":false},{\"start\":2892,\"end\":2910,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"getCallingActivity\",\"descriptor\":\"(Landroid/app/Activity;)Landroid/content/ComponentName;\",\"declaration\":true},{\"start\":2981,\"end\":2990,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":3040,\"end\":3058,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"getCallingActivity\",\"descriptor\":\"()Landroid/content/ComponentName;\",\"declaration\":false},{\"start\":3135,\"end\":3153,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"getCallingActivity\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/content/ComponentName;\",\"declaration\":false},{\"start\":3220,\"end\":3237,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"getCallingPackage\",\"descriptor\":\"(Landroid/app/Activity;)Ljava/lang/String;\",\"declaration\":true},{\"start\":3308,\"end\":3317,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":3344,\"end\":3361,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"getCallingPackage\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3456,\"end\":3473,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat;\",\"name\":\"getCallingPackage\",\"descriptor\":\"(Landroid/content/Intent;)Ljava/lang/String;\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Landroidx/core/app/ShareCompat;",
+      "dex_name": "classes.dex",
+      "source": "package androidx.core.app;\npublic final class ShareCompat {\n    public static final String EXTRA_CALLING_ACTIVITY = \"androidx.core.app.EXTRA_CALLING_ACTIVITY\";\n    public static final String EXTRA_CALLING_ACTIVITY_INTEROP = \"android.support.v4.app.EXTRA_CALLING_ACTIVITY\";\n    public static final String EXTRA_CALLING_PACKAGE = \"androidx.core.app.EXTRA_CALLING_PACKAGE\";\n    public static final String EXTRA_CALLING_PACKAGE_INTEROP = \"android.support.v4.app.EXTRA_CALLING_PACKAGE\";\n    private static final String HISTORY_FILENAME_PREFIX = \".sharecompat_\";\n\n    public static void configureMenuItem(android.view.MenuItem p4, androidx.core.app.ShareCompat$IntentBuilder p5)\n    {\n        android.widget.ShareActionProvider v1_2;\n        android.view.ActionProvider v0 = p4.getActionProvider();\n        if ((v0 instanceof android.widget.ShareActionProvider)) {\n            v1_2 = ((android.widget.ShareActionProvider) v0;\n        } else {\n            v1_2 = new android.widget.ShareActionProvider(p5.getContext());\n        }\n        android.content.Intent v2_1 = new StringBuilder();\n        v2_1.append(\".sharecompat_\");\n        v2_1.append(p5.getContext().getClass().getName());\n        v1_2.setShareHistoryFileName(v2_1.toString());\n        v1_2.setShareIntent(p5.getIntent());\n        p4.setActionProvider(v1_2);\n        if ((android.os.Build$VERSION.SDK_INT < 16) && (!p4.hasSubMenu())) {\n            p4.setIntent(p5.createChooserIntent());\n        }\n        return;\n    }\n\n    static android.content.ComponentName getCallingActivity(android.content.Intent p2)\n    {\n        android.content.ComponentName v0_2 = ((android.content.ComponentName) p2.getParcelableExtra(\"androidx.core.app.EXTRA_CALLING_ACTIVITY\");\n        if (v0_2 == null) {\n            v0_2 = ((android.content.ComponentName) p2.getParcelableExtra(\"android.support.v4.app.EXTRA_CALLING_ACTIVITY\");\n        }\n        return v0_2;\n    }\n\n    static String getCallingPackage(android.content.Intent p2)\n    {\n        String v0_1 = p2.getStringExtra(\"androidx.core.app.EXTRA_CALLING_PACKAGE\");\n        if (v0_1 == null) {\n            v0_1 = p2.getStringExtra(\"android.support.v4.app.EXTRA_CALLING_PACKAGE\");\n        }\n        return v0_1;\n    }\n\n    private ShareCompat()\n    {\n        return;\n    }\n\n    public static void configureMenuItem(android.view.Menu p4, int p5, androidx.core.app.ShareCompat$IntentBuilder p6)\n    {\n        android.view.MenuItem v0 = p4.findItem(p5);\n        if (v0 == null) {\n            String v2_2 = new StringBuilder();\n            v2_2.append(\"Could not find menu item with id \");\n            v2_2.append(p5);\n            v2_2.append(\" in the supplied menu\");\n            throw new IllegalArgumentException(v2_2.toString());\n        } else {\n            androidx.core.app.ShareCompat.configureMenuItem(v0, p6);\n            return;\n        }\n    }\n\n    public static android.content.ComponentName getCallingActivity(android.app.Activity p2)\n    {\n        android.content.Intent v0 = p2.getIntent();\n        android.content.ComponentName v1 = p2.getCallingActivity();\n        if (v1 == null) {\n            v1 = androidx.core.app.ShareCompat.getCallingActivity(v0);\n        }\n        return v1;\n    }\n\n    public static String getCallingPackage(android.app.Activity p2)\n    {\n        android.content.Intent v0 = p2.getIntent();\n        String v1 = p2.getCallingPackage();\n        if ((v1 == null) && (v0 != null)) {\n            v1 = androidx.core.app.ShareCompat.getCallingPackage(v0);\n        }\n        return v1;\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 91,
+          "end": 113,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "EXTRA_CALLING_ACTIVITY",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 191,
+          "end": 221,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "EXTRA_CALLING_ACTIVITY_INTEROP",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 304,
+          "end": 325,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "EXTRA_CALLING_PACKAGE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 402,
+          "end": 431,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "EXTRA_CALLING_PACKAGE_INTEROP",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 514,
+          "end": 537,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "HISTORY_FILENAME_PREFIX",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 581,
+          "end": 598,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "configureMenuItem",
+          "descriptor": "(Landroid/view/MenuItem;Landroidx/core/app/ShareCompat$IntentBuilder;)V",
+          "declaration": true
+        },
+        {
+          "start": 772,
+          "end": 789,
+          "kind": "method",
+          "declaring_class": "Landroid/view/MenuItem;",
+          "name": "getActionProvider",
+          "descriptor": "()Landroid/view/ActionProvider;",
+          "declaration": false
+        },
+        {
+          "start": 998,
+          "end": 1008,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "getContext",
+          "descriptor": "()Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 1095,
+          "end": 1101,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 1133,
+          "end": 1139,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 1143,
+          "end": 1153,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "getContext",
+          "descriptor": "()Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 1156,
+          "end": 1164,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Object;",
+          "name": "getClass",
+          "descriptor": "()Ljava/lang/Class;",
+          "declaration": false
+        },
+        {
+          "start": 1167,
+          "end": 1174,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Class;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1192,
+          "end": 1215,
+          "kind": "method",
+          "declaring_class": "Landroid/widget/ShareActionProvider;",
+          "name": "setShareHistoryFileName",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 1221,
+          "end": 1229,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1247,
+          "end": 1261,
+          "kind": "method",
+          "declaring_class": "Landroid/widget/ShareActionProvider;",
+          "name": "setShareIntent",
+          "descriptor": "(Landroid/content/Intent;)V",
+          "declaration": false
+        },
+        {
+          "start": 1265,
+          "end": 1274,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "getIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1290,
+          "end": 1307,
+          "kind": "method",
+          "declaring_class": "Landroid/view/MenuItem;",
+          "name": "setActionProvider",
+          "descriptor": "(Landroid/view/ActionProvider;)Landroid/view/MenuItem;",
+          "declaration": false
+        },
+        {
+          "start": 1353,
+          "end": 1360,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 1375,
+          "end": 1385,
+          "kind": "method",
+          "declaring_class": "Landroid/view/MenuItem;",
+          "name": "hasSubMenu",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 1407,
+          "end": 1416,
+          "kind": "method",
+          "declaring_class": "Landroid/view/MenuItem;",
+          "name": "setIntent",
+          "descriptor": "(Landroid/content/Intent;)Landroid/view/MenuItem;",
+          "declaration": false
+        },
+        {
+          "start": 1420,
+          "end": 1439,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "createChooserIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1518,
+          "end": 1536,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "getCallingActivity",
+          "descriptor": "(Landroid/content/Intent;)Landroid/content/ComponentName;",
+          "declaration": true
+        },
+        {
+          "start": 1651,
+          "end": 1669,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getParcelableExtra",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+          "declaration": false
+        },
+        {
+          "start": 1798,
+          "end": 1816,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getParcelableExtra",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+          "declaration": false
+        },
+        {
+          "start": 1923,
+          "end": 1940,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "getCallingPackage",
+          "descriptor": "(Landroid/content/Intent;)Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1999,
+          "end": 2013,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getStringExtra",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2108,
+          "end": 2122,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getStringExtra",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2222,
+          "end": 2233,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 2288,
+          "end": 2305,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "configureMenuItem",
+          "descriptor": "(Landroid/view/Menu;ILandroidx/core/app/ShareCompat$IntentBuilder;)V",
+          "declaration": true
+        },
+        {
+          "start": 2428,
+          "end": 2436,
+          "kind": "method",
+          "declaring_class": "Landroid/view/Menu;",
+          "name": "findItem",
+          "descriptor": "(I)Landroid/view/MenuItem;",
+          "declaration": false
+        },
+        {
+          "start": 2532,
+          "end": 2538,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2594,
+          "end": 2600,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(I)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2623,
+          "end": 2629,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2708,
+          "end": 2716,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2780,
+          "end": 2797,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "configureMenuItem",
+          "descriptor": "(Landroid/view/MenuItem;Landroidx/core/app/ShareCompat$IntentBuilder;)V",
+          "declaration": false
+        },
+        {
+          "start": 2892,
+          "end": 2910,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "getCallingActivity",
+          "descriptor": "(Landroid/app/Activity;)Landroid/content/ComponentName;",
+          "declaration": true
+        },
+        {
+          "start": 2981,
+          "end": 2990,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "getIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 3040,
+          "end": 3058,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "getCallingActivity",
+          "descriptor": "()Landroid/content/ComponentName;",
+          "declaration": false
+        },
+        {
+          "start": 3135,
+          "end": 3153,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "getCallingActivity",
+          "descriptor": "(Landroid/content/Intent;)Landroid/content/ComponentName;",
+          "declaration": false
+        },
+        {
+          "start": 3220,
+          "end": 3237,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "getCallingPackage",
+          "descriptor": "(Landroid/app/Activity;)Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3308,
+          "end": 3317,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "getIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 3344,
+          "end": 3361,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "getCallingPackage",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3456,
+          "end": 3473,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat;",
+          "name": "getCallingPackage",
+          "descriptor": "(Landroid/content/Intent;)Ljava/lang/String;",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-29T09:33:04.239Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

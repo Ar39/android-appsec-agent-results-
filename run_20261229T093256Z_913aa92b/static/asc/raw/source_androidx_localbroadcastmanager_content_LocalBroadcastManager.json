@@ -1,0 +1,1206 @@
+{
+  "call_id": "046_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "u3Bql9yvNmFz1Svhran34kHV",
+    "class_name": "androidx.localbroadcastmanager.content.LocalBroadcastManager"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.localbroadcastmanager.content;\\npublic final class LocalBroadcastManager {\\n    private static final boolean DEBUG = False;\\n    static final int MSG_EXEC_PENDING_BROADCASTS = 1;\\n    private static final String TAG = \\\"LocalBroadcastManager\\\";\\n    private static androidx.localbroadcastmanager.content.LocalBroadcastManager mInstance;\\n    private static final Object mLock;\\n    private final java.util.HashMap mActions;\\n    private final android.content.Context mAppContext;\\n    private final android.os.Handler mHandler;\\n    private final java.util.ArrayList mPendingBroadcasts;\\n    private final java.util.HashMap mReceivers;\\n\\n    private LocalBroadcastManager(android.content.Context p3)\\n    {\\n        this.mReceivers = new java.util.HashMap();\\n        this.mActions = new java.util.HashMap();\\n        this.mPendingBroadcasts = new java.util.ArrayList();\\n        this.mAppContext = p3;\\n        this.mHandler = new androidx.localbroadcastmanager.content.LocalBroadcastManager$1(this, p3.getMainLooper());\\n        return;\\n    }\\n\\n    static LocalBroadcastManager()\\n    {\\n        androidx.localbroadcastmanager.content.LocalBroadcastManager.mLock = new Object();\\n        return;\\n    }\\n\\n    public static androidx.localbroadcastmanager.content.LocalBroadcastManager getInstance(android.content.Context p3)\\n    {\\n        try {\\n            if (androidx.localbroadcastmanager.content.LocalBroadcastManager.mInstance == null) {\\n                androidx.localbroadcastmanager.content.LocalBroadcastManager.mInstance = new androidx.localbroadcastmanager.content.LocalBroadcastManager(p3.getApplicationContext());\\n            }\\n        } catch (androidx.localbroadcastmanager.content.LocalBroadcastManager v5) {\\n            throw v1_1;\\n        }\\n        return androidx.localbroadcastmanager.content.LocalBroadcastManager.mInstance;\\n    }\\n\\n    public boolean sendBroadcast(android.content.Intent p19)\\n    {\\n        try {\\n            android.os.Handler v4_8;\\n            String v5 = p19.getAction();\\n            int v0_2 = p19.resolveTypeIfNeeded(this.mAppContext.getContentResolver());\\n            android.net.Uri v8 = p19.getData();\\n            String v11 = p19.getScheme();\\n            java.util.Set v9 = p19.getCategories();\\n        } catch (int v23) {\\n            throw v0_3;\\n        }\\n        if ((p19.getFlags() & 8) == 0) {\\n            v4_8 = 0;\\n        } else {\\n            v4_8 = 1;\\n        }\\n        int v14 = v4_8;\\n        if (v14 != 0) {\\n            String v6_10 = new StringBuilder();\\n            v6_10.append(\\\"Resolving type \\\");\\n            v6_10.append(v0_2);\\n            v6_10.append(\\\" scheme \\\");\\n            v6_10.append(v11);\\n            v6_10.append(\\\" of intent \\\");\\n            v6_10.append(p19);\\n            android.util.Log.v(\\\"LocalBroadcastManager\\\", v6_10.toString());\\n        }\\n        java.util.ArrayList v15 = ((java.util.ArrayList) this.mActions.get(p19.getAction());\\n        if (v15 == null) {\\n        } else {\\n            if (v14 != 0) {\\n                String v6_14 = new StringBuilder();\\n                v6_14.append(\\\"Action list: \\\");\\n                v6_14.append(v15);\\n                android.util.Log.v(\\\"LocalBroadcastManager\\\", v6_14.toString());\\n            }\\n            String v10_6 = 0;\\n            String v7_5 = 0;\\n            while (v7_5 < v15.size()) {\\n                String v6_23 = ((androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord) v15.get(v7_5);\\n                if (v14 != 0) {\\n                    String v12_1 = new StringBuilder();\\n                    v12_1.append(\\\"Matching against filter \\\");\\n                    v12_1.append(v6_23.filter);\\n                    android.util.Log.v(\\\"LocalBroadcastManager\\\", v12_1.toString());\\n                }\\n                int v0_0;\\n                String v17;\\n                String v16;\\n                if (!v6_23.broadcasting) {\\n                    androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord v13_2 = v6_23;\\n                    v16 = v7_5;\\n                    v17 = v0_2;\\n                    v0_0 = v10_6;\\n                    android.os.Handler v4_3 = v6_23.filter.match(v5, v0_2, v11, v8, v9, \\\"LocalBroadcastManager\\\");\\n                    if (v4_3 < null) {\\n                        if (v14 == 0) {\\n                            v10_6 = v0_0;\\n                        } else {\\n                            String v6_2;\\n                            if (v4_3 == -4) {\\n                                v6_2 = \\\"category\\\";\\n                            } else {\\n                                if (v4_3 == -3) {\\n                                    v6_2 = \\\"action\\\";\\n                                } else {\\n                                    if (v4_3 == -2) {\\n                                        v6_2 = \\\"data\\\";\\n                                    } else {\\n                                        if (v4_3 == -1) {\\n                                            v6_2 = \\\"type\\\";\\n                                        } else {\\n                                            v6_2 = \\\"unknown reason\\\";\\n                                        }\\n                                    }\\n                                }\\n                            }\\n                            String v10_2 = new StringBuilder();\\n                            v10_2.append(\\\"  Filter did not match: \\\");\\n                            v10_2.append(v6_2);\\n                            android.util.Log.v(\\\"LocalBroadcastManager\\\", v10_2.toString());\\n                        }\\n                    } else {\\n                        if (v14 != 0) {\\n                            String v7_3 = new StringBuilder();\\n                            v7_3.append(\\\"  Filter matched!  match=0x\\\");\\n                            v7_3.append(Integer.toHexString(v4_3));\\n                            android.util.Log.v(\\\"LocalBroadcastManager\\\", v7_3.toString());\\n                        }\\n                        if (v0_0 != 0) {\\n                            v10_6 = v0_0;\\n                        } else {\\n                            v10_6 = new java.util.ArrayList();\\n                        }\\n                        v10_6.add(v13_2);\\n                        v13_2.broadcasting = 1;\\n                    }\\n                } else {\\n                    if (v14 == 0) {\\n                        v17 = v0_2;\\n                        v16 = v7_5;\\n                        v0_0 = v10_6;\\n                    } else {\\n                        android.util.Log.v(\\\"LocalBroadcastManager\\\", \\\"  Filter\\\\'s target already added\\\");\\n                        v17 = v0_2;\\n                        v16 = v7_5;\\n                        v0_0 = v10_6;\\n                    }\\n                }\\n                v7_5 = (v16 + 1);\\n                v0_2 = v17;\\n            }\\n            v16 = v7_5;\\n            int v0_5 = v10_6;\\n            if (v0_5 != 0) {\\n                android.os.Handler v4_16 = 0;\\n                while (v4_16 < v0_5.size()) {\\n                    ((androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord) v0_5.get(v4_16).broadcasting = 0;\\n                    v4_16++;\\n                }\\n                this.mPendingBroadcasts.add(new androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord(p19, v0_5));\\n                if (!this.mHandler.hasMessages(1)) {\\n                    this.mHandler.sendEmptyMessage(1);\\n                }\\n                return 1;\\n            }\\n        }\\n        return 0;\\n    }\\n\\n    void executePendingBroadcasts()\\n    {\\n        try {\\n            do {\\n                androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord v2_4 = this.mPendingBroadcasts.size();\\n            } while(int v1 >= androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord[] v0.length);\\n            androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord v2_1 = v0[v1];\\n            int v3_1 = v2_1.receivers.size();\\n            int v4 = 0;\\n            while (v4 < v3_1) {\\n                androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord v5_2 = ((androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord) v2_1.receivers.get(v4);\\n                if (!v5_2.dead) {\\n                    v5_2.receiver.onReceive(this.mAppContext, v2_1.intent);\\n                }\\n                v4++;\\n            }\\n            v1++;\\n            while (v1 < v0.length) {\\n            }\\n        } catch (androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord v13) {\\n            throw v2_3;\\n        } catch (androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord v13) {\\n        }\\n        if (v2_4 > null) {\\n            v0 = new androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord[v2_4];\\n            this.mPendingBroadcasts.toArray(v0);\\n            this.mPendingBroadcasts.clear();\\n            v1 = 0;\\n        } else {\\n            return;\\n        }\\n    }\\n\\n    public void registerReceiver(android.content.BroadcastReceiver p9, android.content.IntentFilter p10)\\n    {\\n        try {\\n            Throwable v1_1 = new androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord(p10, p9);\\n            java.util.ArrayList v2_0 = ((java.util.ArrayList) this.mReceivers.get(p9);\\n        } catch (Throwable v13) {\\n            throw v1_2;\\n        }\\n        if (v2_0 == null) {\\n            v2_0 = new java.util.ArrayList(1);\\n            this.mReceivers.put(p9, v2_0);\\n        }\\n        v2_0.add(v1_1);\\n        int v4_2 = 0;\\n        while (v4_2 < p10.countActions()) {\\n            String v5_1 = p10.getAction(v4_2);\\n            java.util.ArrayList v6_2 = ((java.util.ArrayList) this.mActions.get(v5_1);\\n            if (v6_2 == null) {\\n                v6_2 = new java.util.ArrayList(1);\\n                this.mActions.put(v5_1, v6_2);\\n            }\\n            v6_2.add(v1_1);\\n            v4_2++;\\n        }\\n        return;\\n    }\\n\\n    public void sendBroadcastSync(android.content.Intent p2)\\n    {\\n        if (this.sendBroadcast(p2)) {\\n            this.executePendingBroadcasts();\\n        }\\n        return;\\n    }\\n\\n    public void unregisterReceiver(android.content.BroadcastReceiver p12)\\n    {\\n        try {\\n            Throwable v1_2 = ((java.util.ArrayList) this.mReceivers.remove(p12);\\n        } catch (Throwable v16) {\\n            throw v1_3;\\n        }\\n        if (v1_2 != null) {\\n            int v2_0 = (v1_2.size() - 1);\\n            while (v2_0 >= 0) {\\n                androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord v4_1 = ((androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord) v1_2.get(v2_0);\\n                v4_1.dead = 1;\\n                int v5 = 0;\\n                while (v5 < v4_1.filter.countActions()) {\\n                    String v6_3 = v4_1.filter.getAction(v5);\\n                    java.util.ArrayList v7_2 = ((java.util.ArrayList) this.mActions.get(v6_3);\\n                    if (v7_2 != null) {\\n                        java.util.HashMap v8_1 = (v7_2.size() - 1);\\n                        while (v8_1 >= null) {\\n                            androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord v9_1 = ((androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord) v7_2.get(v8_1);\\n                            if (v9_1.receiver == p12) {\\n                                v9_1.dead = 1;\\n                                v7_2.remove(v8_1);\\n                            }\\n                            v8_1--;\\n                        }\\n                        if (v7_2.size() <= 0) {\\n                            this.mActions.remove(v6_3);\\n                        }\\n                    }\\n                    v5++;\\n                }\\n                v2_0--;\\n            }\\n            return;\\n        } else {\\n            return;\\n        }\\n    }\\n}\\n\",\"member_references\":[{\"start\":124,\"end\":129,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"DEBUG\",\"descriptor\":\"Z\",\"declaration\":true},{\"start\":160,\"end\":187,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"MSG_EXEC_PENDING_BROADCASTS\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":225,\"end\":228,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":336,\"end\":345,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mInstance\",\"descriptor\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"declaration\":true},{\"start\":379,\"end\":384,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mLock\",\"descriptor\":\"Ljava/lang/Object;\",\"declaration\":true},{\"start\":422,\"end\":430,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":true},{\"start\":474,\"end\":485,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mAppContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":true},{\"start\":524,\"end\":532,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mHandler\",\"descriptor\":\"Landroid/os/Handler;\",\"declaration\":true},{\"start\":572,\"end\":590,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mPendingBroadcasts\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":true},{\"start\":628,\"end\":638,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mReceivers\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":true},{\"start\":653,\"end\":674,\"kind\":\"method\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"<init>\",\"descriptor\":\"(Landroid/content/Context;)V\",\"declaration\":true},{\"start\":722,\"end\":732,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mReceivers\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":773,\"end\":781,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":822,\"end\":840,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mPendingBroadcasts\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":883,\"end\":894,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mAppContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":false},{\"start\":914,\"end\":922,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mHandler\",\"descriptor\":\"Landroid/os/Handler;\",\"declaration\":false},{\"start\":1001,\"end\":1014,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getMainLooper\",\"descriptor\":\"()Landroid/os/Looper;\",\"declaration\":false},{\"start\":1053,\"end\":1074,\"kind\":\"method\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"<clinit>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":1152,\"end\":1157,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mLock\",\"descriptor\":\"Ljava/lang/Object;\",\"declaration\":false},{\"start\":1276,\"end\":1287,\"kind\":\"method\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"getInstance\",\"descriptor\":\"(Landroid/content/Context;)Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"declaration\":true},{\"start\":1413,\"end\":1422,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mInstance\",\"descriptor\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"declaration\":false},{\"start\":1511,\"end\":1520,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mInstance\",\"descriptor\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"declaration\":false},{\"start\":1591,\"end\":1612,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getApplicationContext\",\"descriptor\":\"()Landroid/content/Context;\",\"declaration\":false},{\"start\":1825,\"end\":1834,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mInstance\",\"descriptor\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"declaration\":false},{\"start\":1862,\"end\":1875,\"kind\":\"method\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"sendBroadcast\",\"descriptor\":\"(Landroid/content/Intent;)Z\",\"declaration\":true},{\"start\":1989,\"end\":1998,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getAction\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2029,\"end\":2048,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"resolveTypeIfNeeded\",\"descriptor\":\"(Landroid/content/ContentResolver;)Ljava/lang/String;\",\"declaration\":false},{\"start\":2054,\"end\":2065,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mAppContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":false},{\"start\":2066,\"end\":2084,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getContentResolver\",\"descriptor\":\"()Landroid/content/ContentResolver;\",\"declaration\":false},{\"start\":2126,\"end\":2133,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getData\",\"descriptor\":\"()Landroid/net/Uri;\",\"declaration\":false},{\"start\":2166,\"end\":2175,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getScheme\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2214,\"end\":2227,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getCategories\",\"descriptor\":\"()Ljava/util/Set;\",\"declaration\":false},{\"start\":2310,\"end\":2318,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getFlags\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2519,\"end\":2525,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2564,\"end\":2570,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2596,\"end\":2602,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2634,\"end\":2640,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2665,\"end\":2671,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2706,\"end\":2712,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2748,\"end\":2749,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"v\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":2781,\"end\":2789,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2866,\"end\":2874,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":2875,\"end\":2878,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":2883,\"end\":2892,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getAction\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3043,\"end\":3049,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3090,\"end\":3096,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3136,\"end\":3137,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"v\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":3169,\"end\":3177,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3285,\"end\":3289,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":3409,\"end\":3412,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":3534,\"end\":3540,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3596,\"end\":3602,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":3609,\"end\":3615,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;\",\"name\":\"filter\",\"descriptor\":\"Landroid/content/IntentFilter;\",\"declaration\":false},{\"start\":3655,\"end\":3656,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"v\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":3688,\"end\":3696,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3828,\"end\":3840,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;\",\"name\":\"broadcasting\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":4105,\"end\":4111,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;\",\"name\":\"filter\",\"descriptor\":\"Landroid/content/IntentFilter;\",\"declaration\":false},{\"start\":4112,\"end\":4117,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/IntentFilter;\",\"name\":\"match\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Ljava/util/Set;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":5271,\"end\":5277,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":5341,\"end\":5347,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":5400,\"end\":5401,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"v\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":5433,\"end\":5441,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":5637,\"end\":5643,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":5709,\"end\":5715,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":5724,\"end\":5735,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Integer;\",\"name\":\"toHexString\",\"descriptor\":\"(I)Ljava/lang/String;\",\"declaration\":false},{\"start\":5789,\"end\":5790,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"v\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":5821,\"end\":5829,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":6095,\"end\":6098,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":6137,\"end\":6149,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;\",\"name\":\"broadcasting\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":6418,\"end\":6419,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"v\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":6873,\"end\":6877,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":6987,\"end\":6990,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":6998,\"end\":7010,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;\",\"name\":\"broadcasting\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":7084,\"end\":7102,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mPendingBroadcasts\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":7103,\"end\":7106,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":7227,\"end\":7235,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mHandler\",\"descriptor\":\"Landroid/os/Handler;\",\"declaration\":false},{\"start\":7236,\"end\":7247,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Handler;\",\"name\":\"hasMessages\",\"descriptor\":\"(I)Z\",\"declaration\":false},{\"start\":7279,\"end\":7287,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mHandler\",\"descriptor\":\"Landroid/os/Handler;\",\"declaration\":false},{\"start\":7288,\"end\":7304,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Handler;\",\"name\":\"sendEmptyMessage\",\"descriptor\":\"(I)Z\",\"declaration\":false},{\"start\":7411,\"end\":7435,\"kind\":\"method\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"executePendingBroadcasts\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":7580,\"end\":7598,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mPendingBroadcasts\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":7599,\"end\":7603,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":7860,\"end\":7869,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$BroadcastRecord;\",\"name\":\"receivers\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":7870,\"end\":7874,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":8117,\"end\":8126,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$BroadcastRecord;\",\"name\":\"receivers\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":8127,\"end\":8130,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":8162,\"end\":8166,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;\",\"name\":\"dead\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":8195,\"end\":8203,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;\",\"name\":\"receiver\",\"descriptor\":\"Landroid/content/BroadcastReceiver;\",\"declaration\":false},{\"start\":8204,\"end\":8213,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/BroadcastReceiver;\",\"name\":\"onReceive\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":8219,\"end\":8230,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mAppContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":false},{\"start\":8237,\"end\":8243,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$BroadcastRecord;\",\"name\":\"intent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":8754,\"end\":8772,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mPendingBroadcasts\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":8773,\"end\":8780,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"toArray\",\"descriptor\":\"([Ljava/lang/Object;)[Ljava/lang/Object;\",\"declaration\":false},{\"start\":8803,\"end\":8821,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mPendingBroadcasts\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":8822,\"end\":8827,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"clear\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":8921,\"end\":8937,\"kind\":\"method\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"registerReceiver\",\"descriptor\":\"(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)V\",\"declaration\":true},{\"start\":9216,\"end\":9226,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mReceivers\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":9227,\"end\":9230,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":9396,\"end\":9406,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mReceivers\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":9407,\"end\":9410,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"put\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":9445,\"end\":9448,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":9504,\"end\":9516,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/IntentFilter;\",\"name\":\"countActions\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":9552,\"end\":9561,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/IntentFilter;\",\"name\":\"getAction\",\"descriptor\":\"(I)Ljava/lang/String;\",\"declaration\":false},{\"start\":9636,\"end\":9644,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":9645,\"end\":9648,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":9760,\"end\":9768,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":9769,\"end\":9772,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"put\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":9817,\"end\":9820,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":9897,\"end\":9914,\"kind\":\"method\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"sendBroadcastSync\",\"descriptor\":\"(Landroid/content/Intent;)V\",\"declaration\":true},{\"start\":9965,\"end\":9978,\"kind\":\"method\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"sendBroadcast\",\"descriptor\":\"(Landroid/content/Intent;)Z\",\"declaration\":false},{\"start\":10003,\"end\":10027,\"kind\":\"method\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"executePendingBroadcasts\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":10080,\"end\":10098,\"kind\":\"method\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"unregisterReceiver\",\"descriptor\":\"(Landroid/content/BroadcastReceiver;)V\",\"declaration\":true},{\"start\":10215,\"end\":10225,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mReceivers\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":10226,\"end\":10232,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"remove\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":10364,\"end\":10368,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":10592,\"end\":10595,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":10624,\"end\":10628,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;\",\"name\":\"dead\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":10695,\"end\":10701,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;\",\"name\":\"filter\",\"descriptor\":\"Landroid/content/IntentFilter;\",\"declaration\":false},{\"start\":10702,\"end\":10714,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/IntentFilter;\",\"name\":\"countActions\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":10759,\"end\":10765,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;\",\"name\":\"filter\",\"descriptor\":\"Landroid/content/IntentFilter;\",\"declaration\":false},{\"start\":10766,\"end\":10775,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/IntentFilter;\",\"name\":\"getAction\",\"descriptor\":\"(I)Ljava/lang/String;\",\"declaration\":false},{\"start\":10856,\"end\":10864,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":10865,\"end\":10868,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":10971,\"end\":10975,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":11226,\"end\":11229,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":11274,\"end\":11282,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;\",\"name\":\"receiver\",\"descriptor\":\"Landroid/content/BroadcastReceiver;\",\"declaration\":false},{\"start\":11330,\"end\":11334,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;\",\"name\":\"dead\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":11377,\"end\":11383,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"remove\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":11516,\"end\":11520,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":11564,\"end\":11572,\"kind\":\"field\",\"declaring_class\":\"Landroidx/localbroadcastmanager/content/LocalBroadcastManager;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":11573,\"end\":11579,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"remove\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+      "dex_name": "classes.dex",
+      "source": "package androidx.localbroadcastmanager.content;\npublic final class LocalBroadcastManager {\n    private static final boolean DEBUG = False;\n    static final int MSG_EXEC_PENDING_BROADCASTS = 1;\n    private static final String TAG = \"LocalBroadcastManager\";\n    private static androidx.localbroadcastmanager.content.LocalBroadcastManager mInstance;\n    private static final Object mLock;\n    private final java.util.HashMap mActions;\n    private final android.content.Context mAppContext;\n    private final android.os.Handler mHandler;\n    private final java.util.ArrayList mPendingBroadcasts;\n    private final java.util.HashMap mReceivers;\n\n    private LocalBroadcastManager(android.content.Context p3)\n    {\n        this.mReceivers = new java.util.HashMap();\n        this.mActions = new java.util.HashMap();\n        this.mPendingBroadcasts = new java.util.ArrayList();\n        this.mAppContext = p3;\n        this.mHandler = new androidx.localbroadcastmanager.content.LocalBroadcastManager$1(this, p3.getMainLooper());\n        return;\n    }\n\n    static LocalBroadcastManager()\n    {\n        androidx.localbroadcastmanager.content.LocalBroadcastManager.mLock = new Object();\n        return;\n    }\n\n    public static androidx.localbroadcastmanager.content.LocalBroadcastManager getInstance(android.content.Context p3)\n    {\n        try {\n            if (androidx.localbroadcastmanager.content.LocalBroadcastManager.mInstance == null) {\n                androidx.localbroadcastmanager.content.LocalBroadcastManager.mInstance = new androidx.localbroadcastmanager.content.LocalBroadcastManager(p3.getApplicationContext());\n            }\n        } catch (androidx.localbroadcastmanager.content.LocalBroadcastManager v5) {\n            throw v1_1;\n        }\n        return androidx.localbroadcastmanager.content.LocalBroadcastManager.mInstance;\n    }\n\n    public boolean sendBroadcast(android.content.Intent p19)\n    {\n        try {\n            android.os.Handler v4_8;\n            String v5 = p19.getAction();\n            int v0_2 = p19.resolveTypeIfNeeded(this.mAppContext.getContentResolver());\n            android.net.Uri v8 = p19.getData();\n            String v11 = p19.getScheme();\n            java.util.Set v9 = p19.getCategories();\n        } catch (int v23) {\n            throw v0_3;\n        }\n        if ((p19.getFlags() & 8) == 0) {\n            v4_8 = 0;\n        } else {\n            v4_8 = 1;\n        }\n        int v14 = v4_8;\n        if (v14 != 0) {\n            String v6_10 = new StringBuilder();\n            v6_10.append(\"Resolving type \");\n            v6_10.append(v0_2);\n            v6_10.append(\" scheme \");\n            v6_10.append(v11);\n            v6_10.append(\" of intent \");\n            v6_10.append(p19);\n            android.util.Log.v(\"LocalBroadcastManager\", v6_10.toString());\n        }\n        java.util.ArrayList v15 = ((java.util.ArrayList) this.mActions.get(p19.getAction());\n        if (v15 == null) {\n        } else {\n            if (v14 != 0) {\n                String v6_14 = new StringBuilder();\n                v6_14.append(\"Action list: \");\n                v6_14.append(v15);\n                android.util.Log.v(\"LocalBroadcastManager\", v6_14.toString());\n            }\n            String v10_6 = 0;\n            String v7_5 = 0;\n            while (v7_5 < v15.size()) {\n                String v6_23 = ((androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord) v15.get(v7_5);\n                if (v14 != 0) {\n                    String v12_1 = new StringBuilder();\n                    v12_1.append(\"Matching against filter \");\n                    v12_1.append(v6_23.filter);\n                    android.util.Log.v(\"LocalBroadcastManager\", v12_1.toString());\n                }\n                int v0_0;\n                String v17;\n                String v16;\n                if (!v6_23.broadcasting) {\n                    androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord v13_2 = v6_23;\n                    v16 = v7_5;\n                    v17 = v0_2;\n                    v0_0 = v10_6;\n                    android.os.Handler v4_3 = v6_23.filter.match(v5, v0_2, v11, v8, v9, \"LocalBroadcastManager\");\n                    if (v4_3 < null) {\n                        if (v14 == 0) {\n                            v10_6 = v0_0;\n                        } else {\n                            String v6_2;\n                            if (v4_3 == -4) {\n                                v6_2 = \"category\";\n                            } else {\n                                if (v4_3 == -3) {\n                                    v6_2 = \"action\";\n                                } else {\n                                    if (v4_3 == -2) {\n                                        v6_2 = \"data\";\n                                    } else {\n                                        if (v4_3 == -1) {\n                                            v6_2 = \"type\";\n                                        } else {\n                                            v6_2 = \"unknown reason\";\n                                        }\n                                    }\n                                }\n                            }\n                            String v10_2 = new StringBuilder();\n                            v10_2.append(\"  Filter did not match: \");\n                            v10_2.append(v6_2);\n                            android.util.Log.v(\"LocalBroadcastManager\", v10_2.toString());\n                        }\n                    } else {\n                        if (v14 != 0) {\n                            String v7_3 = new StringBuilder();\n                            v7_3.append(\"  Filter matched!  match=0x\");\n                            v7_3.append(Integer.toHexString(v4_3));\n                            android.util.Log.v(\"LocalBroadcastManager\", v7_3.toString());\n                        }\n                        if (v0_0 != 0) {\n                            v10_6 = v0_0;\n                        } else {\n                            v10_6 = new java.util.ArrayList();\n                        }\n                        v10_6.add(v13_2);\n                        v13_2.broadcasting = 1;\n                    }\n                } else {\n                    if (v14 == 0) {\n                        v17 = v0_2;\n                        v16 = v7_5;\n                        v0_0 = v10_6;\n                    } else {\n                        android.util.Log.v(\"LocalBroadcastManager\", \"  Filter\\'s target already added\");\n                        v17 = v0_2;\n                        v16 = v7_5;\n                        v0_0 = v10_6;\n                    }\n                }\n                v7_5 = (v16 + 1);\n                v0_2 = v17;\n            }\n            v16 = v7_5;\n            int v0_5 = v10_6;\n            if (v0_5 != 0) {\n                android.os.Handler v4_16 = 0;\n                while (v4_16 < v0_5.size()) {\n                    ((androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord) v0_5.get(v4_16).broadcasting = 0;\n                    v4_16++;\n                }\n                this.mPendingBroadcasts.add(new androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord(p19, v0_5));\n                if (!this.mHandler.hasMessages(1)) {\n                    this.mHandler.sendEmptyMessage(1);\n                }\n                return 1;\n            }\n        }\n        return 0;\n    }\n\n    void executePendingBroadcasts()\n    {\n        try {\n            do {\n                androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord v2_4 = this.mPendingBroadcasts.size();\n            } while(int v1 >= androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord[] v0.length);\n            androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord v2_1 = v0[v1];\n            int v3_1 = v2_1.receivers.size();\n            int v4 = 0;\n            while (v4 < v3_1) {\n                androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord v5_2 = ((androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord) v2_1.receivers.get(v4);\n                if (!v5_2.dead) {\n                    v5_2.receiver.onReceive(this.mAppContext, v2_1.intent);\n                }\n                v4++;\n            }\n            v1++;\n            while (v1 < v0.length) {\n            }\n        } catch (androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord v13) {\n            throw v2_3;\n        } catch (androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord v13) {\n        }\n        if (v2_4 > null) {\n            v0 = new androidx.localbroadcastmanager.content.LocalBroadcastManager$BroadcastRecord[v2_4];\n            this.mPendingBroadcasts.toArray(v0);\n            this.mPendingBroadcasts.clear();\n            v1 = 0;\n        } else {\n            return;\n        }\n    }\n\n    public void registerReceiver(android.content.BroadcastReceiver p9, android.content.IntentFilter p10)\n    {\n        try {\n            Throwable v1_1 = new androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord(p10, p9);\n            java.util.ArrayList v2_0 = ((java.util.ArrayList) this.mReceivers.get(p9);\n        } catch (Throwable v13) {\n            throw v1_2;\n        }\n        if (v2_0 == null) {\n            v2_0 = new java.util.ArrayList(1);\n            this.mReceivers.put(p9, v2_0);\n        }\n        v2_0.add(v1_1);\n        int v4_2 = 0;\n        while (v4_2 < p10.countActions()) {\n            String v5_1 = p10.getAction(v4_2);\n            java.util.ArrayList v6_2 = ((java.util.ArrayList) this.mActions.get(v5_1);\n            if (v6_2 == null) {\n                v6_2 = new java.util.ArrayList(1);\n                this.mActions.put(v5_1, v6_2);\n            }\n            v6_2.add(v1_1);\n            v4_2++;\n        }\n        return;\n    }\n\n    public void sendBroadcastSync(android.content.Intent p2)\n    {\n        if (this.sendBroadcast(p2)) {\n            this.executePendingBroadcasts();\n        }\n        return;\n    }\n\n    public void unregisterReceiver(android.content.BroadcastReceiver p12)\n    {\n        try {\n            Throwable v1_2 = ((java.util.ArrayList) this.mReceivers.remove(p12);\n        } catch (Throwable v16) {\n            throw v1_3;\n        }\n        if (v1_2 != null) {\n            int v2_0 = (v1_2.size() - 1);\n            while (v2_0 >= 0) {\n                androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord v4_1 = ((androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord) v1_2.get(v2_0);\n                v4_1.dead = 1;\n                int v5 = 0;\n                while (v5 < v4_1.filter.countActions()) {\n                    String v6_3 = v4_1.filter.getAction(v5);\n                    java.util.ArrayList v7_2 = ((java.util.ArrayList) this.mActions.get(v6_3);\n                    if (v7_2 != null) {\n                        java.util.HashMap v8_1 = (v7_2.size() - 1);\n                        while (v8_1 >= null) {\n                            androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord v9_1 = ((androidx.localbroadcastmanager.content.LocalBroadcastManager$ReceiverRecord) v7_2.get(v8_1);\n                            if (v9_1.receiver == p12) {\n                                v9_1.dead = 1;\n                                v7_2.remove(v8_1);\n                            }\n                            v8_1--;\n                        }\n                        if (v7_2.size() <= 0) {\n                            this.mActions.remove(v6_3);\n                        }\n                    }\n                    v5++;\n                }\n                v2_0--;\n            }\n            return;\n        } else {\n            return;\n        }\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 124,
+          "end": 129,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "DEBUG",
+          "descriptor": "Z",
+          "declaration": true
+        },
+        {
+          "start": 160,
+          "end": 187,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "MSG_EXEC_PENDING_BROADCASTS",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 225,
+          "end": 228,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 336,
+          "end": 345,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mInstance",
+          "descriptor": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "declaration": true
+        },
+        {
+          "start": 379,
+          "end": 384,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mLock",
+          "descriptor": "Ljava/lang/Object;",
+          "declaration": true
+        },
+        {
+          "start": 422,
+          "end": 430,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": true
+        },
+        {
+          "start": 474,
+          "end": 485,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mAppContext",
+          "descriptor": "Landroid/content/Context;",
+          "declaration": true
+        },
+        {
+          "start": 524,
+          "end": 532,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mHandler",
+          "descriptor": "Landroid/os/Handler;",
+          "declaration": true
+        },
+        {
+          "start": 572,
+          "end": 590,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mPendingBroadcasts",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": true
+        },
+        {
+          "start": 628,
+          "end": 638,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mReceivers",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": true
+        },
+        {
+          "start": 653,
+          "end": 674,
+          "kind": "method",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "<init>",
+          "descriptor": "(Landroid/content/Context;)V",
+          "declaration": true
+        },
+        {
+          "start": 722,
+          "end": 732,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mReceivers",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 773,
+          "end": 781,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 822,
+          "end": 840,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mPendingBroadcasts",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 883,
+          "end": 894,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mAppContext",
+          "descriptor": "Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 914,
+          "end": 922,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mHandler",
+          "descriptor": "Landroid/os/Handler;",
+          "declaration": false
+        },
+        {
+          "start": 1001,
+          "end": 1014,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getMainLooper",
+          "descriptor": "()Landroid/os/Looper;",
+          "declaration": false
+        },
+        {
+          "start": 1053,
+          "end": 1074,
+          "kind": "method",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 1152,
+          "end": 1157,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mLock",
+          "descriptor": "Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 1276,
+          "end": 1287,
+          "kind": "method",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "getInstance",
+          "descriptor": "(Landroid/content/Context;)Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "declaration": true
+        },
+        {
+          "start": 1413,
+          "end": 1422,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mInstance",
+          "descriptor": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "declaration": false
+        },
+        {
+          "start": 1511,
+          "end": 1520,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mInstance",
+          "descriptor": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "declaration": false
+        },
+        {
+          "start": 1591,
+          "end": 1612,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getApplicationContext",
+          "descriptor": "()Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 1825,
+          "end": 1834,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mInstance",
+          "descriptor": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "declaration": false
+        },
+        {
+          "start": 1862,
+          "end": 1875,
+          "kind": "method",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "sendBroadcast",
+          "descriptor": "(Landroid/content/Intent;)Z",
+          "declaration": true
+        },
+        {
+          "start": 1989,
+          "end": 1998,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getAction",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2029,
+          "end": 2048,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "resolveTypeIfNeeded",
+          "descriptor": "(Landroid/content/ContentResolver;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2054,
+          "end": 2065,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mAppContext",
+          "descriptor": "Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 2066,
+          "end": 2084,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getContentResolver",
+          "descriptor": "()Landroid/content/ContentResolver;",
+          "declaration": false
+        },
+        {
+          "start": 2126,
+          "end": 2133,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getData",
+          "descriptor": "()Landroid/net/Uri;",
+          "declaration": false
+        },
+        {
+          "start": 2166,
+          "end": 2175,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getScheme",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2214,
+          "end": 2227,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getCategories",
+          "descriptor": "()Ljava/util/Set;",
+          "declaration": false
+        },
+        {
+          "start": 2310,
+          "end": 2318,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getFlags",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 2519,
+          "end": 2525,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2564,
+          "end": 2570,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2596,
+          "end": 2602,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2634,
+          "end": 2640,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2665,
+          "end": 2671,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2706,
+          "end": 2712,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2748,
+          "end": 2749,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "v",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 2781,
+          "end": 2789,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2866,
+          "end": 2874,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 2875,
+          "end": 2878,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "get",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 2883,
+          "end": 2892,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getAction",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3043,
+          "end": 3049,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3090,
+          "end": 3096,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3136,
+          "end": 3137,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "v",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 3169,
+          "end": 3177,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3285,
+          "end": 3289,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 3409,
+          "end": 3412,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 3534,
+          "end": 3540,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3596,
+          "end": 3602,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 3609,
+          "end": 3615,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;",
+          "name": "filter",
+          "descriptor": "Landroid/content/IntentFilter;",
+          "declaration": false
+        },
+        {
+          "start": 3655,
+          "end": 3656,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "v",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 3688,
+          "end": 3696,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3828,
+          "end": 3840,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;",
+          "name": "broadcasting",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 4105,
+          "end": 4111,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;",
+          "name": "filter",
+          "descriptor": "Landroid/content/IntentFilter;",
+          "declaration": false
+        },
+        {
+          "start": 4112,
+          "end": 4117,
+          "kind": "method",
+          "declaring_class": "Landroid/content/IntentFilter;",
+          "name": "match",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/net/Uri;Ljava/util/Set;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 5271,
+          "end": 5277,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 5341,
+          "end": 5347,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 5400,
+          "end": 5401,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "v",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 5433,
+          "end": 5441,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 5637,
+          "end": 5643,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 5709,
+          "end": 5715,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 5724,
+          "end": 5735,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Integer;",
+          "name": "toHexString",
+          "descriptor": "(I)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 5789,
+          "end": 5790,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "v",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 5821,
+          "end": 5829,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 6095,
+          "end": 6098,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 6137,
+          "end": 6149,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;",
+          "name": "broadcasting",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 6418,
+          "end": 6419,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "v",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 6873,
+          "end": 6877,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 6987,
+          "end": 6990,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 6998,
+          "end": 7010,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;",
+          "name": "broadcasting",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 7084,
+          "end": 7102,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mPendingBroadcasts",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 7103,
+          "end": 7106,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 7227,
+          "end": 7235,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mHandler",
+          "descriptor": "Landroid/os/Handler;",
+          "declaration": false
+        },
+        {
+          "start": 7236,
+          "end": 7247,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Handler;",
+          "name": "hasMessages",
+          "descriptor": "(I)Z",
+          "declaration": false
+        },
+        {
+          "start": 7279,
+          "end": 7287,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mHandler",
+          "descriptor": "Landroid/os/Handler;",
+          "declaration": false
+        },
+        {
+          "start": 7288,
+          "end": 7304,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Handler;",
+          "name": "sendEmptyMessage",
+          "descriptor": "(I)Z",
+          "declaration": false
+        },
+        {
+          "start": 7411,
+          "end": 7435,
+          "kind": "method",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "executePendingBroadcasts",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 7580,
+          "end": 7598,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mPendingBroadcasts",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 7599,
+          "end": 7603,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 7860,
+          "end": 7869,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$BroadcastRecord;",
+          "name": "receivers",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 7870,
+          "end": 7874,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 8117,
+          "end": 8126,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$BroadcastRecord;",
+          "name": "receivers",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 8127,
+          "end": 8130,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 8162,
+          "end": 8166,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;",
+          "name": "dead",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 8195,
+          "end": 8203,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;",
+          "name": "receiver",
+          "descriptor": "Landroid/content/BroadcastReceiver;",
+          "declaration": false
+        },
+        {
+          "start": 8204,
+          "end": 8213,
+          "kind": "method",
+          "declaring_class": "Landroid/content/BroadcastReceiver;",
+          "name": "onReceive",
+          "descriptor": "(Landroid/content/Context;Landroid/content/Intent;)V",
+          "declaration": false
+        },
+        {
+          "start": 8219,
+          "end": 8230,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mAppContext",
+          "descriptor": "Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 8237,
+          "end": 8243,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$BroadcastRecord;",
+          "name": "intent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 8754,
+          "end": 8772,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mPendingBroadcasts",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 8773,
+          "end": 8780,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "toArray",
+          "descriptor": "([Ljava/lang/Object;)[Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 8803,
+          "end": 8821,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mPendingBroadcasts",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 8822,
+          "end": 8827,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "clear",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 8921,
+          "end": 8937,
+          "kind": "method",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "registerReceiver",
+          "descriptor": "(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)V",
+          "declaration": true
+        },
+        {
+          "start": 9216,
+          "end": 9226,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mReceivers",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 9227,
+          "end": 9230,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "get",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 9396,
+          "end": 9406,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mReceivers",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 9407,
+          "end": 9410,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "put",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 9445,
+          "end": 9448,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 9504,
+          "end": 9516,
+          "kind": "method",
+          "declaring_class": "Landroid/content/IntentFilter;",
+          "name": "countActions",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 9552,
+          "end": 9561,
+          "kind": "method",
+          "declaring_class": "Landroid/content/IntentFilter;",
+          "name": "getAction",
+          "descriptor": "(I)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 9636,
+          "end": 9644,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 9645,
+          "end": 9648,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "get",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 9760,
+          "end": 9768,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 9769,
+          "end": 9772,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "put",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 9817,
+          "end": 9820,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 9897,
+          "end": 9914,
+          "kind": "method",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "sendBroadcastSync",
+          "descriptor": "(Landroid/content/Intent;)V",
+          "declaration": true
+        },
+        {
+          "start": 9965,
+          "end": 9978,
+          "kind": "method",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "sendBroadcast",
+          "descriptor": "(Landroid/content/Intent;)Z",
+          "declaration": false
+        },
+        {
+          "start": 10003,
+          "end": 10027,
+          "kind": "method",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "executePendingBroadcasts",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 10080,
+          "end": 10098,
+          "kind": "method",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "unregisterReceiver",
+          "descriptor": "(Landroid/content/BroadcastReceiver;)V",
+          "declaration": true
+        },
+        {
+          "start": 10215,
+          "end": 10225,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mReceivers",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 10226,
+          "end": 10232,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "remove",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 10364,
+          "end": 10368,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 10592,
+          "end": 10595,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 10624,
+          "end": 10628,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;",
+          "name": "dead",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 10695,
+          "end": 10701,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;",
+          "name": "filter",
+          "descriptor": "Landroid/content/IntentFilter;",
+          "declaration": false
+        },
+        {
+          "start": 10702,
+          "end": 10714,
+          "kind": "method",
+          "declaring_class": "Landroid/content/IntentFilter;",
+          "name": "countActions",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 10759,
+          "end": 10765,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;",
+          "name": "filter",
+          "descriptor": "Landroid/content/IntentFilter;",
+          "declaration": false
+        },
+        {
+          "start": 10766,
+          "end": 10775,
+          "kind": "method",
+          "declaring_class": "Landroid/content/IntentFilter;",
+          "name": "getAction",
+          "descriptor": "(I)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 10856,
+          "end": 10864,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 10865,
+          "end": 10868,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "get",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 10971,
+          "end": 10975,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 11226,
+          "end": 11229,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 11274,
+          "end": 11282,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;",
+          "name": "receiver",
+          "descriptor": "Landroid/content/BroadcastReceiver;",
+          "declaration": false
+        },
+        {
+          "start": 11330,
+          "end": 11334,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord;",
+          "name": "dead",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 11377,
+          "end": 11383,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "remove",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 11516,
+          "end": 11520,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 11564,
+          "end": 11572,
+          "kind": "field",
+          "declaring_class": "Landroidx/localbroadcastmanager/content/LocalBroadcastManager;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 11573,
+          "end": 11579,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "remove",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-29T09:33:05.215Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

@@ -1,0 +1,394 @@
+{
+  "run_id": "run_20261229T082811Z_d573bae0",
+  "target_identity": {
+    "run_id": "run_20261229T082811Z_d573bae0",
+    "package": "com.insecureshop",
+    "apk_sha256": "a83298ae4a37fcab8101e8b41e513dd2199af71a94ea537d556a318e07d4d1bd",
+    "asc_package": "com.insecureshop",
+    "asc_sha256": "a83298ae4a37fcab8101e8b41e513dd2199af71a94ea537d556a318e07d4d1bd",
+    "verified": true
+  },
+  "probes": [
+    {
+      "probe_id": "probe_001",
+      "finding_candidate_id": "candidate_url",
+      "execution_evidence_id": "execution_probe_001",
+      "dynamic_evidence_ids": [],
+      "facts": {
+        "run_match": true,
+        "trigger_success": false,
+        "required_hooks_installed": false,
+        "target_process_match": false,
+        "target_path_reached": false,
+        "valid_invocation_count": 0,
+        "manifest_reachability": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": true,
+        "triggered": false,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [
+          {
+            "artifact_path": "runtime/probes/probe_001_blocked.json",
+            "pointer": "trigger_status",
+            "planned": true
+          }
+        ],
+        "adb_trigger_is_not_external_reachability": true,
+        "canary_status": "NOT_OBSERVED",
+        "execution_blocked": true,
+        "coverage_complete": false,
+        "url_evidence_states": [
+          "UNTRUSTED_URL_SOURCE_IDENTIFIED",
+          "ATTACK_PATH_UNCONFIRMED"
+        ]
+      },
+      "canary": {
+        "status": "NOT_OBSERVED",
+        "expected": "https://example.com/android-appsec-canary/d2b931f6107414bd987a9cc0?run_id=run_20261229T082811Z_d573bae0&probe_id=probe_001&nonce=d2b931f6107414bd987a9cc0",
+        "nonce": "d2b931f6107414bd987a9cc0",
+        "matched_hit_ids": [],
+        "observed": []
+      },
+      "process": {
+        "before": [],
+        "after": [],
+        "changed": false
+      },
+      "limitations": [
+        "Error: device 9B071FFBA005TL is leased by run_20261229T082624Z_6b077afe until 2026-12-29T08:28:33.481691+00:00"
+      ],
+      "conflicts": [
+        "Frida PID is not backed by a target package process identity snapshot"
+      ]
+    },
+    {
+      "probe_id": "probe_002",
+      "finding_candidate_id": "candidate_url2",
+      "execution_evidence_id": "execution_probe_002",
+      "dynamic_evidence_ids": [],
+      "facts": {
+        "run_match": true,
+        "trigger_success": false,
+        "required_hooks_installed": false,
+        "target_process_match": false,
+        "target_path_reached": false,
+        "valid_invocation_count": 0,
+        "manifest_reachability": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": true,
+        "triggered": false,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [
+          {
+            "artifact_path": "runtime/probes/probe_002_blocked.json",
+            "pointer": "trigger_status",
+            "planned": true
+          }
+        ],
+        "adb_trigger_is_not_external_reachability": true,
+        "canary_status": "NOT_OBSERVED",
+        "execution_blocked": true,
+        "coverage_complete": false,
+        "url_evidence_states": [
+          "UNTRUSTED_URL_SOURCE_IDENTIFIED",
+          "ATTACK_PATH_UNCONFIRMED"
+        ]
+      },
+      "canary": {
+        "status": "NOT_OBSERVED",
+        "expected": "https://example.com/android-appsec-canary/2628dcb1c74b68dbf9ff5cc5?run_id=run_20261229T082811Z_d573bae0&probe_id=probe_002&nonce=2628dcb1c74b68dbf9ff5cc5",
+        "nonce": "2628dcb1c74b68dbf9ff5cc5",
+        "matched_hit_ids": [],
+        "observed": []
+      },
+      "process": {
+        "before": [],
+        "after": [],
+        "changed": false
+      },
+      "limitations": [
+        "Error: device 9B071FFBA005TL is leased by run_20261229T082624Z_6b077afe until 2026-12-29T08:28:33.481691+00:00"
+      ],
+      "conflicts": [
+        "Frida PID is not backed by a target package process identity snapshot"
+      ]
+    },
+    {
+      "probe_id": "probe_003",
+      "finding_candidate_id": "candidate_ssl",
+      "execution_evidence_id": "execution_probe_003",
+      "dynamic_evidence_ids": [],
+      "facts": {
+        "run_match": true,
+        "trigger_success": false,
+        "required_hooks_installed": false,
+        "target_process_match": false,
+        "target_path_reached": false,
+        "valid_invocation_count": 0,
+        "manifest_reachability": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": true,
+        "triggered": false,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [
+          {
+            "artifact_path": "runtime/probes/probe_003_blocked.json",
+            "pointer": "trigger_status",
+            "planned": true
+          }
+        ],
+        "adb_trigger_is_not_external_reachability": true,
+        "canary_status": "NOT_REQUIRED",
+        "execution_blocked": true,
+        "coverage_complete": false,
+        "url_evidence_states": [
+          "UNTRUSTED_URL_SOURCE_IDENTIFIED",
+          "ATTACK_PATH_UNCONFIRMED"
+        ]
+      },
+      "canary": {
+        "status": "NOT_REQUIRED",
+        "matched_hit_ids": [],
+        "observed": []
+      },
+      "process": {
+        "before": [],
+        "after": [],
+        "changed": false
+      },
+      "limitations": [
+        "Error: device 9B071FFBA005TL is leased by run_20261229T082624Z_6b077afe until 2026-12-29T08:28:33.481691+00:00"
+      ],
+      "conflicts": [
+        "Frida PID is not backed by a target package process identity snapshot"
+      ]
+    }
+  ],
+  "evidence_catalog": {
+    "static_sm_001": {
+      "evidence_id": "static_sm_001",
+      "kind": "static",
+      "summary": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.loadUrl",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+      "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "disassembly_artifact": "static/asc/raw/disassemble_sm_001.json",
+      "validated": true
+    },
+    "static_sm_002": {
+      "evidence_id": "static_sm_002",
+      "kind": "static",
+      "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.loadUrl",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+      "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "disassembly_artifact": "static/asc/raw/disassemble_sm_002.json",
+      "validated": true
+    },
+    "static_sm_003": {
+      "evidence_id": "static_sm_003",
+      "kind": "static",
+      "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.loadUrl",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+      "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "disassembly_artifact": "static/asc/raw/disassemble_sm_003.json",
+      "validated": true
+    },
+    "static_sm_004": {
+      "evidence_id": "static_sm_004",
+      "kind": "static",
+      "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.setWebViewClient",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+      "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "validated": true
+    },
+    "static_sm_005": {
+      "evidence_id": "static_sm_005",
+      "kind": "static",
+      "summary": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setJavaScriptEnabled",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+      "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "validated": true
+    },
+    "static_sm_006": {
+      "evidence_id": "static_sm_006",
+      "kind": "static",
+      "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setJavaScriptEnabled",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+      "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "validated": true
+    },
+    "static_sm_007": {
+      "evidence_id": "static_sm_007",
+      "kind": "static",
+      "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setJavaScriptEnabled",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+      "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "validated": true
+    },
+    "static_sm_008": {
+      "evidence_id": "static_sm_008",
+      "kind": "static",
+      "summary": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+      "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "validated": true
+    },
+    "static_sm_009": {
+      "evidence_id": "static_sm_009",
+      "kind": "static",
+      "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+      "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "validated": true
+    },
+    "static_sm_010": {
+      "evidence_id": "static_sm_010",
+      "kind": "static",
+      "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+      "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "validated": true
+    },
+    "static_sm_011": {
+      "evidence_id": "static_sm_011",
+      "kind": "static",
+      "summary": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V references android.webkit.SslErrorHandler.proceed",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_util_CustomWebViewClient.json",
+      "pointer": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V",
+      "method_level_proceed_verified": true,
+      "ssl_control_flow": {
+        "state": "UNCONDITIONAL_PROCEED",
+        "evidence": [
+          {
+            "offset": 4,
+            "opcode": "invoke-virtual",
+            "operands": "v2, Landroid/webkit/SslErrorHandler;->proceed()V"
+          }
+        ],
+        "proceed_offsets": [
+          4
+        ],
+        "null_guard_only": true,
+        "limitations": [
+          "Only SslErrorHandler null guards were found; no certificate-error-based condition was identified"
+        ]
+      },
+      "disassembly_artifact": "static/asc/raw/disassemble_sm_011.json",
+      "validated": true
+    },
+    "execution_probe_001": {
+      "evidence_id": "execution_probe_001",
+      "kind": "execution",
+      "summary": "trigger=blocked; hooks=blocked; manifest_reachability=PUBLIC; process_match=false",
+      "artifact_path": "runtime/probes/probe_001_blocked.json",
+      "pointer": "trigger_status/hook_installations/pid_before/pid_after",
+      "probe_id": "probe_001",
+      "validated": true
+    },
+    "execution_probe_002": {
+      "evidence_id": "execution_probe_002",
+      "kind": "execution",
+      "summary": "trigger=blocked; hooks=blocked; manifest_reachability=PUBLIC; process_match=false",
+      "artifact_path": "runtime/probes/probe_002_blocked.json",
+      "pointer": "trigger_status/hook_installations/pid_before/pid_after",
+      "probe_id": "probe_002",
+      "validated": true
+    },
+    "execution_probe_003": {
+      "evidence_id": "execution_probe_003",
+      "kind": "execution",
+      "summary": "trigger=blocked; hooks=blocked; manifest_reachability=PUBLIC; process_match=false",
+      "artifact_path": "runtime/probes/probe_003_blocked.json",
+      "pointer": "trigger_status/hook_installations/pid_before/pid_after",
+      "probe_id": "probe_003",
+      "validated": true
+    }
+  },
+  "conflicts": [
+    "probe_001: Frida PID is not backed by a target package process identity snapshot",
+    "probe_002: Frida PID is not backed by a target package process identity snapshot",
+    "probe_003: Frida PID is not backed by a target package process identity snapshot"
+  ],
+  "coverage_complete": false,
+  "note": "Objective evidence only. This validator never decides whether a vulnerability exists.",
+  "created_at": "2026-12-29T08:28:21.253Z",
+  "source_tool": "evidence-validator"
+}

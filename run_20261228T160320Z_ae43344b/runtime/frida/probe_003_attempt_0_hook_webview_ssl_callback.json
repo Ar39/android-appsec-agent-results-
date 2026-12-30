@@ -1,0 +1,94 @@
+{
+  "call_id": "044_frida_hook_method",
+  "tool": "mcp__frida_mobile_mcp__hook_method",
+  "args": {
+    "target": "com.insecureshop",
+    "session_id": "9eac4690-a0b9-4f21-a231-a5b32acc1eac",
+    "device": "9B071FFBA005TL",
+    "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+    "log_args": true,
+    "log_retval": false,
+    "log_backtrace": true,
+    "spawn": false,
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "323a70ba-8285-492d-9e2f-e1529060150f",
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"hook_id\": \"150620df-3511-484d-aff9-faa7e1317af4\",\n    \"session_id\": \"9eac4690-a0b9-4f21-a231-a5b32acc1eac\",\n    \"script_id\": \"466cb9dd-56a1-4769-9560-1d4fe1778efe\",\n    \"source_sha256\": \"d3de5080d9b9baaab011695e143cd77509bc6a2523c38b03a702ad50d07a392b\",\n    \"pid\": 18393,\n    \"method\": \"com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n    \"hook_type\": \"java\",\n    \"status\": \"active\",\n    \"interceptor_options\": null,\n    \"message\": \"Hook installed on com.insecureshop.util.CustomWebViewClient.onReceivedSslError. Use get_messages to retrieve intercepted calls.\"\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"9eac4690-a0b9-4f21-a231-a5b32acc1eac\",\n        \"target\": \"18393\",\n        \"pid\": 18393\n      }\n    ],\n    \"active_hooks\": 1,\n    \"active_oracles\": 0,\n    \"active_scripts\": 1,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"get_messages\",\n      \"args\": {\n        \"session_id\": \"9eac4690-a0b9-4f21-a231-a5b32acc1eac\"\n      },\n      \"reason\": \"Check for intercepted method calls\"\n    },\n    {\n      \"tool\": \"mobile_action\",\n      \"args\": {\n        \"action\": \"mobile_take_screenshot\"\n      },\n      \"reason\": \"See app state before triggering the hooked method\"\n    },\n    {\n      \"tool\": \"hook_method\",\n      \"reason\": \"Hook additional methods\"\n    },\n    {\n      \"tool\": \"stop_instrumentation\",\n      \"args\": {\n        \"session_id\": \"9eac4690-a0b9-4f21-a231-a5b32acc1eac\"\n      },\n      \"reason\": \"Remove all hooks when done\"\n    }\n  ],\n  \"evidence_id\": \"323a70ba-8285-492d-9e2f-e1529060150f\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "hook_id": "150620df-3511-484d-aff9-faa7e1317af4",
+        "session_id": "9eac4690-a0b9-4f21-a231-a5b32acc1eac",
+        "script_id": "466cb9dd-56a1-4769-9560-1d4fe1778efe",
+        "source_sha256": "d3de5080d9b9baaab011695e143cd77509bc6a2523c38b03a702ad50d07a392b",
+        "pid": 18393,
+        "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+        "hook_type": "java",
+        "status": "active",
+        "interceptor_options": null,
+        "message": "Hook installed on com.insecureshop.util.CustomWebViewClient.onReceivedSslError. Use get_messages to retrieve intercepted calls."
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [
+          {
+            "id": "9eac4690-a0b9-4f21-a231-a5b32acc1eac",
+            "target": "18393",
+            "pid": 18393
+          }
+        ],
+        "active_hooks": 1,
+        "active_oracles": 0,
+        "active_scripts": 1,
+        "last_detach": null
+      },
+      "suggested_next": [
+        {
+          "tool": "get_messages",
+          "args": {
+            "session_id": "9eac4690-a0b9-4f21-a231-a5b32acc1eac"
+          },
+          "reason": "Check for intercepted method calls"
+        },
+        {
+          "tool": "mobile_action",
+          "args": {
+            "action": "mobile_take_screenshot"
+          },
+          "reason": "See app state before triggering the hooked method"
+        },
+        {
+          "tool": "hook_method",
+          "reason": "Hook additional methods"
+        },
+        {
+          "tool": "stop_instrumentation",
+          "args": {
+            "session_id": "9eac4690-a0b9-4f21-a231-a5b32acc1eac"
+          },
+          "reason": "Remove all hooks when done"
+        }
+      ],
+      "evidence_id": "323a70ba-8285-492d-9e2f-e1529060150f",
+      "limitations": [],
+      "coverage": {
+        "status": "unknown"
+      }
+    }
+  },
+  "created_at": "2026-12-28T16:03:55.464Z",
+  "source_tool": "mcp__frida_mobile_mcp__hook_method"
+}

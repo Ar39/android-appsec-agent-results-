@@ -1,0 +1,118 @@
+{
+  "call_id": "045_frida_get_messages",
+  "tool": "mcp__frida_mobile_mcp__get_messages",
+  "args": {
+    "session_id": "a4adf02b-f241-4da2-b9ed-688b1cd6f5ca",
+    "since": 3,
+    "limit": 500,
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "ed3e8542-2cea-44cc-b05d-94e17a008418",
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"session_id\": \"a4adf02b-f241-4da2-b9ed-688b1cd6f5ca\",\n    \"messages_count\": 1,\n    \"messages\": [\n      {\n        \"script_id\": \"1ac96da0-dca9-47d6-ab85-94972926528f\",\n        \"script_name\": \"hook:android.webkit.WebView.loadUrl(java.lang.String)\",\n        \"index\": 1,\n        \"seq\": 4,\n        \"timestamp\": 1798523469087,\n        \"type\": \"hook_invocation\",\n        \"payload\": {\n          \"method\": \"android.webkit.WebView.loadUrl(java.lang.String)\",\n          \"type\": \"java\",\n          \"threadId\": 18393,\n          \"args\": [\n            \"https://example.com/android-appsec-canary/bafa9544c6df90762b012723?run_id=run_20261229T055046Z_c7102453\"\n          ],\n          \"backtrace\": [\n            \"java.lang.Exception\",\n            \"at android.webkit.WebView.loadUrl(Native Method)\",\n            \"at com.insecureshop.WebView2Activity.onCreate(WebView2Activity.kt:40)\",\n            \"at android.app.Activity.performCreate(Activity.java:8290)\",\n            \"at android.app.Activity.performCreate(Activity.java:8269)\",\n            \"at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)\",\n            \"at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3657)\",\n            \"at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3813)\",\n            \"at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)\",\n            \"at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)\",\n            \"at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)\",\n            \"at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2308)\",\n            \"at android.os.Handler.dispatchMessage(Handler.java:106)\",\n            \"at android.os.Looper.loopOnce(Looper.java:201)\",\n            \"at android.os.Looper.loop(Looper.java:288)\",\n            \"at android.app.ActivityThread.main(ActivityThread.java:7898)\",\n            \"at java.lang.reflect.Method.invoke(Native Method)\",\n            \"at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)\",\n            \"at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)\"\n          ]\n        }\n      }\n    ],\n    \"last_index\": 4,\n    \"truncated\": false,\n    \"remaining\": 0,\n    \"active_scripts\": [\n      {\n        \"id\": \"1ac96da0-dca9-47d6-ab85-94972926528f\",\n        \"name\": \"hook:android.webkit.WebView.loadUrl(java.lang.String)\",\n        \"message_count\": 2\n      }\n    ]\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"a4adf02b-f241-4da2-b9ed-688b1cd6f5ca\",\n        \"target\": \"18393\",\n        \"pid\": 18393\n      }\n    ],\n    \"active_hooks\": 1,\n    \"active_oracles\": 0,\n    \"active_scripts\": 1,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"hook_method\",\n      \"reason\": \"Add more hooks to capture more data\"\n    },\n    {\n      \"tool\": \"stop_instrumentation\",\n      \"args\": {\n        \"session_id\": \"a4adf02b-f241-4da2-b9ed-688b1cd6f5ca\"\n      },\n      \"reason\": \"Clean up when done\"\n    }\n  ],\n  \"evidence_id\": \"ed3e8542-2cea-44cc-b05d-94e17a008418\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"complete\",\n    \"scope\": \"session:a4adf02b-f241-4da2-b9ed-688b1cd6f5ca\",\n    \"next_offset\": 4\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "session_id": "a4adf02b-f241-4da2-b9ed-688b1cd6f5ca",
+        "messages_count": 1,
+        "messages": [
+          {
+            "script_id": "1ac96da0-dca9-47d6-ab85-94972926528f",
+            "script_name": "hook:android.webkit.WebView.loadUrl(java.lang.String)",
+            "index": 1,
+            "seq": 4,
+            "timestamp": 1798523469087,
+            "type": "hook_invocation",
+            "payload": {
+              "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+              "type": "java",
+              "threadId": 18393,
+              "args": [
+                "https://example.com/android-appsec-canary/bafa9544c6df90762b012723?run_id=run_20261229T055046Z_c7102453"
+              ],
+              "backtrace": [
+                "java.lang.Exception",
+                "at android.webkit.WebView.loadUrl(Native Method)",
+                "at com.insecureshop.WebView2Activity.onCreate(WebView2Activity.kt:40)",
+                "at android.app.Activity.performCreate(Activity.java:8290)",
+                "at android.app.Activity.performCreate(Activity.java:8269)",
+                "at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)",
+                "at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3657)",
+                "at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3813)",
+                "at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)",
+                "at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)",
+                "at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)",
+                "at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2308)",
+                "at android.os.Handler.dispatchMessage(Handler.java:106)",
+                "at android.os.Looper.loopOnce(Looper.java:201)",
+                "at android.os.Looper.loop(Looper.java:288)",
+                "at android.app.ActivityThread.main(ActivityThread.java:7898)",
+                "at java.lang.reflect.Method.invoke(Native Method)",
+                "at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)",
+                "at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)"
+              ]
+            }
+          }
+        ],
+        "last_index": 4,
+        "truncated": false,
+        "remaining": 0,
+        "active_scripts": [
+          {
+            "id": "1ac96da0-dca9-47d6-ab85-94972926528f",
+            "name": "hook:android.webkit.WebView.loadUrl(java.lang.String)",
+            "message_count": 2
+          }
+        ]
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [
+          {
+            "id": "a4adf02b-f241-4da2-b9ed-688b1cd6f5ca",
+            "target": "18393",
+            "pid": 18393
+          }
+        ],
+        "active_hooks": 1,
+        "active_oracles": 0,
+        "active_scripts": 1,
+        "last_detach": null
+      },
+      "suggested_next": [
+        {
+          "tool": "hook_method",
+          "reason": "Add more hooks to capture more data"
+        },
+        {
+          "tool": "stop_instrumentation",
+          "args": {
+            "session_id": "a4adf02b-f241-4da2-b9ed-688b1cd6f5ca"
+          },
+          "reason": "Clean up when done"
+        }
+      ],
+      "evidence_id": "ed3e8542-2cea-44cc-b05d-94e17a008418",
+      "limitations": [],
+      "coverage": {
+        "status": "complete",
+        "scope": "session:a4adf02b-f241-4da2-b9ed-688b1cd6f5ca",
+        "next_offset": 4
+      }
+    }
+  },
+  "created_at": "2026-12-29T05:51:14.573Z",
+  "source_tool": "mcp__frida_mobile_mcp__get_messages"
+}

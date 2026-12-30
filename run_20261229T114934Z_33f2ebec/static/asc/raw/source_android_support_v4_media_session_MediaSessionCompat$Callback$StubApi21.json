@@ -1,0 +1,1178 @@
+{
+  "call_id": "027_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "rhHRtm-zYM0DBCa2JROOVcFE",
+    "class_name": "android.support.v4.media.session.MediaSessionCompat$Callback$StubApi21"
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_00_fzsbnivswi7z6q5t0tiik85b/27",
+      "name": "mcp__asc_mcp__apk_get_class_source",
+      "arguments": {
+        "analysis_id": "rhHRtm-zYM0DBCa2JROOVcFE",
+        "class_name": "android.support.v4.media.session.MediaSessionCompat$Callback$StubApi21"
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Warning: truncated output (original token count: 8753)\nTotal output lines: 1\n\n{\"class_name\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"dex_name\":\"classes.dex\",\"source\":\"package android.support.v4.media.session;\\n class MediaSessionCompat$Callback$StubApi21 implements android.support.v4.media.session.MediaSessionCompatApi21$Callback {\\n    final synthetic android.support.v4.media.session.MediaSessionCompat$Callback this$0;\\n\\n    MediaSessionCompat$Callback$StubApi21(android.support.v4.media.session.MediaSessionCompat$Callback p1)\\n    {\\n        this.this$0 = p1;\\n        return;\\n    }\\n\\n    public void onCommand(String p7, android.os.Bundle p8, android.os.ResultReceiver p9)\\n    {\\n        try {\\n            android.support.v4.media.session.MediaSessionCompat$QueueItem v1_0 = 0;\\n        } catch (android.support.v4.media.session.MediaSessionCompat$Callback v0) {\\n            android.util.Log.e(\\\"MediaSessionCompat\\\", \\\"Could not unparcel the extra data.\\\");\\n            return;\\n        }\\n        if (!p7.equals(\\\"android.support.v4.media.session.command.GET_EXTRA_BINDER\\\")) {\\n            if (!p7.equals(\\\"android.support.v4.media.session.command.ADD_QUEUE_ITEM\\\")) {\\n                if (!p7.equals(\\\"android.support.v4.media.session.command.ADD_QUEUE_ITEM_AT\\\")) {\\n                    if (!p7.equals(\\\"android.support.v4.media.session.command.REMOVE_QUEUE_ITEM\\\")) {\\n                        if (!p7.equals(\\\"android.support.v4.media.session.command.REMOVE_QUEUE_ITEM_AT\\\")) {\\n                            this.this$0.onCommand(p7, p8, p9);\\n                            return;\\n                        } else {\\n                            android.support.v4.media.session.MediaSessionCompat$Callback v0_12 = ((android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi21) this.this$0.mSessionImpl.get();\\n                            if ((v0_12 != null) && (v0_12.mQueue != null)) {\\n                                int v2_2 = p8.getInt(\\\"android.support.v4.media.session.command.ARGUMENT_INDEX\\\", -1);\\n                                if ((v2_2 >= 0) && (v2_2 < v0_12.mQueue.size())) {\\n                                    v1_0 = ((android.support.v4.media.session.MediaSessionCompat$QueueItem) v0_12.mQueue.get(v2_2);\\n                                }\\n                                if (v1_0 != null) {\\n                                    this.this$0.onRemoveQueueItem(v1_0.getDescription());\\n                                }\\n                            }\\n                            return;\\n                        }\\n                    } else {\\n                        this.this$0.onRemoveQueueItem(((android.support.v4.media.MediaDescriptionCompat) p8.getParcelable(\\\"android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION\\\"));\\n                        return;\\n                    }\\n                } else {\\n                    this.this$0.onAddQueueItem(((android.support.v4.media.MediaDescriptionCompat) p8.getParcelable(\\\"android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION\\\"), p8.getInt(\\\"android.support.v4.media.session.command.ARGUMENT_INDEX\\\"));\\n                    return;\\n                }\\n            } else {\\n                this.this$0.onAddQueueItem(((android.support.v4.media.MediaDescriptionCompat) p8.getParcelable(\\\"android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION\\\"));\\n                return;\\n            }\\n        } else {\\n            android.support.v4.media.session.MediaSessionCompat$Callback v0_21 = ((android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi21) this.this$0.mSessionImpl.get();\\n            if (v0_21 != null) {\\n                int v2_5 = new android.os.Bundle();\\n                android.support.v4.media.session.MediaSessionCompat$Callback v3_4 = v0_21.getSessionToken();\\n                android.support.v4.media.MediaDescriptionCompat v4_1 = v3_4.getExtraBinder();\\n                if (v4_1 != null) {\\n                    v1_0 = v4_1.asBinder();\\n                } else {\\n                }\\n                androidx.core.app.BundleCompat.putBinder(v2_5, \\\"android.support.v4.media.session.EXTRA_BINDER\\\", v1_0);\\n                v2_5.putBundle(\\\"android.support.v4.media.session.SESSION_TOKEN2_BUNDLE\\\", v3_4.getSessionToken2Bundle());\\n                p9.send(0, v2_5);\\n            }\\n            return;\\n        }\\n    }\\n\\n    public void onCustomAction(String p4, android.os.Bundle p5)\\n    {\\n        android.os.Bundle v0_1 = p5.getBundle(\\\"android.support.v4.media.session.action.ARGUMENT_EXTRAS\\\");\\n        android.support.v4.media.session.MediaSessionCompat.ensureClassLoader(v0_1);\\n        if (!p4.equals(\\\"android.support.v4.media.session.action.PLAY_FROM_URI\\\")) {\\n            if (!p4.equals(\\\"android.support.v4.media.session.action.PREPARE\\\")) {\\n                if (!p4.equals(\\\"android.support.v4.media.session.action.PREPARE_FROM_MEDIA_ID\\\")) {\\n                    if (!p4.equals(\\\"android.support.v4.media.session.action.PREPARE_FROM_SEARCH\\\")) {\\n                        if (!p4.equals(\\\"android.support.v4.media.session.action.PREPARE_FROM_URI\\\")) {\\n                            if (!p4.equals(\\\"android.support.v4.media.session.action.SET_CAPTIONING_ENABLED\\\")) {\\n                                if (!p4.equals(\\\"android.support.v4.media.session.action.SET_REPEAT_MODE\\\")) {\\n                                    if (!p4.equals(\\\"android.support.v4.media.session.action.SET_SHUFFLE_MODE\\\")) {\\n                                        if (!p4.equals(\\\"android.support.v4.media.session.action.SET_RATING\\\")) {\\n                                            this.this$0.onCustomAction(p4, p5);\\n                                        } else {\\n                                            this.this$0.onSetRating(((android.support.v4.media.RatingCompat) p5.getParcelable(\\\"android.support.v4.media.session.action.ARGUMENT_RATING\\\"), v0_1);\\n                                        }\\n                                    } else {\\n                                        this.this$0.onSetShuffleMode(p5.getInt(\\\"android.support.v4.media.session.action.ARGUMENT_SHUFFLE_MODE\\\"));\\n                                    }\\n                                } else {\\n                                    this.this$0.onSetRepeatMode(p5.getInt(\\\"android.support.v4.media.session.action.ARGUMENT_REPEAT_MODE\\\"));\\n                                }\\n                            } else {\\n                                this.this$0.onSetCaptioningEnabled(p5.getBoolean(\\\"android.support.v4.media.session.action.ARGUMENT_CAPTIONING_ENABLED\\\"));\\n                            }\\n                        } else {\\n                            this.this$0.onPrepareFromUri(((android.net.Uri) p5.getParcelable(\\\"android.support.v4.media.session.action.ARGUMENT_URI\\\"), v0_1);\\n                        }\\n                    } else {\\n                        this.this$0.onPrepareFromSearch(p5.getString(\\\"android.support.v4.media.session.action.ARGUMENT_QUERY\\\"), v0_1);\\n                    }\\n                } else {\\n                    this.this$0.onPrepareFromMediaId(p5.getString(\\\"android.support.v4.media.session.action.ARGUMENT_MEDIA_ID\\\"), v0_1);\\n                }\\n            } else {\\n                this.this$0.onPrepare();\\n            }\\n        } else {\\n            this.this$0.onPlayFromUri(((android.net.Uri) p5.getParcelable(\\\"android.support.v4.media.session.action.ARGUMENT_URI\\\"), v0_1);\\n        }\\n        return;\\n    }\\n\\n    public void onFastForward()\\n    {\\n        this.this$0.onFastForward();\\n        return;\\n    }\\n\\n    public boolean onMediaButtonEvent(android.content.Intent p2)\\n    {\\n        return this.this$0.onMediaButtonEvent(p2);\\n    }\\n\\n    public void onPause()\\n    {\\n        this.this$0.onPause();\\n        return;\\n    }\\n\\n    public void onPlay()\\n    {\\n        this.this$0.onPlay();\\n        return;\\n    }\\n\\n    public void onPlayFromMediaId(String p2, android.os.Bundle p3)\\n    {\\n        this.this$0.onPlayFromMediaId(p2, p3);\\n        return;\\n    }\\n\\n    public void onPlayFromSearch(String p2, android.os.Bundle p3)\\n    {\\n        this.this$0.onPlayFromSearch(p2, p3);\\n        return;\\n    }\\n\\n    public void onRewind()\\n    {\\n        this.this$0.onRewind();\\n        return;\\n    }\\n\\n    public void onSeekTo(long p2)\\n    {\\n        this.this$0.onSeekTo(p2);\\n        return;\\n    }\\n\\n    public void onSetRating(Object p3)\\n    {\\n        this.this$0.onSetRating(android.support.v4.media.RatingCompat.fromRating(p3));\\n        return;\\n    }\\n\\n    public void onSetRating(Object p1, android.os.Bundle p2)\\n    {\\n        return;\\n    }\\n\\n    public void onSkipToNext()\\n    {\\n        this.this$0.onSkipToNext();\\n        return;\\n    }\\n\\n    public void onSkipToPrevious()\\n    {\\n        this.this$0.onSkipToPrevious();\\n        return;\\n    }\\n\\n    public void onSkipToQueueItem(long p2)\\n    {\\n        this.this$0.onSkipToQueueItem(p2);\\n        return;\\n    }\\n\\n    public void onStop()\\n    {\\n        this.this$0.onStop();\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":247,\"end\":253,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":true},{\"start\":260,\"end\":297,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"<init>\",\"descriptor\":\"(Landroid/support/v4/media/session/MediaSessionCompat$Callback;)V\",\"declaration\":true},{\"start\":382,\"end\":388,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":434,\"end\":443,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onCommand\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ResultReceiver;)V\",\"declaration\":true},{\"start\":724,\"end\":725,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"e\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"…14532 chars truncated…nPrepareFromMediaId\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":6824,\"end\":6833,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":6963,\"end\":6969,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":6970,\"end\":6979,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPrepare\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":7031,\"end\":7037,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7038,\"end\":7051,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPlayFromUri\",\"descriptor\":\"(Landroid/net/Uri;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":7074,\"end\":7087,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":7201,\"end\":7214,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onFastForward\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":7236,\"end\":7242,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7243,\"end\":7256,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onFastForward\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":7302,\"end\":7320,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onMediaButtonEvent\",\"descriptor\":\"(Landroid/content/Intent;)Z\",\"declaration\":true},{\"start\":7374,\"end\":7380,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7381,\"end\":7399,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onMediaButtonEvent\",\"descriptor\":\"(Landroid/content/Intent;)Z\",\"declaration\":false},{\"start\":7428,\"end\":7435,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onPause\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":7457,\"end\":7463,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7464,\"end\":7471,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPause\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":7514,\"end\":7520,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onPlay\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":7542,\"end\":7548,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7549,\"end\":7555,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPlay\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":7598,\"end\":7615,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onPlayFromMediaId\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":7668,\"end\":7674,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7675,\"end\":7692,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPlayFromMediaId\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":7741,\"end\":7757,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onPlayFromSearch\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":7810,\"end\":7816,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7817,\"end\":7833,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPlayFromSearch\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":7882,\"end\":7890,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onRewind\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":7912,\"end\":7918,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7919,\"end\":7927,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onRewind\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":7970,\"end\":7978,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onSeekTo\",\"descriptor\":\"(J)V\",\"declaration\":true},{\"start\":8007,\"end\":8013,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":8014,\"end\":8022,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSeekTo\",\"descriptor\":\"(J)V\",\"declaration\":false},{\"start\":8067,\"end\":8078,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onSetRating\",\"descriptor\":\"(Ljava/lang/Object;)V\",\"declaration\":true},{\"start\":8109,\"end\":8115,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":8116,\"end\":8127,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSetRating\",\"descriptor\":\"(Landroid/support/v4/media/RatingCompat;)V\",\"declaration\":false},{\"start\":8166,\"end\":8176,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/RatingCompat;\",\"name\":\"fromRating\",\"descriptor\":\"(Ljava/lang/Object;)Landroid/support/v4/media/RatingCompat;\",\"declaration\":false},{\"start\":8222,\"end\":8233,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onSetRating\",\"descriptor\":\"(Ljava/lang/Object;Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":8312,\"end\":8324,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onSkipToNext\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":8346,\"end\":8352,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":8353,\"end\":8365,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSkipToNext\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":8408,\"end\":8424,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onSkipToPrevious\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":8446,\"end\":8452,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":8453,\"end\":8469,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSkipToPrevious\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":8512,\"end\":8529,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onSkipToQueueItem\",\"descriptor\":\"(J)V\",\"declaration\":true},{\"start\":8558,\"end\":8564,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":8565,\"end\":8582,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSkipToQueueItem\",\"descriptor\":\"(J)V\",\"declaration\":false},{\"start\":8627,\"end\":8633,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onStop\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":8655,\"end\":8661,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":8662,\"end\":8668,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onStop\",\"descriptor\":\"()V\",\"declaration\":false}]}\n\n[Full output: /var/folders/zp/09w4tcls5x3g1vmjqjfwkk300000gn/T/pi-mcp-7a7eab89b04e7b92.txt (read it with offset/limit)]"
+        }
+      ],
+      "details": {
+        "server": "asc-mcp",
+        "tool": "apk_get_class_source",
+        "fullOutputPath": "/var/folders/zp/09w4tcls5x3g1vmjqjfwkk300000gn/T/pi-mcp-7a7eab89b04e7b92.txt"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "text": "{\"class_name\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"dex_name\":\"classes.dex\",\"source\":\"package android.support.v4.media.session;\\n class MediaSessionCompat$Callback$StubApi21 implements android.support.v4.media.session.MediaSessionCompatApi21$Callback {\\n    final synthetic android.support.v4.media.session.MediaSessionCompat$Callback this$0;\\n\\n    MediaSessionCompat$Callback$StubApi21(android.support.v4.media.session.MediaSessionCompat$Callback p1)\\n    {\\n        this.this$0 = p1;\\n        return;\\n    }\\n\\n    public void onCommand(String p7, android.os.Bundle p8, android.os.ResultReceiver p9)\\n    {\\n        try {\\n            android.support.v4.media.session.MediaSessionCompat$QueueItem v1_0 = 0;\\n        } catch (android.support.v4.media.session.MediaSessionCompat$Callback v0) {\\n            android.util.Log.e(\\\"MediaSessionCompat\\\", \\\"Could not unparcel the extra data.\\\");\\n            return;\\n        }\\n        if (!p7.equals(\\\"android.support.v4.media.session.command.GET_EXTRA_BINDER\\\")) {\\n            if (!p7.equals(\\\"android.support.v4.media.session.command.ADD_QUEUE_ITEM\\\")) {\\n                if (!p7.equals(\\\"android.support.v4.media.session.command.ADD_QUEUE_ITEM_AT\\\")) {\\n                    if (!p7.equals(\\\"android.support.v4.media.session.command.REMOVE_QUEUE_ITEM\\\")) {\\n                        if (!p7.equals(\\\"android.support.v4.media.session.command.REMOVE_QUEUE_ITEM_AT\\\")) {\\n                            this.this$0.onCommand(p7, p8, p9);\\n                            return;\\n                        } else {\\n                            android.support.v4.media.session.MediaSessionCompat$Callback v0_12 = ((android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi21) this.this$0.mSessionImpl.get();\\n                            if ((v0_12 != null) && (v0_12.mQueue != null)) {\\n                                int v2_2 = p8.getInt(\\\"android.support.v4.media.session.command.ARGUMENT_INDEX\\\", -1);\\n                                if ((v2_2 >= 0) && (v2_2 < v0_12.mQueue.size())) {\\n                                    v1_0 = ((android.support.v4.media.session.MediaSessionCompat$QueueItem) v0_12.mQueue.get(v2_2);\\n                                }\\n                                if (v1_0 != null) {\\n                                    this.this$0.onRemoveQueueItem(v1_0.getDescription());\\n                                }\\n                            }\\n                            return;\\n                        }\\n                    } else {\\n                        this.this$0.onRemoveQueueItem(((android.support.v4.media.MediaDescriptionCompat) p8.getParcelable(\\\"android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION\\\"));\\n                        return;\\n                    }\\n                } else {\\n                    this.this$0.onAddQueueItem(((android.support.v4.media.MediaDescriptionCompat) p8.getParcelable(\\\"android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION\\\"), p8.getInt(\\\"android.support.v4.media.session.command.ARGUMENT_INDEX\\\"));\\n                    return;\\n                }\\n            } else {\\n                this.this$0.onAddQueueItem(((android.support.v4.media.MediaDescriptionCompat) p8.getParcelable(\\\"android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION\\\"));\\n                return;\\n            }\\n        } else {\\n            android.support.v4.media.session.MediaSessionCompat$Callback v0_21 = ((android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi21) this.this$0.mSessionImpl.get();\\n            if (v0_21 != null) {\\n                int v2_5 = new android.os.Bundle();\\n                android.support.v4.media.session.MediaSessionCompat$Callback v3_4 = v0_21.getSessionToken();\\n                android.support.v4.media.MediaDescriptionCompat v4_1 = v3_4.getExtraBinder();\\n                if (v4_1 != null) {\\n                    v1_0 = v4_1.asBinder();\\n                } else {\\n                }\\n                androidx.core.app.BundleCompat.putBinder(v2_5, \\\"android.support.v4.media.session.EXTRA_BINDER\\\", v1_0);\\n                v2_5.putBundle(\\\"android.support.v4.media.session.SESSION_TOKEN2_BUNDLE\\\", v3_4.getSessionToken2Bundle());\\n                p9.send(0, v2_5);\\n            }\\n            return;\\n        }\\n    }\\n\\n    public void onCustomAction(String p4, android.os.Bundle p5)\\n    {\\n        android.os.Bundle v0_1 = p5.getBundle(\\\"android.support.v4.media.session.action.ARGUMENT_EXTRAS\\\");\\n        android.support.v4.media.session.MediaSessionCompat.ensureClassLoader(v0_1);\\n        if (!p4.equals(\\\"android.support.v4.media.session.action.PLAY_FROM_URI\\\")) {\\n            if (!p4.equals(\\\"android.support.v4.media.session.action.PREPARE\\\")) {\\n                if (!p4.equals(\\\"android.support.v4.media.session.action.PREPARE_FROM_MEDIA_ID\\\")) {\\n                    if (!p4.equals(\\\"android.support.v4.media.session.action.PREPARE_FROM_SEARCH\\\")) {\\n                        if (!p4.equals(\\\"android.support.v4.media.session.action.PREPARE_FROM_URI\\\")) {\\n                            if (!p4.equals(\\\"android.support.v4.media.session.action.SET_CAPTIONING_ENABLED\\\")) {\\n                                if (!p4.equals(\\\"android.support.v4.media.session.action.SET_REPEAT_MODE\\\")) {\\n                                    if (!p4.equals(\\\"android.support.v4.media.session.action.SET_SHUFFLE_MODE\\\")) {\\n                                        if (!p4.equals(\\\"android.support.v4.media.session.action.SET_RATING\\\")) {\\n                                            this.this$0.onCustomAction(p4, p5);\\n                                        } else {\\n                                            this.this$0.onSetRating(((android.support.v4.media.RatingCompat) p5.getParcelable(\\\"android.support.v4.media.session.action.ARGUMENT_RATING\\\"), v0_1);\\n                                        }\\n                                    } else {\\n                                        this.this$0.onSetShuffleMode(p5.getInt(\\\"android.support.v4.media.session.action.ARGUMENT_SHUFFLE_MODE\\\"));\\n                                    }\\n                                } else {\\n                                    this.this$0.onSetRepeatMode(p5.getInt(\\\"android.support.v4.media.session.action.ARGUMENT_REPEAT_MODE\\\"));\\n                                }\\n                            } else {\\n                                this.this$0.onSetCaptioningEnabled(p5.getBoolean(\\\"android.support.v4.media.session.action.ARGUMENT_CAPTIONING_ENABLED\\\"));\\n                            }\\n                        } else {\\n                            this.this$0.onPrepareFromUri(((android.net.Uri) p5.getParcelable(\\\"android.support.v4.media.session.action.ARGUMENT_URI\\\"), v0_1);\\n                        }\\n                    } else {\\n                        this.this$0.onPrepareFromSearch(p5.getString(\\\"android.support.v4.media.session.action.ARGUMENT_QUERY\\\"), v0_1);\\n                    }\\n                } else {\\n                    this.this$0.onPrepareFromMediaId(p5.getString(\\\"android.support.v4.media.session.action.ARGUMENT_MEDIA_ID\\\"), v0_1);\\n                }\\n            } else {\\n                this.this$0.onPrepare();\\n            }\\n        } else {\\n            this.this$0.onPlayFromUri(((android.net.Uri) p5.getParcelable(\\\"android.support.v4.media.session.action.ARGUMENT_URI\\\"), v0_1);\\n        }\\n        return;\\n    }\\n\\n    public void onFastForward()\\n    {\\n        this.this$0.onFastForward();\\n        return;\\n    }\\n\\n    public boolean onMediaButtonEvent(android.content.Intent p2)\\n    {\\n        return this.this$0.onMediaButtonEvent(p2);\\n    }\\n\\n    public void onPause()\\n    {\\n        this.this$0.onPause();\\n        return;\\n    }\\n\\n    public void onPlay()\\n    {\\n        this.this$0.onPlay();\\n        return;\\n    }\\n\\n    public void onPlayFromMediaId(String p2, android.os.Bundle p3)\\n    {\\n        this.this$0.onPlayFromMediaId(p2, p3);\\n        return;\\n    }\\n\\n    public void onPlayFromSearch(String p2, android.os.Bundle p3)\\n    {\\n        this.this$0.onPlayFromSearch(p2, p3);\\n        return;\\n    }\\n\\n    public void onRewind()\\n    {\\n        this.this$0.onRewind();\\n        return;\\n    }\\n\\n    public void onSeekTo(long p2)\\n    {\\n        this.this$0.onSeekTo(p2);\\n        return;\\n    }\\n\\n    public void onSetRating(Object p3)\\n    {\\n        this.this$0.onSetRating(android.support.v4.media.RatingCompat.fromRating(p3));\\n        return;\\n    }\\n\\n    public void onSetRating(Object p1, android.os.Bundle p2)\\n    {\\n        return;\\n    }\\n\\n    public void onSkipToNext()\\n    {\\n        this.this$0.onSkipToNext();\\n        return;\\n    }\\n\\n    public void onSkipToPrevious()\\n    {\\n        this.this$0.onSkipToPrevious();\\n        return;\\n    }\\n\\n    public void onSkipToQueueItem(long p2)\\n    {\\n        this.this$0.onSkipToQueueItem(p2);\\n        return;\\n    }\\n\\n    public void onStop()\\n    {\\n        this.this$0.onStop();\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":247,\"end\":253,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":true},{\"start\":260,\"end\":297,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"<init>\",\"descriptor\":\"(Landroid/support/v4/media/session/MediaSessionCompat$Callback;)V\",\"declaration\":true},{\"start\":382,\"end\":388,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":434,\"end\":443,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onCommand\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ResultReceiver;)V\",\"declaration\":true},{\"start\":724,\"end\":725,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"e\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":833,\"end\":839,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":924,\"end\":930,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":1017,\"end\":1023,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":1117,\"end\":1123,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":1221,\"end\":1227,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":1329,\"end\":1335,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":1336,\"end\":1345,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onCommand\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ResultReceiver;)V\",\"declaration\":false},{\"start\":1607,\"end\":1613,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":1614,\"end\":1626,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"mSessionImpl\",\"descriptor\":\"Ljava/lang/ref/WeakReference;\",\"declaration\":false},{\"start\":1627,\"end\":1630,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/ref/WeakReference;\",\"name\":\"get\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":1692,\"end\":1698,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$MediaSessionImplApi21;\",\"name\":\"mQueue\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":1757,\"end\":1763,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;I)I\",\"declaration\":false},{\"start\":1893,\"end\":1899,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$MediaSessionImplApi21;\",\"name\":\"mQueue\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":1900,\"end\":1904,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2025,\"end\":2031,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$MediaSessionImplApi21;\",\"name\":\"mQueue\",\"descriptor\":\"Ljava/util/List;\",\"declaration\":false},{\"start\":2032,\"end\":2035,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":2170,\"end\":2176,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":2177,\"end\":2194,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onRemoveQueueItem\",\"descriptor\":\"(Landroid/support/v4/media/MediaDescriptionCompat;)V\",\"declaration\":false},{\"start\":2200,\"end\":2214,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$QueueItem;\",\"name\":\"getDescription\",\"descriptor\":\"()Landroid/support/v4/media/MediaDescriptionCompat;\",\"declaration\":false},{\"start\":2403,\"end\":2409,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":2410,\"end\":2427,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onRemoveQueueItem\",\"descriptor\":\"(Landroid/support/v4/media/MediaDescriptionCompat;)V\",\"declaration\":false},{\"start\":2482,\"end\":2495,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":2673,\"end\":2679,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":2680,\"end\":2694,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onAddQueueItem\",\"descriptor\":\"(Landroid/support/v4/media/MediaDescriptionCompat;I)V\",\"declaration\":false},{\"start\":2749,\"end\":2762,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":2838,\"end\":2844,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;)I\",\"declaration\":false},{\"start\":2994,\"end\":3000,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":3001,\"end\":3015,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onAddQueueItem\",\"descriptor\":\"(Landroid/support/v4/media/MediaDescriptionCompat;)V\",\"declaration\":false},{\"start\":3070,\"end\":3083,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":3375,\"end\":3381,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":3382,\"end\":3394,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"mSessionImpl\",\"descriptor\":\"Ljava/lang/ref/WeakReference;\",\"declaration\":false},{\"start\":3395,\"end\":3398,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/ref/WeakReference;\",\"name\":\"get\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":3577,\"end\":3592,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$MediaSessionImplApi21;\",\"name\":\"getSessionToken\",\"descriptor\":\"()Landroid/support/v4/media/session/MediaSessionCompat$Token;\",\"declaration\":false},{\"start\":3672,\"end\":3686,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Token;\",\"name\":\"getExtraBinder\",\"descriptor\":\"()Landroid/support/v4/media/session/IMediaSession;\",\"declaration\":false},{\"start\":3758,\"end\":3766,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/IMediaSession;\",\"name\":\"asBinder\",\"descriptor\":\"()Landroid/os/IBinder;\",\"declaration\":false},{\"start\":3860,\"end\":3869,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/BundleCompat;\",\"name\":\"putBinder\",\"descriptor\":\"(Landroid/os/Bundle;Ljava/lang/String;Landroid/os/IBinder;)V\",\"declaration\":false},{\"start\":3953,\"end\":3962,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putBundle\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":4026,\"end\":4048,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Token;\",\"name\":\"getSessionToken2Bundle\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":4072,\"end\":4076,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/ResultReceiver;\",\"name\":\"send\",\"descriptor\":\"(ILandroid/os/Bundle;)V\",\"declaration\":false},{\"start\":4154,\"end\":4168,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onCustomAction\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":4244,\"end\":4253,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBundle\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":4374,\"end\":4391,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat;\",\"name\":\"ensureClassLoader\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":4415,\"end\":4421,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":4502,\"end\":4508,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":4587,\"end\":4593,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":4690,\"end\":4696,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":4795,\"end\":4801,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":4901,\"end\":4907,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":5017,\"end\":5023,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":5130,\"end\":5136,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":5248,\"end\":5254,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":5361,\"end\":5367,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":5368,\"end\":5382,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onCustomAction\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":5490,\"end\":5496,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":5497,\"end\":5508,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSetRating\",\"descriptor\":\"(Landroid/support/v4/media/RatingCompat;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":5553,\"end\":5566,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":5766,\"end\":5772,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":5773,\"end\":5789,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSetShuffleMode\",\"descriptor\":\"(I)V\",\"declaration\":false},{\"start\":5793,\"end\":5799,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;)I\",\"declaration\":false},{\"start\":5987,\"end\":5993,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":5994,\"end\":6009,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSetRepeatMode\",\"descriptor\":\"(I)V\",\"declaration\":false},{\"start\":6013,\"end\":6019,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;)I\",\"declaration\":false},{\"start\":6194,\"end\":6200,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":6201,\"end\":6223,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSetCaptioningEnabled\",\"descriptor\":\"(Z)V\",\"declaration\":false},{\"start\":6227,\"end\":6237,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":6407,\"end\":6413,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":6414,\"end\":6430,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPrepareFromUri\",\"descriptor\":\"(Landroid/net/Uri;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":6453,\"end\":6466,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":6615,\"end\":6621,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":6622,\"end\":6641,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPrepareFromSearch\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":6645,\"end\":6654,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":6793,\"end\":6799,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":6800,\"end\":6820,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPrepareFromMediaId\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":6824,\"end\":6833,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":6963,\"end\":6969,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":6970,\"end\":6979,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPrepare\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":7031,\"end\":7037,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7038,\"end\":7051,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPlayFromUri\",\"descriptor\":\"(Landroid/net/Uri;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":7074,\"end\":7087,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":7201,\"end\":7214,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onFastForward\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":7236,\"end\":7242,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7243,\"end\":7256,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onFastForward\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":7302,\"end\":7320,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onMediaButtonEvent\",\"descriptor\":\"(Landroid/content/Intent;)Z\",\"declaration\":true},{\"start\":7374,\"end\":7380,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7381,\"end\":7399,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onMediaButtonEvent\",\"descriptor\":\"(Landroid/content/Intent;)Z\",\"declaration\":false},{\"start\":7428,\"end\":7435,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onPause\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":7457,\"end\":7463,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7464,\"end\":7471,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPause\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":7514,\"end\":7520,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onPlay\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":7542,\"end\":7548,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7549,\"end\":7555,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPlay\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":7598,\"end\":7615,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onPlayFromMediaId\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":7668,\"end\":7674,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7675,\"end\":7692,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPlayFromMediaId\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":7741,\"end\":7757,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onPlayFromSearch\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":7810,\"end\":7816,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7817,\"end\":7833,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onPlayFromSearch\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":7882,\"end\":7890,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onRewind\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":7912,\"end\":7918,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":7919,\"end\":7927,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onRewind\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":7970,\"end\":7978,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onSeekTo\",\"descriptor\":\"(J)V\",\"declaration\":true},{\"start\":8007,\"end\":8013,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":8014,\"end\":8022,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSeekTo\",\"descriptor\":\"(J)V\",\"declaration\":false},{\"start\":8067,\"end\":8078,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onSetRating\",\"descriptor\":\"(Ljava/lang/Object;)V\",\"declaration\":true},{\"start\":8109,\"end\":8115,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":8116,\"end\":8127,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSetRating\",\"descriptor\":\"(Landroid/support/v4/media/RatingCompat;)V\",\"declaration\":false},{\"start\":8166,\"end\":8176,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/RatingCompat;\",\"name\":\"fromRating\",\"descriptor\":\"(Ljava/lang/Object;)Landroid/support/v4/media/RatingCompat;\",\"declaration\":false},{\"start\":8222,\"end\":8233,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onSetRating\",\"descriptor\":\"(Ljava/lang/Object;Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":8312,\"end\":8324,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onSkipToNext\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":8346,\"end\":8352,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":8353,\"end\":8365,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSkipToNext\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":8408,\"end\":8424,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onSkipToPrevious\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":8446,\"end\":8452,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":8453,\"end\":8469,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSkipToPrevious\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":8512,\"end\":8529,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onSkipToQueueItem\",\"descriptor\":\"(J)V\",\"declaration\":true},{\"start\":8558,\"end\":8564,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":8565,\"end\":8582,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onSkipToQueueItem\",\"descriptor\":\"(J)V\",\"declaration\":false},{\"start\":8627,\"end\":8633,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"onStop\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":8655,\"end\":8661,\"kind\":\"field\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;\",\"name\":\"this$0\",\"descriptor\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"declaration\":false},{\"start\":8662,\"end\":8668,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat$Callback;\",\"name\":\"onStop\",\"descriptor\":\"()V\",\"declaration\":false}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "class_name": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+          "dex_name": "classes.dex",
+          "source": "package android.support.v4.media.session;\n class MediaSessionCompat$Callback$StubApi21 implements android.support.v4.media.session.MediaSessionCompatApi21$Callback {\n    final synthetic android.support.v4.media.session.MediaSessionCompat$Callback this$0;\n\n    MediaSessionCompat$Callback$StubApi21(android.support.v4.media.session.MediaSessionCompat$Callback p1)\n    {\n        this.this$0 = p1;\n        return;\n    }\n\n    public void onCommand(String p7, android.os.Bundle p8, android.os.ResultReceiver p9)\n    {\n        try {\n            android.support.v4.media.session.MediaSessionCompat$QueueItem v1_0 = 0;\n        } catch (android.support.v4.media.session.MediaSessionCompat$Callback v0) {\n            android.util.Log.e(\"MediaSessionCompat\", \"Could not unparcel the extra data.\");\n            return;\n        }\n        if (!p7.equals(\"android.support.v4.media.session.command.GET_EXTRA_BINDER\")) {\n            if (!p7.equals(\"android.support.v4.media.session.command.ADD_QUEUE_ITEM\")) {\n                if (!p7.equals(\"android.support.v4.media.session.command.ADD_QUEUE_ITEM_AT\")) {\n                    if (!p7.equals(\"android.support.v4.media.session.command.REMOVE_QUEUE_ITEM\")) {\n                        if (!p7.equals(\"android.support.v4.media.session.command.REMOVE_QUEUE_ITEM_AT\")) {\n                            this.this$0.onCommand(p7, p8, p9);\n                            return;\n                        } else {\n                            android.support.v4.media.session.MediaSessionCompat$Callback v0_12 = ((android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi21) this.this$0.mSessionImpl.get();\n                            if ((v0_12 != null) && (v0_12.mQueue != null)) {\n                                int v2_2 = p8.getInt(\"android.support.v4.media.session.command.ARGUMENT_INDEX\", -1);\n                                if ((v2_2 >= 0) && (v2_2 < v0_12.mQueue.size())) {\n                                    v1_0 = ((android.support.v4.media.session.MediaSessionCompat$QueueItem) v0_12.mQueue.get(v2_2);\n                                }\n                                if (v1_0 != null) {\n                                    this.this$0.onRemoveQueueItem(v1_0.getDescription());\n                                }\n                            }\n                            return;\n                        }\n                    } else {\n                        this.this$0.onRemoveQueueItem(((android.support.v4.media.MediaDescriptionCompat) p8.getParcelable(\"android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION\"));\n                        return;\n                    }\n                } else {\n                    this.this$0.onAddQueueItem(((android.support.v4.media.MediaDescriptionCompat) p8.getParcelable(\"android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION\"), p8.getInt(\"android.support.v4.media.session.command.ARGUMENT_INDEX\"));\n                    return;\n                }\n            } else {\n                this.this$0.onAddQueueItem(((android.support.v4.media.MediaDescriptionCompat) p8.getParcelable(\"android.support.v4.media.session.command.ARGUMENT_MEDIA_DESCRIPTION\"));\n                return;\n            }\n        } else {\n            android.support.v4.media.session.MediaSessionCompat$Callback v0_21 = ((android.support.v4.media.session.MediaSessionCompat$MediaSessionImplApi21) this.this$0.mSessionImpl.get();\n            if (v0_21 != null) {\n                int v2_5 = new android.os.Bundle();\n                android.support.v4.media.session.MediaSessionCompat$Callback v3_4 = v0_21.getSessionToken();\n                android.support.v4.media.MediaDescriptionCompat v4_1 = v3_4.getExtraBinder();\n                if (v4_1 != null) {\n                    v1_0 = v4_1.asBinder();\n                } else {\n                }\n                androidx.core.app.BundleCompat.putBinder(v2_5, \"android.support.v4.media.session.EXTRA_BINDER\", v1_0);\n                v2_5.putBundle(\"android.support.v4.media.session.SESSION_TOKEN2_BUNDLE\", v3_4.getSessionToken2Bundle());\n                p9.send(0, v2_5);\n            }\n            return;\n        }\n    }\n\n    public void onCustomAction(String p4, android.os.Bundle p5)\n    {\n        android.os.Bundle v0_1 = p5.getBundle(\"android.support.v4.media.session.action.ARGUMENT_EXTRAS\");\n        android.support.v4.media.session.MediaSessionCompat.ensureClassLoader(v0_1);\n        if (!p4.equals(\"android.support.v4.media.session.action.PLAY_FROM_URI\")) {\n            if (!p4.equals(\"android.support.v4.media.session.action.PREPARE\")) {\n                if (!p4.equals(\"android.support.v4.media.session.action.PREPARE_FROM_MEDIA_ID\")) {\n                    if (!p4.equals(\"android.support.v4.media.session.action.PREPARE_FROM_SEARCH\")) {\n                        if (!p4.equals(\"android.support.v4.media.session.action.PREPARE_FROM_URI\")) {\n                            if (!p4.equals(\"android.support.v4.media.session.action.SET_CAPTIONING_ENABLED\")) {\n                                if (!p4.equals(\"android.support.v4.media.session.action.SET_REPEAT_MODE\")) {\n                                    if (!p4.equals(\"android.support.v4.media.session.action.SET_SHUFFLE_MODE\")) {\n                                        if (!p4.equals(\"android.support.v4.media.session.action.SET_RATING\")) {\n                                            this.this$0.onCustomAction(p4, p5);\n                                        } else {\n                                            this.this$0.onSetRating(((android.support.v4.media.RatingCompat) p5.getParcelable(\"android.support.v4.media.session.action.ARGUMENT_RATING\"), v0_1);\n                                        }\n                                    } else {\n                                        this.this$0.onSetShuffleMode(p5.getInt(\"android.support.v4.media.session.action.ARGUMENT_SHUFFLE_MODE\"));\n                                    }\n                                } else {\n                                    this.this$0.onSetRepeatMode(p5.getInt(\"android.support.v4.media.session.action.ARGUMENT_REPEAT_MODE\"));\n                                }\n                            } else {\n                                this.this$0.onSetCaptioningEnabled(p5.getBoolean(\"android.support.v4.media.session.action.ARGUMENT_CAPTIONING_ENABLED\"));\n                            }\n                        } else {\n                            this.this$0.onPrepareFromUri(((android.net.Uri) p5.getParcelable(\"android.support.v4.media.session.action.ARGUMENT_URI\"), v0_1);\n                        }\n                    } else {\n                        this.this$0.onPrepareFromSearch(p5.getString(\"android.support.v4.media.session.action.ARGUMENT_QUERY\"), v0_1);\n                    }\n                } else {\n                    this.this$0.onPrepareFromMediaId(p5.getString(\"android.support.v4.media.session.action.ARGUMENT_MEDIA_ID\"), v0_1);\n                }\n            } else {\n                this.this$0.onPrepare();\n            }\n        } else {\n            this.this$0.onPlayFromUri(((android.net.Uri) p5.getParcelable(\"android.support.v4.media.session.action.ARGUMENT_URI\"), v0_1);\n        }\n        return;\n    }\n\n    public void onFastForward()\n    {\n        this.this$0.onFastForward();\n        return;\n    }\n\n    public boolean onMediaButtonEvent(android.content.Intent p2)\n    {\n        return this.this$0.onMediaButtonEvent(p2);\n    }\n\n    public void onPause()\n    {\n        this.this$0.onPause();\n        return;\n    }\n\n    public void onPlay()\n    {\n        this.this$0.onPlay();\n        return;\n    }\n\n    public void onPlayFromMediaId(String p2, android.os.Bundle p3)\n    {\n        this.this$0.onPlayFromMediaId(p2, p3);\n        return;\n    }\n\n    public void onPlayFromSearch(String p2, android.os.Bundle p3)\n    {\n        this.this$0.onPlayFromSearch(p2, p3);\n        return;\n    }\n\n    public void onRewind()\n    {\n        this.this$0.onRewind();\n        return;\n    }\n\n    public void onSeekTo(long p2)\n    {\n        this.this$0.onSeekTo(p2);\n        return;\n    }\n\n    public void onSetRating(Object p3)\n    {\n        this.this$0.onSetRating(android.support.v4.media.RatingCompat.fromRating(p3));\n        return;\n    }\n\n    public void onSetRating(Object p1, android.os.Bundle p2)\n    {\n        return;\n    }\n\n    public void onSkipToNext()\n    {\n        this.this$0.onSkipToNext();\n        return;\n    }\n\n    public void onSkipToPrevious()\n    {\n        this.this$0.onSkipToPrevious();\n        return;\n    }\n\n    public void onSkipToQueueItem(long p2)\n    {\n        this.this$0.onSkipToQueueItem(p2);\n        return;\n    }\n\n    public void onStop()\n    {\n        this.this$0.onStop();\n        return;\n    }\n}\n",
+          "member_references": [
+            {
+              "start": 247,
+              "end": 253,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": true
+            },
+            {
+              "start": 260,
+              "end": 297,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "<init>",
+              "descriptor": "(Landroid/support/v4/media/session/MediaSessionCompat$Callback;)V",
+              "declaration": true
+            },
+            {
+              "start": 382,
+              "end": 388,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 434,
+              "end": 443,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onCommand",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ResultReceiver;)V",
+              "declaration": true
+            },
+            {
+              "start": 724,
+              "end": 725,
+              "kind": "method",
+              "declaring_class": "Landroid/util/Log;",
+              "name": "e",
+              "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+              "declaration": false
+            },
+            {
+              "start": 833,
+              "end": 839,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 924,
+              "end": 930,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 1017,
+              "end": 1023,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 1117,
+              "end": 1123,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 1221,
+              "end": 1227,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 1329,
+              "end": 1335,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 1336,
+              "end": 1345,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onCommand",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;Landroid/os/ResultReceiver;)V",
+              "declaration": false
+            },
+            {
+              "start": 1607,
+              "end": 1613,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 1614,
+              "end": 1626,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "mSessionImpl",
+              "descriptor": "Ljava/lang/ref/WeakReference;",
+              "declaration": false
+            },
+            {
+              "start": 1627,
+              "end": 1630,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/ref/WeakReference;",
+              "name": "get",
+              "descriptor": "()Ljava/lang/Object;",
+              "declaration": false
+            },
+            {
+              "start": 1692,
+              "end": 1698,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$MediaSessionImplApi21;",
+              "name": "mQueue",
+              "descriptor": "Ljava/util/List;",
+              "declaration": false
+            },
+            {
+              "start": 1757,
+              "end": 1763,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getInt",
+              "descriptor": "(Ljava/lang/String;I)I",
+              "declaration": false
+            },
+            {
+              "start": 1893,
+              "end": 1899,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$MediaSessionImplApi21;",
+              "name": "mQueue",
+              "descriptor": "Ljava/util/List;",
+              "declaration": false
+            },
+            {
+              "start": 1900,
+              "end": 1904,
+              "kind": "method",
+              "declaring_class": "Ljava/util/List;",
+              "name": "size",
+              "descriptor": "()I",
+              "declaration": false
+            },
+            {
+              "start": 2025,
+              "end": 2031,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$MediaSessionImplApi21;",
+              "name": "mQueue",
+              "descriptor": "Ljava/util/List;",
+              "declaration": false
+            },
+            {
+              "start": 2032,
+              "end": 2035,
+              "kind": "method",
+              "declaring_class": "Ljava/util/List;",
+              "name": "get",
+              "descriptor": "(I)Ljava/lang/Object;",
+              "declaration": false
+            },
+            {
+              "start": 2170,
+              "end": 2176,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 2177,
+              "end": 2194,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onRemoveQueueItem",
+              "descriptor": "(Landroid/support/v4/media/MediaDescriptionCompat;)V",
+              "declaration": false
+            },
+            {
+              "start": 2200,
+              "end": 2214,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$QueueItem;",
+              "name": "getDescription",
+              "descriptor": "()Landroid/support/v4/media/MediaDescriptionCompat;",
+              "declaration": false
+            },
+            {
+              "start": 2403,
+              "end": 2409,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 2410,
+              "end": 2427,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onRemoveQueueItem",
+              "descriptor": "(Landroid/support/v4/media/MediaDescriptionCompat;)V",
+              "declaration": false
+            },
+            {
+              "start": 2482,
+              "end": 2495,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getParcelable",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+              "declaration": false
+            },
+            {
+              "start": 2673,
+              "end": 2679,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 2680,
+              "end": 2694,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onAddQueueItem",
+              "descriptor": "(Landroid/support/v4/media/MediaDescriptionCompat;I)V",
+              "declaration": false
+            },
+            {
+              "start": 2749,
+              "end": 2762,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getParcelable",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+              "declaration": false
+            },
+            {
+              "start": 2838,
+              "end": 2844,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getInt",
+              "descriptor": "(Ljava/lang/String;)I",
+              "declaration": false
+            },
+            {
+              "start": 2994,
+              "end": 3000,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 3001,
+              "end": 3015,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onAddQueueItem",
+              "descriptor": "(Landroid/support/v4/media/MediaDescriptionCompat;)V",
+              "declaration": false
+            },
+            {
+              "start": 3070,
+              "end": 3083,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getParcelable",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+              "declaration": false
+            },
+            {
+              "start": 3375,
+              "end": 3381,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 3382,
+              "end": 3394,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "mSessionImpl",
+              "descriptor": "Ljava/lang/ref/WeakReference;",
+              "declaration": false
+            },
+            {
+              "start": 3395,
+              "end": 3398,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/ref/WeakReference;",
+              "name": "get",
+              "descriptor": "()Ljava/lang/Object;",
+              "declaration": false
+            },
+            {
+              "start": 3577,
+              "end": 3592,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$MediaSessionImplApi21;",
+              "name": "getSessionToken",
+              "descriptor": "()Landroid/support/v4/media/session/MediaSessionCompat$Token;",
+              "declaration": false
+            },
+            {
+              "start": 3672,
+              "end": 3686,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Token;",
+              "name": "getExtraBinder",
+              "descriptor": "()Landroid/support/v4/media/session/IMediaSession;",
+              "declaration": false
+            },
+            {
+              "start": 3758,
+              "end": 3766,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/IMediaSession;",
+              "name": "asBinder",
+              "descriptor": "()Landroid/os/IBinder;",
+              "declaration": false
+            },
+            {
+              "start": 3860,
+              "end": 3869,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/BundleCompat;",
+              "name": "putBinder",
+              "descriptor": "(Landroid/os/Bundle;Ljava/lang/String;Landroid/os/IBinder;)V",
+              "declaration": false
+            },
+            {
+              "start": 3953,
+              "end": 3962,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "putBundle",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 4026,
+              "end": 4048,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Token;",
+              "name": "getSessionToken2Bundle",
+              "descriptor": "()Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 4072,
+              "end": 4076,
+              "kind": "method",
+              "declaring_class": "Landroid/os/ResultReceiver;",
+              "name": "send",
+              "descriptor": "(ILandroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 4154,
+              "end": 4168,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onCustomAction",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "declaration": true
+            },
+            {
+              "start": 4244,
+              "end": 4253,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getBundle",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 4374,
+              "end": 4391,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat;",
+              "name": "ensureClassLoader",
+              "descriptor": "(Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 4415,
+              "end": 4421,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 4502,
+              "end": 4508,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 4587,
+              "end": 4593,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 4690,
+              "end": 4696,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 4795,
+              "end": 4801,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 4901,
+              "end": 4907,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 5017,
+              "end": 5023,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 5130,
+              "end": 5136,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 5248,
+              "end": 5254,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "equals",
+              "descriptor": "(Ljava/lang/Object;)Z",
+              "declaration": false
+            },
+            {
+              "start": 5361,
+              "end": 5367,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 5368,
+              "end": 5382,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onCustomAction",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 5490,
+              "end": 5496,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 5497,
+              "end": 5508,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onSetRating",
+              "descriptor": "(Landroid/support/v4/media/RatingCompat;Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 5553,
+              "end": 5566,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getParcelable",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+              "declaration": false
+            },
+            {
+              "start": 5766,
+              "end": 5772,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 5773,
+              "end": 5789,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onSetShuffleMode",
+              "descriptor": "(I)V",
+              "declaration": false
+            },
+            {
+              "start": 5793,
+              "end": 5799,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getInt",
+              "descriptor": "(Ljava/lang/String;)I",
+              "declaration": false
+            },
+            {
+              "start": 5987,
+              "end": 5993,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 5994,
+              "end": 6009,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onSetRepeatMode",
+              "descriptor": "(I)V",
+              "declaration": false
+            },
+            {
+              "start": 6013,
+              "end": 6019,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getInt",
+              "descriptor": "(Ljava/lang/String;)I",
+              "declaration": false
+            },
+            {
+              "start": 6194,
+              "end": 6200,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 6201,
+              "end": 6223,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onSetCaptioningEnabled",
+              "descriptor": "(Z)V",
+              "declaration": false
+            },
+            {
+              "start": 6227,
+              "end": 6237,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getBoolean",
+              "descriptor": "(Ljava/lang/String;)Z",
+              "declaration": false
+            },
+            {
+              "start": 6407,
+              "end": 6413,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 6414,
+              "end": 6430,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onPrepareFromUri",
+              "descriptor": "(Landroid/net/Uri;Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 6453,
+              "end": 6466,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getParcelable",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+              "declaration": false
+            },
+            {
+              "start": 6615,
+              "end": 6621,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 6622,
+              "end": 6641,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onPrepareFromSearch",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 6645,
+              "end": 6654,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getString",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 6793,
+              "end": 6799,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 6800,
+              "end": 6820,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onPrepareFromMediaId",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 6824,
+              "end": 6833,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getString",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 6963,
+              "end": 6969,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 6970,
+              "end": 6979,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onPrepare",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 7031,
+              "end": 7037,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 7038,
+              "end": 7051,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onPlayFromUri",
+              "descriptor": "(Landroid/net/Uri;Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 7074,
+              "end": 7087,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getParcelable",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+              "declaration": false
+            },
+            {
+              "start": 7201,
+              "end": 7214,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onFastForward",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 7236,
+              "end": 7242,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 7243,
+              "end": 7256,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onFastForward",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 7302,
+              "end": 7320,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onMediaButtonEvent",
+              "descriptor": "(Landroid/content/Intent;)Z",
+              "declaration": true
+            },
+            {
+              "start": 7374,
+              "end": 7380,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 7381,
+              "end": 7399,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onMediaButtonEvent",
+              "descriptor": "(Landroid/content/Intent;)Z",
+              "declaration": false
+            },
+            {
+              "start": 7428,
+              "end": 7435,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onPause",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 7457,
+              "end": 7463,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 7464,
+              "end": 7471,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onPause",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 7514,
+              "end": 7520,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onPlay",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 7542,
+              "end": 7548,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 7549,
+              "end": 7555,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onPlay",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 7598,
+              "end": 7615,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onPlayFromMediaId",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "declaration": true
+            },
+            {
+              "start": 7668,
+              "end": 7674,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 7675,
+              "end": 7692,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onPlayFromMediaId",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 7741,
+              "end": 7757,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onPlayFromSearch",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "declaration": true
+            },
+            {
+              "start": 7810,
+              "end": 7816,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 7817,
+              "end": 7833,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onPlayFromSearch",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 7882,
+              "end": 7890,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onRewind",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 7912,
+              "end": 7918,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 7919,
+              "end": 7927,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onRewind",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 7970,
+              "end": 7978,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onSeekTo",
+              "descriptor": "(J)V",
+              "declaration": true
+            },
+            {
+              "start": 8007,
+              "end": 8013,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 8014,
+              "end": 8022,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onSeekTo",
+              "descriptor": "(J)V",
+              "declaration": false
+            },
+            {
+              "start": 8067,
+              "end": 8078,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onSetRating",
+              "descriptor": "(Ljava/lang/Object;)V",
+              "declaration": true
+            },
+            {
+              "start": 8109,
+              "end": 8115,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 8116,
+              "end": 8127,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onSetRating",
+              "descriptor": "(Landroid/support/v4/media/RatingCompat;)V",
+              "declaration": false
+            },
+            {
+              "start": 8166,
+              "end": 8176,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/RatingCompat;",
+              "name": "fromRating",
+              "descriptor": "(Ljava/lang/Object;)Landroid/support/v4/media/RatingCompat;",
+              "declaration": false
+            },
+            {
+              "start": 8222,
+              "end": 8233,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onSetRating",
+              "descriptor": "(Ljava/lang/Object;Landroid/os/Bundle;)V",
+              "declaration": true
+            },
+            {
+              "start": 8312,
+              "end": 8324,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onSkipToNext",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 8346,
+              "end": 8352,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 8353,
+              "end": 8365,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onSkipToNext",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 8408,
+              "end": 8424,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onSkipToPrevious",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 8446,
+              "end": 8452,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 8453,
+              "end": 8469,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onSkipToPrevious",
+              "descriptor": "()V",
+              "declaration": false
+            },
+            {
+              "start": 8512,
+              "end": 8529,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onSkipToQueueItem",
+              "descriptor": "(J)V",
+              "declaration": true
+            },
+            {
+              "start": 8558,
+              "end": 8564,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 8565,
+              "end": 8582,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onSkipToQueueItem",
+              "descriptor": "(J)V",
+              "declaration": false
+            },
+            {
+              "start": 8627,
+              "end": 8633,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "onStop",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 8655,
+              "end": 8661,
+              "kind": "field",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback$StubApi21;",
+              "name": "this$0",
+              "descriptor": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "declaration": false
+            },
+            {
+              "start": 8662,
+              "end": 8668,
+              "kind": "method",
+              "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat$Callback;",
+              "name": "onStop",
+              "descriptor": "()V",
+              "declaration": false
+            }
+          ]
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 32
+  },
+  "created_at": "2026-12-29T11:49:42.030Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

@@ -1,0 +1,1134 @@
+{
+  "call_id": "038_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "aLkoSR4vzzGC9Qm2HM1_5rQ_",
+    "class_name": "androidx.core.app.Person"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Landroidx/core/app/Person;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.app;\\npublic class Person {\\n    private static final String ICON_KEY = \\\"icon\\\";\\n    private static final String IS_BOT_KEY = \\\"isBot\\\";\\n    private static final String IS_IMPORTANT_KEY = \\\"isImportant\\\";\\n    private static final String KEY_KEY = \\\"key\\\";\\n    private static final String NAME_KEY = \\\"name\\\";\\n    private static final String URI_KEY = \\\"uri\\\";\\n    androidx.core.graphics.drawable.IconCompat mIcon;\\n    boolean mIsBot;\\n    boolean mIsImportant;\\n    String mKey;\\n    CharSequence mName;\\n    String mUri;\\n\\n    Person(androidx.core.app.Person$Builder p2)\\n    {\\n        this.mName = p2.mName;\\n        this.mIcon = p2.mIcon;\\n        this.mUri = p2.mUri;\\n        this.mKey = p2.mKey;\\n        this.mIsBot = p2.mIsBot;\\n        this.mIsImportant = p2.mIsImportant;\\n        return;\\n    }\\n\\n    public static androidx.core.app.Person fromAndroidPerson(android.app.Person p2)\\n    {\\n        boolean v1_1;\\n        androidx.core.app.Person v0_8 = new androidx.core.app.Person$Builder().setName(p2.getName());\\n        if (p2.getIcon() == null) {\\n            v1_1 = 0;\\n        } else {\\n            v1_1 = androidx.core.graphics.drawable.IconCompat.createFromIcon(p2.getIcon());\\n        }\\n        return v0_8.setIcon(v1_1).setUri(p2.getUri()).setKey(p2.getKey()).setBot(p2.isBot()).setImportant(p2.isImportant()).build();\\n    }\\n\\n    public static androidx.core.app.Person fromBundle(android.os.Bundle p3)\\n    {\\n        boolean v2_0;\\n        android.os.Bundle v0_1 = p3.getBundle(\\\"icon\\\");\\n        androidx.core.app.Person v1_8 = new androidx.core.app.Person$Builder().setName(p3.getCharSequence(\\\"name\\\"));\\n        if (v0_1 == null) {\\n            v2_0 = 0;\\n        } else {\\n            v2_0 = androidx.core.graphics.drawable.IconCompat.createFromBundle(v0_1);\\n        }\\n        return v1_8.setIcon(v2_0).setUri(p3.getString(\\\"uri\\\")).setKey(p3.getString(\\\"key\\\")).setBot(p3.getBoolean(\\\"isBot\\\")).setImportant(p3.getBoolean(\\\"isImportant\\\")).build();\\n    }\\n\\n    public static androidx.core.app.Person fromPersistableBundle(android.os.PersistableBundle p2)\\n    {\\n        return new androidx.core.app.Person$Builder().setName(p2.getString(\\\"name\\\")).setUri(p2.getString(\\\"uri\\\")).setKey(p2.getString(\\\"key\\\")).setBot(p2.getBoolean(\\\"isBot\\\")).setImportant(p2.getBoolean(\\\"isImportant\\\")).build();\\n    }\\n\\n    public CharSequence getName()\\n    {\\n        return this.mName;\\n    }\\n\\n    public androidx.core.graphics.drawable.IconCompat getIcon()\\n    {\\n        return this.mIcon;\\n    }\\n\\n    public String getUri()\\n    {\\n        return this.mUri;\\n    }\\n\\n    public String getKey()\\n    {\\n        return this.mKey;\\n    }\\n\\n    public boolean isBot()\\n    {\\n        return this.mIsBot;\\n    }\\n\\n    public boolean isImportant()\\n    {\\n        return this.mIsImportant;\\n    }\\n\\n    public android.app.Person toAndroidPerson()\\n    {\\n        boolean v1_1;\\n        android.app.Person v0_8 = new android.app.Person$Builder().setName(this.getName());\\n        if (this.getIcon() == null) {\\n            v1_1 = 0;\\n        } else {\\n            v1_1 = this.getIcon().toIcon();\\n        }\\n        return v0_8.setIcon(v1_1).setUri(this.getUri()).setKey(this.getKey()).setBot(this.isBot()).setImportant(this.isImportant()).build();\\n    }\\n\\n    public androidx.core.app.Person$Builder toBuilder()\\n    {\\n        return new androidx.core.app.Person$Builder(this);\\n    }\\n\\n    public android.os.Bundle toBundle()\\n    {\\n        boolean v1_6;\\n        android.os.Bundle v0_1 = new android.os.Bundle();\\n        v0_1.putCharSequence(\\\"name\\\", this.mName);\\n        boolean v1_5 = this.mIcon;\\n        if (!v1_5) {\\n            v1_6 = 0;\\n        } else {\\n            v1_6 = v1_5.toBundle();\\n        }\\n        v0_1.putBundle(\\\"icon\\\", v1_6);\\n        v0_1.putString(\\\"uri\\\", this.mUri);\\n        v0_1.putString(\\\"key\\\", this.mKey);\\n        v0_1.putBoolean(\\\"isBot\\\", this.mIsBot);\\n        v0_1.putBoolean(\\\"isImportant\\\", this.mIsImportant);\\n        return v0_1;\\n    }\\n\\n    public android.os.PersistableBundle toPersistableBundle()\\n    {\\n        boolean v1_4;\\n        android.os.PersistableBundle v0_1 = new android.os.PersistableBundle();\\n        boolean v1_3 = this.mName;\\n        if (!v1_3) {\\n            v1_4 = 0;\\n        } else {\\n            v1_4 = v1_3.toString();\\n        }\\n        v0_1.putString(\\\"name\\\", v1_4);\\n        v0_1.putString(\\\"uri\\\", this.mUri);\\n        v0_1.putString(\\\"key\\\", this.mKey);\\n        v0_1.putBoolean(\\\"isBot\\\", this.mIsBot);\\n        v0_1.putBoolean(\\\"isImportant\\\", this.mIsImportant);\\n        return v0_1;\\n    }\\n}\\n\",\"member_references\":[{\"start\":81,\"end\":89,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"ICON_KEY\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":132,\"end\":142,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"IS_BOT_KEY\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":186,\"end\":202,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"IS_IMPORTANT_KEY\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":252,\"end\":259,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"KEY_KEY\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":301,\"end\":309,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"NAME_KEY\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":352,\"end\":359,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"URI_KEY\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":416,\"end\":421,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIcon\",\"descriptor\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":true},{\"start\":435,\"end\":441,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIsBot\",\"descriptor\":\"Z\",\"declaration\":true},{\"start\":455,\"end\":467,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIsImportant\",\"descriptor\":\"Z\",\"declaration\":true},{\"start\":480,\"end\":484,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mKey\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":503,\"end\":508,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mName\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":521,\"end\":525,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mUri\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":532,\"end\":538,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"<init>\",\"descriptor\":\"(Landroidx/core/app/Person$Builder;)V\",\"declaration\":true},{\"start\":595,\"end\":600,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mName\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":606,\"end\":611,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"mName\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":626,\"end\":631,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIcon\",\"descriptor\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":false},{\"start\":637,\"end\":642,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"mIcon\",\"descriptor\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":false},{\"start\":657,\"end\":661,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mUri\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":667,\"end\":671,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"mUri\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":686,\"end\":690,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mKey\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":696,\"end\":700,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"mKey\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":715,\"end\":721,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIsBot\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":727,\"end\":733,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"mIsBot\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":748,\"end\":760,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIsImportant\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":766,\"end\":778,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"mIsImportant\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":846,\"end\":863,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"fromAndroidPerson\",\"descriptor\":\"(Landroid/app/Person;)Landroidx/core/app/Person;\",\"declaration\":true},{\"start\":994,\"end\":1001,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setName\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":1005,\"end\":1012,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":1032,\"end\":1039,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person;\",\"name\":\"getIcon\",\"descriptor\":\"()Landroid/graphics/drawable/Icon;\",\"declaration\":false},{\"start\":1154,\"end\":1168,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"name\":\"createFromIcon\",\"descriptor\":\"(Landroid/graphics/drawable/Icon;)Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":false},{\"start\":1172,\"end\":1179,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person;\",\"name\":\"getIcon\",\"descriptor\":\"()Landroid/graphics/drawable/Icon;\",\"declaration\":false},{\"start\":1214,\"end\":1221,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setIcon\",\"descriptor\":\"(Landroidx/core/graphics/drawable/IconCompat;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":1228,\"end\":1234,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setUri\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":1238,\"end\":1244,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person;\",\"name\":\"getUri\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1248,\"end\":1254,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setKey\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":1258,\"end\":1264,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person;\",\"name\":\"getKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1268,\"end\":1274,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setBot\",\"descriptor\":\"(Z)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":1278,\"end\":1283,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person;\",\"name\":\"isBot\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":1287,\"end\":1299,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setImportant\",\"descriptor\":\"(Z)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":1303,\"end\":1314,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person;\",\"name\":\"isImportant\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":1318,\"end\":1323,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"build\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":1377,\"end\":1387,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"fromBundle\",\"descriptor\":\"(Landroid/os/Bundle;)Landroidx/core/app/Person;\",\"declaration\":true},{\"start\":1474,\"end\":1483,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBundle\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":1572,\"end\":1579,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setName\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":1583,\"end\":1598,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getCharSequence\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":1738,\"end\":1754,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"name\":\"createFromBundle\",\"descriptor\":\"(Landroid/os/Bundle;)Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":false},{\"start\":1792,\"end\":1799,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setIcon\",\"descriptor\":\"(Landroidx/core/graphics/drawable/IconCompat;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":1806,\"end\":1812,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setUri\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":1816,\"end\":1825,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":1834,\"end\":1840,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setKey\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":1844,\"end\":1853,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":1862,\"end\":1868,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setBot\",\"descriptor\":\"(Z)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":1872,\"end\":1882,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":1893,\"end\":1905,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setImportant\",\"descriptor\":\"(Z)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":1909,\"end\":1919,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":1936,\"end\":1941,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"build\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":1995,\"end\":2016,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"fromPersistableBundle\",\"descriptor\":\"(Landroid/os/PersistableBundle;)Landroidx/core/app/Person;\",\"declaration\":true},{\"start\":2110,\"end\":2117,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setName\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":2121,\"end\":2130,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PersistableBundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":2140,\"end\":2146,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setUri\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":2150,\"end\":2159,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PersistableBundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":2168,\"end\":2174,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setKey\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":2178,\"end\":2187,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PersistableBundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":2196,\"end\":2202,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setBot\",\"descriptor\":\"(Z)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":2206,\"end\":2216,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PersistableBundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":2227,\"end\":2239,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"setImportant\",\"descriptor\":\"(Z)Landroidx/core/app/Person$Builder;\",\"declaration\":false},{\"start\":2243,\"end\":2253,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PersistableBundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":2270,\"end\":2275,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person$Builder;\",\"name\":\"build\",\"descriptor\":\"()Landroidx/core/app/Person;\",\"declaration\":false},{\"start\":2310,\"end\":2317,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":2346,\"end\":2351,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mName\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":2414,\"end\":2421,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getIcon\",\"descriptor\":\"()Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":true},{\"start\":2450,\"end\":2455,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIcon\",\"descriptor\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":false},{\"start\":2482,\"end\":2488,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getUri\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":true},{\"start\":2517,\"end\":2521,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mUri\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":2548,\"end\":2554,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":true},{\"start\":2583,\"end\":2587,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mKey\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":2615,\"end\":2620,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"isBot\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":2649,\"end\":2655,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIsBot\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":2683,\"end\":2694,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"isImportant\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":2723,\"end\":2735,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIsImportant\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":2774,\"end\":2789,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"toAndroidPerson\",\"descriptor\":\"()Landroid/app/Person;\",\"declaration\":true},{\"start\":2887,\"end\":2894,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person$Builder;\",\"name\":\"setName\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroid/app/Person$Builder;\",\"declaration\":false},{\"start\":2900,\"end\":2907,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getName\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":2929,\"end\":2936,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getIcon\",\"descriptor\":\"()Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":false},{\"start\":3013,\"end\":3020,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getIcon\",\"descriptor\":\"()Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":false},{\"start\":3023,\"end\":3029,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"name\":\"toIcon\",\"descriptor\":\"()Landroid/graphics/drawable/Icon;\",\"declaration\":false},{\"start\":3063,\"end\":3070,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person$Builder;\",\"name\":\"setIcon\",\"descriptor\":\"(Landroid/graphics/drawable/Icon;)Landroid/app/Person$Builder;\",\"declaration\":false},{\"start\":3077,\"end\":3083,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person$Builder;\",\"name\":\"setUri\",\"descriptor\":\"(Ljava/lang/String;)Landroid/app/Person$Builder;\",\"declaration\":false},{\"start\":3089,\"end\":3095,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getUri\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3099,\"end\":3105,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person$Builder;\",\"name\":\"setKey\",\"descriptor\":\"(Ljava/lang/String;)Landroid/app/Person$Builder;\",\"declaration\":false},{\"start\":3111,\"end\":3117,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"getKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3121,\"end\":3127,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person$Builder;\",\"name\":\"setBot\",\"descriptor\":\"(Z)Landroid/app/Person$Builder;\",\"declaration\":false},{\"start\":3133,\"end\":3138,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"isBot\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":3142,\"end\":3154,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person$Builder;\",\"name\":\"setImportant\",\"descriptor\":\"(Z)Landroid/app/Person$Builder;\",\"declaration\":false},{\"start\":3160,\"end\":3171,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"isImportant\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":3175,\"end\":3180,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Person$Builder;\",\"name\":\"build\",\"descriptor\":\"()Landroid/app/Person;\",\"declaration\":false},{\"start\":3235,\"end\":3244,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"toBuilder\",\"descriptor\":\"()Landroidx/core/app/Person$Builder;\",\"declaration\":true},{\"start\":3348,\"end\":3356,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"toBundle\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":true},{\"start\":3458,\"end\":3473,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putCharSequence\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/CharSequence;)V\",\"declaration\":false},{\"start\":3487,\"end\":3492,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mName\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":3523,\"end\":3528,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIcon\",\"descriptor\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":false},{\"start\":3614,\"end\":3622,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"name\":\"toBundle\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":3649,\"end\":3658,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putBundle\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":3687,\"end\":3696,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putString\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":3709,\"end\":3713,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mUri\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":3729,\"end\":3738,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putString\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":3751,\"end\":3755,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mKey\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":3771,\"end\":3781,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putBoolean\",\"descriptor\":\"(Ljava/lang/String;Z)V\",\"declaration\":false},{\"start\":3796,\"end\":3802,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIsBot\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":3818,\"end\":3828,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putBoolean\",\"descriptor\":\"(Ljava/lang/String;Z)V\",\"declaration\":false},{\"start\":3849,\"end\":3861,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIsImportant\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":3932,\"end\":3951,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"toPersistableBundle\",\"descriptor\":\"()Landroid/os/PersistableBundle;\",\"declaration\":true},{\"start\":4090,\"end\":4095,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mName\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":4181,\"end\":4189,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/CharSequence;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":4216,\"end\":4225,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PersistableBundle;\",\"name\":\"putString\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":4254,\"end\":4263,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PersistableBundle;\",\"name\":\"putString\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":4276,\"end\":4280,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mUri\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":4296,\"end\":4305,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PersistableBundle;\",\"name\":\"putString\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":4318,\"end\":4322,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mKey\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":4338,\"end\":4348,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PersistableBundle;\",\"name\":\"putBoolean\",\"descriptor\":\"(Ljava/lang/String;Z)V\",\"declaration\":false},{\"start\":4363,\"end\":4369,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIsBot\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":4385,\"end\":4395,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/PersistableBundle;\",\"name\":\"putBoolean\",\"descriptor\":\"(Ljava/lang/String;Z)V\",\"declaration\":false},{\"start\":4416,\"end\":4428,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/Person;\",\"name\":\"mIsImportant\",\"descriptor\":\"Z\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Landroidx/core/app/Person;",
+      "dex_name": "classes.dex",
+      "source": "package androidx.core.app;\npublic class Person {\n    private static final String ICON_KEY = \"icon\";\n    private static final String IS_BOT_KEY = \"isBot\";\n    private static final String IS_IMPORTANT_KEY = \"isImportant\";\n    private static final String KEY_KEY = \"key\";\n    private static final String NAME_KEY = \"name\";\n    private static final String URI_KEY = \"uri\";\n    androidx.core.graphics.drawable.IconCompat mIcon;\n    boolean mIsBot;\n    boolean mIsImportant;\n    String mKey;\n    CharSequence mName;\n    String mUri;\n\n    Person(androidx.core.app.Person$Builder p2)\n    {\n        this.mName = p2.mName;\n        this.mIcon = p2.mIcon;\n        this.mUri = p2.mUri;\n        this.mKey = p2.mKey;\n        this.mIsBot = p2.mIsBot;\n        this.mIsImportant = p2.mIsImportant;\n        return;\n    }\n\n    public static androidx.core.app.Person fromAndroidPerson(android.app.Person p2)\n    {\n        boolean v1_1;\n        androidx.core.app.Person v0_8 = new androidx.core.app.Person$Builder().setName(p2.getName());\n        if (p2.getIcon() == null) {\n            v1_1 = 0;\n        } else {\n            v1_1 = androidx.core.graphics.drawable.IconCompat.createFromIcon(p2.getIcon());\n        }\n        return v0_8.setIcon(v1_1).setUri(p2.getUri()).setKey(p2.getKey()).setBot(p2.isBot()).setImportant(p2.isImportant()).build();\n    }\n\n    public static androidx.core.app.Person fromBundle(android.os.Bundle p3)\n    {\n        boolean v2_0;\n        android.os.Bundle v0_1 = p3.getBundle(\"icon\");\n        androidx.core.app.Person v1_8 = new androidx.core.app.Person$Builder().setName(p3.getCharSequence(\"name\"));\n        if (v0_1 == null) {\n            v2_0 = 0;\n        } else {\n            v2_0 = androidx.core.graphics.drawable.IconCompat.createFromBundle(v0_1);\n        }\n        return v1_8.setIcon(v2_0).setUri(p3.getString(\"uri\")).setKey(p3.getString(\"key\")).setBot(p3.getBoolean(\"isBot\")).setImportant(p3.getBoolean(\"isImportant\")).build();\n    }\n\n    public static androidx.core.app.Person fromPersistableBundle(android.os.PersistableBundle p2)\n    {\n        return new androidx.core.app.Person$Builder().setName(p2.getString(\"name\")).setUri(p2.getString(\"uri\")).setKey(p2.getString(\"key\")).setBot(p2.getBoolean(\"isBot\")).setImportant(p2.getBoolean(\"isImportant\")).build();\n    }\n\n    public CharSequence getName()\n    {\n        return this.mName;\n    }\n\n    public androidx.core.graphics.drawable.IconCompat getIcon()\n    {\n        return this.mIcon;\n    }\n\n    public String getUri()\n    {\n        return this.mUri;\n    }\n\n    public String getKey()\n    {\n        return this.mKey;\n    }\n\n    public boolean isBot()\n    {\n        return this.mIsBot;\n    }\n\n    public boolean isImportant()\n    {\n        return this.mIsImportant;\n    }\n\n    public android.app.Person toAndroidPerson()\n    {\n        boolean v1_1;\n        android.app.Person v0_8 = new android.app.Person$Builder().setName(this.getName());\n        if (this.getIcon() == null) {\n            v1_1 = 0;\n        } else {\n            v1_1 = this.getIcon().toIcon();\n        }\n        return v0_8.setIcon(v1_1).setUri(this.getUri()).setKey(this.getKey()).setBot(this.isBot()).setImportant(this.isImportant()).build();\n    }\n\n    public androidx.core.app.Person$Builder toBuilder()\n    {\n        return new androidx.core.app.Person$Builder(this);\n    }\n\n    public android.os.Bundle toBundle()\n    {\n        boolean v1_6;\n        android.os.Bundle v0_1 = new android.os.Bundle();\n        v0_1.putCharSequence(\"name\", this.mName);\n        boolean v1_5 = this.mIcon;\n        if (!v1_5) {\n            v1_6 = 0;\n        } else {\n            v1_6 = v1_5.toBundle();\n        }\n        v0_1.putBundle(\"icon\", v1_6);\n        v0_1.putString(\"uri\", this.mUri);\n        v0_1.putString(\"key\", this.mKey);\n        v0_1.putBoolean(\"isBot\", this.mIsBot);\n        v0_1.putBoolean(\"isImportant\", this.mIsImportant);\n        return v0_1;\n    }\n\n    public android.os.PersistableBundle toPersistableBundle()\n    {\n        boolean v1_4;\n        android.os.PersistableBundle v0_1 = new android.os.PersistableBundle();\n        boolean v1_3 = this.mName;\n        if (!v1_3) {\n            v1_4 = 0;\n        } else {\n            v1_4 = v1_3.toString();\n        }\n        v0_1.putString(\"name\", v1_4);\n        v0_1.putString(\"uri\", this.mUri);\n        v0_1.putString(\"key\", this.mKey);\n        v0_1.putBoolean(\"isBot\", this.mIsBot);\n        v0_1.putBoolean(\"isImportant\", this.mIsImportant);\n        return v0_1;\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 81,
+          "end": 89,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "ICON_KEY",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 132,
+          "end": 142,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "IS_BOT_KEY",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 186,
+          "end": 202,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "IS_IMPORTANT_KEY",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 252,
+          "end": 259,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "KEY_KEY",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 301,
+          "end": 309,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "NAME_KEY",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 352,
+          "end": 359,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "URI_KEY",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 416,
+          "end": 421,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIcon",
+          "descriptor": "Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": true
+        },
+        {
+          "start": 435,
+          "end": 441,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIsBot",
+          "descriptor": "Z",
+          "declaration": true
+        },
+        {
+          "start": 455,
+          "end": 467,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIsImportant",
+          "descriptor": "Z",
+          "declaration": true
+        },
+        {
+          "start": 480,
+          "end": 484,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mKey",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 503,
+          "end": 508,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mName",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": true
+        },
+        {
+          "start": 521,
+          "end": 525,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mUri",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 532,
+          "end": 538,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "<init>",
+          "descriptor": "(Landroidx/core/app/Person$Builder;)V",
+          "declaration": true
+        },
+        {
+          "start": 595,
+          "end": 600,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mName",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 606,
+          "end": 611,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "mName",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 626,
+          "end": 631,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIcon",
+          "descriptor": "Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": false
+        },
+        {
+          "start": 637,
+          "end": 642,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "mIcon",
+          "descriptor": "Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": false
+        },
+        {
+          "start": 657,
+          "end": 661,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mUri",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 667,
+          "end": 671,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "mUri",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 686,
+          "end": 690,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mKey",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 696,
+          "end": 700,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "mKey",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 715,
+          "end": 721,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIsBot",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 727,
+          "end": 733,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "mIsBot",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 748,
+          "end": 760,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIsImportant",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 766,
+          "end": 778,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "mIsImportant",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 846,
+          "end": 863,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "fromAndroidPerson",
+          "descriptor": "(Landroid/app/Person;)Landroidx/core/app/Person;",
+          "declaration": true
+        },
+        {
+          "start": 994,
+          "end": 1001,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setName",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 1005,
+          "end": 1012,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 1032,
+          "end": 1039,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person;",
+          "name": "getIcon",
+          "descriptor": "()Landroid/graphics/drawable/Icon;",
+          "declaration": false
+        },
+        {
+          "start": 1154,
+          "end": 1168,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/graphics/drawable/IconCompat;",
+          "name": "createFromIcon",
+          "descriptor": "(Landroid/graphics/drawable/Icon;)Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": false
+        },
+        {
+          "start": 1172,
+          "end": 1179,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person;",
+          "name": "getIcon",
+          "descriptor": "()Landroid/graphics/drawable/Icon;",
+          "declaration": false
+        },
+        {
+          "start": 1214,
+          "end": 1221,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setIcon",
+          "descriptor": "(Landroidx/core/graphics/drawable/IconCompat;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 1228,
+          "end": 1234,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setUri",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 1238,
+          "end": 1244,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person;",
+          "name": "getUri",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1248,
+          "end": 1254,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setKey",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 1258,
+          "end": 1264,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person;",
+          "name": "getKey",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1268,
+          "end": 1274,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setBot",
+          "descriptor": "(Z)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 1278,
+          "end": 1283,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person;",
+          "name": "isBot",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 1287,
+          "end": 1299,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setImportant",
+          "descriptor": "(Z)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 1303,
+          "end": 1314,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person;",
+          "name": "isImportant",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 1318,
+          "end": 1323,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "build",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 1377,
+          "end": 1387,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "fromBundle",
+          "descriptor": "(Landroid/os/Bundle;)Landroidx/core/app/Person;",
+          "declaration": true
+        },
+        {
+          "start": 1474,
+          "end": 1483,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBundle",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 1572,
+          "end": 1579,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setName",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 1583,
+          "end": 1598,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getCharSequence",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 1738,
+          "end": 1754,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/graphics/drawable/IconCompat;",
+          "name": "createFromBundle",
+          "descriptor": "(Landroid/os/Bundle;)Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": false
+        },
+        {
+          "start": 1792,
+          "end": 1799,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setIcon",
+          "descriptor": "(Landroidx/core/graphics/drawable/IconCompat;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 1806,
+          "end": 1812,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setUri",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 1816,
+          "end": 1825,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1834,
+          "end": 1840,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setKey",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 1844,
+          "end": 1853,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1862,
+          "end": 1868,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setBot",
+          "descriptor": "(Z)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 1872,
+          "end": 1882,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBoolean",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 1893,
+          "end": 1905,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setImportant",
+          "descriptor": "(Z)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 1909,
+          "end": 1919,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBoolean",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 1936,
+          "end": 1941,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "build",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 1995,
+          "end": 2016,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "fromPersistableBundle",
+          "descriptor": "(Landroid/os/PersistableBundle;)Landroidx/core/app/Person;",
+          "declaration": true
+        },
+        {
+          "start": 2110,
+          "end": 2117,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setName",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 2121,
+          "end": 2130,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PersistableBundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2140,
+          "end": 2146,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setUri",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 2150,
+          "end": 2159,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PersistableBundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2168,
+          "end": 2174,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setKey",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 2178,
+          "end": 2187,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PersistableBundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2196,
+          "end": 2202,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setBot",
+          "descriptor": "(Z)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 2206,
+          "end": 2216,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PersistableBundle;",
+          "name": "getBoolean",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 2227,
+          "end": 2239,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "setImportant",
+          "descriptor": "(Z)Landroidx/core/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 2243,
+          "end": 2253,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PersistableBundle;",
+          "name": "getBoolean",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 2270,
+          "end": 2275,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person$Builder;",
+          "name": "build",
+          "descriptor": "()Landroidx/core/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 2310,
+          "end": 2317,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": true
+        },
+        {
+          "start": 2346,
+          "end": 2351,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mName",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 2414,
+          "end": 2421,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getIcon",
+          "descriptor": "()Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": true
+        },
+        {
+          "start": 2450,
+          "end": 2455,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIcon",
+          "descriptor": "Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": false
+        },
+        {
+          "start": 2482,
+          "end": 2488,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getUri",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2517,
+          "end": 2521,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mUri",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2548,
+          "end": 2554,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getKey",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2583,
+          "end": 2587,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mKey",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2615,
+          "end": 2620,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "isBot",
+          "descriptor": "()Z",
+          "declaration": true
+        },
+        {
+          "start": 2649,
+          "end": 2655,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIsBot",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 2683,
+          "end": 2694,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "isImportant",
+          "descriptor": "()Z",
+          "declaration": true
+        },
+        {
+          "start": 2723,
+          "end": 2735,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIsImportant",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 2774,
+          "end": 2789,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "toAndroidPerson",
+          "descriptor": "()Landroid/app/Person;",
+          "declaration": true
+        },
+        {
+          "start": 2887,
+          "end": 2894,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person$Builder;",
+          "name": "setName",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroid/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 2900,
+          "end": 2907,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getName",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 2929,
+          "end": 2936,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getIcon",
+          "descriptor": "()Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": false
+        },
+        {
+          "start": 3013,
+          "end": 3020,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getIcon",
+          "descriptor": "()Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": false
+        },
+        {
+          "start": 3023,
+          "end": 3029,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/graphics/drawable/IconCompat;",
+          "name": "toIcon",
+          "descriptor": "()Landroid/graphics/drawable/Icon;",
+          "declaration": false
+        },
+        {
+          "start": 3063,
+          "end": 3070,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person$Builder;",
+          "name": "setIcon",
+          "descriptor": "(Landroid/graphics/drawable/Icon;)Landroid/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 3077,
+          "end": 3083,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person$Builder;",
+          "name": "setUri",
+          "descriptor": "(Ljava/lang/String;)Landroid/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 3089,
+          "end": 3095,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getUri",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3099,
+          "end": 3105,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person$Builder;",
+          "name": "setKey",
+          "descriptor": "(Ljava/lang/String;)Landroid/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 3111,
+          "end": 3117,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "getKey",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3121,
+          "end": 3127,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person$Builder;",
+          "name": "setBot",
+          "descriptor": "(Z)Landroid/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 3133,
+          "end": 3138,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "isBot",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 3142,
+          "end": 3154,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person$Builder;",
+          "name": "setImportant",
+          "descriptor": "(Z)Landroid/app/Person$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 3160,
+          "end": 3171,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "isImportant",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 3175,
+          "end": 3180,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Person$Builder;",
+          "name": "build",
+          "descriptor": "()Landroid/app/Person;",
+          "declaration": false
+        },
+        {
+          "start": 3235,
+          "end": 3244,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "toBuilder",
+          "descriptor": "()Landroidx/core/app/Person$Builder;",
+          "declaration": true
+        },
+        {
+          "start": 3348,
+          "end": 3356,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "toBundle",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": true
+        },
+        {
+          "start": 3458,
+          "end": 3473,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putCharSequence",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/CharSequence;)V",
+          "declaration": false
+        },
+        {
+          "start": 3487,
+          "end": 3492,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mName",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 3523,
+          "end": 3528,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIcon",
+          "descriptor": "Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": false
+        },
+        {
+          "start": 3614,
+          "end": 3622,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/graphics/drawable/IconCompat;",
+          "name": "toBundle",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 3649,
+          "end": 3658,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putBundle",
+          "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 3687,
+          "end": 3696,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putString",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 3709,
+          "end": 3713,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mUri",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3729,
+          "end": 3738,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putString",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 3751,
+          "end": 3755,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mKey",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3771,
+          "end": 3781,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putBoolean",
+          "descriptor": "(Ljava/lang/String;Z)V",
+          "declaration": false
+        },
+        {
+          "start": 3796,
+          "end": 3802,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIsBot",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 3818,
+          "end": 3828,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putBoolean",
+          "descriptor": "(Ljava/lang/String;Z)V",
+          "declaration": false
+        },
+        {
+          "start": 3849,
+          "end": 3861,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIsImportant",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 3932,
+          "end": 3951,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "toPersistableBundle",
+          "descriptor": "()Landroid/os/PersistableBundle;",
+          "declaration": true
+        },
+        {
+          "start": 4090,
+          "end": 4095,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mName",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 4181,
+          "end": 4189,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/CharSequence;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4216,
+          "end": 4225,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PersistableBundle;",
+          "name": "putString",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 4254,
+          "end": 4263,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PersistableBundle;",
+          "name": "putString",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 4276,
+          "end": 4280,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mUri",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4296,
+          "end": 4305,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PersistableBundle;",
+          "name": "putString",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 4318,
+          "end": 4322,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mKey",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4338,
+          "end": 4348,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PersistableBundle;",
+          "name": "putBoolean",
+          "descriptor": "(Ljava/lang/String;Z)V",
+          "declaration": false
+        },
+        {
+          "start": 4363,
+          "end": 4369,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIsBot",
+          "descriptor": "Z",
+          "declaration": false
+        },
+        {
+          "start": 4385,
+          "end": 4395,
+          "kind": "method",
+          "declaring_class": "Landroid/os/PersistableBundle;",
+          "name": "putBoolean",
+          "descriptor": "(Ljava/lang/String;Z)V",
+          "declaration": false
+        },
+        {
+          "start": 4416,
+          "end": 4428,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/Person;",
+          "name": "mIsImportant",
+          "descriptor": "Z",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-29T10:51:10.316Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

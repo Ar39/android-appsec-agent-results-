@@ -1,0 +1,39 @@
+{
+  "call_id": "029_frida_get_messages",
+  "tool": "mcp__frida_mobile_mcp__get_messages",
+  "args": {
+    "session_id": "c25ae349-b46b-458d-9c69-ac9fa6080562",
+    "since": 0,
+    "limit": 500,
+    "response_format": "json"
+  },
+  "is_error": true,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "1b67f52a-3efb-4591-a137-cb355f288e42",
+      "error": {
+        "code": "SESSION_NOT_FOUND",
+        "category": "request",
+        "message": "Session \"c25ae349-b46b-458d-9c69-ac9fa6080562\" not found.",
+        "retryable": false,
+        "recovery_actions": [
+          {
+            "tool": "get_status",
+            "reason": "List active sessions"
+          }
+        ],
+        "context": {},
+        "evidence_id": "1b67f52a-3efb-4591-a137-cb355f288e42"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"error\": {\n    \"code\": \"SESSION_NOT_FOUND\",\n    \"category\": \"request\",\n    \"message\": \"Session \\\"c25ae349-b46b-458d-9c69-ac9fa6080562\\\" not found.\",\n    \"retryable\": false,\n    \"recovery_actions\": [\n      {\n        \"tool\": \"get_status\",\n        \"reason\": \"List active sessions\"\n      }\n    ],\n    \"context\": {},\n    \"evidence_id\": \"1b67f52a-3efb-4591-a137-cb355f288e42\"\n  }\n}"
+      }
+    ],
+    "isError": true
+  },
+  "created_at": "2026-12-28T16:00:36.636Z",
+  "source_tool": "mcp__frida_mobile_mcp__get_messages"
+}

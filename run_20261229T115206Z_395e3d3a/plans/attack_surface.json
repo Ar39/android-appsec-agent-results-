@@ -1,0 +1,219 @@
+{
+  "run_id": "run_20261229T115206Z_395e3d3a",
+  "attack_surface": "Manifest exposes com.insecureshop.WebViewActivity through a VIEW/BROWSABLE deeplink (scheme insecureshop, host com.insecureshop) and com.insecureshop.WebView2Activity through a custom BROWSABLE action. On targetSdk 29 both are default-exported because they define intent filters. Both activities enable JavaScript and setAllowUniversalAccessFromFileURLs(true), and both load URLs derived from attacker-influenced Intent/Uri data. WebViewActivity additionally registers CustomWebViewClient, whose onReceivedSslError handler calls SslErrorHandler.proceed() without a cancel path. WebView2Activity also processes a Parcelable extra_intent and calls startActivity before its URL-loading branches, creating a potential redirection path into the non-exported PrivateActivity, which itself loads a url string extra into a WebView with JavaScript and universal file access enabled. No addJavascriptInterface or evaluateJavascript evidence is present in the supplied ASC data. Other exported components exist, but this plan focuses on the WebView attack surface.",
+  "candidates": [
+    {
+      "finding_candidate_id": "candidate_webviewactivity_deeplink_url",
+      "vulnerability_type": "Unvalidated Deep Link URL Load into WebView",
+      "affected_component": "com.insecureshop.WebViewActivity (WebView.loadUrl)",
+      "source": "External VIEW/BROWSABLE deeplink insecureshop://com.insecureshop/web?url=...; WebViewActivity.onCreate obtains Intent data via Intent.getData() (sm_006) and the URL via Uri.getQueryParameter(\"url\") (sm_036).",
+      "sink": "WebView.loadUrl(String) in WebViewActivity.onCreate (sm_003), with JavaScript enabled by setJavaScriptEnabled(true) (sm_040) and universal file-URL access enabled by setAllowUniversalAccessFromFileURLs(true) (sm_043).",
+      "attack_path": "An external browser or app invokes the exported deeplink insecureshop://com.insecureshop/web?url=<attacker-controlled URL>. In WebViewActivity.onCreate the path \"/web\" branch takes the url query parameter without scheme, host, or content validation and passes it directly to WebView.loadUrl. The resulting page runs with JavaScript enabled. The separate \"/webview\" branch uses a suffix check against insecureshopapp.com, which is also bypassable by attacker-controlled hostnames ending with that string, but the \"/web\" path already permits arbitrary URLs.",
+      "preconditions": [
+        "Attacker can cause a user or browser to invoke the exported insecureshop://com.insecureshop deeplink.",
+        "Intent data path is exactly /web or a bypassable /webview value.",
+        "The url query parameter is present and non-null.",
+        "WebViewActivity can render external or file URLs on the device."
+      ],
+      "static_evidence_refs": [
+        "sm_003",
+        "sm_006",
+        "sm_036",
+        "sm_040",
+        "sm_043"
+      ],
+      "manifest_reachability": "PUBLIC",
+      "entry_component": "com.insecureshop.WebViewActivity",
+      "external_attack_claimed": true,
+      "model_manifest_reachability": "PUBLIC",
+      "reachability": {
+        "component": "com.insecureshop.WebViewActivity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      }
+    },
+    {
+      "finding_candidate_id": "candidate_webview2_intent_url",
+      "vulnerability_type": "Unvalidated Intent or Extra URL Load into WebView",
+      "affected_component": "com.insecureshop.WebView2Activity (WebView.loadUrl)",
+      "source": "Exported WebView2Activity matching action com.insecureshop.action.WEBVIEW; onCreate consumes Intent.getDataString() (sm_007), Intent.getData()/Uri.getQueryParameter(\"url\") (sm_005, sm_035), and Intent extras Bundle.getString(\"url\") (sm_034).",
+      "sink": "WebView.loadUrl(String) in WebView2Activity.onCreate (sm_002), with JavaScript enabled by setJavaScriptEnabled(true) (sm_039) and universal file-URL access enabled by setAllowUniversalAccessFromFileURLs(true) (sm_042).",
+      "attack_path": "An external app sends an Intent matching com.insecureshop.action.WEBVIEW. When extra_intent is absent, WebView2Activity selects the first nonblank URL source from Intent.getDataString(), the url query parameter, or the url string extra and passes that value directly to WebView.loadUrl. No URL allowlist or WebViewClient is registered in this activity. A malicious app or browser can therefore make the WebView load attacker-controlled web, file, content, or javascript URLs with JavaScript enabled.",
+      "preconditions": [
+        "Attacker can send an implicit or explicit Intent to the exported WebView2Activity.",
+        "One of dataString, url query parameter, or url string extra is populated and nonblank.",
+        "The device WebView permits the selected URL scheme.",
+        "No additional caller authentication or signature check is enforced by the activity."
+      ],
+      "static_evidence_refs": [
+        "sm_002",
+        "sm_005",
+        "sm_007",
+        "sm_034",
+        "sm_035",
+        "sm_039",
+        "sm_042"
+      ],
+      "manifest_reachability": "PUBLIC",
+      "entry_component": "com.insecureshop.WebView2Activity",
+      "external_attack_claimed": true,
+      "model_manifest_reachability": "PUBLIC",
+      "reachability": {
+        "component": "com.insecureshop.WebView2Activity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      }
+    },
+    {
+      "finding_candidate_id": "candidate_webviewactivity_ssl_bypass",
+      "vulnerability_type": "SSL Certificate Validation Bypass in WebView",
+      "affected_component": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError / WebViewActivity WebView",
+      "source": "Externally reachable WebViewActivity deeplink supplies a URL through Intent.getData() and Uri.getQueryParameter(\"url\") (sm_006, sm_036), and can cause navigation to an HTTPS endpoint that triggers an SSL error.",
+      "sink": "CustomWebViewClient.onReceivedSslError invokes SslErrorHandler.proceed() (sm_044). ASC ssl_control_flow reports UNCONDITIONAL_PROCEED, proceed_offsets [4], cancel_offsets empty, and only a null guard before proceed. WebViewActivity registers this client through setWebViewClient (sm_037).",
+      "attack_path": "An attacker causes WebViewActivity to load an HTTPS URL whose certificate chain is invalid, self-signed, expired, or otherwise produces an SSL error. Because WebViewActivity registered CustomWebViewClient, Android invokes its onReceivedSslError. If the handler object is non-null, the method immediately calls proceed() and has no cancel() path or error inspection. The WebView therefore accepts the invalid certificate and loads the affected content.",
+      "preconditions": [
+        "WebViewActivity is reached through its exported deeplink or another reachable path.",
+        "The loaded URL is HTTPS and causes WebView to invoke onReceivedSslError.",
+        "The SslErrorHandler passed to the callback is non-null.",
+        "A network attacker, attacker-controlled host, or test self-signed endpoint can produce the invalid-certificate condition."
+      ],
+      "static_evidence_refs": [
+        "sm_003",
+        "sm_006",
+        "sm_036",
+        "sm_037",
+        "sm_044"
+      ],
+      "manifest_reachability": "PUBLIC",
+      "entry_component": "com.insecureshop.WebViewActivity",
+      "external_attack_claimed": true,
+      "model_manifest_reachability": "PUBLIC",
+      "reachability": {
+        "component": "com.insecureshop.WebViewActivity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      }
+    },
+    {
+      "finding_candidate_id": "candidate_webview2_intent_redirect_private",
+      "vulnerability_type": "Intent Redirection to Non-Exported WebView Activity",
+      "affected_component": "com.insecureshop.PrivateActivity WebView via WebView2Activity.startActivity",
+      "source": "Exported WebView2Activity.onCreate reads the Parcelable extra \"extra_intent\" and calls startActivity on it before the normal URL-loading branches (sm_002). The nested Intent is attacker-controlled and is not constrained to a safe target or allowlisted extras.",
+      "sink": "PrivateActivity.onCreate reads the string extra \"url\" (sm_012) and calls WebView.loadUrl (sm_001), after enabling JavaScript (sm_038) and universal file-URL access (sm_041).",
+      "attack_path": "An external app sends an Intent matching WebView2Activity's action filter and supplies a Parcelable extra_intent whose value is an explicit Intent for the non-exported com.insecureshop.PrivateActivity with string extra url=<attacker URL>. WebView2Activity starts that nested Intent from within com.insecureshop, bypassing the direct export restriction on PrivateActivity. PrivateActivity then loads the attacker URL with JavaScript and universal file-URL access enabled.",
+      "preconditions": [
+        "Attacker can send an Intent to the exported WebView2Activity and include a Parcelable extra named extra_intent.",
+        "The nested Intent can explicitly target com.insecureshop.PrivateActivity and carry a url string extra.",
+        "The nested Intent survives IPC and WebView2Activity performs startActivity without validating its component or extras.",
+        "PrivateActivity remains present and enabled in the installed APK."
+      ],
+      "static_evidence_refs": [
+        "sm_001",
+        "sm_002",
+        "sm_012",
+        "sm_038",
+        "sm_041"
+      ],
+      "manifest_reachability": "PUBLIC",
+      "entry_component": "com.insecureshop.WebView2Activity",
+      "external_attack_claimed": true,
+      "model_manifest_reachability": "PUBLIC",
+      "reachability": {
+        "component": "com.insecureshop.WebView2Activity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      }
+    },
+    {
+      "finding_candidate_id": "candidate_universal_file_access",
+      "vulnerability_type": "Potential Local File Access via Universal Access From File URLs",
+      "affected_component": "com.insecureshop.WebViewActivity and com.insecureshop.WebView2Activity WebViewSettings",
+      "source": "Externally supplied WebView URLs from WebViewActivity deeplink query (sm_003, sm_036) and WebView2Activity Intent data or extra (sm_002, sm_034), including file:// URLs.",
+      "sink": "WebSettings.setAllowUniversalAccessFromFileURLs(true) in WebViewActivity (sm_043) and WebView2Activity (sm_042), with additional use in PrivateActivity (sm_041), combined with loadUrl of attacker-selected URLs.",
+      "attack_path": "If an attacker can cause the WebView to load an attacker-controlled file-origin HTML document, universal file-URL access allows that document's JavaScript to access cross-origin content under the WebView's file-origin model. The public deeplink and exported Intent paths can select file:// URLs, but a concrete exfiltration path also requires a file-origin document the attacker can place or reference and a readable target file.",
+      "preconditions": [
+        "Attacker can place or reference an attacker-controlled file:// HTML document readable by the app.",
+        "WebView file access defaults and Android version permit the file URL to load.",
+        "JavaScript runs in the loaded file-origin page.",
+        "A sensitive file or cross-origin resource is reachable from the WebView process and can be exfiltrated by the loaded content."
+      ],
+      "static_evidence_refs": [
+        "sm_002",
+        "sm_003",
+        "sm_034",
+        "sm_036",
+        "sm_041",
+        "sm_042",
+        "sm_043"
+      ],
+      "manifest_reachability": "PUBLIC",
+      "entry_component": "com.insecureshop.WebViewActivity",
+      "external_attack_claimed": true,
+      "model_manifest_reachability": "PUBLIC",
+      "reachability": {
+        "component": "com.insecureshop.WebViewActivity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      }
+    }
+  ],
+  "uncovered_conditions": [
+    "The Parcelable extra_intent redirection from WebView2Activity to non-exported PrivateActivity cannot be constructed with the supplied string-extra trigger schema; it currently relies on static code inspection and source excerpts.",
+    "Direct ADB launching of PrivateActivity would only test internal trigger capability and would not prove external reachability through WebView2Activity.",
+    "No runtime test confirms that PrivateActivity's loadUrl can be reached from an external caller through the nested Intent chain.",
+    "Universal file-access impact requires a concrete attacker-controlled file-origin HTML document and a readable sensitive target file; no such end-to-end file exfiltration path is covered.",
+    "The /webview suffix-validation branch was not separately triggered; suffix-bypass behavior is inferred from static code.",
+    "The WebView2Activity dataString and Uri query-parameter branches were not separately probed; only the string extra branch is proposed.",
+    "No addJavascriptInterface registration was observed, so JavaScript-bridge abuse and native-method exposure remain uncovered.",
+    "No evaluateJavascript call site was observed in the supplied ASC data.",
+    "WebView renderer behavior, scheme handling, file-access defaults, and Android-version-specific restrictions were not dynamically verified.",
+    "The SSL probe verifies callback handling with a self-signed canary but does not demonstrate a real man-in-the-middle position or interception of a legitimate production endpoint.",
+    "ChooserActivity, ResultActivity, AboutUsActivity, UploadService, InsecureShopProvider, and other exported components were not analyzed as alternative attack-chain entries in this WebView-focused plan.",
+    "ASC call-graph extraction reported errors, so component-to-component reachability beyond the supplied method excerpts is not fully covered."
+  ],
+  "planning_warnings": [
+    "probe_003: source_observation is only supported for H03_URL_LOAD and was ignored"
+  ],
+  "created_at": "2026-12-29T11:54:24.783Z",
+  "source_tool": "pi-llm-planner"
+}

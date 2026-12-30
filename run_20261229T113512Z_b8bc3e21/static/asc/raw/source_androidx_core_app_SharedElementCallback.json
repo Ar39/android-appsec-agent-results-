@@ -1,0 +1,700 @@
+{
+  "call_id": "042_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "tx_tBxbJiMwXLf3cvAp1Esr2",
+    "class_name": "androidx.core.app.SharedElementCallback"
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_00_72pavt5tpertpwgsjuinr1n5/42",
+      "name": "mcp__asc_mcp__apk_get_class_source",
+      "arguments": {
+        "analysis_id": "tx_tBxbJiMwXLf3cvAp1Esr2",
+        "class_name": "androidx.core.app.SharedElementCallback"
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"class_name\":\"Landroidx/core/app/SharedElementCallback;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.app;\\npublic abstract class SharedElementCallback {\\n    private static final String BUNDLE_SNAPSHOT_BITMAP = \\\"sharedElement:snapshot:bitmap\\\";\\n    private static final String BUNDLE_SNAPSHOT_IMAGE_MATRIX = \\\"sharedElement:snapshot:imageMatrix\\\";\\n    private static final String BUNDLE_SNAPSHOT_IMAGE_SCALETYPE = \\\"sharedElement:snapshot:imageScaleType\\\";\\n    private static final int MAX_IMAGE_SIZE = 1048576;\\n    private android.graphics.Matrix mTempMatrix;\\n\\n    private static android.graphics.Bitmap createDrawableBitmap(android.graphics.drawable.Drawable p13)\\n    {\\n        int v0 = p13.getIntrinsicWidth();\\n        int v1 = p13.getIntrinsicHeight();\\n        if ((v0 > 0) && (v1 > 0)) {\\n            float v2_0 = Math.min(1065353216, (1233125376 / ((float) (v0 * v1))));\\n            if ((!(p13 instanceof android.graphics.drawable.BitmapDrawable)) || (v2_0 != 1065353216)) {\\n                android.graphics.Bitmap v3_4 = ((int) (((float) v0) * v2_0));\\n                int v4_3 = ((int) (((float) v1) * v2_0));\\n                android.graphics.Bitmap v5_1 = android.graphics.Bitmap.createBitmap(v3_4, v4_3, android.graphics.Bitmap$Config.ARGB_8888);\\n                android.graphics.Canvas v6_1 = new android.graphics.Canvas(v5_1);\\n                android.graphics.Rect v7 = p13.getBounds();\\n                int v8 = v7.left;\\n                int v9 = v7.top;\\n                int v10 = v7.right;\\n                int v11 = v7.bottom;\\n                p13.setBounds(0, 0, v3_4, v4_3);\\n                p13.draw(v6_1);\\n                p13.setBounds(v8, v9, v10, v11);\\n                return v5_1;\\n            } else {\\n                return ((android.graphics.drawable.BitmapDrawable) p13.getBitmap();\\n            }\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    public SharedElementCallback()\\n    {\\n        return;\\n    }\\n\\n    public android.os.Parcelable onCaptureSharedElementSnapshot(android.view.View p9, android.graphics.Matrix p10, android.graphics.RectF p11)\\n    {\\n        if ((p9 instanceof android.widget.ImageView)) {\\n            int v1_3 = ((android.widget.ImageView) p9.getDrawable();\\n            android.graphics.Bitmap v2_1 = ((android.widget.ImageView) p9.getBackground();\\n            if ((v1_3 != 0) && (v2_1 == null)) {\\n                float v3_0 = androidx.core.app.SharedElementCallback.createDrawableBitmap(v1_3);\\n                if (v3_0 != 0) {\\n                    android.graphics.Canvas v4_16 = new android.os.Bundle();\\n                    v4_16.putParcelable(\\\"sharedElement:snapshot:bitmap\\\", v3_0);\\n                    v4_16.putString(\\\"sharedElement:snapshot:imageScaleType\\\", ((android.widget.ImageView) p9.getScaleType().toString());\\n                    if (((android.widget.ImageView) p9.getScaleType() == android.widget.ImageView$ScaleType.MATRIX) {\\n                        float[] v6_5 = new float[9];\\n                        ((android.widget.ImageView) p9.getImageMatrix().getValues(v6_5);\\n                        v4_16.putFloatArray(\\\"sharedElement:snapshot:imageMatrix\\\", v6_5);\\n                    }\\n                    return v4_16;\\n                }\\n            }\\n        }\\n        int v0_2 = Math.round(p11.width());\\n        int v1_1 = Math.round(p11.height());\\n        android.graphics.Bitmap v2_0 = 0;\\n        if ((v0_2 > 0) && (v1_1 > 0)) {\\n            float v3_2 = Math.min(1065353216, (1233125376 / ((float) (v0_2 * v1_1))));\\n            int v0_5 = ((int) (((float) v0_2) * v3_2));\\n            int v1_2 = ((int) (((float) v1_1) * v3_2));\\n            if (this.mTempMatrix == null) {\\n                this.mTempMatrix = new android.graphics.Matrix();\\n            }\\n            this.mTempMatrix.set(p10);\\n            this.mTempMatrix.postTranslate((- p11.left), (- p11.top));\\n            this.mTempMatrix.postScale(v3_2, v3_2);\\n            v2_0 = android.graphics.Bitmap.createBitmap(v0_5, v1_2, android.graphics.Bitmap$Config.ARGB_8888);\\n            android.graphics.Canvas v4_14 = new android.graphics.Canvas(v2_0);\\n            v4_14.concat(this.mTempMatrix);\\n            p9.draw(v4_14);\\n        }\\n        return v2_0;\\n    }\\n\\n    public android.view.View onCreateSnapshotView(android.content.Context p7, android.os.Parcelable p8)\\n    {\\n        android.widget.ImageView v0 = 0;\\n        if (!(p8 instanceof android.os.Bundle)) {\\n            if (!(p8 instanceof android.graphics.Bitmap)) {\\n            } else {\\n                v0 = new android.widget.ImageView(p7);\\n                v0.setImageBitmap(((android.graphics.Bitmap) p8);\\n            }\\n        } else {\\n            android.widget.ImageView v2_2 = ((android.graphics.Bitmap) ((android.os.Bundle) p8.getParcelable(\\\"sharedElement:snapshot:bitmap\\\");\\n            if (v2_2 != null) {\\n                android.widget.ImageView v3_1 = new android.widget.ImageView(p7);\\n                v0 = v3_1;\\n                v3_1.setImageBitmap(v2_2);\\n                v3_1.setScaleType(android.widget.ImageView$ScaleType.valueOf(((android.os.Bundle) p8.getString(\\\"sharedElement:snapshot:imageScaleType\\\")));\\n                if (v3_1.getScaleType() != android.widget.ImageView$ScaleType.MATRIX) {\\n                } else {\\n                    float[] v4_5 = ((android.os.Bundle) p8.getFloatArray(\\\"sharedElement:snapshot:imageMatrix\\\");\\n                    android.graphics.Matrix v5_2 = new android.graphics.Matrix();\\n                    v5_2.setValues(v4_5);\\n                    v3_1.setImageMatrix(v5_2);\\n                }\\n            } else {\\n                return 0;\\n            }\\n        }\\n        return v0;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/util/List<\\\", \\\"Ljava/lang/String;\\\", \\\">;\\\", \\\"Ljava/util/Map<\\\", \\\"Ljava/lang/String;\\\", \\\"Landroid/view/View;\\\", \\\">;)V\\\"})\\n    public void onMapSharedElements(java.util.List p1, java.util.Map p2)\\n    {\\n        return;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/view/View;\\\", \\\">;)V\\\"})\\n    public void onRejectSharedElements(java.util.List p1)\\n    {\\n        return;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/util/List<\\\", \\\"Ljava/lang/String;\\\", \\\">;\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/view/View;\\\", \\\">;\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/view/View;\\\", \\\">;)V\\\"})\\n    public void onSharedElementEnd(java.util.List p1, java.util.List p2, java.util.List p3)\\n    {\\n        return;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/util/List<\\\", \\\"Ljava/lang/String;\\\", \\\">;\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/view/View;\\\", \\\">;\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/view/View;\\\", \\\">;)V\\\"})\\n    public void onSharedElementStart(java.util.List p1, java.util.List p2, java.util.List p3)\\n    {\\n        return;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/util/List<\\\", \\\"Ljava/lang/String;\\\", \\\">;\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/view/View;\\\", \\\">;\\\", \\\"Landroidx/core/app/SharedElementCallback$OnSharedElementsReadyListener;\\\", \\\")V\\\"})\\n    public void onSharedElementsArrived(java.util.List p1, java.util.List p2, androidx.core.app.SharedElementCallback$OnSharedElementsReadyListener p3)\\n    {\\n        p3.onSharedElementsReady();\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":105,\"end\":127,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"BUNDLE_SNAPSHOT_BITMAP\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":195,\"end\":223,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"BUNDLE_SNAPSHOT_IMAGE_MATRIX\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":296,\"end\":327,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"BUNDLE_SNAPSHOT_IMAGE_SCALETYPE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":400,\"end\":414,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"MAX_IMAGE_SIZE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":462,\"end\":473,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":true},{\"start\":519,\"end\":539,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"createDrawableBitmap\",\"descriptor\":\"(Landroid/graphics/drawable/Drawable;)Landroid/graphics/Bitmap;\",\"declaration\":true},{\"start\":607,\"end\":624,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/Drawable;\",\"name\":\"getIntrinsicWidth\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":649,\"end\":667,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/Drawable;\",\"name\":\"getIntrinsicHeight\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":737,\"end\":740,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Math;\",\"name\":\"min\",\"descriptor\":\"(FF)F\",\"declaration\":false},{\"start\":1101,\"end\":1113,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Bitmap;\",\"name\":\"createBitmap\",\"descriptor\":\"(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":1157,\"end\":1166,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/Bitmap$Config;\",\"name\":\"ARGB_8888\",\"descriptor\":\"Landroid/graphics/Bitmap$Config;\",\"declaration\":false},{\"start\":1298,\"end\":1307,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/Drawable;\",\"name\":\"getBounds\",\"descriptor\":\"()Landroid/graphics/Rect;\",\"declaration\":false},{\"start\":1339,\"end\":1343,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/Rect;\",\"name\":\"left\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1373,\"end\":1376,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/Rect;\",\"name\":\"top\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1407,\"end\":1412,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/Rect;\",\"name\":\"right\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1443,\"end\":1449,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/Rect;\",\"name\":\"bottom\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1471,\"end\":1480,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/Drawable;\",\"name\":\"setBounds\",\"descriptor\":\"(IIII)V\",\"declaration\":false},{\"start\":1520,\"end\":1524,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/Drawable;\",\"name\":\"draw\",\"descriptor\":\"(Landroid/graphics/Canvas;)V\",\"declaration\":false},{\"start\":1552,\"end\":1561,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/Drawable;\",\"name\":\"setBounds\",\"descriptor\":\"(IIII)V\",\"declaration\":false},{\"start\":1702,\"end\":1711,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/BitmapDrawable;\",\"name\":\"getBitmap\",\"descriptor\":\"()Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":1796,\"end\":1817,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":1882,\"end\":1912,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onCaptureSharedElementSnapshot\",\"descriptor\":\"(Landroid/view/View;Landroid/graphics/Matrix;Landroid/graphics/RectF;)Landroid/os/Parcelable;\",\"declaration\":true},{\"start\":2108,\"end\":2119,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"getDrawable\",\"descriptor\":\"()Landroid/graphics/drawable/Drawable;\",\"declaration\":false},{\"start\":2197,\"end\":2210,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"getBackground\",\"descriptor\":\"()Landroid/graphics/drawable/Drawable;\",\"declaration\":false},{\"start\":2332,\"end\":2352,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"createDrawableBitmap\",\"descriptor\":\"(Landroid/graphics/drawable/Drawable;)Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":2496,\"end\":2509,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putParcelable\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Parcelable;)V\",\"declaration\":false},{\"start\":2576,\"end\":2585,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putString\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2658,\"end\":2670,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"getScaleType\",\"descriptor\":\"()Landroid/widget/ImageView$ScaleType;\",\"declaration\":false},{\"start\":2673,\"end\":2681,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView$ScaleType;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2741,\"end\":2753,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"getScaleType\",\"descriptor\":\"()Landroid/widget/ImageView$ScaleType;\",\"declaration\":false},{\"start\":2794,\"end\":2800,\"kind\":\"field\",\"declaring_class\":\"Landroid/widget/ImageView$ScaleType;\",\"name\":\"MATRIX\",\"descriptor\":\"Landroid/widget/ImageView$ScaleType;\",\"declaration\":false},{\"start\":2912,\"end\":2926,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"getImageMatrix\",\"descriptor\":\"()Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":2929,\"end\":2938,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Matrix;\",\"name\":\"getValues\",\"descriptor\":\"([F)V\",\"declaration\":false},{\"start\":2976,\"end\":2989,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putFloatArray\",\"descriptor\":\"(Ljava/lang/String;[F)V\",\"declaration\":false},{\"start\":3157,\"end\":3162,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Math;\",\"name\":\"round\",\"descriptor\":\"(F)I\",\"declaration\":false},{\"start\":3167,\"end\":3172,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/RectF;\",\"name\":\"width\",\"descriptor\":\"()F\",\"declaration\":false},{\"start\":3201,\"end\":3206,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Math;\",\"name\":\"round\",\"descriptor\":\"(F)I\",\"declaration\":false},{\"start\":3211,\"end\":3217,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/RectF;\",\"name\":\"height\",\"descriptor\":\"()F\",\"declaration\":false},{\"start\":3334,\"end\":3337,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Math;\",\"name\":\"min\",\"descriptor\":\"(FF)F\",\"declaration\":false},{\"start\":3524,\"end\":3535,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":3568,\"end\":3579,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":3644,\"end\":3655,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":3656,\"end\":3659,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Matrix;\",\"name\":\"set\",\"descriptor\":\"(Landroid/graphics/Matrix;)V\",\"declaration\":false},{\"start\":3683,\"end\":3694,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":3695,\"end\":3708,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Matrix;\",\"name\":\"postTranslate\",\"descriptor\":\"(FF)Z\",\"declaration\":false},{\"start\":3716,\"end\":3720,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/RectF;\",\"name\":\"left\",\"descriptor\":\"F\",\"declaration\":false},{\"start\":3730,\"end\":3733,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/RectF;\",\"name\":\"top\",\"descriptor\":\"F\",\"declaration\":false},{\"start\":3754,\"end\":3765,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":3766,\"end\":3775,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Matrix;\",\"name\":\"postScale\",\"descriptor\":\"(FF)Z\",\"declaration\":false},{\"start\":3832,\"end\":3844,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Bitmap;\",\"name\":\"createBitmap\",\"descriptor\":\"(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":3888,\"end\":3897,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/Bitmap$Config;\",\"name\":\"ARGB_8888\",\"descriptor\":\"Landroid/graphics/Bitmap$Config;\",\"declaration\":false},{\"start\":3997,\"end\":4003,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Canvas;\",\"name\":\"concat\",\"descriptor\":\"(Landroid/graphics/Matrix;)V\",\"declaration\":false},{\"start\":4009,\"end\":4020,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":4038,\"end\":4042,\"kind\":\"method\",\"declaring_class\":\"Landroid/view/View;\",\"name\":\"draw\",\"descriptor\":\"(Landroid/graphics/Canvas;)V\",\"declaration\":false},{\"start\":4118,\"end\":4138,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onCreateSnapshotView\",\"descriptor\":\"(Landroid/content/Context;Landroid/os/Parcelable;)Landroid/view/View;\",\"declaration\":true},{\"start\":4445,\"end\":4459,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"setImageBitmap\",\"descriptor\":\"(Landroid/graphics/Bitmap;)V\",\"declaration\":false},{\"start\":4618,\"end\":4631,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":4828,\"end\":4842,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"setImageBitmap\",\"descriptor\":\"(Landroid/graphics/Bitmap;)V\",\"declaration\":false},{\"start\":4871,\"end\":4883,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"setScaleType\",\"descriptor\":\"(Landroid/widget/ImageView$ScaleType;)V\",\"declaration\":false},{\"start\":4919,\"end\":4926,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView$ScaleType;\",\"name\":\"valueOf\",\"descriptor\":\"(Ljava/lang/String;)Landroid/widget/ImageView$ScaleType;\",\"declaration\":false},{\"start\":4951,\"end\":4960,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":5030,\"end\":5042,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"getScaleType\",\"descriptor\":\"()Landroid/widget/ImageView$ScaleType;\",\"declaration\":false},{\"start\":5083,\"end\":5089,\"kind\":\"field\",\"declaring_class\":\"Landroid/widget/ImageView$ScaleType;\",\"name\":\"MATRIX\",\"descriptor\":\"Landroid/widget/ImageView$ScaleType;\",\"declaration\":false},{\"start\":5177,\"end\":5190,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getFloatArray\",\"descriptor\":\"(Ljava/lang/String;)[F\",\"declaration\":false},{\"start\":5337,\"end\":5346,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Matrix;\",\"name\":\"setValues\",\"descriptor\":\"([F)V\",\"declaration\":false},{\"start\":5379,\"end\":5393,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"setImageMatrix\",\"descriptor\":\"(Landroid/graphics/Matrix;)V\",\"declaration\":false},{\"start\":5680,\"end\":5699,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onMapSharedElements\",\"descriptor\":\"(Ljava/util/List;Ljava/util/Map;)V\",\"declaration\":true},{\"start\":5861,\"end\":5883,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onRejectSharedElements\",\"descriptor\":\"(Ljava/util/List;)V\",\"declaration\":true},{\"start\":6124,\"end\":6142,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onSharedElementEnd\",\"descriptor\":\"(Ljava/util/List;Ljava/util/List;Ljava/util/List;)V\",\"declaration\":true},{\"start\":6421,\"end\":6441,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onSharedElementStart\",\"descriptor\":\"(Ljava/util/List;Ljava/util/List;Ljava/util/List;)V\",\"declaration\":true},{\"start\":6750,\"end\":6773,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onSharedElementsArrived\",\"descriptor\":\"(Ljava/util/List;Ljava/util/List;Landroidx/core/app/SharedElementCallback$OnSharedElementsReadyListener;)V\",\"declaration\":true},{\"start\":6903,\"end\":6924,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback$OnSharedElementsReadyListener;\",\"name\":\"onSharedElementsReady\",\"descriptor\":\"()V\",\"declaration\":false}]}"
+        }
+      ],
+      "details": {
+        "server": "asc-mcp",
+        "tool": "apk_get_class_source"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "text": "{\"class_name\":\"Landroidx/core/app/SharedElementCallback;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.app;\\npublic abstract class SharedElementCallback {\\n    private static final String BUNDLE_SNAPSHOT_BITMAP = \\\"sharedElement:snapshot:bitmap\\\";\\n    private static final String BUNDLE_SNAPSHOT_IMAGE_MATRIX = \\\"sharedElement:snapshot:imageMatrix\\\";\\n    private static final String BUNDLE_SNAPSHOT_IMAGE_SCALETYPE = \\\"sharedElement:snapshot:imageScaleType\\\";\\n    private static final int MAX_IMAGE_SIZE = 1048576;\\n    private android.graphics.Matrix mTempMatrix;\\n\\n    private static android.graphics.Bitmap createDrawableBitmap(android.graphics.drawable.Drawable p13)\\n    {\\n        int v0 = p13.getIntrinsicWidth();\\n        int v1 = p13.getIntrinsicHeight();\\n        if ((v0 > 0) && (v1 > 0)) {\\n            float v2_0 = Math.min(1065353216, (1233125376 / ((float) (v0 * v1))));\\n            if ((!(p13 instanceof android.graphics.drawable.BitmapDrawable)) || (v2_0 != 1065353216)) {\\n                android.graphics.Bitmap v3_4 = ((int) (((float) v0) * v2_0));\\n                int v4_3 = ((int) (((float) v1) * v2_0));\\n                android.graphics.Bitmap v5_1 = android.graphics.Bitmap.createBitmap(v3_4, v4_3, android.graphics.Bitmap$Config.ARGB_8888);\\n                android.graphics.Canvas v6_1 = new android.graphics.Canvas(v5_1);\\n                android.graphics.Rect v7 = p13.getBounds();\\n                int v8 = v7.left;\\n                int v9 = v7.top;\\n                int v10 = v7.right;\\n                int v11 = v7.bottom;\\n                p13.setBounds(0, 0, v3_4, v4_3);\\n                p13.draw(v6_1);\\n                p13.setBounds(v8, v9, v10, v11);\\n                return v5_1;\\n            } else {\\n                return ((android.graphics.drawable.BitmapDrawable) p13.getBitmap();\\n            }\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    public SharedElementCallback()\\n    {\\n        return;\\n    }\\n\\n    public android.os.Parcelable onCaptureSharedElementSnapshot(android.view.View p9, android.graphics.Matrix p10, android.graphics.RectF p11)\\n    {\\n        if ((p9 instanceof android.widget.ImageView)) {\\n            int v1_3 = ((android.widget.ImageView) p9.getDrawable();\\n            android.graphics.Bitmap v2_1 = ((android.widget.ImageView) p9.getBackground();\\n            if ((v1_3 != 0) && (v2_1 == null)) {\\n                float v3_0 = androidx.core.app.SharedElementCallback.createDrawableBitmap(v1_3);\\n                if (v3_0 != 0) {\\n                    android.graphics.Canvas v4_16 = new android.os.Bundle();\\n                    v4_16.putParcelable(\\\"sharedElement:snapshot:bitmap\\\", v3_0);\\n                    v4_16.putString(\\\"sharedElement:snapshot:imageScaleType\\\", ((android.widget.ImageView) p9.getScaleType().toString());\\n                    if (((android.widget.ImageView) p9.getScaleType() == android.widget.ImageView$ScaleType.MATRIX) {\\n                        float[] v6_5 = new float[9];\\n                        ((android.widget.ImageView) p9.getImageMatrix().getValues(v6_5);\\n                        v4_16.putFloatArray(\\\"sharedElement:snapshot:imageMatrix\\\", v6_5);\\n                    }\\n                    return v4_16;\\n                }\\n            }\\n        }\\n        int v0_2 = Math.round(p11.width());\\n        int v1_1 = Math.round(p11.height());\\n        android.graphics.Bitmap v2_0 = 0;\\n        if ((v0_2 > 0) && (v1_1 > 0)) {\\n            float v3_2 = Math.min(1065353216, (1233125376 / ((float) (v0_2 * v1_1))));\\n            int v0_5 = ((int) (((float) v0_2) * v3_2));\\n            int v1_2 = ((int) (((float) v1_1) * v3_2));\\n            if (this.mTempMatrix == null) {\\n                this.mTempMatrix = new android.graphics.Matrix();\\n            }\\n            this.mTempMatrix.set(p10);\\n            this.mTempMatrix.postTranslate((- p11.left), (- p11.top));\\n            this.mTempMatrix.postScale(v3_2, v3_2);\\n            v2_0 = android.graphics.Bitmap.createBitmap(v0_5, v1_2, android.graphics.Bitmap$Config.ARGB_8888);\\n            android.graphics.Canvas v4_14 = new android.graphics.Canvas(v2_0);\\n            v4_14.concat(this.mTempMatrix);\\n            p9.draw(v4_14);\\n        }\\n        return v2_0;\\n    }\\n\\n    public android.view.View onCreateSnapshotView(android.content.Context p7, android.os.Parcelable p8)\\n    {\\n        android.widget.ImageView v0 = 0;\\n        if (!(p8 instanceof android.os.Bundle)) {\\n            if (!(p8 instanceof android.graphics.Bitmap)) {\\n            } else {\\n                v0 = new android.widget.ImageView(p7);\\n                v0.setImageBitmap(((android.graphics.Bitmap) p8);\\n            }\\n        } else {\\n            android.widget.ImageView v2_2 = ((android.graphics.Bitmap) ((android.os.Bundle) p8.getParcelable(\\\"sharedElement:snapshot:bitmap\\\");\\n            if (v2_2 != null) {\\n                android.widget.ImageView v3_1 = new android.widget.ImageView(p7);\\n                v0 = v3_1;\\n                v3_1.setImageBitmap(v2_2);\\n                v3_1.setScaleType(android.widget.ImageView$ScaleType.valueOf(((android.os.Bundle) p8.getString(\\\"sharedElement:snapshot:imageScaleType\\\")));\\n                if (v3_1.getScaleType() != android.widget.ImageView$ScaleType.MATRIX) {\\n                } else {\\n                    float[] v4_5 = ((android.os.Bundle) p8.getFloatArray(\\\"sharedElement:snapshot:imageMatrix\\\");\\n                    android.graphics.Matrix v5_2 = new android.graphics.Matrix();\\n                    v5_2.setValues(v4_5);\\n                    v3_1.setImageMatrix(v5_2);\\n                }\\n            } else {\\n                return 0;\\n            }\\n        }\\n        return v0;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/util/List<\\\", \\\"Ljava/lang/String;\\\", \\\">;\\\", \\\"Ljava/util/Map<\\\", \\\"Ljava/lang/String;\\\", \\\"Landroid/view/View;\\\", \\\">;)V\\\"})\\n    public void onMapSharedElements(java.util.List p1, java.util.Map p2)\\n    {\\n        return;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/view/View;\\\", \\\">;)V\\\"})\\n    public void onRejectSharedElements(java.util.List p1)\\n    {\\n        return;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/util/List<\\\", \\\"Ljava/lang/String;\\\", \\\">;\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/view/View;\\\", \\\">;\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/view/View;\\\", \\\">;)V\\\"})\\n    public void onSharedElementEnd(java.util.List p1, java.util.List p2, java.util.List p3)\\n    {\\n        return;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/util/List<\\\", \\\"Ljava/lang/String;\\\", \\\">;\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/view/View;\\\", \\\">;\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/view/View;\\\", \\\">;)V\\\"})\\n    public void onSharedElementStart(java.util.List p1, java.util.List p2, java.util.List p3)\\n    {\\n        return;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/util/List<\\\", \\\"Ljava/lang/String;\\\", \\\">;\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/view/View;\\\", \\\">;\\\", \\\"Landroidx/core/app/SharedElementCallback$OnSharedElementsReadyListener;\\\", \\\")V\\\"})\\n    public void onSharedElementsArrived(java.util.List p1, java.util.List p2, androidx.core.app.SharedElementCallback$OnSharedElementsReadyListener p3)\\n    {\\n        p3.onSharedElementsReady();\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":105,\"end\":127,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"BUNDLE_SNAPSHOT_BITMAP\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":195,\"end\":223,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"BUNDLE_SNAPSHOT_IMAGE_MATRIX\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":296,\"end\":327,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"BUNDLE_SNAPSHOT_IMAGE_SCALETYPE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":400,\"end\":414,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"MAX_IMAGE_SIZE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":462,\"end\":473,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":true},{\"start\":519,\"end\":539,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"createDrawableBitmap\",\"descriptor\":\"(Landroid/graphics/drawable/Drawable;)Landroid/graphics/Bitmap;\",\"declaration\":true},{\"start\":607,\"end\":624,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/Drawable;\",\"name\":\"getIntrinsicWidth\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":649,\"end\":667,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/Drawable;\",\"name\":\"getIntrinsicHeight\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":737,\"end\":740,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Math;\",\"name\":\"min\",\"descriptor\":\"(FF)F\",\"declaration\":false},{\"start\":1101,\"end\":1113,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Bitmap;\",\"name\":\"createBitmap\",\"descriptor\":\"(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":1157,\"end\":1166,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/Bitmap$Config;\",\"name\":\"ARGB_8888\",\"descriptor\":\"Landroid/graphics/Bitmap$Config;\",\"declaration\":false},{\"start\":1298,\"end\":1307,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/Drawable;\",\"name\":\"getBounds\",\"descriptor\":\"()Landroid/graphics/Rect;\",\"declaration\":false},{\"start\":1339,\"end\":1343,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/Rect;\",\"name\":\"left\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1373,\"end\":1376,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/Rect;\",\"name\":\"top\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1407,\"end\":1412,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/Rect;\",\"name\":\"right\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1443,\"end\":1449,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/Rect;\",\"name\":\"bottom\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1471,\"end\":1480,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/Drawable;\",\"name\":\"setBounds\",\"descriptor\":\"(IIII)V\",\"declaration\":false},{\"start\":1520,\"end\":1524,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/Drawable;\",\"name\":\"draw\",\"descriptor\":\"(Landroid/graphics/Canvas;)V\",\"declaration\":false},{\"start\":1552,\"end\":1561,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/Drawable;\",\"name\":\"setBounds\",\"descriptor\":\"(IIII)V\",\"declaration\":false},{\"start\":1702,\"end\":1711,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/drawable/BitmapDrawable;\",\"name\":\"getBitmap\",\"descriptor\":\"()Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":1796,\"end\":1817,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":1882,\"end\":1912,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onCaptureSharedElementSnapshot\",\"descriptor\":\"(Landroid/view/View;Landroid/graphics/Matrix;Landroid/graphics/RectF;)Landroid/os/Parcelable;\",\"declaration\":true},{\"start\":2108,\"end\":2119,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"getDrawable\",\"descriptor\":\"()Landroid/graphics/drawable/Drawable;\",\"declaration\":false},{\"start\":2197,\"end\":2210,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"getBackground\",\"descriptor\":\"()Landroid/graphics/drawable/Drawable;\",\"declaration\":false},{\"start\":2332,\"end\":2352,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"createDrawableBitmap\",\"descriptor\":\"(Landroid/graphics/drawable/Drawable;)Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":2496,\"end\":2509,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putParcelable\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Parcelable;)V\",\"declaration\":false},{\"start\":2576,\"end\":2585,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putString\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2658,\"end\":2670,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"getScaleType\",\"descriptor\":\"()Landroid/widget/ImageView$ScaleType;\",\"declaration\":false},{\"start\":2673,\"end\":2681,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView$ScaleType;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2741,\"end\":2753,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"getScaleType\",\"descriptor\":\"()Landroid/widget/ImageView$ScaleType;\",\"declaration\":false},{\"start\":2794,\"end\":2800,\"kind\":\"field\",\"declaring_class\":\"Landroid/widget/ImageView$ScaleType;\",\"name\":\"MATRIX\",\"descriptor\":\"Landroid/widget/ImageView$ScaleType;\",\"declaration\":false},{\"start\":2912,\"end\":2926,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"getImageMatrix\",\"descriptor\":\"()Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":2929,\"end\":2938,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Matrix;\",\"name\":\"getValues\",\"descriptor\":\"([F)V\",\"declaration\":false},{\"start\":2976,\"end\":2989,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putFloatArray\",\"descriptor\":\"(Ljava/lang/String;[F)V\",\"declaration\":false},{\"start\":3157,\"end\":3162,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Math;\",\"name\":\"round\",\"descriptor\":\"(F)I\",\"declaration\":false},{\"start\":3167,\"end\":3172,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/RectF;\",\"name\":\"width\",\"descriptor\":\"()F\",\"declaration\":false},{\"start\":3201,\"end\":3206,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Math;\",\"name\":\"round\",\"descriptor\":\"(F)I\",\"declaration\":false},{\"start\":3211,\"end\":3217,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/RectF;\",\"name\":\"height\",\"descriptor\":\"()F\",\"declaration\":false},{\"start\":3334,\"end\":3337,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Math;\",\"name\":\"min\",\"descriptor\":\"(FF)F\",\"declaration\":false},{\"start\":3524,\"end\":3535,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":3568,\"end\":3579,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":3644,\"end\":3655,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":3656,\"end\":3659,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Matrix;\",\"name\":\"set\",\"descriptor\":\"(Landroid/graphics/Matrix;)V\",\"declaration\":false},{\"start\":3683,\"end\":3694,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":3695,\"end\":3708,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Matrix;\",\"name\":\"postTranslate\",\"descriptor\":\"(FF)Z\",\"declaration\":false},{\"start\":3716,\"end\":3720,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/RectF;\",\"name\":\"left\",\"descriptor\":\"F\",\"declaration\":false},{\"start\":3730,\"end\":3733,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/RectF;\",\"name\":\"top\",\"descriptor\":\"F\",\"declaration\":false},{\"start\":3754,\"end\":3765,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":3766,\"end\":3775,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Matrix;\",\"name\":\"postScale\",\"descriptor\":\"(FF)Z\",\"declaration\":false},{\"start\":3832,\"end\":3844,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Bitmap;\",\"name\":\"createBitmap\",\"descriptor\":\"(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":3888,\"end\":3897,\"kind\":\"field\",\"declaring_class\":\"Landroid/graphics/Bitmap$Config;\",\"name\":\"ARGB_8888\",\"descriptor\":\"Landroid/graphics/Bitmap$Config;\",\"declaration\":false},{\"start\":3997,\"end\":4003,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Canvas;\",\"name\":\"concat\",\"descriptor\":\"(Landroid/graphics/Matrix;)V\",\"declaration\":false},{\"start\":4009,\"end\":4020,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"mTempMatrix\",\"descriptor\":\"Landroid/graphics/Matrix;\",\"declaration\":false},{\"start\":4038,\"end\":4042,\"kind\":\"method\",\"declaring_class\":\"Landroid/view/View;\",\"name\":\"draw\",\"descriptor\":\"(Landroid/graphics/Canvas;)V\",\"declaration\":false},{\"start\":4118,\"end\":4138,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onCreateSnapshotView\",\"descriptor\":\"(Landroid/content/Context;Landroid/os/Parcelable;)Landroid/view/View;\",\"declaration\":true},{\"start\":4445,\"end\":4459,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"setImageBitmap\",\"descriptor\":\"(Landroid/graphics/Bitmap;)V\",\"declaration\":false},{\"start\":4618,\"end\":4631,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":4828,\"end\":4842,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"setImageBitmap\",\"descriptor\":\"(Landroid/graphics/Bitmap;)V\",\"declaration\":false},{\"start\":4871,\"end\":4883,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"setScaleType\",\"descriptor\":\"(Landroid/widget/ImageView$ScaleType;)V\",\"declaration\":false},{\"start\":4919,\"end\":4926,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView$ScaleType;\",\"name\":\"valueOf\",\"descriptor\":\"(Ljava/lang/String;)Landroid/widget/ImageView$ScaleType;\",\"declaration\":false},{\"start\":4951,\"end\":4960,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":5030,\"end\":5042,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"getScaleType\",\"descriptor\":\"()Landroid/widget/ImageView$ScaleType;\",\"declaration\":false},{\"start\":5083,\"end\":5089,\"kind\":\"field\",\"declaring_class\":\"Landroid/widget/ImageView$ScaleType;\",\"name\":\"MATRIX\",\"descriptor\":\"Landroid/widget/ImageView$ScaleType;\",\"declaration\":false},{\"start\":5177,\"end\":5190,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getFloatArray\",\"descriptor\":\"(Ljava/lang/String;)[F\",\"declaration\":false},{\"start\":5337,\"end\":5346,\"kind\":\"method\",\"declaring_class\":\"Landroid/graphics/Matrix;\",\"name\":\"setValues\",\"descriptor\":\"([F)V\",\"declaration\":false},{\"start\":5379,\"end\":5393,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/ImageView;\",\"name\":\"setImageMatrix\",\"descriptor\":\"(Landroid/graphics/Matrix;)V\",\"declaration\":false},{\"start\":5680,\"end\":5699,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onMapSharedElements\",\"descriptor\":\"(Ljava/util/List;Ljava/util/Map;)V\",\"declaration\":true},{\"start\":5861,\"end\":5883,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onRejectSharedElements\",\"descriptor\":\"(Ljava/util/List;)V\",\"declaration\":true},{\"start\":6124,\"end\":6142,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onSharedElementEnd\",\"descriptor\":\"(Ljava/util/List;Ljava/util/List;Ljava/util/List;)V\",\"declaration\":true},{\"start\":6421,\"end\":6441,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onSharedElementStart\",\"descriptor\":\"(Ljava/util/List;Ljava/util/List;Ljava/util/List;)V\",\"declaration\":true},{\"start\":6750,\"end\":6773,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback;\",\"name\":\"onSharedElementsArrived\",\"descriptor\":\"(Ljava/util/List;Ljava/util/List;Landroidx/core/app/SharedElementCallback$OnSharedElementsReadyListener;)V\",\"declaration\":true},{\"start\":6903,\"end\":6924,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/SharedElementCallback$OnSharedElementsReadyListener;\",\"name\":\"onSharedElementsReady\",\"descriptor\":\"()V\",\"declaration\":false}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "class_name": "Landroidx/core/app/SharedElementCallback;",
+          "dex_name": "classes.dex",
+          "source": "package androidx.core.app;\npublic abstract class SharedElementCallback {\n    private static final String BUNDLE_SNAPSHOT_BITMAP = \"sharedElement:snapshot:bitmap\";\n    private static final String BUNDLE_SNAPSHOT_IMAGE_MATRIX = \"sharedElement:snapshot:imageMatrix\";\n    private static final String BUNDLE_SNAPSHOT_IMAGE_SCALETYPE = \"sharedElement:snapshot:imageScaleType\";\n    private static final int MAX_IMAGE_SIZE = 1048576;\n    private android.graphics.Matrix mTempMatrix;\n\n    private static android.graphics.Bitmap createDrawableBitmap(android.graphics.drawable.Drawable p13)\n    {\n        int v0 = p13.getIntrinsicWidth();\n        int v1 = p13.getIntrinsicHeight();\n        if ((v0 > 0) && (v1 > 0)) {\n            float v2_0 = Math.min(1065353216, (1233125376 / ((float) (v0 * v1))));\n            if ((!(p13 instanceof android.graphics.drawable.BitmapDrawable)) || (v2_0 != 1065353216)) {\n                android.graphics.Bitmap v3_4 = ((int) (((float) v0) * v2_0));\n                int v4_3 = ((int) (((float) v1) * v2_0));\n                android.graphics.Bitmap v5_1 = android.graphics.Bitmap.createBitmap(v3_4, v4_3, android.graphics.Bitmap$Config.ARGB_8888);\n                android.graphics.Canvas v6_1 = new android.graphics.Canvas(v5_1);\n                android.graphics.Rect v7 = p13.getBounds();\n                int v8 = v7.left;\n                int v9 = v7.top;\n                int v10 = v7.right;\n                int v11 = v7.bottom;\n                p13.setBounds(0, 0, v3_4, v4_3);\n                p13.draw(v6_1);\n                p13.setBounds(v8, v9, v10, v11);\n                return v5_1;\n            } else {\n                return ((android.graphics.drawable.BitmapDrawable) p13.getBitmap();\n            }\n        } else {\n            return 0;\n        }\n    }\n\n    public SharedElementCallback()\n    {\n        return;\n    }\n\n    public android.os.Parcelable onCaptureSharedElementSnapshot(android.view.View p9, android.graphics.Matrix p10, android.graphics.RectF p11)\n    {\n        if ((p9 instanceof android.widget.ImageView)) {\n            int v1_3 = ((android.widget.ImageView) p9.getDrawable();\n            android.graphics.Bitmap v2_1 = ((android.widget.ImageView) p9.getBackground();\n            if ((v1_3 != 0) && (v2_1 == null)) {\n                float v3_0 = androidx.core.app.SharedElementCallback.createDrawableBitmap(v1_3);\n                if (v3_0 != 0) {\n                    android.graphics.Canvas v4_16 = new android.os.Bundle();\n                    v4_16.putParcelable(\"sharedElement:snapshot:bitmap\", v3_0);\n                    v4_16.putString(\"sharedElement:snapshot:imageScaleType\", ((android.widget.ImageView) p9.getScaleType().toString());\n                    if (((android.widget.ImageView) p9.getScaleType() == android.widget.ImageView$ScaleType.MATRIX) {\n                        float[] v6_5 = new float[9];\n                        ((android.widget.ImageView) p9.getImageMatrix().getValues(v6_5);\n                        v4_16.putFloatArray(\"sharedElement:snapshot:imageMatrix\", v6_5);\n                    }\n                    return v4_16;\n                }\n            }\n        }\n        int v0_2 = Math.round(p11.width());\n        int v1_1 = Math.round(p11.height());\n        android.graphics.Bitmap v2_0 = 0;\n        if ((v0_2 > 0) && (v1_1 > 0)) {\n            float v3_2 = Math.min(1065353216, (1233125376 / ((float) (v0_2 * v1_1))));\n            int v0_5 = ((int) (((float) v0_2) * v3_2));\n            int v1_2 = ((int) (((float) v1_1) * v3_2));\n            if (this.mTempMatrix == null) {\n                this.mTempMatrix = new android.graphics.Matrix();\n            }\n            this.mTempMatrix.set(p10);\n            this.mTempMatrix.postTranslate((- p11.left), (- p11.top));\n            this.mTempMatrix.postScale(v3_2, v3_2);\n            v2_0 = android.graphics.Bitmap.createBitmap(v0_5, v1_2, android.graphics.Bitmap$Config.ARGB_8888);\n            android.graphics.Canvas v4_14 = new android.graphics.Canvas(v2_0);\n            v4_14.concat(this.mTempMatrix);\n            p9.draw(v4_14);\n        }\n        return v2_0;\n    }\n\n    public android.view.View onCreateSnapshotView(android.content.Context p7, android.os.Parcelable p8)\n    {\n        android.widget.ImageView v0 = 0;\n        if (!(p8 instanceof android.os.Bundle)) {\n            if (!(p8 instanceof android.graphics.Bitmap)) {\n            } else {\n                v0 = new android.widget.ImageView(p7);\n                v0.setImageBitmap(((android.graphics.Bitmap) p8);\n            }\n        } else {\n            android.widget.ImageView v2_2 = ((android.graphics.Bitmap) ((android.os.Bundle) p8.getParcelable(\"sharedElement:snapshot:bitmap\");\n            if (v2_2 != null) {\n                android.widget.ImageView v3_1 = new android.widget.ImageView(p7);\n                v0 = v3_1;\n                v3_1.setImageBitmap(v2_2);\n                v3_1.setScaleType(android.widget.ImageView$ScaleType.valueOf(((android.os.Bundle) p8.getString(\"sharedElement:snapshot:imageScaleType\")));\n                if (v3_1.getScaleType() != android.widget.ImageView$ScaleType.MATRIX) {\n                } else {\n                    float[] v4_5 = ((android.os.Bundle) p8.getFloatArray(\"sharedElement:snapshot:imageMatrix\");\n                    android.graphics.Matrix v5_2 = new android.graphics.Matrix();\n                    v5_2.setValues(v4_5);\n                    v3_1.setImageMatrix(v5_2);\n                }\n            } else {\n                return 0;\n            }\n        }\n        return v0;\n    }\n\n    @Signature(value={\"(\", \"Ljava/util/List<\", \"Ljava/lang/String;\", \">;\", \"Ljava/util/Map<\", \"Ljava/lang/String;\", \"Landroid/view/View;\", \">;)V\"})\n    public void onMapSharedElements(java.util.List p1, java.util.Map p2)\n    {\n        return;\n    }\n\n    @Signature(value={\"(\", \"Ljava/util/List<\", \"Landroid/view/View;\", \">;)V\"})\n    public void onRejectSharedElements(java.util.List p1)\n    {\n        return;\n    }\n\n    @Signature(value={\"(\", \"Ljava/util/List<\", \"Ljava/lang/String;\", \">;\", \"Ljava/util/List<\", \"Landroid/view/View;\", \">;\", \"Ljava/util/List<\", \"Landroid/view/View;\", \">;)V\"})\n    public void onSharedElementEnd(java.util.List p1, java.util.List p2, java.util.List p3)\n    {\n        return;\n    }\n\n    @Signature(value={\"(\", \"Ljava/util/List<\", \"Ljava/lang/String;\", \">;\", \"Ljava/util/List<\", \"Landroid/view/View;\", \">;\", \"Ljava/util/List<\", \"Landroid/view/View;\", \">;)V\"})\n    public void onSharedElementStart(java.util.List p1, java.util.List p2, java.util.List p3)\n    {\n        return;\n    }\n\n    @Signature(value={\"(\", \"Ljava/util/List<\", \"Ljava/lang/String;\", \">;\", \"Ljava/util/List<\", \"Landroid/view/View;\", \">;\", \"Landroidx/core/app/SharedElementCallback$OnSharedElementsReadyListener;\", \")V\"})\n    public void onSharedElementsArrived(java.util.List p1, java.util.List p2, androidx.core.app.SharedElementCallback$OnSharedElementsReadyListener p3)\n    {\n        p3.onSharedElementsReady();\n        return;\n    }\n}\n",
+          "member_references": [
+            {
+              "start": 105,
+              "end": 127,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "BUNDLE_SNAPSHOT_BITMAP",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": true
+            },
+            {
+              "start": 195,
+              "end": 223,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "BUNDLE_SNAPSHOT_IMAGE_MATRIX",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": true
+            },
+            {
+              "start": 296,
+              "end": 327,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "BUNDLE_SNAPSHOT_IMAGE_SCALETYPE",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": true
+            },
+            {
+              "start": 400,
+              "end": 414,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "MAX_IMAGE_SIZE",
+              "descriptor": "I",
+              "declaration": true
+            },
+            {
+              "start": 462,
+              "end": 473,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "mTempMatrix",
+              "descriptor": "Landroid/graphics/Matrix;",
+              "declaration": true
+            },
+            {
+              "start": 519,
+              "end": 539,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "createDrawableBitmap",
+              "descriptor": "(Landroid/graphics/drawable/Drawable;)Landroid/graphics/Bitmap;",
+              "declaration": true
+            },
+            {
+              "start": 607,
+              "end": 624,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/drawable/Drawable;",
+              "name": "getIntrinsicWidth",
+              "descriptor": "()I",
+              "declaration": false
+            },
+            {
+              "start": 649,
+              "end": 667,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/drawable/Drawable;",
+              "name": "getIntrinsicHeight",
+              "descriptor": "()I",
+              "declaration": false
+            },
+            {
+              "start": 737,
+              "end": 740,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/Math;",
+              "name": "min",
+              "descriptor": "(FF)F",
+              "declaration": false
+            },
+            {
+              "start": 1101,
+              "end": 1113,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/Bitmap;",
+              "name": "createBitmap",
+              "descriptor": "(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;",
+              "declaration": false
+            },
+            {
+              "start": 1157,
+              "end": 1166,
+              "kind": "field",
+              "declaring_class": "Landroid/graphics/Bitmap$Config;",
+              "name": "ARGB_8888",
+              "descriptor": "Landroid/graphics/Bitmap$Config;",
+              "declaration": false
+            },
+            {
+              "start": 1298,
+              "end": 1307,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/drawable/Drawable;",
+              "name": "getBounds",
+              "descriptor": "()Landroid/graphics/Rect;",
+              "declaration": false
+            },
+            {
+              "start": 1339,
+              "end": 1343,
+              "kind": "field",
+              "declaring_class": "Landroid/graphics/Rect;",
+              "name": "left",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 1373,
+              "end": 1376,
+              "kind": "field",
+              "declaring_class": "Landroid/graphics/Rect;",
+              "name": "top",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 1407,
+              "end": 1412,
+              "kind": "field",
+              "declaring_class": "Landroid/graphics/Rect;",
+              "name": "right",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 1443,
+              "end": 1449,
+              "kind": "field",
+              "declaring_class": "Landroid/graphics/Rect;",
+              "name": "bottom",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 1471,
+              "end": 1480,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/drawable/Drawable;",
+              "name": "setBounds",
+              "descriptor": "(IIII)V",
+              "declaration": false
+            },
+            {
+              "start": 1520,
+              "end": 1524,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/drawable/Drawable;",
+              "name": "draw",
+              "descriptor": "(Landroid/graphics/Canvas;)V",
+              "declaration": false
+            },
+            {
+              "start": 1552,
+              "end": 1561,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/drawable/Drawable;",
+              "name": "setBounds",
+              "descriptor": "(IIII)V",
+              "declaration": false
+            },
+            {
+              "start": 1702,
+              "end": 1711,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/drawable/BitmapDrawable;",
+              "name": "getBitmap",
+              "descriptor": "()Landroid/graphics/Bitmap;",
+              "declaration": false
+            },
+            {
+              "start": 1796,
+              "end": 1817,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "<init>",
+              "descriptor": "()V",
+              "declaration": true
+            },
+            {
+              "start": 1882,
+              "end": 1912,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "onCaptureSharedElementSnapshot",
+              "descriptor": "(Landroid/view/View;Landroid/graphics/Matrix;Landroid/graphics/RectF;)Landroid/os/Parcelable;",
+              "declaration": true
+            },
+            {
+              "start": 2108,
+              "end": 2119,
+              "kind": "method",
+              "declaring_class": "Landroid/widget/ImageView;",
+              "name": "getDrawable",
+              "descriptor": "()Landroid/graphics/drawable/Drawable;",
+              "declaration": false
+            },
+            {
+              "start": 2197,
+              "end": 2210,
+              "kind": "method",
+              "declaring_class": "Landroid/widget/ImageView;",
+              "name": "getBackground",
+              "descriptor": "()Landroid/graphics/drawable/Drawable;",
+              "declaration": false
+            },
+            {
+              "start": 2332,
+              "end": 2352,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "createDrawableBitmap",
+              "descriptor": "(Landroid/graphics/drawable/Drawable;)Landroid/graphics/Bitmap;",
+              "declaration": false
+            },
+            {
+              "start": 2496,
+              "end": 2509,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "putParcelable",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Parcelable;)V",
+              "declaration": false
+            },
+            {
+              "start": 2576,
+              "end": 2585,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "putString",
+              "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+              "declaration": false
+            },
+            {
+              "start": 2658,
+              "end": 2670,
+              "kind": "method",
+              "declaring_class": "Landroid/widget/ImageView;",
+              "name": "getScaleType",
+              "descriptor": "()Landroid/widget/ImageView$ScaleType;",
+              "declaration": false
+            },
+            {
+              "start": 2673,
+              "end": 2681,
+              "kind": "method",
+              "declaring_class": "Landroid/widget/ImageView$ScaleType;",
+              "name": "toString",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 2741,
+              "end": 2753,
+              "kind": "method",
+              "declaring_class": "Landroid/widget/ImageView;",
+              "name": "getScaleType",
+              "descriptor": "()Landroid/widget/ImageView$ScaleType;",
+              "declaration": false
+            },
+            {
+              "start": 2794,
+              "end": 2800,
+              "kind": "field",
+              "declaring_class": "Landroid/widget/ImageView$ScaleType;",
+              "name": "MATRIX",
+              "descriptor": "Landroid/widget/ImageView$ScaleType;",
+              "declaration": false
+            },
+            {
+              "start": 2912,
+              "end": 2926,
+              "kind": "method",
+              "declaring_class": "Landroid/widget/ImageView;",
+              "name": "getImageMatrix",
+              "descriptor": "()Landroid/graphics/Matrix;",
+              "declaration": false
+            },
+            {
+              "start": 2929,
+              "end": 2938,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/Matrix;",
+              "name": "getValues",
+              "descriptor": "([F)V",
+              "declaration": false
+            },
+            {
+              "start": 2976,
+              "end": 2989,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "putFloatArray",
+              "descriptor": "(Ljava/lang/String;[F)V",
+              "declaration": false
+            },
+            {
+              "start": 3157,
+              "end": 3162,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/Math;",
+              "name": "round",
+              "descriptor": "(F)I",
+              "declaration": false
+            },
+            {
+              "start": 3167,
+              "end": 3172,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/RectF;",
+              "name": "width",
+              "descriptor": "()F",
+              "declaration": false
+            },
+            {
+              "start": 3201,
+              "end": 3206,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/Math;",
+              "name": "round",
+              "descriptor": "(F)I",
+              "declaration": false
+            },
+            {
+              "start": 3211,
+              "end": 3217,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/RectF;",
+              "name": "height",
+              "descriptor": "()F",
+              "declaration": false
+            },
+            {
+              "start": 3334,
+              "end": 3337,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/Math;",
+              "name": "min",
+              "descriptor": "(FF)F",
+              "declaration": false
+            },
+            {
+              "start": 3524,
+              "end": 3535,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "mTempMatrix",
+              "descriptor": "Landroid/graphics/Matrix;",
+              "declaration": false
+            },
+            {
+              "start": 3568,
+              "end": 3579,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "mTempMatrix",
+              "descriptor": "Landroid/graphics/Matrix;",
+              "declaration": false
+            },
+            {
+              "start": 3644,
+              "end": 3655,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "mTempMatrix",
+              "descriptor": "Landroid/graphics/Matrix;",
+              "declaration": false
+            },
+            {
+              "start": 3656,
+              "end": 3659,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/Matrix;",
+              "name": "set",
+              "descriptor": "(Landroid/graphics/Matrix;)V",
+              "declaration": false
+            },
+            {
+              "start": 3683,
+              "end": 3694,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "mTempMatrix",
+              "descriptor": "Landroid/graphics/Matrix;",
+              "declaration": false
+            },
+            {
+              "start": 3695,
+              "end": 3708,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/Matrix;",
+              "name": "postTranslate",
+              "descriptor": "(FF)Z",
+              "declaration": false
+            },
+            {
+              "start": 3716,
+              "end": 3720,
+              "kind": "field",
+              "declaring_class": "Landroid/graphics/RectF;",
+              "name": "left",
+              "descriptor": "F",
+              "declaration": false
+            },
+            {
+              "start": 3730,
+              "end": 3733,
+              "kind": "field",
+              "declaring_class": "Landroid/graphics/RectF;",
+              "name": "top",
+              "descriptor": "F",
+              "declaration": false
+            },
+            {
+              "start": 3754,
+              "end": 3765,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "mTempMatrix",
+              "descriptor": "Landroid/graphics/Matrix;",
+              "declaration": false
+            },
+            {
+              "start": 3766,
+              "end": 3775,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/Matrix;",
+              "name": "postScale",
+              "descriptor": "(FF)Z",
+              "declaration": false
+            },
+            {
+              "start": 3832,
+              "end": 3844,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/Bitmap;",
+              "name": "createBitmap",
+              "descriptor": "(IILandroid/graphics/Bitmap$Config;)Landroid/graphics/Bitmap;",
+              "declaration": false
+            },
+            {
+              "start": 3888,
+              "end": 3897,
+              "kind": "field",
+              "declaring_class": "Landroid/graphics/Bitmap$Config;",
+              "name": "ARGB_8888",
+              "descriptor": "Landroid/graphics/Bitmap$Config;",
+              "declaration": false
+            },
+            {
+              "start": 3997,
+              "end": 4003,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/Canvas;",
+              "name": "concat",
+              "descriptor": "(Landroid/graphics/Matrix;)V",
+              "declaration": false
+            },
+            {
+              "start": 4009,
+              "end": 4020,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "mTempMatrix",
+              "descriptor": "Landroid/graphics/Matrix;",
+              "declaration": false
+            },
+            {
+              "start": 4038,
+              "end": 4042,
+              "kind": "method",
+              "declaring_class": "Landroid/view/View;",
+              "name": "draw",
+              "descriptor": "(Landroid/graphics/Canvas;)V",
+              "declaration": false
+            },
+            {
+              "start": 4118,
+              "end": 4138,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "onCreateSnapshotView",
+              "descriptor": "(Landroid/content/Context;Landroid/os/Parcelable;)Landroid/view/View;",
+              "declaration": true
+            },
+            {
+              "start": 4445,
+              "end": 4459,
+              "kind": "method",
+              "declaring_class": "Landroid/widget/ImageView;",
+              "name": "setImageBitmap",
+              "descriptor": "(Landroid/graphics/Bitmap;)V",
+              "declaration": false
+            },
+            {
+              "start": 4618,
+              "end": 4631,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getParcelable",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+              "declaration": false
+            },
+            {
+              "start": 4828,
+              "end": 4842,
+              "kind": "method",
+              "declaring_class": "Landroid/widget/ImageView;",
+              "name": "setImageBitmap",
+              "descriptor": "(Landroid/graphics/Bitmap;)V",
+              "declaration": false
+            },
+            {
+              "start": 4871,
+              "end": 4883,
+              "kind": "method",
+              "declaring_class": "Landroid/widget/ImageView;",
+              "name": "setScaleType",
+              "descriptor": "(Landroid/widget/ImageView$ScaleType;)V",
+              "declaration": false
+            },
+            {
+              "start": 4919,
+              "end": 4926,
+              "kind": "method",
+              "declaring_class": "Landroid/widget/ImageView$ScaleType;",
+              "name": "valueOf",
+              "descriptor": "(Ljava/lang/String;)Landroid/widget/ImageView$ScaleType;",
+              "declaration": false
+            },
+            {
+              "start": 4951,
+              "end": 4960,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getString",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 5030,
+              "end": 5042,
+              "kind": "method",
+              "declaring_class": "Landroid/widget/ImageView;",
+              "name": "getScaleType",
+              "descriptor": "()Landroid/widget/ImageView$ScaleType;",
+              "declaration": false
+            },
+            {
+              "start": 5083,
+              "end": 5089,
+              "kind": "field",
+              "declaring_class": "Landroid/widget/ImageView$ScaleType;",
+              "name": "MATRIX",
+              "descriptor": "Landroid/widget/ImageView$ScaleType;",
+              "declaration": false
+            },
+            {
+              "start": 5177,
+              "end": 5190,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getFloatArray",
+              "descriptor": "(Ljava/lang/String;)[F",
+              "declaration": false
+            },
+            {
+              "start": 5337,
+              "end": 5346,
+              "kind": "method",
+              "declaring_class": "Landroid/graphics/Matrix;",
+              "name": "setValues",
+              "descriptor": "([F)V",
+              "declaration": false
+            },
+            {
+              "start": 5379,
+              "end": 5393,
+              "kind": "method",
+              "declaring_class": "Landroid/widget/ImageView;",
+              "name": "setImageMatrix",
+              "descriptor": "(Landroid/graphics/Matrix;)V",
+              "declaration": false
+            },
+            {
+              "start": 5680,
+              "end": 5699,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "onMapSharedElements",
+              "descriptor": "(Ljava/util/List;Ljava/util/Map;)V",
+              "declaration": true
+            },
+            {
+              "start": 5861,
+              "end": 5883,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "onRejectSharedElements",
+              "descriptor": "(Ljava/util/List;)V",
+              "declaration": true
+            },
+            {
+              "start": 6124,
+              "end": 6142,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "onSharedElementEnd",
+              "descriptor": "(Ljava/util/List;Ljava/util/List;Ljava/util/List;)V",
+              "declaration": true
+            },
+            {
+              "start": 6421,
+              "end": 6441,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "onSharedElementStart",
+              "descriptor": "(Ljava/util/List;Ljava/util/List;Ljava/util/List;)V",
+              "declaration": true
+            },
+            {
+              "start": 6750,
+              "end": 6773,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback;",
+              "name": "onSharedElementsArrived",
+              "descriptor": "(Ljava/util/List;Ljava/util/List;Landroidx/core/app/SharedElementCallback$OnSharedElementsReadyListener;)V",
+              "declaration": true
+            },
+            {
+              "start": 6903,
+              "end": 6924,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/SharedElementCallback$OnSharedElementsReadyListener;",
+              "name": "onSharedElementsReady",
+              "descriptor": "()V",
+              "declaration": false
+            }
+          ]
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 25
+  },
+  "created_at": "2026-12-29T11:35:18.951Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

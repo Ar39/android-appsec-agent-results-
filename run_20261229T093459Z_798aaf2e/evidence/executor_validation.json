@@ -1,0 +1,1174 @@
+{
+  "run_id": "run_20261229T093459Z_798aaf2e",
+  "target_identity": {
+    "run_id": "run_20261229T093459Z_798aaf2e",
+    "package": "com.insecureshop",
+    "apk_sha256": "a83298ae4a37fcab8101e8b41e513dd2199af71a94ea537d556a318e07d4d1bd",
+    "asc_package": "com.insecureshop",
+    "asc_sha256": "a83298ae4a37fcab8101e8b41e513dd2199af71a94ea537d556a318e07d4d1bd",
+    "verified": true
+  },
+  "probes": [
+    {
+      "probe_id": "probe_001",
+      "finding_candidate_id": "candidate_url",
+      "execution_evidence_id": "execution_probe_001",
+      "dynamic_evidence_ids": [
+        "dynamic_probe_001_1",
+        "dynamic_probe_001_2"
+      ],
+      "facts": {
+        "run_match": true,
+        "trigger_success": true,
+        "required_hooks_installed": true,
+        "target_process_match": true,
+        "target_path_reached": true,
+        "valid_invocation_count": 2,
+        "sink_invocation_count": 1,
+        "source_invocation_count": 1,
+        "source_sink_confirmed": true,
+        "manifest_reachability": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": true,
+        "triggered": true,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [
+          {
+            "artifact_path": "runtime/probes/probe_001_attempt_0.json",
+            "pointer": "trigger_status",
+            "planned": true
+          }
+        ],
+        "adb_trigger_is_not_external_reachability": true,
+        "canary_status": "MATCHED",
+        "execution_blocked": false,
+        "coverage_complete": false,
+        "url_evidence_states": [
+          "URL_LOAD_OBSERVED",
+          "UNTRUSTED_URL_SOURCE_IDENTIFIED",
+          "CANARY_MATCHED",
+          "URL_SOURCE_TO_LOAD_CONFIRMED"
+        ]
+      },
+      "canary": {
+        "status": "MATCHED",
+        "expected": "https://example.com/android-appsec-canary/598e6684dd44f7cca3ed695e?run_id=run_20261229T093459Z_798aaf2e&probe_id=probe_001&nonce=598e6684dd44f7cca3ed695e",
+        "nonce": "598e6684dd44f7cca3ed695e",
+        "matched_hit_ids": [
+          "dynamic_probe_001_2"
+        ],
+        "observed": [
+          "https://example.com/android-appsec-canary/598e6684dd44f7cca3ed695e?run_id=run_20261229T093459Z_798aaf2e&probe_id=probe_001&nonce=598e6684dd44f7cca3ed695e"
+        ]
+      },
+      "source_sink_correlation": {
+        "status": "CONFIRMED",
+        "confirmed": true,
+        "run_id": "run_20261229T093459Z_798aaf2e",
+        "device_id": "9B071FFBA005TL",
+        "target_process": {
+          "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+          "cmdline": "com.insecureshop",
+          "pid": 18393,
+          "start_ticks": 236008572
+        },
+        "invocation_id": "39200dac62184a573ecbf0b31a77f4974137f4359cb65de48e9d8a579a51b7f0",
+        "source_event_id": "dynamic_probe_001_1",
+        "sink_event_id": "dynamic_probe_001_2",
+        "canary_id": "598e6684dd44f7cca3ed695e",
+        "argument_sha256": "179184427a3309ccb83d9105762efb925b0182a4ab90e2fabd6735073e357ae6",
+        "source_value_sha256": "179184427a3309ccb83d9105762efb925b0182a4ab90e2fabd6735073e357ae6",
+        "sink_value_sha256": "179184427a3309ccb83d9105762efb925b0182a4ab90e2fabd6735073e357ae6",
+        "call_chain": {
+          "business_method": "com.insecureshop.WebViewActivity.onCreate",
+          "source_frame": "at com.insecureshop.WebViewActivity.onCreate(WebViewActivity.kt:35)",
+          "sink_frame": "at com.insecureshop.WebViewActivity.onCreate(WebViewActivity.kt:45)",
+          "thread_id": 18393
+        },
+        "limitations": []
+      },
+      "process": {
+        "frida_pid": 18393,
+        "before": [
+          {
+            "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+            "cmdline": "com.insecureshop",
+            "pid": 18393,
+            "start_ticks": 236008572
+          }
+        ],
+        "after": [
+          {
+            "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+            "cmdline": "com.insecureshop",
+            "pid": 18393,
+            "start_ticks": 236008572
+          }
+        ],
+        "changed": false
+      },
+      "limitations": [],
+      "conflicts": []
+    },
+    {
+      "probe_id": "probe_002",
+      "finding_candidate_id": "candidate_url2",
+      "execution_evidence_id": "execution_probe_002",
+      "dynamic_evidence_ids": [
+        "dynamic_probe_002_1",
+        "dynamic_probe_002_2",
+        "dynamic_probe_002_3"
+      ],
+      "facts": {
+        "run_match": true,
+        "trigger_success": true,
+        "required_hooks_installed": true,
+        "target_process_match": true,
+        "target_path_reached": true,
+        "valid_invocation_count": 3,
+        "sink_invocation_count": 1,
+        "source_invocation_count": 2,
+        "source_sink_confirmed": false,
+        "manifest_reachability": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": true,
+        "triggered": true,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [
+          {
+            "artifact_path": "runtime/probes/probe_002_attempt_0.json",
+            "pointer": "trigger_status",
+            "planned": true
+          }
+        ],
+        "adb_trigger_is_not_external_reachability": true,
+        "canary_status": "MISMATCHED",
+        "execution_blocked": false,
+        "coverage_complete": false,
+        "url_evidence_states": [
+          "URL_LOAD_OBSERVED",
+          "UNTRUSTED_URL_SOURCE_IDENTIFIED",
+          "ATTACK_PATH_UNCONFIRMED"
+        ]
+      },
+      "canary": {
+        "status": "MISMATCHED",
+        "expected": "https://example.com/android-appsec-canary/bac77679669267da890785ec?run_id=run_20261229T093459Z_798aaf2e&probe_id=probe_002&nonce=bac77679669267da890785ec",
+        "nonce": "bac77679669267da890785ec",
+        "matched_hit_ids": [],
+        "observed": [
+          "https://example.com/android-appsec-canary/bac77679669267da890785ec?run_id=run_20261229T093459Z_798aaf2e"
+        ],
+        "counter_evidence_id": "counter_probe_002_canary_mismatch"
+      },
+      "source_sink_correlation": {
+        "status": "CANARY_MISMATCH",
+        "confirmed": false,
+        "limitations": [
+          "Source/Sink correlation rejected: CANARY_MISMATCH"
+        ]
+      },
+      "process": {
+        "frida_pid": 18393,
+        "before": [
+          {
+            "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+            "cmdline": "com.insecureshop",
+            "pid": 18393,
+            "start_ticks": 236008572
+          }
+        ],
+        "after": [
+          {
+            "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+            "cmdline": "com.insecureshop",
+            "pid": 18393,
+            "start_ticks": 236008572
+          }
+        ],
+        "changed": false
+      },
+      "limitations": [],
+      "conflicts": []
+    },
+    {
+      "probe_id": "probe_003",
+      "finding_candidate_id": "candidate_ssl",
+      "execution_evidence_id": "execution_probe_003",
+      "dynamic_evidence_ids": [],
+      "facts": {
+        "run_match": true,
+        "trigger_success": true,
+        "required_hooks_installed": true,
+        "target_process_match": true,
+        "target_path_reached": false,
+        "valid_invocation_count": 0,
+        "sink_invocation_count": 0,
+        "source_invocation_count": 0,
+        "source_sink_confirmed": false,
+        "manifest_reachability": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": true,
+        "triggered": true,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [
+          {
+            "artifact_path": "runtime/probes/probe_003_attempt_0.json",
+            "pointer": "trigger_status",
+            "planned": true
+          }
+        ],
+        "adb_trigger_is_not_external_reachability": true,
+        "canary_status": "NOT_REQUIRED",
+        "execution_blocked": false,
+        "coverage_complete": false,
+        "url_evidence_states": [
+          "ATTACK_PATH_UNCONFIRMED"
+        ]
+      },
+      "canary": {
+        "status": "NOT_REQUIRED",
+        "matched_hit_ids": [],
+        "observed": []
+      },
+      "source_sink_correlation": {
+        "status": "SOURCE_OBSERVATION_MISSING",
+        "confirmed": false,
+        "limitations": [
+          "No H04 source observation was planned; Sink-only Canary cannot prove Source → Sink"
+        ]
+      },
+      "process": {
+        "frida_pid": 18393,
+        "before": [
+          {
+            "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+            "cmdline": "com.insecureshop",
+            "pid": 18393,
+            "start_ticks": 236008572
+          }
+        ],
+        "after": [
+          {
+            "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+            "cmdline": "com.insecureshop",
+            "pid": 18393,
+            "start_ticks": 236008572
+          }
+        ],
+        "changed": false
+      },
+      "limitations": [],
+      "conflicts": []
+    }
+  ],
+  "evidence_catalog": {
+    "static_sm_001": {
+      "evidence_id": "static_sm_001",
+      "kind": "static",
+      "summary": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.loadUrl",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+      "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "disassembly_artifact": "static/asc/raw/disassemble_sm_001.json",
+      "validated": true
+    },
+    "static_sm_002": {
+      "evidence_id": "static_sm_002",
+      "kind": "static",
+      "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.loadUrl",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+      "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "disassembly_artifact": "static/asc/raw/disassemble_sm_002.json",
+      "validated": true
+    },
+    "static_sm_003": {
+      "evidence_id": "static_sm_003",
+      "kind": "static",
+      "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.loadUrl",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+      "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "disassembly_artifact": "static/asc/raw/disassemble_sm_003.json",
+      "validated": true
+    },
+    "static_sm_004": {
+      "evidence_id": "static_sm_004",
+      "kind": "static",
+      "summary": "androidx.localbroadcastmanager.content.LocalBroadcastManager.sendBroadcast(Landroid/content/Intent;)Z references android.content.Intent.getData",
+      "artifact_path": "static/asc/raw/source_androidx_localbroadcastmanager_content_LocalBroadcastManager.json",
+      "pointer": "androidx.localbroadcastmanager.content.LocalBroadcastManager.sendBroadcast(Landroid/content/Intent;)Z",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_005": {
+      "evidence_id": "static_sm_005",
+      "kind": "static",
+      "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.content.Intent.getData",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+      "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_006": {
+      "evidence_id": "static_sm_006",
+      "kind": "static",
+      "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.content.Intent.getData",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+      "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_007": {
+      "evidence_id": "static_sm_007",
+      "kind": "static",
+      "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.content.Intent.getDataString",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+      "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_008": {
+      "evidence_id": "static_sm_008",
+      "kind": "static",
+      "summary": "androidx.core.app.ActivityCompat.getReferrer(Landroid/app/Activity;)Landroid/net/Uri; references android.content.Intent.getStringExtra",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_ActivityCompat.json",
+      "pointer": "androidx.core.app.ActivityCompat.getReferrer(Landroid/app/Activity;)Landroid/net/Uri;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_009": {
+      "evidence_id": "static_sm_009",
+      "kind": "static",
+      "summary": "androidx.core.app.ShareCompat$IntentReader.getHtmlText()Ljava/lang/String; references android.content.Intent.getStringExtra",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_ShareCompat$IntentReader.json",
+      "pointer": "androidx.core.app.ShareCompat$IntentReader.getHtmlText()Ljava/lang/String;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_010": {
+      "evidence_id": "static_sm_010",
+      "kind": "static",
+      "summary": "androidx.core.app.ShareCompat$IntentReader.getSubject()Ljava/lang/String; references android.content.Intent.getStringExtra",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_ShareCompat$IntentReader.json",
+      "pointer": "androidx.core.app.ShareCompat$IntentReader.getSubject()Ljava/lang/String;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_011": {
+      "evidence_id": "static_sm_011",
+      "kind": "static",
+      "summary": "androidx.core.app.ShareCompat.getCallingPackage(Landroid/content/Intent;)Ljava/lang/String; references android.content.Intent.getStringExtra",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_ShareCompat.json",
+      "pointer": "androidx.core.app.ShareCompat.getCallingPackage(Landroid/content/Intent;)Ljava/lang/String;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_012": {
+      "evidence_id": "static_sm_012",
+      "kind": "static",
+      "summary": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V references android.content.Intent.getStringExtra",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+      "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_013": {
+      "evidence_id": "static_sm_013",
+      "kind": "static",
+      "summary": "net.gotev.uploadservice.UploadService.getTask(Landroid/content/Intent;)Lnet/gotev/uploadservice/UploadTask; references android.content.Intent.getStringExtra",
+      "artifact_path": "static/asc/raw/source_net_gotev_uploadservice_UploadService.json",
+      "pointer": "net.gotev.uploadservice.UploadService.getTask(Landroid/content/Intent;)Lnet/gotev/uploadservice/UploadTask;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_014": {
+      "evidence_id": "static_sm_014",
+      "kind": "static",
+      "summary": "android.support.v4.media.MediaBrowserCompat$CallbackHandler.handleMessage(Landroid/os/Message;)V references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_android_support_v4_media_MediaBrowserCompat$CallbackHandler.json",
+      "pointer": "android.support.v4.media.MediaBrowserCompat$CallbackHandler.handleMessage(Landroid/os/Message;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_015": {
+      "evidence_id": "static_sm_015",
+      "kind": "static",
+      "summary": "android.support.v4.media.session.MediaSessionCompat$Callback$StubApi21.onCustomAction(Ljava/lang/String;Landroid/os/Bundle;)V references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_android_support_v4_media_session_MediaSessionCompat$Callback$StubApi21.json",
+      "pointer": "android.support.v4.media.session.MediaSessionCompat$Callback$StubApi21.onCustomAction(Ljava/lang/String;Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_016": {
+      "evidence_id": "static_sm_016",
+      "kind": "static",
+      "summary": "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase$MessageHandler.handleMessage(Landroid/os/Message;)V references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_android_support_v4_media_session_MediaSessionCompat$MediaSessionImplBase$MessageHandler.json",
+      "pointer": "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase$MessageHandler.handleMessage(Landroid/os/Message;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_017": {
+      "evidence_id": "static_sm_017",
+      "kind": "static",
+      "summary": "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.buildRccMetadata(Landroid/os/Bundle;)Landroid/media/RemoteControlClient$MetadataEditor; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_android_support_v4_media_session_MediaSessionCompat$MediaSessionImplBase.json",
+      "pointer": "android.support.v4.media.session.MediaSessionCompat$MediaSessionImplBase.buildRccMetadata(Landroid/os/Bundle;)Landroid/media/RemoteControlClient$MetadataEditor;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_018": {
+      "evidence_id": "static_sm_018",
+      "kind": "static",
+      "summary": "androidx.core.app.NavUtils.getParentActivityName(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_NavUtils.json",
+      "pointer": "androidx.core.app.NavUtils.getParentActivityName(Landroid/content/Context;Landroid/content/ComponentName;)Ljava/lang/String;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_019": {
+      "evidence_id": "static_sm_019",
+      "kind": "static",
+      "summary": "androidx.core.app.NotificationCompat$CarExtender.getUnreadConversationFromBundle(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_NotificationCompat$CarExtender.json",
+      "pointer": "androidx.core.app.NotificationCompat$CarExtender.getUnreadConversationFromBundle(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$CarExtender$UnreadConversation;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_020": {
+      "evidence_id": "static_sm_020",
+      "kind": "static",
+      "summary": "androidx.core.app.NotificationCompat$MessagingStyle$Message.getMessageFromBundle(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$MessagingStyle$Message; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_NotificationCompat$MessagingStyle$Message.json",
+      "pointer": "androidx.core.app.NotificationCompat$MessagingStyle$Message.getMessageFromBundle(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$MessagingStyle$Message;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_021": {
+      "evidence_id": "static_sm_021",
+      "kind": "static",
+      "summary": "androidx.core.app.NotificationCompat$MessagingStyle.restoreFromCompatExtras(Landroid/os/Bundle;)V references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_NotificationCompat$MessagingStyle.json",
+      "pointer": "androidx.core.app.NotificationCompat$MessagingStyle.restoreFromCompatExtras(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_022": {
+      "evidence_id": "static_sm_022",
+      "kind": "static",
+      "summary": "androidx.core.app.NotificationCompat$WearableExtender.<init>(Landroid/app/Notification;)V references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_NotificationCompat$WearableExtender.json",
+      "pointer": "androidx.core.app.NotificationCompat$WearableExtender.<init>(Landroid/app/Notification;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_023": {
+      "evidence_id": "static_sm_023",
+      "kind": "static",
+      "summary": "androidx.core.app.NotificationCompat.getGroup(Landroid/app/Notification;)Ljava/lang/String; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_NotificationCompat.json",
+      "pointer": "androidx.core.app.NotificationCompat.getGroup(Landroid/app/Notification;)Ljava/lang/String;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_024": {
+      "evidence_id": "static_sm_024",
+      "kind": "static",
+      "summary": "androidx.core.app.NotificationCompat.getSortKey(Landroid/app/Notification;)Ljava/lang/String; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_NotificationCompat.json",
+      "pointer": "androidx.core.app.NotificationCompat.getSortKey(Landroid/app/Notification;)Ljava/lang/String;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_025": {
+      "evidence_id": "static_sm_025",
+      "kind": "static",
+      "summary": "androidx.core.app.NotificationCompatJellybean.fromBundle(Landroid/os/Bundle;)Landroidx/core/app/RemoteInput; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_NotificationCompatJellybean.json",
+      "pointer": "androidx.core.app.NotificationCompatJellybean.fromBundle(Landroid/os/Bundle;)Landroidx/core/app/RemoteInput;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_026": {
+      "evidence_id": "static_sm_026",
+      "kind": "static",
+      "summary": "androidx.core.app.Person.fromBundle(Landroid/os/Bundle;)Landroidx/core/app/Person; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_Person.json",
+      "pointer": "androidx.core.app.Person.fromBundle(Landroid/os/Bundle;)Landroidx/core/app/Person;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_027": {
+      "evidence_id": "static_sm_027",
+      "kind": "static",
+      "summary": "androidx.core.app.RemoteInput.getDataResultsFromIntent(Landroid/content/Intent;Ljava/lang/String;)Ljava/util/Map; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_RemoteInput.json",
+      "pointer": "androidx.core.app.RemoteInput.getDataResultsFromIntent(Landroid/content/Intent;Ljava/lang/String;)Ljava/util/Map;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_028": {
+      "evidence_id": "static_sm_028",
+      "kind": "static",
+      "summary": "androidx.core.app.SharedElementCallback.onCreateSnapshotView(Landroid/content/Context;Landroid/os/Parcelable;)Landroid/view/View; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_app_SharedElementCallback.json",
+      "pointer": "androidx.core.app.SharedElementCallback.onCreateSnapshotView(Landroid/content/Context;Landroid/os/Parcelable;)Landroid/view/View;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_029": {
+      "evidence_id": "static_sm_029",
+      "kind": "static",
+      "summary": "androidx.core.graphics.drawable.IconCompat.createFromBundle(Landroid/os/Bundle;)Landroidx/core/graphics/drawable/IconCompat; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_graphics_drawable_IconCompat.json",
+      "pointer": "androidx.core.graphics.drawable.IconCompat.createFromBundle(Landroid/os/Bundle;)Landroidx/core/graphics/drawable/IconCompat;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_030": {
+      "evidence_id": "static_sm_030",
+      "kind": "static",
+      "summary": "androidx.core.view.accessibility.AccessibilityViewCommand$MoveHtmlArguments.getHTMLElement()Ljava/lang/String; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_core_view_accessibility_AccessibilityViewCommand$MoveHtmlArguments.json",
+      "pointer": "androidx.core.view.accessibility.AccessibilityViewCommand$MoveHtmlArguments.getHTMLElement()Ljava/lang/String;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_031": {
+      "evidence_id": "static_sm_031",
+      "kind": "static",
+      "summary": "androidx.fragment.app.FragmentManagerImpl.getFragment(Landroid/os/Bundle;Ljava/lang/String;)Landroidx/fragment/app/Fragment; references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_fragment_app_FragmentManagerImpl.json",
+      "pointer": "androidx.fragment.app.FragmentManagerImpl.getFragment(Landroid/os/Bundle;Ljava/lang/String;)Landroidx/fragment/app/Fragment;",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_032": {
+      "evidence_id": "static_sm_032",
+      "kind": "static",
+      "summary": "androidx.media.MediaBrowserServiceCompat$ServiceHandler.handleMessage(Landroid/os/Message;)V references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_androidx_media_MediaBrowserServiceCompat$ServiceHandler.json",
+      "pointer": "androidx.media.MediaBrowserServiceCompat$ServiceHandler.handleMessage(Landroid/os/Message;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_033": {
+      "evidence_id": "static_sm_033",
+      "kind": "static",
+      "summary": "com.insecureshop.CustomReceiver.onReceive(Landroid/content/Context;Landroid/content/Intent;)V references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_CustomReceiver.json",
+      "pointer": "com.insecureshop.CustomReceiver.onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_034": {
+      "evidence_id": "static_sm_034",
+      "kind": "static",
+      "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.os.Bundle.getString",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+      "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_035": {
+      "evidence_id": "static_sm_035",
+      "kind": "static",
+      "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.net.Uri.getQueryParameter",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+      "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_036": {
+      "evidence_id": "static_sm_036",
+      "kind": "static",
+      "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.net.Uri.getQueryParameter",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+      "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_037": {
+      "evidence_id": "static_sm_037",
+      "kind": "static",
+      "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.setWebViewClient",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+      "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [
+        {
+          "client_class": "com.insecureshop.util.CustomWebViewClient",
+          "verified": true,
+          "new_instance_offset": 202,
+          "constructor_offset": 206,
+          "registration_offset": 216,
+          "register": "v1",
+          "limitations": []
+        }
+      ],
+      "disassembly_artifact": "static/asc/raw/disassemble_sm_037.json",
+      "validated": true
+    },
+    "static_sm_038": {
+      "evidence_id": "static_sm_038",
+      "kind": "static",
+      "summary": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setJavaScriptEnabled",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+      "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_039": {
+      "evidence_id": "static_sm_039",
+      "kind": "static",
+      "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setJavaScriptEnabled",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+      "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_040": {
+      "evidence_id": "static_sm_040",
+      "kind": "static",
+      "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setJavaScriptEnabled",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+      "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_041": {
+      "evidence_id": "static_sm_041",
+      "kind": "static",
+      "summary": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+      "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_042": {
+      "evidence_id": "static_sm_042",
+      "kind": "static",
+      "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+      "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_043": {
+      "evidence_id": "static_sm_043",
+      "kind": "static",
+      "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+      "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+      "method_level_proceed_verified": false,
+      "ssl_control_flow": {
+        "state": "CONTROL_FLOW_UNKNOWN",
+        "limitations": [
+          "No method-level SSL control-flow analysis"
+        ]
+      },
+      "client_registrations": [],
+      "validated": true
+    },
+    "static_sm_044": {
+      "evidence_id": "static_sm_044",
+      "kind": "static",
+      "summary": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V references android.webkit.SslErrorHandler.proceed",
+      "artifact_path": "static/asc/raw/source_com_insecureshop_util_CustomWebViewClient.json",
+      "pointer": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V",
+      "method_level_proceed_verified": true,
+      "ssl_control_flow": {
+        "evidence": [
+          {
+            "offset": 4,
+            "opcode": "invoke-virtual",
+            "operands": "v2, Landroid/webkit/SslErrorHandler;->proceed()V"
+          }
+        ],
+        "basic_blocks": [
+          {
+            "offset": 0,
+            "outgoing": [
+              {
+                "target": 10,
+                "outcome": "TRUE"
+              },
+              {
+                "target": 4,
+                "outcome": "FALSE"
+              }
+            ]
+          },
+          {
+            "offset": 4,
+            "outgoing": [
+              {
+                "target": 10,
+                "outcome": "NEXT"
+              }
+            ]
+          },
+          {
+            "offset": 10,
+            "outgoing": []
+          }
+        ],
+        "paths": [
+          {
+            "conditions": [
+              {
+                "offset": 0,
+                "opcode": "if-eqz",
+                "operands": "v2, +005h",
+                "outcome": "TRUE",
+                "null_guard": true
+              }
+            ],
+            "sinks": [],
+            "terminal_offset": 10
+          },
+          {
+            "conditions": [
+              {
+                "offset": 0,
+                "opcode": "if-eqz",
+                "operands": "v2, +005h",
+                "outcome": "FALSE",
+                "null_guard": true
+              }
+            ],
+            "sinks": [
+              {
+                "kind": "PROCEED",
+                "offset": 4
+              }
+            ],
+            "terminal_offset": 10
+          }
+        ],
+        "proceed_offsets": [
+          4
+        ],
+        "cancel_offsets": [],
+        "unresolved_helper_calls": [],
+        "limitations": [],
+        "state": "UNCONDITIONAL_PROCEED",
+        "null_guard_only": true,
+        "all_terminal_paths_reach_sink": false
+      },
+      "client_registrations": [],
+      "disassembly_artifact": "static/asc/raw/disassemble_sm_044.json",
+      "validated": true
+    },
+    "dynamic_probe_001_1": {
+      "evidence_id": "dynamic_probe_001_1",
+      "kind": "dynamic",
+      "summary": "android.net.Uri.getQueryParameter(java.lang.String) args=[\"url\"]",
+      "artifact_path": "runtime/probes/probe_001_attempt_0.json",
+      "pointer": "hook_hits[1]",
+      "probe_id": "probe_001",
+      "event_role": "source",
+      "script_id": "a7fbc0e8-ed7c-45de-9911-23205ef94981",
+      "timestamp": 1798536918445,
+      "registered_client_class": null,
+      "validated": true
+    },
+    "dynamic_probe_001_2": {
+      "evidence_id": "dynamic_probe_001_2",
+      "kind": "dynamic",
+      "summary": "android.webkit.WebView.loadUrl(java.lang.String) args=[\"https://example.com/android-appsec-canary/598e6684dd44f7cca3ed695e?run_id=run_20261229T093459Z_798aaf2e&probe_id=probe_001&nonce=598e6684dd44f7cca3ed695e\"]",
+      "artifact_path": "runtime/probes/probe_001_attempt_0.json",
+      "pointer": "hook_hits[2]",
+      "probe_id": "probe_001",
+      "event_role": "sink",
+      "script_id": "5c793da1-6e0a-4329-990b-84cec602c0bd",
+      "timestamp": 1798536918493,
+      "registered_client_class": null,
+      "validated": true
+    },
+    "execution_probe_001": {
+      "evidence_id": "execution_probe_001",
+      "kind": "execution",
+      "summary": "trigger=success; hooks=installed; manifest_reachability=PUBLIC; process_match=true",
+      "artifact_path": "runtime/probes/probe_001_attempt_0.json",
+      "pointer": "trigger_status/hook_installations/pid_before/pid_after",
+      "probe_id": "probe_001",
+      "validated": true
+    },
+    "dynamic_probe_002_1": {
+      "evidence_id": "dynamic_probe_002_1",
+      "kind": "dynamic",
+      "summary": "android.os.Bundle.getString(java.lang.String) args=[\"url\"]",
+      "artifact_path": "runtime/probes/probe_002_attempt_0.json",
+      "pointer": "hook_hits[1]",
+      "probe_id": "probe_002",
+      "event_role": "source",
+      "script_id": "4b60d939-cb18-4193-b162-df457066f39e",
+      "timestamp": 1798536929888,
+      "registered_client_class": null,
+      "validated": true
+    },
+    "dynamic_probe_002_2": {
+      "evidence_id": "dynamic_probe_002_2",
+      "kind": "dynamic",
+      "summary": "android.os.Bundle.getString(java.lang.String) args=[\"url\"]",
+      "artifact_path": "runtime/probes/probe_002_attempt_0.json",
+      "pointer": "hook_hits[2]",
+      "probe_id": "probe_002",
+      "event_role": "source",
+      "script_id": "4b60d939-cb18-4193-b162-df457066f39e",
+      "timestamp": 1798536929889,
+      "registered_client_class": null,
+      "validated": true
+    },
+    "dynamic_probe_002_3": {
+      "evidence_id": "dynamic_probe_002_3",
+      "kind": "dynamic",
+      "summary": "android.webkit.WebView.loadUrl(java.lang.String) args=[\"https://example.com/android-appsec-canary/bac77679669267da890785ec?run_id=run_20261229T093459Z_798aaf2e\"]",
+      "artifact_path": "runtime/probes/probe_002_attempt_0.json",
+      "pointer": "hook_hits[3]",
+      "probe_id": "probe_002",
+      "event_role": "sink",
+      "script_id": "979eccb3-e7ed-486e-8130-22dc2bf11c7b",
+      "timestamp": 1798536929900,
+      "registered_client_class": null,
+      "validated": true
+    },
+    "execution_probe_002": {
+      "evidence_id": "execution_probe_002",
+      "kind": "execution",
+      "summary": "trigger=success; hooks=installed; manifest_reachability=PUBLIC; process_match=true",
+      "artifact_path": "runtime/probes/probe_002_attempt_0.json",
+      "pointer": "trigger_status/hook_installations/pid_before/pid_after",
+      "probe_id": "probe_002",
+      "validated": true
+    },
+    "counter_probe_002_canary_mismatch": {
+      "evidence_id": "counter_probe_002_canary_mismatch",
+      "kind": "counter",
+      "summary": "Observed Canary-like values do not exactly equal the unique expected Canary: https://example.com/android-appsec-canary/bac77679669267da890785ec?run_id=run_20261229T093459Z_798aaf2e",
+      "artifact_path": "runtime/probes/probe_002_attempt_0.json",
+      "pointer": "hook_hits",
+      "probe_id": "probe_002",
+      "validated": true
+    },
+    "execution_probe_003": {
+      "evidence_id": "execution_probe_003",
+      "kind": "execution",
+      "summary": "trigger=success; hooks=installed; manifest_reachability=PUBLIC; process_match=true",
+      "artifact_path": "runtime/probes/probe_003_attempt_0.json",
+      "pointer": "trigger_status/hook_installations/pid_before/pid_after",
+      "probe_id": "probe_003",
+      "validated": true
+    }
+  },
+  "conflicts": [],
+  "coverage_complete": false,
+  "note": "Objective evidence only. This validator never decides whether a vulnerability exists.",
+  "created_at": "2026-12-29T09:35:48.482Z",
+  "source_tool": "evidence-validator"
+}

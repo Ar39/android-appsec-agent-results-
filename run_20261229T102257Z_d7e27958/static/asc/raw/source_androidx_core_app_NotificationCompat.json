@@ -1,0 +1,2025 @@
+{
+  "call_id": "032_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "BOB-IJ0lzgRt6Dcsbc7-xTv-",
+    "class_name": "androidx.core.app.NotificationCompat"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Landroidx/core/app/NotificationCompat;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.app;\\npublic class NotificationCompat {\\n    public static final int BADGE_ICON_LARGE = 2;\\n    public static final int BADGE_ICON_NONE = 0;\\n    public static final int BADGE_ICON_SMALL = 1;\\n    public static final String CATEGORY_ALARM = \\\"alarm\\\";\\n    public static final String CATEGORY_CALL = \\\"call\\\";\\n    public static final String CATEGORY_EMAIL = \\\"email\\\";\\n    public static final String CATEGORY_ERROR = \\\"err\\\";\\n    public static final String CATEGORY_EVENT = \\\"event\\\";\\n    public static final String CATEGORY_MESSAGE = \\\"msg\\\";\\n    public static final String CATEGORY_NAVIGATION = \\\"navigation\\\";\\n    public static final String CATEGORY_PROGRESS = \\\"progress\\\";\\n    public static final String CATEGORY_PROMO = \\\"promo\\\";\\n    public static final String CATEGORY_RECOMMENDATION = \\\"recommendation\\\";\\n    public static final String CATEGORY_REMINDER = \\\"reminder\\\";\\n    public static final String CATEGORY_SERVICE = \\\"service\\\";\\n    public static final String CATEGORY_SOCIAL = \\\"social\\\";\\n    public static final String CATEGORY_STATUS = \\\"status\\\";\\n    public static final String CATEGORY_SYSTEM = \\\"sys\\\";\\n    public static final String CATEGORY_TRANSPORT = \\\"transport\\\";\\n    public static final int COLOR_DEFAULT = 0;\\n    public static final int DEFAULT_ALL = 255;\\n    public static final int DEFAULT_LIGHTS = 4;\\n    public static final int DEFAULT_SOUND = 1;\\n    public static final int DEFAULT_VIBRATE = 2;\\n    public static final String EXTRA_AUDIO_CONTENTS_URI = \\\"android.audioContents\\\";\\n    public static final String EXTRA_BACKGROUND_IMAGE_URI = \\\"android.backgroundImageUri\\\";\\n    public static final String EXTRA_BIG_TEXT = \\\"android.bigText\\\";\\n    public static final String EXTRA_CHRONOMETER_COUNT_DOWN = \\\"android.chronometerCountDown\\\";\\n    public static final String EXTRA_COMPACT_ACTIONS = \\\"android.compactActions\\\";\\n    public static final String EXTRA_CONVERSATION_TITLE = \\\"android.conversationTitle\\\";\\n    public static final String EXTRA_HIDDEN_CONVERSATION_TITLE = \\\"android.hiddenConversationTitle\\\";\\n    public static final String EXTRA_INFO_TEXT = \\\"android.infoText\\\";\\n    public static final String EXTRA_IS_GROUP_CONVERSATION = \\\"android.isGroupConversation\\\";\\n    public static final String EXTRA_LARGE_ICON = \\\"android.largeIcon\\\";\\n    public static final String EXTRA_LARGE_ICON_BIG = \\\"android.largeIcon.big\\\";\\n    public static final String EXTRA_MEDIA_SESSION = \\\"android.mediaSession\\\";\\n    public static final String EXTRA_MESSAGES = \\\"android.messages\\\";\\n    public static final String EXTRA_MESSAGING_STYLE_USER = \\\"android.messagingStyleUser\\\";\\n    public static final String EXTRA_PEOPLE = \\\"android.people\\\";\\n    public static final String EXTRA_PICTURE = \\\"android.picture\\\";\\n    public static final String EXTRA_PROGRESS = \\\"android.progress\\\";\\n    public static final String EXTRA_PROGRESS_INDETERMINATE = \\\"android.progressIndeterminate\\\";\\n    public static final String EXTRA_PROGRESS_MAX = \\\"android.progressMax\\\";\\n    public static final String EXTRA_REMOTE_INPUT_HISTORY = \\\"android.remoteInputHistory\\\";\\n    public static final String EXTRA_SELF_DISPLAY_NAME = \\\"android.selfDisplayName\\\";\\n    public static final String EXTRA_SHOW_CHRONOMETER = \\\"android.showChronometer\\\";\\n    public static final String EXTRA_SHOW_WHEN = \\\"android.showWhen\\\";\\n    public static final String EXTRA_SMALL_ICON = \\\"android.icon\\\";\\n    public static final String EXTRA_SUB_TEXT = \\\"android.subText\\\";\\n    public static final String EXTRA_SUMMARY_TEXT = \\\"android.summaryText\\\";\\n    public static final String EXTRA_TEMPLATE = \\\"android.template\\\";\\n    public static final String EXTRA_TEXT = \\\"android.text\\\";\\n    public static final String EXTRA_TEXT_LINES = \\\"android.textLines\\\";\\n    public static final String EXTRA_TITLE = \\\"android.title\\\";\\n    public static final String EXTRA_TITLE_BIG = \\\"android.title.big\\\";\\n    public static final int FLAG_AUTO_CANCEL = 16;\\n    public static final int FLAG_BUBBLE = 4096;\\n    public static final int FLAG_FOREGROUND_SERVICE = 64;\\n    public static final int FLAG_GROUP_SUMMARY = 512;\\n    public static final int FLAG_HIGH_PRIORITY = 128;\\n    public static final int FLAG_INSISTENT = 4;\\n    public static final int FLAG_LOCAL_ONLY = 256;\\n    public static final int FLAG_NO_CLEAR = 32;\\n    public static final int FLAG_ONGOING_EVENT = 2;\\n    public static final int FLAG_ONLY_ALERT_ONCE = 8;\\n    public static final int FLAG_SHOW_LIGHTS = 1;\\n    public static final int GROUP_ALERT_ALL = 0;\\n    public static final int GROUP_ALERT_CHILDREN = 2;\\n    public static final int GROUP_ALERT_SUMMARY = 1;\\n    public static final String GROUP_KEY_SILENT = \\\"silent\\\";\\n    public static final int PRIORITY_DEFAULT = 0;\\n    public static final int PRIORITY_HIGH = 1;\\n    public static final int PRIORITY_LOW = 255;\\n    public static final int PRIORITY_MAX = 2;\\n    public static final int PRIORITY_MIN = 254;\\n    public static final int STREAM_DEFAULT = 255;\\n    public static final int VISIBILITY_PRIVATE = 0;\\n    public static final int VISIBILITY_PUBLIC = 1;\\n    public static final int VISIBILITY_SECRET = 255;\\n\\n    static androidx.core.app.NotificationCompat$Action getActionCompatFromAction(android.app.Notification$Action p30)\\n    {\\n        androidx.core.app.RemoteInput[] v4_0;\\n        android.app.RemoteInput[] v1 = p30.getRemoteInputs();\\n        if (v1 != null) {\\n            v4_0 = new androidx.core.app.RemoteInput[v1.length];\\n            int v5_0 = 0;\\n            while (v5_0 < v1.length) {\\n                int v12_1;\\n                android.app.PendingIntent v6_0 = v1[v5_0];\\n                boolean v15_0 = new androidx.core.app.RemoteInput;\\n                CharSequence v8_1 = v6_0.getResultKey();\\n                android.app.PendingIntent v9_1 = v6_0.getLabel();\\n                android.os.Bundle v10_1 = v6_0.getChoices();\\n                androidx.core.app.RemoteInput[] v11_1 = v6_0.getAllowFreeFormInput();\\n                if (android.os.Build$VERSION.SDK_INT < 29) {\\n                    v12_1 = 0;\\n                } else {\\n                    v12_1 = v6_0.getEditChoicesBeforeSending();\\n                }\\n                v15_0(v8_1, v9_1, v10_1, v11_1, v12_1, v6_0.getExtras(), 0);\\n                v4_0[v5_0] = v15_0;\\n                v5_0++;\\n            }\\n        } else {\\n            v4_0 = 0;\\n        }\\n        int v5_3;\\n        if (android.os.Build$VERSION.SDK_INT < 24) {\\n            v5_3 = p30.getExtras().getBoolean(\\\"android.support.allowGeneratedReplies\\\");\\n        } else {\\n            if ((!p30.getExtras().getBoolean(\\\"android.support.allowGeneratedReplies\\\")) && (!p30.getAllowGeneratedReplies())) {\\n                v5_3 = 0;\\n            } else {\\n                v5_3 = 1;\\n            }\\n        }\\n        int v29;\\n        boolean v28 = p30.getExtras().getBoolean(\\\"android.support.action.showsUserInterface\\\", 1);\\n        if (android.os.Build$VERSION.SDK_INT < 28) {\\n            v29 = p30.getExtras().getInt(\\\"android.support.action.semanticAction\\\", 0);\\n        } else {\\n            v29 = p30.getSemanticAction();\\n        }\\n        int v16;\\n        if (android.os.Build$VERSION.SDK_INT < 29) {\\n            v16 = 0;\\n        } else {\\n            v16 = p30.isContextual();\\n        }\\n        if (android.os.Build$VERSION.SDK_INT < 23) {\\n            androidx.core.app.NotificationCompat$Action v2_9 = new androidx.core.app.NotificationCompat$Action;\\n            v2_9(p30.icon, p30.title, p30.actionIntent, p30.getExtras(), v4_0, 0, v5_3, v29, v28, v16);\\n            return v2_9;\\n        } else {\\n            if ((p30.getIcon() != null) || (p30.icon == 0)) {\\n                androidx.core.app.NotificationCompat$Action v2_4;\\n                if (p30.getIcon() != null) {\\n                    v2_4 = androidx.core.graphics.drawable.IconCompat.createFromIconOrNullIfZeroResId(p30.getIcon());\\n                } else {\\n                    v2_4 = 0;\\n                }\\n                androidx.core.app.NotificationCompat$Action v2_5 = new androidx.core.app.NotificationCompat$Action;\\n                v2_5(v2_4, p30.title, p30.actionIntent, p30.getExtras(), v4_0, 0, v5_3, v29, v28, v16);\\n                return v2_5;\\n            } else {\\n                androidx.core.app.NotificationCompat$Action v2_6 = new androidx.core.app.NotificationCompat$Action;\\n                v2_6(p30.icon, p30.title, p30.actionIntent, p30.getExtras(), v4_0, 0, v5_3, v29, v28, v16);\\n                return v2_6;\\n            }\\n        }\\n    }\\n\\n    @Deprecated\\n    public NotificationCompat()\\n    {\\n        return;\\n    }\\n\\n    public static androidx.core.app.NotificationCompat$Action getAction(android.app.Notification p6, int p7)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 20) {\\n            if (android.os.Build$VERSION.SDK_INT < 19) {\\n                if (android.os.Build$VERSION.SDK_INT < 16) {\\n                    return 0;\\n                } else {\\n                    return androidx.core.app.NotificationCompatJellybean.getAction(p6, p7);\\n                }\\n            } else {\\n                int v0_3 = p6.actions[p7];\\n                android.os.Bundle v1_1 = 0;\\n                android.util.SparseArray v2_1 = p6.extras.getSparseParcelableArray(\\\"android.support.actionExtras\\\");\\n                if (v2_1 != null) {\\n                    v1_1 = ((android.os.Bundle) v2_1.get(p7);\\n                }\\n                return androidx.core.app.NotificationCompatJellybean.readAction(v0_3.icon, v0_3.title, v0_3.actionIntent, v1_1);\\n            }\\n        } else {\\n            return androidx.core.app.NotificationCompat.getActionCompatFromAction(p6.actions[p7]);\\n        }\\n    }\\n\\n    public static int getActionCount(android.app.Notification p3)\\n    {\\n        int v1 = 0;\\n        if (android.os.Build$VERSION.SDK_INT < 19) {\\n            if (android.os.Build$VERSION.SDK_INT < 16) {\\n                return 0;\\n            } else {\\n                return androidx.core.app.NotificationCompatJellybean.getActionCount(p3);\\n            }\\n        } else {\\n            if (p3.actions != null) {\\n                v1 = p3.actions.length;\\n            }\\n            return v1;\\n        }\\n    }\\n\\n    public static boolean getAllowSystemGeneratedContextualActions(android.app.Notification p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 29) {\\n            return 0;\\n        } else {\\n            return p2.getAllowSystemGeneratedContextualActions();\\n        }\\n    }\\n\\n    public static int getBadgeIconType(android.app.Notification p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 26) {\\n            return 0;\\n        } else {\\n            return p2.getBadgeIconType();\\n        }\\n    }\\n\\n    public static androidx.core.app.NotificationCompat$BubbleMetadata getBubbleMetadata(android.app.Notification p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 29) {\\n            return 0;\\n        } else {\\n            return androidx.core.app.NotificationCompat$BubbleMetadata.fromPlatform(p2.getBubbleMetadata());\\n        }\\n    }\\n\\n    public static String getCategory(android.app.Notification p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 21) {\\n            return 0;\\n        } else {\\n            return p2.category;\\n        }\\n    }\\n\\n    public static String getChannelId(android.app.Notification p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 26) {\\n            return 0;\\n        } else {\\n            return p2.getChannelId();\\n        }\\n    }\\n\\n    public static CharSequence getContentTitle(android.app.Notification p2)\\n    {\\n        return p2.extras.getCharSequence(\\\"android.title\\\");\\n    }\\n\\n    public static android.os.Bundle getExtras(android.app.Notification p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 19) {\\n            if (android.os.Build$VERSION.SDK_INT < 16) {\\n                return 0;\\n            } else {\\n                return androidx.core.app.NotificationCompatJellybean.getExtras(p2);\\n            }\\n        } else {\\n            return p2.extras;\\n        }\\n    }\\n\\n    public static String getGroup(android.app.Notification p3)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 20) {\\n            if (android.os.Build$VERSION.SDK_INT < 19) {\\n                if (android.os.Build$VERSION.SDK_INT < 16) {\\n                    return 0;\\n                } else {\\n                    return androidx.core.app.NotificationCompatJellybean.getExtras(p3).getString(\\\"android.support.groupKey\\\");\\n                }\\n            } else {\\n                return p3.extras.getString(\\\"android.support.groupKey\\\");\\n            }\\n        } else {\\n            return p3.getGroup();\\n        }\\n    }\\n\\n    public static int getGroupAlertBehavior(android.app.Notification p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 26) {\\n            return 0;\\n        } else {\\n            return p2.getGroupAlertBehavior();\\n        }\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Landroid/app/Notification;\\\", \\\")\\\", \\\"Ljava/util/List<\\\", \\\"Landroidx/core/app/NotificationCompat$Action;\\\", \\\">;\\\"})\\n    public static java.util.List getInvisibleActions(android.app.Notification p5)\\n    {\\n        java.util.ArrayList v0_1 = new java.util.ArrayList();\\n        android.os.Bundle v1_1 = p5.extras.getBundle(\\\"android.car.EXTENSIONS\\\");\\n        if (v1_1 != null) {\\n            android.os.Bundle v2_2 = v1_1.getBundle(\\\"invisible_actions\\\");\\n            if (v2_2 != null) {\\n                int v3 = 0;\\n                while (v3 < v2_2.size()) {\\n                    v0_1.add(androidx.core.app.NotificationCompatJellybean.getActionFromBundle(v2_2.getBundle(Integer.toString(v3))));\\n                    v3++;\\n                }\\n            }\\n            return v0_1;\\n        } else {\\n            return v0_1;\\n        }\\n    }\\n\\n    public static boolean getLocalOnly(android.app.Notification p4)\\n    {\\n        int v1 = 0;\\n        if (android.os.Build$VERSION.SDK_INT < 20) {\\n            if (android.os.Build$VERSION.SDK_INT < 19) {\\n                if (android.os.Build$VERSION.SDK_INT < 16) {\\n                    return 0;\\n                } else {\\n                    return androidx.core.app.NotificationCompatJellybean.getExtras(p4).getBoolean(\\\"android.support.localOnly\\\");\\n                }\\n            } else {\\n                return p4.extras.getBoolean(\\\"android.support.localOnly\\\");\\n            }\\n        } else {\\n            if ((p4.flags & 256) != 0) {\\n                v1 = 1;\\n            }\\n            return v1;\\n        }\\n    }\\n\\n    static android.app.Notification[] getNotificationArrayFromBundle(android.os.Bundle p4, String p5)\\n    {\\n        android.os.Parcelable[] v0 = p4.getParcelableArray(p5);\\n        if ((!(v0 instanceof android.app.Notification[])) && (v0 != null)) {\\n            android.app.Notification[] v1_4 = new android.app.Notification[v0.length];\\n            int v2 = 0;\\n            while (v2 < v0.length) {\\n                v1_4[v2] = ((android.app.Notification) v0[v2];\\n                v2++;\\n            }\\n            p4.putParcelableArray(p5, v1_4);\\n            return v1_4;\\n        } else {\\n            return ((android.app.Notification[]) v0;\\n        }\\n    }\\n\\n    public static String getShortcutId(android.app.Notification p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 26) {\\n            return 0;\\n        } else {\\n            return p2.getShortcutId();\\n        }\\n    }\\n\\n    public static String getSortKey(android.app.Notification p3)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 20) {\\n            if (android.os.Build$VERSION.SDK_INT < 19) {\\n                if (android.os.Build$VERSION.SDK_INT < 16) {\\n                    return 0;\\n                } else {\\n                    return androidx.core.app.NotificationCompatJellybean.getExtras(p3).getString(\\\"android.support.sortKey\\\");\\n                }\\n            } else {\\n                return p3.extras.getString(\\\"android.support.sortKey\\\");\\n            }\\n        } else {\\n            return p3.getSortKey();\\n        }\\n    }\\n\\n    public static long getTimeoutAfter(android.app.Notification p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 26) {\\n            return 0;\\n        } else {\\n            return p2.getTimeoutAfter();\\n        }\\n    }\\n\\n    public static boolean isGroupSummary(android.app.Notification p4)\\n    {\\n        int v1 = 0;\\n        if (android.os.Build$VERSION.SDK_INT < 20) {\\n            if (android.os.Build$VERSION.SDK_INT < 19) {\\n                if (android.os.Build$VERSION.SDK_INT < 16) {\\n                    return 0;\\n                } else {\\n                    return androidx.core.app.NotificationCompatJellybean.getExtras(p4).getBoolean(\\\"android.support.isGroupSummary\\\");\\n                }\\n            } else {\\n                return p4.extras.getBoolean(\\\"android.support.isGroupSummary\\\");\\n            }\\n        } else {\\n            if ((p4.flags & 512) != 0) {\\n                v1 = 1;\\n            }\\n            return v1;\\n        }\\n    }\\n}\\n\",\"member_references\":[{\"start\":89,\"end\":105,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"BADGE_ICON_LARGE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":139,\"end\":154,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"BADGE_ICON_NONE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":188,\"end\":204,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"BADGE_ICON_SMALL\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":241,\"end\":255,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_ALARM\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":298,\"end\":311,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_CALL\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":353,\"end\":367,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_EMAIL\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":410,\"end\":424,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_ERROR\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":465,\"end\":479,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_EVENT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":522,\"end\":538,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_MESSAGE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":579,\"end\":598,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_NAVIGATION\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":646,\"end\":663,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_PROGRESS\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":709,\"end\":723,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_PROMO\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":766,\"end\":789,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_RECOMMENDATION\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":841,\"end\":858,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_REMINDER\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":904,\"end\":920,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_SERVICE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":965,\"end\":980,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_SOCIAL\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1024,\"end\":1039,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_STATUS\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1083,\"end\":1098,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_SYSTEM\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1139,\"end\":1157,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"CATEGORY_TRANSPORT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1201,\"end\":1214,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"COLOR_DEFAULT\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":1248,\"end\":1259,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"DEFAULT_ALL\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":1295,\"end\":1309,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"DEFAULT_LIGHTS\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":1343,\"end\":1356,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"DEFAULT_SOUND\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":1390,\"end\":1405,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"DEFAULT_VIBRATE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":1442,\"end\":1466,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_AUDIO_CONTENTS_URI\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1525,\"end\":1551,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_BACKGROUND_IMAGE_URI\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1615,\"end\":1629,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_BIG_TEXT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1682,\"end\":1710,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_CHRONOMETER_COUNT_DOWN\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1776,\"end\":1797,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_COMPACT_ACTIONS\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1857,\"end\":1881,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_CONVERSATION_TITLE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1944,\"end\":1975,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_HIDDEN_CONVERSATION_TITLE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2044,\"end\":2059,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_INFO_TEXT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2113,\"end\":2140,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_IS_GROUP_CONVERSATION\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2205,\"end\":2221,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_LARGE_ICON\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2276,\"end\":2296,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_LARGE_ICON_BIG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2355,\"end\":2374,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_MEDIA_SESSION\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2432,\"end\":2446,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_MESSAGES\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2500,\"end\":2526,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_MESSAGING_STYLE_USER\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2590,\"end\":2602,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_PEOPLE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2654,\"end\":2667,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_PICTURE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2720,\"end\":2734,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_PROGRESS\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2788,\"end\":2816,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_PROGRESS_INDETERMINATE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2883,\"end\":2901,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_PROGRESS_MAX\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2958,\"end\":2984,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_REMOTE_INPUT_HISTORY\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":3048,\"end\":3071,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_SELF_DISPLAY_NAME\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":3132,\"end\":3154,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_SHOW_CHRONOMETER\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":3215,\"end\":3230,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_SHOW_WHEN\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":3284,\"end\":3300,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_SMALL_ICON\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":3350,\"end\":3364,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_SUB_TEXT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":3417,\"end\":3435,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_SUMMARY_TEXT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":3492,\"end\":3506,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_TEMPLATE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":3560,\"end\":3570,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_TEXT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":3620,\"end\":3636,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_TEXT_LINES\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":3691,\"end\":3702,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_TITLE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":3753,\"end\":3768,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"EXTRA_TITLE_BIG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":3820,\"end\":3836,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"FLAG_AUTO_CANCEL\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":3871,\"end\":3882,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"FLAG_BUBBLE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":3919,\"end\":3942,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"FLAG_FOREGROUND_SERVICE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":3977,\"end\":3995,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"FLAG_GROUP_SUMMARY\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4031,\"end\":4049,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"FLAG_HIGH_PRIORITY\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4085,\"end\":4099,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"FLAG_INSISTENT\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4133,\"end\":4148,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"FLAG_LOCAL_ONLY\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4184,\"end\":4197,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"FLAG_NO_CLEAR\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4232,\"end\":4250,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"FLAG_ONGOING_EVENT\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4284,\"end\":4304,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"FLAG_ONLY_ALERT_ONCE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4338,\"end\":4354,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"FLAG_SHOW_LIGHTS\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4388,\"end\":4403,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"GROUP_ALERT_ALL\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4437,\"end\":4457,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"GROUP_ALERT_CHILDREN\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4491,\"end\":4510,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"GROUP_ALERT_SUMMARY\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4547,\"end\":4563,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"GROUP_KEY_SILENT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":4604,\"end\":4620,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"PRIORITY_DEFAULT\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4654,\"end\":4667,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"PRIORITY_HIGH\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4701,\"end\":4713,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"PRIORITY_LOW\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4749,\"end\":4761,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"PRIORITY_MAX\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4795,\"end\":4807,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"PRIORITY_MIN\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4843,\"end\":4857,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"STREAM_DEFAULT\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4893,\"end\":4911,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"VISIBILITY_PRIVATE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4945,\"end\":4962,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"VISIBILITY_PUBLIC\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":4996,\"end\":5013,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"VISIBILITY_SECRET\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":5077,\"end\":5102,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getActionCompatFromAction\",\"descriptor\":\"(Landroid/app/Notification$Action;)Landroidx/core/app/NotificationCompat$Action;\",\"declaration\":true},{\"start\":5235,\"end\":5250,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getRemoteInputs\",\"descriptor\":\"()[Landroid/app/RemoteInput;\",\"declaration\":false},{\"start\":5604,\"end\":5616,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"getResultKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":5674,\"end\":5682,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"getLabel\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":5733,\"end\":5743,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"getChoices\",\"descriptor\":\"()[Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":5808,\"end\":5829,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"getAllowFreeFormInput\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":5878,\"end\":5885,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":5983,\"end\":6010,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"getEditChoicesBeforeSending\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":6092,\"end\":6101,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":6287,\"end\":6294,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":6326,\"end\":6335,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":6338,\"end\":6348,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":6430,\"end\":6439,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":6442,\"end\":6452,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":6504,\"end\":6528,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getAllowGeneratedReplies\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":6675,\"end\":6684,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":6687,\"end\":6697,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;Z)Z\",\"declaration\":false},{\"start\":6784,\"end\":6791,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":6822,\"end\":6831,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":6834,\"end\":6840,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;I)I\",\"declaration\":false},{\"start\":6925,\"end\":6942,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getSemanticAction\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":7010,\"end\":7017,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":7086,\"end\":7098,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"isContextual\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":7149,\"end\":7156,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":7298,\"end\":7302,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"icon\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":7308,\"end\":7313,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"title\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":7319,\"end\":7331,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"actionIntent\",\"descriptor\":\"Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":7337,\"end\":7346,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":7444,\"end\":7451,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getIcon\",\"descriptor\":\"()Landroid/graphics/drawable/Icon;\",\"declaration\":false},{\"start\":7471,\"end\":7475,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"icon\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":7575,\"end\":7582,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getIcon\",\"descriptor\":\"()Landroid/graphics/drawable/Icon;\",\"declaration\":false},{\"start\":7666,\"end\":7697,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"name\":\"createFromIconOrNullIfZeroResId\",\"descriptor\":\"(Landroid/graphics/drawable/Icon;)Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":false},{\"start\":7702,\"end\":7709,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getIcon\",\"descriptor\":\"()Landroid/graphics/drawable/Icon;\",\"declaration\":false},{\"start\":7934,\"end\":7939,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"title\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":7945,\"end\":7957,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"actionIntent\",\"descriptor\":\"Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":7963,\"end\":7972,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":8198,\"end\":8202,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"icon\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8208,\"end\":8213,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"title\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":8219,\"end\":8231,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"actionIntent\",\"descriptor\":\"Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":8237,\"end\":8246,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":8368,\"end\":8386,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":8480,\"end\":8489,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getAction\",\"descriptor\":\"(Landroid/app/Notification;I)Landroidx/core/app/NotificationCompat$Action;\",\"declaration\":true},{\"start\":8570,\"end\":8577,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8627,\"end\":8634,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8688,\"end\":8695,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8832,\"end\":8841,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompatJellybean;\",\"name\":\"getAction\",\"descriptor\":\"(Landroid/app/Notification;I)Landroidx/core/app/NotificationCompat$Action;\",\"declaration\":false},{\"start\":8920,\"end\":8927,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"actions\",\"descriptor\":\"[Landroid/app/Notification$Action;\",\"declaration\":false},{\"start\":9028,\"end\":9034,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"extras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":9035,\"end\":9059,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getSparseParcelableArray\",\"descriptor\":\"(Ljava/lang/String;)Landroid/util/SparseArray;\",\"declaration\":false},{\"start\":9182,\"end\":9185,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/SparseArray;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":9278,\"end\":9288,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompatJellybean;\",\"name\":\"readAction\",\"descriptor\":\"(ILjava/lang/CharSequence;Landroid/app/PendingIntent;Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$Action;\",\"declaration\":false},{\"start\":9294,\"end\":9298,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"icon\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9305,\"end\":9310,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"title\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":9317,\"end\":9329,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification$Action;\",\"name\":\"actionIntent\",\"descriptor\":\"Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":9425,\"end\":9450,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getActionCompatFromAction\",\"descriptor\":\"(Landroid/app/Notification$Action;)Landroidx/core/app/NotificationCompat$Action;\",\"declaration\":false},{\"start\":9454,\"end\":9461,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"actions\",\"descriptor\":\"[Landroid/app/Notification$Action;\",\"declaration\":false},{\"start\":9507,\"end\":9521,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getActionCount\",\"descriptor\":\"(Landroid/app/Notification;)I\",\"declaration\":true},{\"start\":9614,\"end\":9621,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9671,\"end\":9678,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9803,\"end\":9817,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompatJellybean;\",\"name\":\"getActionCount\",\"descriptor\":\"(Landroid/app/Notification;)I\",\"declaration\":false},{\"start\":9873,\"end\":9880,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"actions\",\"descriptor\":\"[Landroid/app/Notification$Action;\",\"declaration\":false},{\"start\":9916,\"end\":9923,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"actions\",\"descriptor\":\"[Landroid/app/Notification$Action;\",\"declaration\":false},{\"start\":10012,\"end\":10052,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getAllowSystemGeneratedContextualActions\",\"descriptor\":\"(Landroid/app/Notification;)Z\",\"declaration\":true},{\"start\":10125,\"end\":10132,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":10202,\"end\":10242,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"getAllowSystemGeneratedContextualActions\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":10285,\"end\":10301,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getBadgeIconType\",\"descriptor\":\"(Landroid/app/Notification;)I\",\"declaration\":true},{\"start\":10374,\"end\":10381,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":10451,\"end\":10467,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"getBadgeIconType\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":10558,\"end\":10575,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getBubbleMetadata\",\"descriptor\":\"(Landroid/app/Notification;)Landroidx/core/app/NotificationCompat$BubbleMetadata;\",\"declaration\":true},{\"start\":10648,\"end\":10655,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":10774,\"end\":10786,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$BubbleMetadata;\",\"name\":\"fromPlatform\",\"descriptor\":\"(Landroid/app/Notification$BubbleMetadata;)Landroidx/core/app/NotificationCompat$BubbleMetadata;\",\"declaration\":false},{\"start\":10790,\"end\":10807,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"getBubbleMetadata\",\"descriptor\":\"()Landroid/app/Notification$BubbleMetadata;\",\"declaration\":false},{\"start\":10854,\"end\":10865,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getCategory\",\"descriptor\":\"(Landroid/app/Notification;)Ljava/lang/String;\",\"declaration\":true},{\"start\":10938,\"end\":10945,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11015,\"end\":11023,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"category\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":11067,\"end\":11079,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getChannelId\",\"descriptor\":\"(Landroid/app/Notification;)Ljava/lang/String;\",\"declaration\":true},{\"start\":11152,\"end\":11159,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11229,\"end\":11241,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"getChannelId\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":11293,\"end\":11308,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getContentTitle\",\"descriptor\":\"(Landroid/app/Notification;)Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":11362,\"end\":11368,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"extras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":11369,\"end\":11384,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getCharSequence\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":11446,\"end\":11455,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getExtras\",\"descriptor\":\"(Landroid/app/Notification;)Landroid/os/Bundle;\",\"declaration\":true},{\"start\":11528,\"end\":11535,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11585,\"end\":11592,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11717,\"end\":11726,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompatJellybean;\",\"name\":\"getExtras\",\"descriptor\":\"(Landroid/app/Notification;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":11785,\"end\":11791,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"extras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":11835,\"end\":11843,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getGroup\",\"descriptor\":\"(Landroid/app/Notification;)Ljava/lang/String;\",\"declaration\":true},{\"start\":11916,\"end\":11923,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11973,\"end\":11980,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":12034,\"end\":12041,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":12178,\"end\":12187,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompatJellybean;\",\"name\":\"getExtras\",\"descriptor\":\"(Landroid/app/Notification;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":12192,\"end\":12201,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":12296,\"end\":12302,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"extras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":12303,\"end\":12312,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":12395,\"end\":12403,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"getGroup\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":12446,\"end\":12467,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getGroupAlertBehavior\",\"descriptor\":\"(Landroid/app/Notification;)I\",\"declaration\":true},{\"start\":12540,\"end\":12547,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":12617,\"end\":12638,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"getGroupAlertBehavior\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":12830,\"end\":12849,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getInvisibleActions\",\"descriptor\":\"(Landroid/app/Notification;)Ljava/util/List;\",\"declaration\":true},{\"start\":12983,\"end\":12989,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"extras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":12990,\"end\":12999,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBundle\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":13097,\"end\":13106,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBundle\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":13222,\"end\":13226,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":13257,\"end\":13260,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":13307,\"end\":13326,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompatJellybean;\",\"name\":\"getActionFromBundle\",\"descriptor\":\"(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$Action;\",\"declaration\":false},{\"start\":13332,\"end\":13341,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBundle\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":13350,\"end\":13358,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Integer;\",\"name\":\"toString\",\"descriptor\":\"(I)Ljava/lang/String;\",\"declaration\":false},{\"start\":13535,\"end\":13547,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getLocalOnly\",\"descriptor\":\"(Landroid/app/Notification;)Z\",\"declaration\":true},{\"start\":13640,\"end\":13647,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":13697,\"end\":13704,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":13758,\"end\":13765,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":13902,\"end\":13911,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompatJellybean;\",\"name\":\"getExtras\",\"descriptor\":\"(Landroid/app/Notification;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":13916,\"end\":13926,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":14022,\"end\":14028,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"extras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":14029,\"end\":14039,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":14121,\"end\":14126,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"flags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":14258,\"end\":14288,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getNotificationArrayFromBundle\",\"descriptor\":\"(Landroid/os/Bundle;Ljava/lang/String;)[Landroid/app/Notification;\",\"declaration\":true},{\"start\":14368,\"end\":14386,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelableArray\",\"descriptor\":\"(Ljava/lang/String;)[Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":14731,\"end\":14749,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putParcelableArray\",\"descriptor\":\"(Ljava/lang/String;[Landroid/os/Parcelable;)V\",\"declaration\":false},{\"start\":14898,\"end\":14911,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getShortcutId\",\"descriptor\":\"(Landroid/app/Notification;)Ljava/lang/String;\",\"declaration\":true},{\"start\":14984,\"end\":14991,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":15061,\"end\":15074,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"getShortcutId\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":15120,\"end\":15130,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getSortKey\",\"descriptor\":\"(Landroid/app/Notification;)Ljava/lang/String;\",\"declaration\":true},{\"start\":15203,\"end\":15210,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":15260,\"end\":15267,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":15321,\"end\":15328,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":15465,\"end\":15474,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompatJellybean;\",\"name\":\"getExtras\",\"descriptor\":\"(Landroid/app/Notification;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":15479,\"end\":15488,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":15582,\"end\":15588,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"extras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":15589,\"end\":15598,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":15680,\"end\":15690,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"getSortKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":15734,\"end\":15749,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getTimeoutAfter\",\"descriptor\":\"(Landroid/app/Notification;)J\",\"declaration\":true},{\"start\":15822,\"end\":15829,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":15899,\"end\":15914,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"getTimeoutAfter\",\"descriptor\":\"()J\",\"declaration\":false},{\"start\":15961,\"end\":15975,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"isGroupSummary\",\"descriptor\":\"(Landroid/app/Notification;)Z\",\"declaration\":true},{\"start\":16068,\"end\":16075,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":16125,\"end\":16132,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":16186,\"end\":16193,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":16330,\"end\":16339,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompatJellybean;\",\"name\":\"getExtras\",\"descriptor\":\"(Landroid/app/Notification;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":16344,\"end\":16354,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":16455,\"end\":16461,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"extras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":16462,\"end\":16472,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBoolean\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":16559,\"end\":16564,\"kind\":\"field\",\"declaring_class\":\"Landroid/app/Notification;\",\"name\":\"flags\",\"descriptor\":\"I\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Landroidx/core/app/NotificationCompat;",
+      "dex_name": "classes.dex",
+      "source": "package androidx.core.app;\npublic class NotificationCompat {\n    public static final int BADGE_ICON_LARGE = 2;\n    public static final int BADGE_ICON_NONE = 0;\n    public static final int BADGE_ICON_SMALL = 1;\n    public static final String CATEGORY_ALARM = \"alarm\";\n    public static final String CATEGORY_CALL = \"call\";\n    public static final String CATEGORY_EMAIL = \"email\";\n    public static final String CATEGORY_ERROR = \"err\";\n    public static final String CATEGORY_EVENT = \"event\";\n    public static final String CATEGORY_MESSAGE = \"msg\";\n    public static final String CATEGORY_NAVIGATION = \"navigation\";\n    public static final String CATEGORY_PROGRESS = \"progress\";\n    public static final String CATEGORY_PROMO = \"promo\";\n    public static final String CATEGORY_RECOMMENDATION = \"recommendation\";\n    public static final String CATEGORY_REMINDER = \"reminder\";\n    public static final String CATEGORY_SERVICE = \"service\";\n    public static final String CATEGORY_SOCIAL = \"social\";\n    public static final String CATEGORY_STATUS = \"status\";\n    public static final String CATEGORY_SYSTEM = \"sys\";\n    public static final String CATEGORY_TRANSPORT = \"transport\";\n    public static final int COLOR_DEFAULT = 0;\n    public static final int DEFAULT_ALL = 255;\n    public static final int DEFAULT_LIGHTS = 4;\n    public static final int DEFAULT_SOUND = 1;\n    public static final int DEFAULT_VIBRATE = 2;\n    public static final String EXTRA_AUDIO_CONTENTS_URI = \"android.audioContents\";\n    public static final String EXTRA_BACKGROUND_IMAGE_URI = \"android.backgroundImageUri\";\n    public static final String EXTRA_BIG_TEXT = \"android.bigText\";\n    public static final String EXTRA_CHRONOMETER_COUNT_DOWN = \"android.chronometerCountDown\";\n    public static final String EXTRA_COMPACT_ACTIONS = \"android.compactActions\";\n    public static final String EXTRA_CONVERSATION_TITLE = \"android.conversationTitle\";\n    public static final String EXTRA_HIDDEN_CONVERSATION_TITLE = \"android.hiddenConversationTitle\";\n    public static final String EXTRA_INFO_TEXT = \"android.infoText\";\n    public static final String EXTRA_IS_GROUP_CONVERSATION = \"android.isGroupConversation\";\n    public static final String EXTRA_LARGE_ICON = \"android.largeIcon\";\n    public static final String EXTRA_LARGE_ICON_BIG = \"android.largeIcon.big\";\n    public static final String EXTRA_MEDIA_SESSION = \"android.mediaSession\";\n    public static final String EXTRA_MESSAGES = \"android.messages\";\n    public static final String EXTRA_MESSAGING_STYLE_USER = \"android.messagingStyleUser\";\n    public static final String EXTRA_PEOPLE = \"android.people\";\n    public static final String EXTRA_PICTURE = \"android.picture\";\n    public static final String EXTRA_PROGRESS = \"android.progress\";\n    public static final String EXTRA_PROGRESS_INDETERMINATE = \"android.progressIndeterminate\";\n    public static final String EXTRA_PROGRESS_MAX = \"android.progressMax\";\n    public static final String EXTRA_REMOTE_INPUT_HISTORY = \"android.remoteInputHistory\";\n    public static final String EXTRA_SELF_DISPLAY_NAME = \"android.selfDisplayName\";\n    public static final String EXTRA_SHOW_CHRONOMETER = \"android.showChronometer\";\n    public static final String EXTRA_SHOW_WHEN = \"android.showWhen\";\n    public static final String EXTRA_SMALL_ICON = \"android.icon\";\n    public static final String EXTRA_SUB_TEXT = \"android.subText\";\n    public static final String EXTRA_SUMMARY_TEXT = \"android.summaryText\";\n    public static final String EXTRA_TEMPLATE = \"android.template\";\n    public static final String EXTRA_TEXT = \"android.text\";\n    public static final String EXTRA_TEXT_LINES = \"android.textLines\";\n    public static final String EXTRA_TITLE = \"android.title\";\n    public static final String EXTRA_TITLE_BIG = \"android.title.big\";\n    public static final int FLAG_AUTO_CANCEL = 16;\n    public static final int FLAG_BUBBLE = 4096;\n    public static final int FLAG_FOREGROUND_SERVICE = 64;\n    public static final int FLAG_GROUP_SUMMARY = 512;\n    public static final int FLAG_HIGH_PRIORITY = 128;\n    public static final int FLAG_INSISTENT = 4;\n    public static final int FLAG_LOCAL_ONLY = 256;\n    public static final int FLAG_NO_CLEAR = 32;\n    public static final int FLAG_ONGOING_EVENT = 2;\n    public static final int FLAG_ONLY_ALERT_ONCE = 8;\n    public static final int FLAG_SHOW_LIGHTS = 1;\n    public static final int GROUP_ALERT_ALL = 0;\n    public static final int GROUP_ALERT_CHILDREN = 2;\n    public static final int GROUP_ALERT_SUMMARY = 1;\n    public static final String GROUP_KEY_SILENT = \"silent\";\n    public static final int PRIORITY_DEFAULT = 0;\n    public static final int PRIORITY_HIGH = 1;\n    public static final int PRIORITY_LOW = 255;\n    public static final int PRIORITY_MAX = 2;\n    public static final int PRIORITY_MIN = 254;\n    public static final int STREAM_DEFAULT = 255;\n    public static final int VISIBILITY_PRIVATE = 0;\n    public static final int VISIBILITY_PUBLIC = 1;\n    public static final int VISIBILITY_SECRET = 255;\n\n    static androidx.core.app.NotificationCompat$Action getActionCompatFromAction(android.app.Notification$Action p30)\n    {\n        androidx.core.app.RemoteInput[] v4_0;\n        android.app.RemoteInput[] v1 = p30.getRemoteInputs();\n        if (v1 != null) {\n            v4_0 = new androidx.core.app.RemoteInput[v1.length];\n            int v5_0 = 0;\n            while (v5_0 < v1.length) {\n                int v12_1;\n                android.app.PendingIntent v6_0 = v1[v5_0];\n                boolean v15_0 = new androidx.core.app.RemoteInput;\n                CharSequence v8_1 = v6_0.getResultKey();\n                android.app.PendingIntent v9_1 = v6_0.getLabel();\n                android.os.Bundle v10_1 = v6_0.getChoices();\n                androidx.core.app.RemoteInput[] v11_1 = v6_0.getAllowFreeFormInput();\n                if (android.os.Build$VERSION.SDK_INT < 29) {\n                    v12_1 = 0;\n                } else {\n                    v12_1 = v6_0.getEditChoicesBeforeSending();\n                }\n                v15_0(v8_1, v9_1, v10_1, v11_1, v12_1, v6_0.getExtras(), 0);\n                v4_0[v5_0] = v15_0;\n                v5_0++;\n            }\n        } else {\n            v4_0 = 0;\n        }\n        int v5_3;\n        if (android.os.Build$VERSION.SDK_INT < 24) {\n            v5_3 = p30.getExtras().getBoolean(\"android.support.allowGeneratedReplies\");\n        } else {\n            if ((!p30.getExtras().getBoolean(\"android.support.allowGeneratedReplies\")) && (!p30.getAllowGeneratedReplies())) {\n                v5_3 = 0;\n            } else {\n                v5_3 = 1;\n            }\n        }\n        int v29;\n        boolean v28 = p30.getExtras().getBoolean(\"android.support.action.showsUserInterface\", 1);\n        if (android.os.Build$VERSION.SDK_INT < 28) {\n            v29 = p30.getExtras().getInt(\"android.support.action.semanticAction\", 0);\n        } else {\n            v29 = p30.getSemanticAction();\n        }\n        int v16;\n        if (android.os.Build$VERSION.SDK_INT < 29) {\n            v16 = 0;\n        } else {\n            v16 = p30.isContextual();\n        }\n        if (android.os.Build$VERSION.SDK_INT < 23) {\n            androidx.core.app.NotificationCompat$Action v2_9 = new androidx.core.app.NotificationCompat$Action;\n            v2_9(p30.icon, p30.title, p30.actionIntent, p30.getExtras(), v4_0, 0, v5_3, v29, v28, v16);\n            return v2_9;\n        } else {\n            if ((p30.getIcon() != null) || (p30.icon == 0)) {\n                androidx.core.app.NotificationCompat$Action v2_4;\n                if (p30.getIcon() != null) {\n                    v2_4 = androidx.core.graphics.drawable.IconCompat.createFromIconOrNullIfZeroResId(p30.getIcon());\n                } else {\n                    v2_4 = 0;\n                }\n                androidx.core.app.NotificationCompat$Action v2_5 = new androidx.core.app.NotificationCompat$Action;\n                v2_5(v2_4, p30.title, p30.actionIntent, p30.getExtras(), v4_0, 0, v5_3, v29, v28, v16);\n                return v2_5;\n            } else {\n                androidx.core.app.NotificationCompat$Action v2_6 = new androidx.core.app.NotificationCompat$Action;\n                v2_6(p30.icon, p30.title, p30.actionIntent, p30.getExtras(), v4_0, 0, v5_3, v29, v28, v16);\n                return v2_6;\n            }\n        }\n    }\n\n    @Deprecated\n    public NotificationCompat()\n    {\n        return;\n    }\n\n    public static androidx.core.app.NotificationCompat$Action getAction(android.app.Notification p6, int p7)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 20) {\n            if (android.os.Build$VERSION.SDK_INT < 19) {\n                if (android.os.Build$VERSION.SDK_INT < 16) {\n                    return 0;\n                } else {\n                    return androidx.core.app.NotificationCompatJellybean.getAction(p6, p7);\n                }\n            } else {\n                int v0_3 = p6.actions[p7];\n                android.os.Bundle v1_1 = 0;\n                android.util.SparseArray v2_1 = p6.extras.getSparseParcelableArray(\"android.support.actionExtras\");\n                if (v2_1 != null) {\n                    v1_1 = ((android.os.Bundle) v2_1.get(p7);\n                }\n                return androidx.core.app.NotificationCompatJellybean.readAction(v0_3.icon, v0_3.title, v0_3.actionIntent, v1_1);\n            }\n        } else {\n            return androidx.core.app.NotificationCompat.getActionCompatFromAction(p6.actions[p7]);\n        }\n    }\n\n    public static int getActionCount(android.app.Notification p3)\n    {\n        int v1 = 0;\n        if (android.os.Build$VERSION.SDK_INT < 19) {\n            if (android.os.Build$VERSION.SDK_INT < 16) {\n                return 0;\n            } else {\n                return androidx.core.app.NotificationCompatJellybean.getActionCount(p3);\n            }\n        } else {\n            if (p3.actions != null) {\n                v1 = p3.actions.length;\n            }\n            return v1;\n        }\n    }\n\n    public static boolean getAllowSystemGeneratedContextualActions(android.app.Notification p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 29) {\n            return 0;\n        } else {\n            return p2.getAllowSystemGeneratedContextualActions();\n        }\n    }\n\n    public static int getBadgeIconType(android.app.Notification p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 26) {\n            return 0;\n        } else {\n            return p2.getBadgeIconType();\n        }\n    }\n\n    public static androidx.core.app.NotificationCompat$BubbleMetadata getBubbleMetadata(android.app.Notification p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 29) {\n            return 0;\n        } else {\n            return androidx.core.app.NotificationCompat$BubbleMetadata.fromPlatform(p2.getBubbleMetadata());\n        }\n    }\n\n    public static String getCategory(android.app.Notification p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 21) {\n            return 0;\n        } else {\n            return p2.category;\n        }\n    }\n\n    public static String getChannelId(android.app.Notification p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 26) {\n            return 0;\n        } else {\n            return p2.getChannelId();\n        }\n    }\n\n    public static CharSequence getContentTitle(android.app.Notification p2)\n    {\n        return p2.extras.getCharSequence(\"android.title\");\n    }\n\n    public static android.os.Bundle getExtras(android.app.Notification p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 19) {\n            if (android.os.Build$VERSION.SDK_INT < 16) {\n                return 0;\n            } else {\n                return androidx.core.app.NotificationCompatJellybean.getExtras(p2);\n            }\n        } else {\n            return p2.extras;\n        }\n    }\n\n    public static String getGroup(android.app.Notification p3)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 20) {\n            if (android.os.Build$VERSION.SDK_INT < 19) {\n                if (android.os.Build$VERSION.SDK_INT < 16) {\n                    return 0;\n                } else {\n                    return androidx.core.app.NotificationCompatJellybean.getExtras(p3).getString(\"android.support.groupKey\");\n                }\n            } else {\n                return p3.extras.getString(\"android.support.groupKey\");\n            }\n        } else {\n            return p3.getGroup();\n        }\n    }\n\n    public static int getGroupAlertBehavior(android.app.Notification p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 26) {\n            return 0;\n        } else {\n            return p2.getGroupAlertBehavior();\n        }\n    }\n\n    @Signature(value={\"(\", \"Landroid/app/Notification;\", \")\", \"Ljava/util/List<\", \"Landroidx/core/app/NotificationCompat$Action;\", \">;\"})\n    public static java.util.List getInvisibleActions(android.app.Notification p5)\n    {\n        java.util.ArrayList v0_1 = new java.util.ArrayList();\n        android.os.Bundle v1_1 = p5.extras.getBundle(\"android.car.EXTENSIONS\");\n        if (v1_1 != null) {\n            android.os.Bundle v2_2 = v1_1.getBundle(\"invisible_actions\");\n            if (v2_2 != null) {\n                int v3 = 0;\n                while (v3 < v2_2.size()) {\n                    v0_1.add(androidx.core.app.NotificationCompatJellybean.getActionFromBundle(v2_2.getBundle(Integer.toString(v3))));\n                    v3++;\n                }\n            }\n            return v0_1;\n        } else {\n            return v0_1;\n        }\n    }\n\n    public static boolean getLocalOnly(android.app.Notification p4)\n    {\n        int v1 = 0;\n        if (android.os.Build$VERSION.SDK_INT < 20) {\n            if (android.os.Build$VERSION.SDK_INT < 19) {\n                if (android.os.Build$VERSION.SDK_INT < 16) {\n                    return 0;\n                } else {\n                    return androidx.core.app.NotificationCompatJellybean.getExtras(p4).getBoolean(\"android.support.localOnly\");\n                }\n            } else {\n                return p4.extras.getBoolean(\"android.support.localOnly\");\n            }\n        } else {\n            if ((p4.flags & 256) != 0) {\n                v1 = 1;\n            }\n            return v1;\n        }\n    }\n\n    static android.app.Notification[] getNotificationArrayFromBundle(android.os.Bundle p4, String p5)\n    {\n        android.os.Parcelable[] v0 = p4.getParcelableArray(p5);\n        if ((!(v0 instanceof android.app.Notification[])) && (v0 != null)) {\n            android.app.Notification[] v1_4 = new android.app.Notification[v0.length];\n            int v2 = 0;\n            while (v2 < v0.length) {\n                v1_4[v2] = ((android.app.Notification) v0[v2];\n                v2++;\n            }\n            p4.putParcelableArray(p5, v1_4);\n            return v1_4;\n        } else {\n            return ((android.app.Notification[]) v0;\n        }\n    }\n\n    public static String getShortcutId(android.app.Notification p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 26) {\n            return 0;\n        } else {\n            return p2.getShortcutId();\n        }\n    }\n\n    public static String getSortKey(android.app.Notification p3)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 20) {\n            if (android.os.Build$VERSION.SDK_INT < 19) {\n                if (android.os.Build$VERSION.SDK_INT < 16) {\n                    return 0;\n                } else {\n                    return androidx.core.app.NotificationCompatJellybean.getExtras(p3).getString(\"android.support.sortKey\");\n                }\n            } else {\n                return p3.extras.getString(\"android.support.sortKey\");\n            }\n        } else {\n            return p3.getSortKey();\n        }\n    }\n\n    public static long getTimeoutAfter(android.app.Notification p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 26) {\n            return 0;\n        } else {\n            return p2.getTimeoutAfter();\n        }\n    }\n\n    public static boolean isGroupSummary(android.app.Notification p4)\n    {\n        int v1 = 0;\n        if (android.os.Build$VERSION.SDK_INT < 20) {\n            if (android.os.Build$VERSION.SDK_INT < 19) {\n                if (android.os.Build$VERSION.SDK_INT < 16) {\n                    return 0;\n                } else {\n                    return androidx.core.app.NotificationCompatJellybean.getExtras(p4).getBoolean(\"android.support.isGroupSummary\");\n                }\n            } else {\n                return p4.extras.getBoolean(\"android.support.isGroupSummary\");\n            }\n        } else {\n            if ((p4.flags & 512) != 0) {\n                v1 = 1;\n            }\n            return v1;\n        }\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 89,
+          "end": 105,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "BADGE_ICON_LARGE",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 139,
+          "end": 154,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "BADGE_ICON_NONE",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 188,
+          "end": 204,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "BADGE_ICON_SMALL",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 241,
+          "end": 255,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_ALARM",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 298,
+          "end": 311,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_CALL",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 353,
+          "end": 367,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_EMAIL",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 410,
+          "end": 424,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_ERROR",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 465,
+          "end": 479,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_EVENT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 522,
+          "end": 538,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_MESSAGE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 579,
+          "end": 598,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_NAVIGATION",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 646,
+          "end": 663,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_PROGRESS",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 709,
+          "end": 723,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_PROMO",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 766,
+          "end": 789,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_RECOMMENDATION",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 841,
+          "end": 858,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_REMINDER",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 904,
+          "end": 920,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_SERVICE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 965,
+          "end": 980,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_SOCIAL",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1024,
+          "end": 1039,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_STATUS",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1083,
+          "end": 1098,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_SYSTEM",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1139,
+          "end": 1157,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "CATEGORY_TRANSPORT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1201,
+          "end": 1214,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "COLOR_DEFAULT",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 1248,
+          "end": 1259,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "DEFAULT_ALL",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 1295,
+          "end": 1309,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "DEFAULT_LIGHTS",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 1343,
+          "end": 1356,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "DEFAULT_SOUND",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 1390,
+          "end": 1405,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "DEFAULT_VIBRATE",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 1442,
+          "end": 1466,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_AUDIO_CONTENTS_URI",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1525,
+          "end": 1551,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_BACKGROUND_IMAGE_URI",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1615,
+          "end": 1629,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_BIG_TEXT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1682,
+          "end": 1710,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_CHRONOMETER_COUNT_DOWN",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1776,
+          "end": 1797,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_COMPACT_ACTIONS",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1857,
+          "end": 1881,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_CONVERSATION_TITLE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1944,
+          "end": 1975,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_HIDDEN_CONVERSATION_TITLE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2044,
+          "end": 2059,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_INFO_TEXT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2113,
+          "end": 2140,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_IS_GROUP_CONVERSATION",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2205,
+          "end": 2221,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_LARGE_ICON",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2276,
+          "end": 2296,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_LARGE_ICON_BIG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2355,
+          "end": 2374,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_MEDIA_SESSION",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2432,
+          "end": 2446,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_MESSAGES",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2500,
+          "end": 2526,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_MESSAGING_STYLE_USER",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2590,
+          "end": 2602,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_PEOPLE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2654,
+          "end": 2667,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_PICTURE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2720,
+          "end": 2734,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_PROGRESS",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2788,
+          "end": 2816,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_PROGRESS_INDETERMINATE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2883,
+          "end": 2901,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_PROGRESS_MAX",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2958,
+          "end": 2984,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_REMOTE_INPUT_HISTORY",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3048,
+          "end": 3071,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_SELF_DISPLAY_NAME",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3132,
+          "end": 3154,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_SHOW_CHRONOMETER",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3215,
+          "end": 3230,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_SHOW_WHEN",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3284,
+          "end": 3300,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_SMALL_ICON",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3350,
+          "end": 3364,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_SUB_TEXT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3417,
+          "end": 3435,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_SUMMARY_TEXT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3492,
+          "end": 3506,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_TEMPLATE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3560,
+          "end": 3570,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_TEXT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3620,
+          "end": 3636,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_TEXT_LINES",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3691,
+          "end": 3702,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_TITLE",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3753,
+          "end": 3768,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "EXTRA_TITLE_BIG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 3820,
+          "end": 3836,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "FLAG_AUTO_CANCEL",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 3871,
+          "end": 3882,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "FLAG_BUBBLE",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 3919,
+          "end": 3942,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "FLAG_FOREGROUND_SERVICE",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 3977,
+          "end": 3995,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "FLAG_GROUP_SUMMARY",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4031,
+          "end": 4049,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "FLAG_HIGH_PRIORITY",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4085,
+          "end": 4099,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "FLAG_INSISTENT",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4133,
+          "end": 4148,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "FLAG_LOCAL_ONLY",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4184,
+          "end": 4197,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "FLAG_NO_CLEAR",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4232,
+          "end": 4250,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "FLAG_ONGOING_EVENT",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4284,
+          "end": 4304,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "FLAG_ONLY_ALERT_ONCE",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4338,
+          "end": 4354,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "FLAG_SHOW_LIGHTS",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4388,
+          "end": 4403,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "GROUP_ALERT_ALL",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4437,
+          "end": 4457,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "GROUP_ALERT_CHILDREN",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4491,
+          "end": 4510,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "GROUP_ALERT_SUMMARY",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4547,
+          "end": 4563,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "GROUP_KEY_SILENT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 4604,
+          "end": 4620,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "PRIORITY_DEFAULT",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4654,
+          "end": 4667,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "PRIORITY_HIGH",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4701,
+          "end": 4713,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "PRIORITY_LOW",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4749,
+          "end": 4761,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "PRIORITY_MAX",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4795,
+          "end": 4807,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "PRIORITY_MIN",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4843,
+          "end": 4857,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "STREAM_DEFAULT",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4893,
+          "end": 4911,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "VISIBILITY_PRIVATE",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4945,
+          "end": 4962,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "VISIBILITY_PUBLIC",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 4996,
+          "end": 5013,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "VISIBILITY_SECRET",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 5077,
+          "end": 5102,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getActionCompatFromAction",
+          "descriptor": "(Landroid/app/Notification$Action;)Landroidx/core/app/NotificationCompat$Action;",
+          "declaration": true
+        },
+        {
+          "start": 5235,
+          "end": 5250,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getRemoteInputs",
+          "descriptor": "()[Landroid/app/RemoteInput;",
+          "declaration": false
+        },
+        {
+          "start": 5604,
+          "end": 5616,
+          "kind": "method",
+          "declaring_class": "Landroid/app/RemoteInput;",
+          "name": "getResultKey",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 5674,
+          "end": 5682,
+          "kind": "method",
+          "declaring_class": "Landroid/app/RemoteInput;",
+          "name": "getLabel",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 5733,
+          "end": 5743,
+          "kind": "method",
+          "declaring_class": "Landroid/app/RemoteInput;",
+          "name": "getChoices",
+          "descriptor": "()[Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 5808,
+          "end": 5829,
+          "kind": "method",
+          "declaring_class": "Landroid/app/RemoteInput;",
+          "name": "getAllowFreeFormInput",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 5878,
+          "end": 5885,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 5983,
+          "end": 6010,
+          "kind": "method",
+          "declaring_class": "Landroid/app/RemoteInput;",
+          "name": "getEditChoicesBeforeSending",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 6092,
+          "end": 6101,
+          "kind": "method",
+          "declaring_class": "Landroid/app/RemoteInput;",
+          "name": "getExtras",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 6287,
+          "end": 6294,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 6326,
+          "end": 6335,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getExtras",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 6338,
+          "end": 6348,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBoolean",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 6430,
+          "end": 6439,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getExtras",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 6442,
+          "end": 6452,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBoolean",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 6504,
+          "end": 6528,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getAllowGeneratedReplies",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 6675,
+          "end": 6684,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getExtras",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 6687,
+          "end": 6697,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBoolean",
+          "descriptor": "(Ljava/lang/String;Z)Z",
+          "declaration": false
+        },
+        {
+          "start": 6784,
+          "end": 6791,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 6822,
+          "end": 6831,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getExtras",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 6834,
+          "end": 6840,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getInt",
+          "descriptor": "(Ljava/lang/String;I)I",
+          "declaration": false
+        },
+        {
+          "start": 6925,
+          "end": 6942,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getSemanticAction",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 7010,
+          "end": 7017,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 7086,
+          "end": 7098,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "isContextual",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 7149,
+          "end": 7156,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 7298,
+          "end": 7302,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "icon",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 7308,
+          "end": 7313,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "title",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 7319,
+          "end": 7331,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "actionIntent",
+          "descriptor": "Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 7337,
+          "end": 7346,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getExtras",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 7444,
+          "end": 7451,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getIcon",
+          "descriptor": "()Landroid/graphics/drawable/Icon;",
+          "declaration": false
+        },
+        {
+          "start": 7471,
+          "end": 7475,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "icon",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 7575,
+          "end": 7582,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getIcon",
+          "descriptor": "()Landroid/graphics/drawable/Icon;",
+          "declaration": false
+        },
+        {
+          "start": 7666,
+          "end": 7697,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/graphics/drawable/IconCompat;",
+          "name": "createFromIconOrNullIfZeroResId",
+          "descriptor": "(Landroid/graphics/drawable/Icon;)Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": false
+        },
+        {
+          "start": 7702,
+          "end": 7709,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getIcon",
+          "descriptor": "()Landroid/graphics/drawable/Icon;",
+          "declaration": false
+        },
+        {
+          "start": 7934,
+          "end": 7939,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "title",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 7945,
+          "end": 7957,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "actionIntent",
+          "descriptor": "Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 7963,
+          "end": 7972,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getExtras",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 8198,
+          "end": 8202,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "icon",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8208,
+          "end": 8213,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "title",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 8219,
+          "end": 8231,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "actionIntent",
+          "descriptor": "Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 8237,
+          "end": 8246,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "getExtras",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 8368,
+          "end": 8386,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 8480,
+          "end": 8489,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getAction",
+          "descriptor": "(Landroid/app/Notification;I)Landroidx/core/app/NotificationCompat$Action;",
+          "declaration": true
+        },
+        {
+          "start": 8570,
+          "end": 8577,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8627,
+          "end": 8634,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8688,
+          "end": 8695,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8832,
+          "end": 8841,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompatJellybean;",
+          "name": "getAction",
+          "descriptor": "(Landroid/app/Notification;I)Landroidx/core/app/NotificationCompat$Action;",
+          "declaration": false
+        },
+        {
+          "start": 8920,
+          "end": 8927,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "actions",
+          "descriptor": "[Landroid/app/Notification$Action;",
+          "declaration": false
+        },
+        {
+          "start": 9028,
+          "end": 9034,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "extras",
+          "descriptor": "Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 9035,
+          "end": 9059,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getSparseParcelableArray",
+          "descriptor": "(Ljava/lang/String;)Landroid/util/SparseArray;",
+          "declaration": false
+        },
+        {
+          "start": 9182,
+          "end": 9185,
+          "kind": "method",
+          "declaring_class": "Landroid/util/SparseArray;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 9278,
+          "end": 9288,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompatJellybean;",
+          "name": "readAction",
+          "descriptor": "(ILjava/lang/CharSequence;Landroid/app/PendingIntent;Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$Action;",
+          "declaration": false
+        },
+        {
+          "start": 9294,
+          "end": 9298,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "icon",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 9305,
+          "end": 9310,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "title",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 9317,
+          "end": 9329,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification$Action;",
+          "name": "actionIntent",
+          "descriptor": "Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 9425,
+          "end": 9450,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getActionCompatFromAction",
+          "descriptor": "(Landroid/app/Notification$Action;)Landroidx/core/app/NotificationCompat$Action;",
+          "declaration": false
+        },
+        {
+          "start": 9454,
+          "end": 9461,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "actions",
+          "descriptor": "[Landroid/app/Notification$Action;",
+          "declaration": false
+        },
+        {
+          "start": 9507,
+          "end": 9521,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getActionCount",
+          "descriptor": "(Landroid/app/Notification;)I",
+          "declaration": true
+        },
+        {
+          "start": 9614,
+          "end": 9621,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 9671,
+          "end": 9678,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 9803,
+          "end": 9817,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompatJellybean;",
+          "name": "getActionCount",
+          "descriptor": "(Landroid/app/Notification;)I",
+          "declaration": false
+        },
+        {
+          "start": 9873,
+          "end": 9880,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "actions",
+          "descriptor": "[Landroid/app/Notification$Action;",
+          "declaration": false
+        },
+        {
+          "start": 9916,
+          "end": 9923,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "actions",
+          "descriptor": "[Landroid/app/Notification$Action;",
+          "declaration": false
+        },
+        {
+          "start": 10012,
+          "end": 10052,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getAllowSystemGeneratedContextualActions",
+          "descriptor": "(Landroid/app/Notification;)Z",
+          "declaration": true
+        },
+        {
+          "start": 10125,
+          "end": 10132,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 10202,
+          "end": 10242,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "getAllowSystemGeneratedContextualActions",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 10285,
+          "end": 10301,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getBadgeIconType",
+          "descriptor": "(Landroid/app/Notification;)I",
+          "declaration": true
+        },
+        {
+          "start": 10374,
+          "end": 10381,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 10451,
+          "end": 10467,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "getBadgeIconType",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 10558,
+          "end": 10575,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getBubbleMetadata",
+          "descriptor": "(Landroid/app/Notification;)Landroidx/core/app/NotificationCompat$BubbleMetadata;",
+          "declaration": true
+        },
+        {
+          "start": 10648,
+          "end": 10655,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 10774,
+          "end": 10786,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$BubbleMetadata;",
+          "name": "fromPlatform",
+          "descriptor": "(Landroid/app/Notification$BubbleMetadata;)Landroidx/core/app/NotificationCompat$BubbleMetadata;",
+          "declaration": false
+        },
+        {
+          "start": 10790,
+          "end": 10807,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "getBubbleMetadata",
+          "descriptor": "()Landroid/app/Notification$BubbleMetadata;",
+          "declaration": false
+        },
+        {
+          "start": 10854,
+          "end": 10865,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getCategory",
+          "descriptor": "(Landroid/app/Notification;)Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 10938,
+          "end": 10945,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11015,
+          "end": 11023,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "category",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 11067,
+          "end": 11079,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getChannelId",
+          "descriptor": "(Landroid/app/Notification;)Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 11152,
+          "end": 11159,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11229,
+          "end": 11241,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "getChannelId",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 11293,
+          "end": 11308,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getContentTitle",
+          "descriptor": "(Landroid/app/Notification;)Ljava/lang/CharSequence;",
+          "declaration": true
+        },
+        {
+          "start": 11362,
+          "end": 11368,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "extras",
+          "descriptor": "Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 11369,
+          "end": 11384,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getCharSequence",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 11446,
+          "end": 11455,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getExtras",
+          "descriptor": "(Landroid/app/Notification;)Landroid/os/Bundle;",
+          "declaration": true
+        },
+        {
+          "start": 11528,
+          "end": 11535,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11585,
+          "end": 11592,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11717,
+          "end": 11726,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompatJellybean;",
+          "name": "getExtras",
+          "descriptor": "(Landroid/app/Notification;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 11785,
+          "end": 11791,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "extras",
+          "descriptor": "Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 11835,
+          "end": 11843,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getGroup",
+          "descriptor": "(Landroid/app/Notification;)Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 11916,
+          "end": 11923,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11973,
+          "end": 11980,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 12034,
+          "end": 12041,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 12178,
+          "end": 12187,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompatJellybean;",
+          "name": "getExtras",
+          "descriptor": "(Landroid/app/Notification;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 12192,
+          "end": 12201,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 12296,
+          "end": 12302,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "extras",
+          "descriptor": "Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 12303,
+          "end": 12312,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 12395,
+          "end": 12403,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "getGroup",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 12446,
+          "end": 12467,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getGroupAlertBehavior",
+          "descriptor": "(Landroid/app/Notification;)I",
+          "declaration": true
+        },
+        {
+          "start": 12540,
+          "end": 12547,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 12617,
+          "end": 12638,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "getGroupAlertBehavior",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 12830,
+          "end": 12849,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getInvisibleActions",
+          "descriptor": "(Landroid/app/Notification;)Ljava/util/List;",
+          "declaration": true
+        },
+        {
+          "start": 12983,
+          "end": 12989,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "extras",
+          "descriptor": "Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 12990,
+          "end": 12999,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBundle",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 13097,
+          "end": 13106,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBundle",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 13222,
+          "end": 13226,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 13257,
+          "end": 13260,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 13307,
+          "end": 13326,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompatJellybean;",
+          "name": "getActionFromBundle",
+          "descriptor": "(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$Action;",
+          "declaration": false
+        },
+        {
+          "start": 13332,
+          "end": 13341,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBundle",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 13350,
+          "end": 13358,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Integer;",
+          "name": "toString",
+          "descriptor": "(I)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 13535,
+          "end": 13547,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getLocalOnly",
+          "descriptor": "(Landroid/app/Notification;)Z",
+          "declaration": true
+        },
+        {
+          "start": 13640,
+          "end": 13647,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 13697,
+          "end": 13704,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 13758,
+          "end": 13765,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 13902,
+          "end": 13911,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompatJellybean;",
+          "name": "getExtras",
+          "descriptor": "(Landroid/app/Notification;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 13916,
+          "end": 13926,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBoolean",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 14022,
+          "end": 14028,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "extras",
+          "descriptor": "Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 14029,
+          "end": 14039,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBoolean",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 14121,
+          "end": 14126,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "flags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 14258,
+          "end": 14288,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getNotificationArrayFromBundle",
+          "descriptor": "(Landroid/os/Bundle;Ljava/lang/String;)[Landroid/app/Notification;",
+          "declaration": true
+        },
+        {
+          "start": 14368,
+          "end": 14386,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getParcelableArray",
+          "descriptor": "(Ljava/lang/String;)[Landroid/os/Parcelable;",
+          "declaration": false
+        },
+        {
+          "start": 14731,
+          "end": 14749,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putParcelableArray",
+          "descriptor": "(Ljava/lang/String;[Landroid/os/Parcelable;)V",
+          "declaration": false
+        },
+        {
+          "start": 14898,
+          "end": 14911,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getShortcutId",
+          "descriptor": "(Landroid/app/Notification;)Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 14984,
+          "end": 14991,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 15061,
+          "end": 15074,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "getShortcutId",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 15120,
+          "end": 15130,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getSortKey",
+          "descriptor": "(Landroid/app/Notification;)Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 15203,
+          "end": 15210,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 15260,
+          "end": 15267,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 15321,
+          "end": 15328,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 15465,
+          "end": 15474,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompatJellybean;",
+          "name": "getExtras",
+          "descriptor": "(Landroid/app/Notification;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 15479,
+          "end": 15488,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 15582,
+          "end": 15588,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "extras",
+          "descriptor": "Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 15589,
+          "end": 15598,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 15680,
+          "end": 15690,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "getSortKey",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 15734,
+          "end": 15749,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getTimeoutAfter",
+          "descriptor": "(Landroid/app/Notification;)J",
+          "declaration": true
+        },
+        {
+          "start": 15822,
+          "end": 15829,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 15899,
+          "end": 15914,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "getTimeoutAfter",
+          "descriptor": "()J",
+          "declaration": false
+        },
+        {
+          "start": 15961,
+          "end": 15975,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "isGroupSummary",
+          "descriptor": "(Landroid/app/Notification;)Z",
+          "declaration": true
+        },
+        {
+          "start": 16068,
+          "end": 16075,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 16125,
+          "end": 16132,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 16186,
+          "end": 16193,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 16330,
+          "end": 16339,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompatJellybean;",
+          "name": "getExtras",
+          "descriptor": "(Landroid/app/Notification;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 16344,
+          "end": 16354,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBoolean",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 16455,
+          "end": 16461,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "extras",
+          "descriptor": "Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 16462,
+          "end": 16472,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBoolean",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 16559,
+          "end": 16564,
+          "kind": "field",
+          "declaring_class": "Landroid/app/Notification;",
+          "name": "flags",
+          "descriptor": "I",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-29T10:49:43.887Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

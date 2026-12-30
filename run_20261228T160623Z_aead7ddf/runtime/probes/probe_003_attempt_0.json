@@ -1,0 +1,103 @@
+{
+  "probe_id": "probe_003",
+  "session_id": "session_8426611e8e8cf061",
+  "frida_session_id": "85caa247-45a3-4b28-b833-cc77ee0b5570",
+  "pid_before": [
+    {
+      "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+      "cmdline": "com.insecureshop",
+      "pid": 18393,
+      "start_ticks": 236008572
+    }
+  ],
+  "pid_after": [
+    {
+      "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+      "cmdline": "com.insecureshop",
+      "pid": 18393,
+      "start_ticks": 236008572
+    }
+  ],
+  "hook_status": "installed",
+  "hook_installations": [
+    {
+      "template_id": "webview_ssl_callback",
+      "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+      "required": false,
+      "status": "installed",
+      "hook_id": "df9940ff-0af7-41c9-b476-cbddc8b92191",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_003_attempt_0_hook_webview_ssl_callback.json"
+    },
+    {
+      "template_id": "webview_ssl_proceed",
+      "method": "android.webkit.SslErrorHandler.proceed()",
+      "required": false,
+      "status": "installed",
+      "hook_id": "c4e31b37-bb97-4b9c-89d2-6c1a1c743cf0",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_003_attempt_0_hook_webview_ssl_proceed.json"
+    }
+  ],
+  "hook_hits": [
+    {
+      "script_id": "7cd35638-0a28-4e61-bbff-d45036b14985",
+      "script_name": "hook:android.webkit.SslErrorHandler.proceed()",
+      "index": 0,
+      "seq": 12,
+      "timestamp": 1798474020930,
+      "type": "hook_status",
+      "payload": {
+        "status": "hook_installed",
+        "method": "android.webkit.SslErrorHandler.proceed()",
+        "classResolved": true,
+        "overloads": 1
+      }
+    }
+  ],
+  "trigger_status": "success",
+  "process_changed": false,
+  "process_change": {
+    "created_at": "2026-12-28T16:07:07.889089+00:00",
+    "exited": [],
+    "pid_after": [
+      18393
+    ],
+    "pid_before": [
+      18393
+    ],
+    "process_changed": false,
+    "same_pid_reused": false,
+    "session_id": "session_8426611e8e8cf061",
+    "source_tool": "session-trigger",
+    "started": [],
+    "status": "success",
+    "process": {
+      "exit_code": 0,
+      "killed": false,
+      "truncated": false,
+      "stderr": ""
+    }
+  },
+  "artifact_paths": [
+    "runtime/probes/probe_003_attempt_0_before.json",
+    "runtime/frida/probe_003_attempt_0_processes.json",
+    "runtime/frida/probe_003_attempt_0_attach.json",
+    "runtime/frida/probe_003_attempt_0_hook_webview_ssl_callback.json",
+    "runtime/frida/probe_003_attempt_0_hook_webview_ssl_proceed.json",
+    "runtime/frida/probe_003_attempt_0_messages_initial.json",
+    "runtime/probes/probe_003_attempt_0_trigger.json",
+    "runtime/frida/probe_003_attempt_0_messages.json",
+    "runtime/frida/probe_003_attempt_0_messages_late.json",
+    "runtime/probes/probe_003_attempt_0_after.json",
+    "runtime/probes/probe_003_attempt_0_process_change.json",
+    "runtime/frida/probe_003_attempt_0_evidence_export.json",
+    "runtime/frida/probe_003_attempt_0_evidence.json",
+    "runtime/frida/probe_003_attempt_0_detach.json"
+  ],
+  "limitations": [],
+  "retry_count": 0,
+  "status": "NOT_REACHED",
+  "created_at": "2026-12-28T16:07:08.038Z",
+  "source_tool": "pi-planner"
+}

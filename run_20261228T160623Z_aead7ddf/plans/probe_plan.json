@@ -1,0 +1,180 @@
+{
+  "run_id": "run_20261228T160623Z_aead7ddf",
+  "probes": [
+    {
+      "probe_id": "probe_001",
+      "category": "webview",
+      "vulnerability_type": "untrusted_webview_url",
+      "target_class": "com.insecureshop.WebView2Activity",
+      "target_method": "onCreate(Landroid/os/Bundle;)V",
+      "hook_targets": [
+        {
+          "template_id": "webview_load_url",
+          "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+          "required": true,
+          "log_args": true,
+          "log_retval": false,
+          "log_backtrace": true
+        },
+        {
+          "template_id": "webview_setJavaScriptEnabled",
+          "method": "android.webkit.WebSettings.setJavaScriptEnabled(boolean)",
+          "required": false,
+          "log_args": true,
+          "log_retval": false,
+          "log_backtrace": false
+        },
+        {
+          "template_id": "webview_setAllowUniversalAccessFromFileURLs",
+          "method": "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)",
+          "required": false,
+          "log_args": true,
+          "log_retval": false,
+          "log_backtrace": false
+        }
+      ],
+      "trigger": {
+        "type": "intent",
+        "activity": "com.insecureshop.WebView2Activity",
+        "action": "com.insecureshop.action.WEBVIEW",
+        "allowed_actions": [
+          "com.insecureshop.action.WEBVIEW"
+        ],
+        "string_extras": {
+          "url": "https://example.com/android-appsec-canary?run_id=run_20261228T160623Z_aead7ddf&probe_id=probe_001"
+        }
+      },
+      "expected_observation": [
+        "WebView.loadUrl URL argument",
+        "WebView settings arguments",
+        "Java call stack"
+      ],
+      "success_criteria": [
+        "Required loadUrl hook installed",
+        "Business trigger completed",
+        "Runtime loadUrl URL captured"
+      ],
+      "failure_policy": "No hit is NOT_REACHED or INCONCLUSIVE, never NOT_VULNERABLE. Tool/device failures are BLOCKED.",
+      "static_evidence_refs": [
+        "sm_002",
+        "obs_url_sm_002"
+      ],
+      "canary_url": "https://example.com/android-appsec-canary?run_id=run_20261228T160623Z_aead7ddf&probe_id=probe_001"
+    },
+    {
+      "probe_id": "probe_002",
+      "category": "webview",
+      "vulnerability_type": "untrusted_webview_url",
+      "target_class": "com.insecureshop.WebViewActivity",
+      "target_method": "onCreate(Landroid/os/Bundle;)V",
+      "hook_targets": [
+        {
+          "template_id": "webview_load_url",
+          "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+          "required": true,
+          "log_args": true,
+          "log_retval": false,
+          "log_backtrace": true
+        },
+        {
+          "template_id": "webview_setJavaScriptEnabled",
+          "method": "android.webkit.WebSettings.setJavaScriptEnabled(boolean)",
+          "required": false,
+          "log_args": true,
+          "log_retval": false,
+          "log_backtrace": false
+        },
+        {
+          "template_id": "webview_setAllowUniversalAccessFromFileURLs",
+          "method": "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)",
+          "required": false,
+          "log_args": true,
+          "log_retval": false,
+          "log_backtrace": false
+        },
+        {
+          "template_id": "webview_client",
+          "method": "android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)",
+          "required": false,
+          "log_args": true,
+          "log_retval": false,
+          "log_backtrace": false
+        }
+      ],
+      "trigger": {
+        "type": "deeplink",
+        "value": "insecureshop://com.insecureshop/web?url=https%3A%2F%2Fexample.com%2Fandroid-appsec-canary%3Frun_id%3Drun_20261228T160623Z_aead7ddf%26probe_id%3Dprobe_002",
+        "activity": "com.insecureshop.WebViewActivity",
+        "allowed_schemes": [
+          "insecureshop"
+        ]
+      },
+      "expected_observation": [
+        "WebView.loadUrl URL argument",
+        "WebView settings arguments",
+        "Java call stack"
+      ],
+      "success_criteria": [
+        "Required loadUrl hook installed",
+        "Business trigger completed",
+        "Runtime loadUrl URL captured"
+      ],
+      "failure_policy": "No hit is NOT_REACHED or INCONCLUSIVE, never NOT_VULNERABLE. Tool/device failures are BLOCKED.",
+      "static_evidence_refs": [
+        "sm_003",
+        "obs_url_sm_003"
+      ],
+      "canary_url": "https://example.com/android-appsec-canary?run_id=run_20261228T160623Z_aead7ddf&probe_id=probe_002"
+    },
+    {
+      "probe_id": "probe_003",
+      "category": "webview",
+      "vulnerability_type": "webview_ssl_error_bypass",
+      "target_class": "com.insecureshop.util.CustomWebViewClient",
+      "target_method": "onReceivedSslError",
+      "hook_targets": [
+        {
+          "template_id": "webview_ssl_callback",
+          "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+          "required": false,
+          "log_args": true,
+          "log_retval": false,
+          "log_backtrace": true
+        },
+        {
+          "template_id": "webview_ssl_proceed",
+          "method": "android.webkit.SslErrorHandler.proceed()",
+          "required": false,
+          "log_args": true,
+          "log_retval": false,
+          "log_backtrace": true
+        }
+      ],
+      "trigger": {
+        "type": "deeplink",
+        "value": "insecureshop://com.insecureshop/web?url=https%3A%2F%2Fself-signed.badssl.com%2Fandroid-appsec-canary%3Frun_id%3Drun_20261228T160623Z_aead7ddf%26probe_id%3Dprobe_003",
+        "activity": "com.insecureshop.WebViewActivity",
+        "allowed_schemes": [
+          "insecureshop"
+        ]
+      },
+      "expected_observation": [
+        "onReceivedSslError invocation",
+        "SslErrorHandler.proceed invocation",
+        "SSL error details"
+      ],
+      "success_criteria": [
+        "SSL callback reached",
+        "proceed observed at runtime"
+      ],
+      "failure_policy": "Static unsafe handler may remain VULNERABLE; absent runtime callback is NOT_REACHED dynamic coverage, never a safety proof.",
+      "static_evidence_refs": [
+        "sm_010",
+        "obs_ssl_sm_010"
+      ],
+      "canary_url": "https://self-signed.badssl.com/android-appsec-canary?run_id=run_20261228T160623Z_aead7ddf&probe_id=probe_003"
+    }
+  ],
+  "created_at": "2026-12-28T16:06:31.013Z",
+  "source_tool": "pi-planner"
+}

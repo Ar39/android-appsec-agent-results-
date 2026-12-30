@@ -1,0 +1,59 @@
+{
+  "call_id": "010_asc_apk_find_method_references",
+  "tool": "mcp__asc_mcp__apk_find_method_references",
+  "args": {
+    "analysis_id": "gMvbibVvrOEOW1Yfw0II9Epo",
+    "class_name": "android.content.Intent",
+    "method_name": "getDataString",
+    "limit": 500
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"hits\":[{\"dex_name\":\"classes.dex\",\"method_class\":\"Lcom/insecureshop/WebView2Activity;\",\"method_name\":\"onCreate\",\"method_descriptor\":\"(Landroid/os/Bundle;)V\",\"match_type\":\"method\",\"matches\":[\"Landroid/content/Intent;->getDataString\"],\"evidence\":[{\"offset\":262,\"opcode\":\"invoke-virtual\",\"access\":\"invoke\",\"target_class\":\"Landroid/content/Intent;\",\"target_name\":\"getDataString\",\"target_descriptor\":\"()Ljava/lang/String;\",\"target_value\":null},{\"offset\":318,\"opcode\":\"invoke-virtual\",\"access\":\"invoke\",\"target_class\":\"Landroid/content/Intent;\",\"target_name\":\"getDataString\",\"target_descriptor\":\"()Ljava/lang/String;\",\"target_value\":null}]}],\"total\":1,\"next_cursor\":null,\"hint\":null}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "hits": [
+        {
+          "dex_name": "classes.dex",
+          "method_class": "Lcom/insecureshop/WebView2Activity;",
+          "method_name": "onCreate",
+          "method_descriptor": "(Landroid/os/Bundle;)V",
+          "match_type": "method",
+          "matches": [
+            "Landroid/content/Intent;->getDataString"
+          ],
+          "evidence": [
+            {
+              "offset": 262,
+              "opcode": "invoke-virtual",
+              "access": "invoke",
+              "target_class": "Landroid/content/Intent;",
+              "target_name": "getDataString",
+              "target_descriptor": "()Ljava/lang/String;",
+              "target_value": null
+            },
+            {
+              "offset": 318,
+              "opcode": "invoke-virtual",
+              "access": "invoke",
+              "target_class": "Landroid/content/Intent;",
+              "target_name": "getDataString",
+              "target_descriptor": "()Ljava/lang/String;",
+              "target_value": null
+            }
+          ]
+        }
+      ],
+      "total": 1,
+      "next_cursor": null,
+      "hint": null
+    }
+  },
+  "created_at": "2026-12-29T09:35:02.698Z",
+  "source_tool": "mcp__asc_mcp__apk_find_method_references"
+}

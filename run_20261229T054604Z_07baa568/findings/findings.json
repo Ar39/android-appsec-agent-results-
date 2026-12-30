@@ -1,0 +1,32 @@
+{
+  "run_id": "run_20261229T054604Z_07baa568",
+  "findings": [
+    {
+      "finding_id": "finding_001",
+      "finding_candidate_id": "candidate_workflow_coverage",
+      "vulnerability_type": "webview_analysis_coverage",
+      "title": "WebView 分析在 S0 受阻",
+      "severity": "INFO",
+      "confidence": "LOW",
+      "affected_component": "com.insecureshop",
+      "description": "工作流未能完成大模型攻击面或 Finding 分析；这不是目标 APK 安全或不安全的结论。",
+      "attack_path": "Not analyzed",
+      "status": "BLOCKED",
+      "static_evidence": [],
+      "dynamic_evidence": [],
+      "counter_evidence": [],
+      "coverage_conditions": [],
+      "verification_steps": [
+        "检查 manifest、模型调用工件和阶段错误"
+      ],
+      "limitations": [
+        "Error: devices -l failed (1): * daemon not running; starting now at tcp:5037\nADB server didn't ACK\nFull server startup log: /var/folders/zp/09w4tcls5x3g1vmjqjfwkk300000gn/T//adb.501.log\nServer had pid: 88195\n--- adb starting (pid 88195) ---\n12-29 13:46:05.918 88195 11373799 I adb     : main.cpp:66 Android Debug Bridge version 1.0.41\n12-29 13:46:05.918 88195 11373799 I adb     : main.cpp:66 Version 36.0.0-13206524\n12-29 13:46:05.918 88195 11373799 I adb     : main.cpp:66 Installed as /usr/local/bin/adb\n12-29 13:46:05.918 88195 11373799 I adb     : main.cpp:66 Running on Darwin 24.4.0 (x86_64)\n12-29 13:46:05.918 88195 11373799 I adb     : main.cpp:66 \n12-29 13:46:06.484 88195 11373799 F adb     : main.cpp:167 could not install *smartsocket* listener: Operation not permitted\n\n* failed to start daemon\nadb: failed to check server version: cannot connect to daemon"
+      ],
+      "missing_evidence": [
+        "可用的模型分析结果及后续证据"
+      ]
+    }
+  ],
+  "created_at": "2026-12-29T05:46:06.508Z",
+  "source_tool": "pi-planner"
+}

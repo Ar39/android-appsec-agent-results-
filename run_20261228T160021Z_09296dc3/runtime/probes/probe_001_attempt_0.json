@@ -1,0 +1,98 @@
+{
+  "probe_id": "probe_001",
+  "session_id": "session_ff9dbc063de8a311",
+  "frida_session_id": "c25ae349-b46b-458d-9c69-ac9fa6080562",
+  "pid_before": [],
+  "pid_after": [
+    {
+      "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+      "cmdline": "com.insecureshop",
+      "pid": 18393,
+      "start_ticks": 236008572
+    }
+  ],
+  "hook_status": "installed",
+  "hook_installations": [
+    {
+      "template_id": "webview_load_url",
+      "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+      "required": true,
+      "status": "installed",
+      "hook_id": "28bf0050-21b6-4797-917c-e2c3cc57bd35",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_001_attempt_0_hook_webview_load_url.json"
+    },
+    {
+      "template_id": "webview_setJavaScriptEnabled",
+      "method": "android.webkit.WebSettings.setJavaScriptEnabled(boolean)",
+      "required": false,
+      "status": "installed",
+      "hook_id": "fe71af13-5fcf-46b8-ba8a-94af77ced6d2",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_001_attempt_0_hook_webview_setJavaScriptEnabled.json"
+    },
+    {
+      "template_id": "webview_setAllowUniversalAccessFromFileURLs",
+      "method": "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)",
+      "required": false,
+      "status": "installed",
+      "hook_id": "96633276-f564-4635-b1b2-ecca969172a0",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_001_attempt_0_hook_webview_setAllowUniversalAccessFromFileURLs.json"
+    }
+  ],
+  "hook_hits": [],
+  "trigger_status": "success",
+  "process_changed": true,
+  "process_change": {
+    "created_at": "2026-12-28T16:00:37.145308+00:00",
+    "exited": [],
+    "pid_after": [
+      18393
+    ],
+    "pid_before": [],
+    "process_changed": true,
+    "same_pid_reused": false,
+    "session_id": "session_ff9dbc063de8a311",
+    "source_tool": "session-trigger",
+    "started": [
+      [
+        18393,
+        "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+        236008572,
+        "com.insecureshop"
+      ]
+    ],
+    "status": "success",
+    "process": {
+      "exit_code": 0,
+      "killed": false,
+      "truncated": false,
+      "stderr": ""
+    }
+  },
+  "artifact_paths": [
+    "runtime/probes/probe_001_attempt_0_before.json",
+    "runtime/frida/probe_001_attempt_0_processes.json",
+    "runtime/frida/probe_001_attempt_0_spawn.json",
+    "runtime/frida/probe_001_attempt_0_attach.json",
+    "runtime/frida/probe_001_attempt_0_hook_webview_load_url.json",
+    "runtime/frida/probe_001_attempt_0_hook_webview_setJavaScriptEnabled.json",
+    "runtime/frida/probe_001_attempt_0_hook_webview_setAllowUniversalAccessFromFileURLs.json",
+    "runtime/frida/probe_001_attempt_0_messages_initial.json",
+    "runtime/frida/probe_001_attempt_0_resume.json",
+    "runtime/probes/probe_001_attempt_0_trigger.json",
+    "runtime/probes/probe_001_attempt_0_after.json",
+    "runtime/probes/probe_001_attempt_0_process_change.json",
+    "runtime/frida/probe_001_attempt_0_status_after_session_loss.json",
+    "runtime/frida/probe_001_attempt_0_detach.json"
+  ],
+  "limitations": [
+    "Error: mcp__frida_mobile_mcp__get_messages: {\n  \"error\": {\n    \"code\": \"SESSION_NOT_FOUND\",\n    \"category\": \"request\",\n    \"message\": \"Session \\\"c25ae349-b46b-458d-9c69-ac9fa6080562\\\" not found.\",\n    \"retryable\": false,\n    \"recovery_actions\": [\n      {\n        \"tool\": \"get_status\",\n        \"reason\": \"List active sessions\"\n      }\n    ],\n    \"context\": {},\n    \"evidence_id\": \"1b67f52a-3efb-4591-a137-cb355f288e42\"\n  }\n}",
+    "Frida detach failed: {\n  \"error\": {\n    \"code\": \"SESSION_NOT_FOUND\",\n    \"category\": \"request\",\n    \"message\": \"Session \\\"c25ae349-b46b-458d-9c69-ac9fa6080562\\\" not found.\",\n    \"retryable\": false,\n    \"recovery_actions\": [],\n    \"context\": {},\n    \"evidence_id\": \"f30871ac-88fa-42c7-9e25-03fbc6cb6344\"\n  }\n}"
+  ],
+  "retry_count": 0,
+  "status": "BLOCKED",
+  "created_at": "2026-12-28T16:00:37.174Z",
+  "source_tool": "pi-planner"
+}

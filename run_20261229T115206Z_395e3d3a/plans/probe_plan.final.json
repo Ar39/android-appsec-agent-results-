@@ -1,0 +1,433 @@
+{
+  "run_id": "run_20261229T115206Z_395e3d3a",
+  "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+  "probes": [
+    {
+      "finding_candidate_id": "candidate_webviewactivity_deeplink_url",
+      "attack_surface": "WebViewActivity exported VIEW/BROWSABLE deeplink handling and WebView.loadUrl",
+      "source": "Intent.getData() and Uri.getQueryParameter(\"url\") in WebViewActivity.onCreate",
+      "sink": "WebView.loadUrl(String) in WebViewActivity.onCreate",
+      "attack_path": "Open insecureshop://com.insecureshop/web?url=<canary URL>, observe extraction of the url query parameter, and confirm the exact canary URL reaches WebView.loadUrl.",
+      "preconditions": [
+        "The deeplink uses the manifest-declared scheme insecureshop and host com.insecureshop.",
+        "The path is /web.",
+        "The url query parameter is URL-encoded and non-null."
+      ],
+      "template_id": "H03_URL_LOAD",
+      "template_parameters": {
+        "methods": [
+          "android.webkit.WebView.loadUrl(java.lang.String)"
+        ]
+      },
+      "trigger": {
+        "type": "deeplink",
+        "value": "insecureshop://com.insecureshop/web?url=https%3A%2F%2Fexample.com%2Fandroid-appsec-canary%2F36617c9fd6f3f4d1b6c502c2%3Frun_id%3Drun_20261229T115206Z_395e3d3a%26probe_id%3Dprobe_001%26nonce%3D36617c9fd6f3f4d1b6c502c2",
+        "allowed_schemes": [
+          "insecureshop"
+        ],
+        "allowed_actions": [
+          "android.intent.action.VIEW"
+        ],
+        "activity": "com.insecureshop.WebViewActivity"
+      },
+      "expected_evidence": [
+        "Runtime hook invocation for Intent.getData or Uri.getQueryParameter in WebViewActivity.onCreate.",
+        "Runtime hook invocation for WebView.loadUrl whose String argument exactly equals the generated WebView canary URL.",
+        "Session, run, process, and timestamp correlation between the source observation and loadUrl invocation."
+      ],
+      "success_criteria": [
+        "The generated canary URL is observed as the value returned by Uri.getQueryParameter(\"url\") or equivalent source hook.",
+        "WebView.loadUrl is invoked with the complete, exact generated canary URL in the same run and process.",
+        "No truncation, remapping, or mismatch invalidates the canary-to-sink relationship."
+      ],
+      "coverage_limitations": [
+        "Confirms URL data flow and sink invocation, not JavaScript bridge access or file read impact.",
+        "Does not test the /webview suffix-validation branch separately.",
+        "Requires the device test environment to resolve the generated canary URL."
+      ],
+      "static_evidence_refs": [
+        "sm_003",
+        "sm_006",
+        "sm_036"
+      ],
+      "purpose": "Confirm that an externally supplied deeplink query value reaches the WebView.loadUrl sink as an exact attacker-controlled URL.",
+      "missing_evidence": "No runtime hook evidence yet showing the WebViewActivity deeplink source-to-loadUrl data flow.",
+      "success_meaning": "The exported WebViewActivity deeplink can deliver an attacker-controlled URL to WebView.loadUrl at runtime.",
+      "failure_meaning": "The deeplink path was not reached, the query was not extracted, or the exact canary URL did not reach loadUrl; static flow remains but runtime exploitability is unconfirmed.",
+      "canary_profile": "WEB",
+      "sink_static_evidence_refs": [
+        "sm_003"
+      ],
+      "source_observation": {
+        "template_id": "H04_URL_SOURCE",
+        "template_parameters": {
+          "methods": [
+            "android.content.Intent.getData()",
+            "android.net.Uri.getQueryParameter(java.lang.String)"
+          ]
+        },
+        "static_evidence_refs": [
+          "sm_006",
+          "sm_036"
+        ],
+        "static_call_chain_verified": true,
+        "source_method_locations": [
+          "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+        ],
+        "sink_method_locations": [
+          "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+        ],
+        "shared_business_methods": [
+          "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+        ],
+        "limitations": []
+      },
+      "probe_id": "probe_001",
+      "run_id": "run_20261229T115206Z_395e3d3a",
+      "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+      "vulnerability_type": "Unvalidated Deep Link URL Load into WebView",
+      "target_class": "com.insecureshop.WebViewActivity",
+      "target_method": "WebView.loadUrl(String) in WebViewActivity.onCreate",
+      "manifest_reachability": "PUBLIC",
+      "externally_reachable": true,
+      "reachability": {
+        "component": "com.insecureshop.WebViewActivity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      },
+      "test_triggerable": true,
+      "trigger_evidence": [
+        "Static trigger plan has a declared component and a validated action/scheme"
+      ],
+      "trigger_limitations": [
+        "Planned ADB trigger capability only; runtime permission, app state and device policy remain unverified"
+      ],
+      "triggered": null,
+      "canary_url": "https://example.com/android-appsec-canary/36617c9fd6f3f4d1b6c502c2?run_id=run_20261229T115206Z_395e3d3a&probe_id=probe_001&nonce=36617c9fd6f3f4d1b6c502c2",
+      "canary_nonce": "36617c9fd6f3f4d1b6c502c2",
+      "canary_required": true,
+      "hook_targets": [
+        {
+          "template_id": "H03_URL_LOAD",
+          "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "url_sink"
+        },
+        {
+          "template_id": "H04_URL_SOURCE",
+          "method": "android.content.Intent.getData()",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": true,
+            "log_backtrace": true
+          },
+          "evidence_role": "untrusted_url_source",
+          "event_role": "source"
+        },
+        {
+          "template_id": "H04_URL_SOURCE",
+          "method": "android.net.Uri.getQueryParameter(java.lang.String)",
+          "required": false,
+          "capture": {
+            "log_args": true,
+            "log_retval": true,
+            "log_backtrace": true
+          },
+          "evidence_role": "untrusted_url_source",
+          "event_role": "source"
+        }
+      ],
+      "supplemental_round": 0
+    },
+    {
+      "finding_candidate_id": "candidate_webview2_intent_url",
+      "attack_surface": "WebView2Activity exported custom-action Intent handling and WebView.loadUrl",
+      "source": "Intent extras Bundle.getString(\"url\") in WebView2Activity.onCreate",
+      "sink": "WebView.loadUrl(String) in WebView2Activity.onCreate",
+      "attack_path": "Send an Intent with action com.insecureshop.action.WEBVIEW and string extra url=<canary URL>; WebView2Activity should fall back to the extras url branch and call loadUrl with that exact value.",
+      "preconditions": [
+        "The Intent action matches com.insecureshop.action.WEBVIEW.",
+        "No nonblank Intent dataString or query parameter is present, so the extras branch is selected.",
+        "The url string extra contains the generated canary URL."
+      ],
+      "template_id": "H03_URL_LOAD",
+      "template_parameters": {
+        "methods": [
+          "android.webkit.WebView.loadUrl(java.lang.String)"
+        ]
+      },
+      "trigger": {
+        "type": "intent",
+        "action": "com.insecureshop.action.WEBVIEW",
+        "string_extras": {
+          "url": "https://example.com/android-appsec-canary/4762581fb588a96d212cd076?run_id=run_20261229T115206Z_395e3d3a&probe_id=probe_002&nonce=4762581fb588a96d212cd076"
+        },
+        "allowed_actions": [
+          "com.insecureshop.action.WEBVIEW"
+        ],
+        "activity": "com.insecureshop.WebView2Activity"
+      },
+      "expected_evidence": [
+        "Runtime hook invocation for Bundle.getString(\"url\") in WebView2Activity.onCreate.",
+        "Runtime hook invocation for WebView.loadUrl with the exact generated canary URL.",
+        "Same-run/session correlation showing the Intent extra value propagated to loadUrl."
+      ],
+      "success_criteria": [
+        "Bundle.getString(\"url\") returns the exact generated canary URL.",
+        "WebView.loadUrl is invoked with the complete generated canary URL in the same run and process.",
+        "No other Intent URL branch replaces or truncates the canary."
+      ],
+      "coverage_limitations": [
+        "Tests only the Intent extra URL branch, not the dataString or query-parameter branches.",
+        "Does not prove impact beyond attacker-controlled WebView navigation.",
+        "Does not exercise the Parcelable extra_intent redirection path."
+      ],
+      "static_evidence_refs": [
+        "sm_002",
+        "sm_034"
+      ],
+      "purpose": "Confirm that an exported Intent extra can reach WebView2Activity's WebView.loadUrl sink with an exact canary URL.",
+      "missing_evidence": "No runtime evidence yet showing the WebView2Activity url string extra reaching loadUrl.",
+      "success_meaning": "WebView2Activity accepts an externally supplied url extra and loads it in its WebView.",
+      "failure_meaning": "The activity was not triggered, the extra branch was not taken, or the canary did not reach loadUrl; the static path remains unconfirmed at runtime.",
+      "canary_profile": "WEB",
+      "sink_static_evidence_refs": [
+        "sm_002"
+      ],
+      "source_observation": {
+        "template_id": "H04_URL_SOURCE",
+        "template_parameters": {
+          "methods": [
+            "android.os.Bundle.getString(java.lang.String)"
+          ]
+        },
+        "static_evidence_refs": [
+          "sm_034"
+        ],
+        "static_call_chain_verified": true,
+        "source_method_locations": [
+          "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V"
+        ],
+        "sink_method_locations": [
+          "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V"
+        ],
+        "shared_business_methods": [
+          "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V"
+        ],
+        "limitations": []
+      },
+      "probe_id": "probe_002",
+      "run_id": "run_20261229T115206Z_395e3d3a",
+      "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+      "vulnerability_type": "Unvalidated Intent or Extra URL Load into WebView",
+      "target_class": "com.insecureshop.WebView2Activity",
+      "target_method": "WebView.loadUrl(String) in WebView2Activity.onCreate",
+      "manifest_reachability": "PUBLIC",
+      "externally_reachable": true,
+      "reachability": {
+        "component": "com.insecureshop.WebView2Activity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      },
+      "test_triggerable": true,
+      "trigger_evidence": [
+        "Static trigger plan has a declared component and a validated action/scheme"
+      ],
+      "trigger_limitations": [
+        "Planned ADB trigger capability only; runtime permission, app state and device policy remain unverified"
+      ],
+      "triggered": null,
+      "canary_url": "https://example.com/android-appsec-canary/4762581fb588a96d212cd076?run_id=run_20261229T115206Z_395e3d3a&probe_id=probe_002&nonce=4762581fb588a96d212cd076",
+      "canary_nonce": "4762581fb588a96d212cd076",
+      "canary_required": true,
+      "hook_targets": [
+        {
+          "template_id": "H03_URL_LOAD",
+          "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "url_sink"
+        },
+        {
+          "template_id": "H04_URL_SOURCE",
+          "method": "android.os.Bundle.getString(java.lang.String)",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": true,
+            "log_backtrace": true
+          },
+          "evidence_role": "untrusted_url_source",
+          "event_role": "source"
+        }
+      ],
+      "supplemental_round": 0
+    },
+    {
+      "finding_candidate_id": "candidate_webviewactivity_ssl_bypass",
+      "attack_surface": "WebViewActivity CustomWebViewClient SSL error handling",
+      "source": "WebViewActivity deeplink URL supplied through Intent.getData() and Uri.getQueryParameter(\"url\")",
+      "sink": "CustomWebViewClient.onReceivedSslError invoking SslErrorHandler.proceed()",
+      "attack_path": "Invoke WebViewActivity through the exported deeplink with a self-signed HTTPS canary URL, then observe the registered CustomWebViewClient callback and SslErrorHandler.proceed invocation without a cancel.",
+      "preconditions": [
+        "The deeplink uses scheme insecureshop, host com.insecureshop, and path /web.",
+        "The WebView navigation produces a self-signed certificate SSL error.",
+        "CustomWebViewClient is registered before the URL load.",
+        "The SSL handler passed to onReceivedSslError is non-null."
+      ],
+      "template_id": "H05_SSL_ERROR",
+      "template_parameters": {
+        "methods": [
+          "android.webkit.SslErrorHandler.proceed()",
+          "android.webkit.SslErrorHandler.cancel()",
+          "{{static_class}}.{{static_method}}"
+        ],
+        "static_method_refs": [
+          "sm_044"
+        ]
+      },
+      "trigger": {
+        "type": "deeplink",
+        "value": "insecureshop://com.insecureshop/web?url=https%3A%2F%2Fself-signed.badssl.com%2Fandroid-appsec-canary%2Fa266cf6d835dafeb5a8fb0c4%3Frun_id%3Drun_20261229T115206Z_395e3d3a%26probe_id%3Dprobe_003%26nonce%3Da266cf6d835dafeb5a8fb0c4",
+        "allowed_schemes": [
+          "insecureshop"
+        ],
+        "allowed_actions": [
+          "android.intent.action.VIEW"
+        ],
+        "activity": "com.insecureshop.WebViewActivity"
+      },
+      "expected_evidence": [
+        "Runtime invocation of the CustomWebViewClient SSL callback identified by static method reference sm_044.",
+        "Runtime invocation of android.webkit.SslErrorHandler.proceed() in the same run and process.",
+        "Absence of a corresponding SslErrorHandler.cancel() invocation for the observed SSL error.",
+        "Correlation with the WebViewActivity deeplink trigger and generated self-signed canary URL."
+      ],
+      "success_criteria": [
+        "The self-signed SSL canary reaches WebViewActivity and causes onReceivedSslError to execute.",
+        "SslErrorHandler.proceed() is observed during the callback for the same WebView/run.",
+        "No cancel invocation is observed for that SSL error event."
+      ],
+      "coverage_limitations": [
+        "The self-signed canary verifies the app's callback behavior but does not establish an attacker's real network position.",
+        "Does not prove how a production user would be induced to load the triggering URL beyond the public deeplink path.",
+        "Runtime callback absence may reflect environment or WebView network behavior rather than a safe SSL implementation."
+      ],
+      "static_evidence_refs": [
+        "sm_003",
+        "sm_036",
+        "sm_037",
+        "sm_044"
+      ],
+      "purpose": "Confirm at runtime that WebViewActivity's registered CustomWebViewClient proceeds through a self-signed SSL error rather than cancelling.",
+      "missing_evidence": "No runtime SSL-error callback or SslErrorHandler.proceed evidence yet.",
+      "success_meaning": "Runtime evidence confirms the static UNCONDITIONAL_PROCEED path is reachable from the exported WebViewActivity deeplink.",
+      "failure_meaning": "The SSL callback was not reached or proceed was not observed; static UNCONDITIONAL_PROCEED remains but runtime exploitability is unconfirmed.",
+      "canary_profile": "SSL_SELF_SIGNED",
+      "sink_static_evidence_refs": [
+        "sm_044"
+      ],
+      "source_observation": null,
+      "probe_id": "probe_003",
+      "run_id": "run_20261229T115206Z_395e3d3a",
+      "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+      "vulnerability_type": "SSL Certificate Validation Bypass in WebView",
+      "target_class": "com.insecureshop.WebViewActivity",
+      "target_method": "CustomWebViewClient.onReceivedSslError invoking SslErrorHandler.proceed()",
+      "manifest_reachability": "PUBLIC",
+      "externally_reachable": true,
+      "reachability": {
+        "component": "com.insecureshop.WebViewActivity",
+        "status": "PUBLIC",
+        "externally_reachable": true,
+        "test_triggerable": null,
+        "triggered": null,
+        "reachability_evidence": [
+          "targetSdkVersion=29 legacy exported default plus an Activity Intent filter",
+          "No component/application permission restriction was reported by ASC"
+        ],
+        "trigger_evidence": [],
+        "limitations": []
+      },
+      "test_triggerable": true,
+      "trigger_evidence": [
+        "Static trigger plan has a declared component and a validated action/scheme"
+      ],
+      "trigger_limitations": [
+        "Planned ADB trigger capability only; runtime permission, app state and device policy remain unverified"
+      ],
+      "triggered": null,
+      "canary_url": "https://self-signed.badssl.com/android-appsec-canary/a266cf6d835dafeb5a8fb0c4?run_id=run_20261229T115206Z_395e3d3a&probe_id=probe_003&nonce=a266cf6d835dafeb5a8fb0c4",
+      "canary_nonce": "a266cf6d835dafeb5a8fb0c4",
+      "canary_required": false,
+      "hook_targets": [
+        {
+          "template_id": "H05_SSL_ERROR",
+          "method": "android.webkit.SslErrorHandler.proceed()",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "ssl_proceed"
+        },
+        {
+          "template_id": "H05_SSL_ERROR",
+          "method": "android.webkit.SslErrorHandler.cancel()",
+          "required": false,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "ssl_cancel"
+        },
+        {
+          "template_id": "H05_SSL_ERROR",
+          "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+          "required": false,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "static_method_observation",
+          "event_role": "sink",
+          "static_evidence_ref": "sm_044"
+        }
+      ],
+      "supplemental_round": 0
+    }
+  ],
+  "created_at": "2026-12-29T11:56:20.436Z",
+  "source_tool": "pi-llm-planner"
+}

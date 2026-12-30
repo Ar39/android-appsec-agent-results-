@@ -1,0 +1,952 @@
+{
+  "run_id": "run_20261229T114448Z_70111e8e",
+  "findings": [
+    {
+      "finding_id": "finding_001",
+      "finding_candidate_id": "candidate_webview_activity_url_load",
+      "vulnerability_type": "Unsafe WebView URL loading from deep link",
+      "title": "Unsafe WebView URL loading from deep link: com.insecureshop.WebViewActivity",
+      "severity": "INFO",
+      "confidence": "LOW",
+      "affected_component": "com.insecureshop.WebViewActivity",
+      "description": "Finding Analyzer 或执行环境受阻，不能形成漏洞结论。",
+      "attack_path": "An external app or browser launches insecureshop://com.insecureshop/web?url=<attacker-controlled URL>. The exported WebViewActivity matches the VIEW/BROWSABLE filter, obtains Intent data, takes the /web branch, extracts the url query parameter, and calls loadUrl. The /web branch has no host allowlist; the separate /webview branch has only an endsWith check. Loaded content runs in a WebView with JavaScript and universal file-origin access enabled.",
+      "status": "BLOCKED",
+      "static_evidence": [
+        {
+          "evidence_id": "static_sm_003",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "loadUrl",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.loadUrl",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "disassembly_artifact": "static/asc/raw/disassemble_sm_003.json",
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_006",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "intentGetData",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.content.Intent.getData",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_036",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "uriGetQueryParameter",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.net.Uri.getQueryParameter",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_037",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "setWebViewClient",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.setWebViewClient",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [
+            {
+              "client_class": "com.insecureshop.util.CustomWebViewClient",
+              "verified": true,
+              "client_instance": {
+                "register": "v1",
+                "new_instance_offset": 202,
+                "constructor_offset": 206,
+                "verified": true
+              },
+              "webview_instance": {
+                "register": "v0",
+                "verified": true,
+                "provenance_opcode": "check-cast",
+                "provenance_offset": 78
+              },
+              "new_instance_offset": 202,
+              "constructor_offset": 206,
+              "registration_offset": 216,
+              "register": "v1",
+              "limitations": []
+            }
+          ],
+          "disassembly_artifact": "static/asc/raw/disassemble_sm_037.json",
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_040",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "setJavaScriptEnabled",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setJavaScriptEnabled",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_043",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "setAllowUniversalAccessFromFileURLs",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        }
+      ],
+      "dynamic_evidence": [
+        {
+          "evidence_id": "dynamic_probe_001_2",
+          "kind": "dynamic",
+          "summary": "android.content.Intent.getData() args=[]",
+          "artifact_path": "runtime/probes/probe_001_attempt_0.json",
+          "pointer": "hook_hits[2]",
+          "probe_id": "probe_001",
+          "event_role": "source",
+          "script_id": "3629102c-e9d8-4669-9c55-1af6a15eab67",
+          "timestamp": 1798544814697,
+          "registered_client_class": null,
+          "validated": true
+        },
+        {
+          "evidence_id": "dynamic_probe_001_3",
+          "kind": "dynamic",
+          "summary": "android.content.Intent.getData() args=[]",
+          "artifact_path": "runtime/probes/probe_001_attempt_0.json",
+          "pointer": "hook_hits[3]",
+          "probe_id": "probe_001",
+          "event_role": "source",
+          "script_id": "3629102c-e9d8-4669-9c55-1af6a15eab67",
+          "timestamp": 1798544814698,
+          "registered_client_class": null,
+          "validated": true
+        },
+        {
+          "evidence_id": "dynamic_probe_001_4",
+          "kind": "dynamic",
+          "summary": "android.net.Uri.getQueryParameter(java.lang.String) args=[\"url\"]",
+          "artifact_path": "runtime/probes/probe_001_attempt_0.json",
+          "pointer": "hook_hits[4]",
+          "probe_id": "probe_001",
+          "event_role": "source",
+          "script_id": "6774ba47-7418-43f7-8332-cb88f460b26e",
+          "timestamp": 1798544814700,
+          "registered_client_class": null,
+          "validated": true
+        },
+        {
+          "evidence_id": "dynamic_probe_001_5",
+          "kind": "dynamic",
+          "summary": "android.webkit.WebView.loadUrl(java.lang.String) args=[\"https://example.com/android-appsec-canary/b71b8d49deba36407b51b653?run_id=run_20261229T114448Z_70111e8e&probe_id=probe_001&nonce=b71b8d49deba36407b51b653\"]",
+          "artifact_path": "runtime/probes/probe_001_attempt_0.json",
+          "pointer": "hook_hits[5]",
+          "probe_id": "probe_001",
+          "event_role": "sink",
+          "script_id": "e5b73dbf-0e36-4f74-a60c-b9d1a3eb2e5f",
+          "timestamp": 1798544814710,
+          "registered_client_class": null,
+          "validated": true
+        }
+      ],
+      "counter_evidence": [],
+      "coverage_conditions": [],
+      "verification_steps": [
+        "查看候选攻击路径、Evidence Validator 和 missing_evidence"
+      ],
+      "limitations": [
+        "Error: Request was aborted"
+      ],
+      "missing_evidence": [
+        "有效的 Finding Analyzer 结论及未覆盖条件"
+      ]
+    },
+    {
+      "finding_id": "finding_002",
+      "finding_candidate_id": "candidate_webview2_activity_url_load",
+      "vulnerability_type": "Unsafe WebView URL loading from exported Intent",
+      "title": "Unsafe WebView URL loading from exported Intent: com.insecureshop.WebView2Activity",
+      "severity": "INFO",
+      "confidence": "LOW",
+      "affected_component": "com.insecureshop.WebView2Activity",
+      "description": "Finding Analyzer 或执行环境受阻，不能形成漏洞结论。",
+      "attack_path": "An external app explicitly starts exported WebView2Activity with action com.insecureshop.action.WEBVIEW and sets Intent data or a string extra named url. WebView2Activity extracts the value and calls loadUrl without scheme or host validation. The loaded page runs in a JavaScript-enabled WebView with universal file URL access enabled.",
+      "status": "BLOCKED",
+      "static_evidence": [
+        {
+          "evidence_id": "static_sm_002",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebView2Activity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "loadUrl",
+          "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.loadUrl",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "disassembly_artifact": "static/asc/raw/disassemble_sm_002.json",
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_005",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebView2Activity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "intentGetData",
+          "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.content.Intent.getData",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_007",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebView2Activity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "intentGetDataString",
+          "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.content.Intent.getDataString",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_034",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebView2Activity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "bundleGetString",
+          "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.os.Bundle.getString",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_035",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebView2Activity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "uriGetQueryParameter",
+          "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.net.Uri.getQueryParameter",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_039",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebView2Activity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "setJavaScriptEnabled",
+          "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setJavaScriptEnabled",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_042",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebView2Activity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "setAllowUniversalAccessFromFileURLs",
+          "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        }
+      ],
+      "dynamic_evidence": [
+        {
+          "evidence_id": "dynamic_probe_002_1",
+          "kind": "dynamic",
+          "summary": "android.os.Bundle.getString(java.lang.String) args=[\"url\"]",
+          "artifact_path": "runtime/probes/probe_002_attempt_0.json",
+          "pointer": "hook_hits[1]",
+          "probe_id": "probe_002",
+          "event_role": "source",
+          "script_id": "c082413d-c2ad-46bf-bf9b-87128d716dc0",
+          "timestamp": 1798544820718,
+          "registered_client_class": null,
+          "validated": true
+        },
+        {
+          "evidence_id": "dynamic_probe_002_2",
+          "kind": "dynamic",
+          "summary": "android.os.Bundle.getString(java.lang.String) args=[\"url\"]",
+          "artifact_path": "runtime/probes/probe_002_attempt_0.json",
+          "pointer": "hook_hits[2]",
+          "probe_id": "probe_002",
+          "event_role": "source",
+          "script_id": "c082413d-c2ad-46bf-bf9b-87128d716dc0",
+          "timestamp": 1798544820718,
+          "registered_client_class": null,
+          "validated": true
+        },
+        {
+          "evidence_id": "dynamic_probe_002_3",
+          "kind": "dynamic",
+          "summary": "android.webkit.WebView.loadUrl(java.lang.String) args=[\"https://example.com/android-appsec-canary/5f93d2c06577df785ac6afe3?run_id=run_20261229T114448Z_70111e8e\"]",
+          "artifact_path": "runtime/probes/probe_002_attempt_0.json",
+          "pointer": "hook_hits[3]",
+          "probe_id": "probe_002",
+          "event_role": "sink",
+          "script_id": "d504429f-21cd-4825-bedc-26d66d712c64",
+          "timestamp": 1798544820730,
+          "registered_client_class": null,
+          "validated": true
+        }
+      ],
+      "counter_evidence": [],
+      "coverage_conditions": [],
+      "verification_steps": [
+        "查看候选攻击路径、Evidence Validator 和 missing_evidence"
+      ],
+      "limitations": [
+        "Error: Request was aborted"
+      ],
+      "missing_evidence": [
+        "有效的 Finding Analyzer 结论及未覆盖条件"
+      ]
+    },
+    {
+      "finding_id": "finding_003",
+      "finding_candidate_id": "candidate_ssl_bypass_webview_activity",
+      "vulnerability_type": "SSL certificate validation bypass in WebViewClient",
+      "title": "SSL certificate validation bypass in WebViewClient: com.insecureshop.util.CustomWebViewClient / com.insecureshop.WebViewActivity",
+      "severity": "INFO",
+      "confidence": "LOW",
+      "affected_component": "com.insecureshop.util.CustomWebViewClient / com.insecureshop.WebViewActivity",
+      "description": "Finding Analyzer 或执行环境受阻，不能形成漏洞结论。",
+      "attack_path": "The exported WebViewActivity loads an HTTPS URL from the deep-link url parameter. When certificate validation fails, Android invokes CustomWebViewClient.onReceivedSslError. The method checks only that the handler is non-null and then unconditionally calls proceed(), accepting the invalid certificate and continuing navigation. With JavaScript enabled, a MITM or server presenting an invalid certificate can serve active content into the WebView context.",
+      "status": "BLOCKED",
+      "static_evidence": [
+        {
+          "evidence_id": "static_sm_044",
+          "kind": "static",
+          "class_name": "com.insecureshop.util.CustomWebViewClient",
+          "method_name": "onReceivedSslError",
+          "descriptor": "(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V",
+          "reference_key": "sslProceed",
+          "summary": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V references android.webkit.SslErrorHandler.proceed",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_util_CustomWebViewClient.json",
+          "pointer": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V",
+          "method_level_proceed_verified": true,
+          "ssl_control_flow": {
+            "offset_unit": "byte",
+            "evidence": [
+              {
+                "offset": 4,
+                "opcode": "invoke-virtual",
+                "operands": "v2, Landroid/webkit/SslErrorHandler;->proceed()V"
+              }
+            ],
+            "basic_blocks": [
+              {
+                "offset": 0,
+                "outgoing": [
+                  {
+                    "target": 10,
+                    "outcome": "TRUE"
+                  },
+                  {
+                    "target": 4,
+                    "outcome": "FALSE"
+                  }
+                ]
+              },
+              {
+                "offset": 4,
+                "outgoing": [
+                  {
+                    "target": 10,
+                    "outcome": "NEXT"
+                  }
+                ]
+              },
+              {
+                "offset": 10,
+                "outgoing": []
+              }
+            ],
+            "paths": [
+              {
+                "conditions": [
+                  {
+                    "offset": 0,
+                    "opcode": "if-eqz",
+                    "operands": "v2, +005h",
+                    "outcome": "TRUE",
+                    "null_guard": true
+                  }
+                ],
+                "sinks": [],
+                "terminal_offset": 10
+              },
+              {
+                "conditions": [
+                  {
+                    "offset": 0,
+                    "opcode": "if-eqz",
+                    "operands": "v2, +005h",
+                    "outcome": "FALSE",
+                    "null_guard": true
+                  }
+                ],
+                "sinks": [
+                  {
+                    "kind": "PROCEED",
+                    "offset": 4
+                  }
+                ],
+                "terminal_offset": 10
+              }
+            ],
+            "proceed_offsets": [
+              4
+            ],
+            "cancel_offsets": [],
+            "unresolved_helper_calls": [],
+            "limitations": [],
+            "state": "UNCONDITIONAL_PROCEED",
+            "null_guard_only": true,
+            "null_guard_direction_verified": true,
+            "all_terminal_paths_reach_sink": false
+          },
+          "client_registrations": [],
+          "disassembly_artifact": "static/asc/raw/disassemble_sm_044.json",
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_037",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "setWebViewClient",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.setWebViewClient",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [
+            {
+              "client_class": "com.insecureshop.util.CustomWebViewClient",
+              "verified": true,
+              "client_instance": {
+                "register": "v1",
+                "new_instance_offset": 202,
+                "constructor_offset": 206,
+                "verified": true
+              },
+              "webview_instance": {
+                "register": "v0",
+                "verified": true,
+                "provenance_opcode": "check-cast",
+                "provenance_offset": 78
+              },
+              "new_instance_offset": 202,
+              "constructor_offset": 206,
+              "registration_offset": 216,
+              "register": "v1",
+              "limitations": []
+            }
+          ],
+          "disassembly_artifact": "static/asc/raw/disassemble_sm_037.json",
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_003",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "loadUrl",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.loadUrl",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "disassembly_artifact": "static/asc/raw/disassemble_sm_003.json",
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_006",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "intentGetData",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.content.Intent.getData",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_036",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "uriGetQueryParameter",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.net.Uri.getQueryParameter",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_040",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "setJavaScriptEnabled",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setJavaScriptEnabled",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        }
+      ],
+      "dynamic_evidence": [],
+      "counter_evidence": [],
+      "coverage_conditions": [],
+      "verification_steps": [
+        "查看候选攻击路径、Evidence Validator 和 missing_evidence"
+      ],
+      "limitations": [
+        "Error: Request was aborted"
+      ],
+      "missing_evidence": [
+        "有效的 Finding Analyzer 结论及未覆盖条件"
+      ]
+    },
+    {
+      "finding_id": "finding_004",
+      "finding_candidate_id": "candidate_webview2_intent_redirect_private_webview",
+      "vulnerability_type": "Intent redirection to non-exported WebView activity",
+      "title": "Intent redirection to non-exported WebView activity: com.insecureshop.WebView2Activity -> com.insecureshop.PrivateActivity",
+      "severity": "INFO",
+      "confidence": "LOW",
+      "affected_component": "com.insecureshop.WebView2Activity -> com.insecureshop.PrivateActivity",
+      "description": "Finding Analyzer 或执行环境受阻，不能形成漏洞结论。",
+      "attack_path": "An external app launches exported WebView2Activity with a nested Parcelable Intent in extra_intent. The nested Intent explicitly targets com.insecureshop.PrivateActivity and supplies string extra url set to an attacker URL. WebView2Activity executes startActivity under the app's identity, bypassing PrivateActivity's exported=false restriction. PrivateActivity then loads the supplied URL in a JavaScript-enabled WebView with universal file URL access enabled.",
+      "status": "BLOCKED",
+      "static_evidence": [
+        {
+          "evidence_id": "static_sm_002",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebView2Activity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "loadUrl",
+          "summary": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.loadUrl",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebView2Activity.json",
+          "pointer": "com.insecureshop.WebView2Activity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "disassembly_artifact": "static/asc/raw/disassemble_sm_002.json",
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_001",
+          "kind": "static",
+          "class_name": "com.insecureshop.PrivateActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "loadUrl",
+          "summary": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.loadUrl",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+          "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "disassembly_artifact": "static/asc/raw/disassemble_sm_001.json",
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_012",
+          "kind": "static",
+          "class_name": "com.insecureshop.PrivateActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "intentGetStringExtra",
+          "summary": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V references android.content.Intent.getStringExtra",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+          "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_038",
+          "kind": "static",
+          "class_name": "com.insecureshop.PrivateActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "setJavaScriptEnabled",
+          "summary": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setJavaScriptEnabled",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+          "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_041",
+          "kind": "static",
+          "class_name": "com.insecureshop.PrivateActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "setAllowUniversalAccessFromFileURLs",
+          "summary": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_PrivateActivity.json",
+          "pointer": "com.insecureshop.PrivateActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        }
+      ],
+      "dynamic_evidence": [],
+      "counter_evidence": [],
+      "coverage_conditions": [],
+      "verification_steps": [
+        "查看候选攻击路径、Evidence Validator 和 missing_evidence"
+      ],
+      "limitations": [
+        "Error: Request was aborted"
+      ],
+      "missing_evidence": [
+        "有效的 Finding Analyzer 结论及未覆盖条件"
+      ]
+    },
+    {
+      "finding_id": "finding_005",
+      "finding_candidate_id": "candidate_webview_activity_file_access",
+      "vulnerability_type": "Universal file URL access with JavaScript in WebView",
+      "title": "Universal file URL access with JavaScript in WebView: com.insecureshop.WebViewActivity",
+      "severity": "INFO",
+      "confidence": "LOW",
+      "affected_component": "com.insecureshop.WebViewActivity",
+      "description": "Finding Analyzer 或执行环境受阻，不能形成漏洞结论。",
+      "attack_path": "An external deep link insecureshop://com.insecureshop/web?url=file:///<path> causes WebViewActivity to load a local file with file origin while universal file URL access and JavaScript are enabled. If the loaded file contains attacker-influenced active content or useful local content, script under the file origin may attempt to read local resources and exfiltrate them. Impact depends on existence and readability of an attacker-useful file and whether JavaScript executes from that origin.",
+      "status": "BLOCKED",
+      "static_evidence": [
+        {
+          "evidence_id": "static_sm_003",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "loadUrl",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebView.loadUrl",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "disassembly_artifact": "static/asc/raw/disassemble_sm_003.json",
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_006",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "intentGetData",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.content.Intent.getData",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_036",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "uriGetQueryParameter",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.net.Uri.getQueryParameter",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_040",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "setJavaScriptEnabled",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setJavaScriptEnabled",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        },
+        {
+          "evidence_id": "static_sm_043",
+          "kind": "static",
+          "class_name": "com.insecureshop.WebViewActivity",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "reference_key": "setAllowUniversalAccessFromFileURLs",
+          "summary": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V references android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs",
+          "artifact_path": "static/asc/raw/source_com_insecureshop_WebViewActivity.json",
+          "pointer": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+          "method_level_proceed_verified": false,
+          "ssl_control_flow": {
+            "state": "CONTROL_FLOW_UNKNOWN",
+            "limitations": [
+              "No method-level SSL control-flow analysis"
+            ]
+          },
+          "client_registrations": [],
+          "validated": true
+        }
+      ],
+      "dynamic_evidence": [
+        {
+          "evidence_id": "dynamic_probe_004_1",
+          "kind": "dynamic",
+          "summary": "android.webkit.WebView.loadUrl(java.lang.String) args=[\"file:///system/etc/hosts\"]",
+          "artifact_path": "runtime/probes/probe_004_attempt_0.json",
+          "pointer": "hook_hits[1]",
+          "probe_id": "probe_004",
+          "event_role": "sink",
+          "script_id": "eadc7542-a79f-4274-a277-baf04b4ec715",
+          "timestamp": 1798544833012,
+          "registered_client_class": null,
+          "validated": true
+        }
+      ],
+      "counter_evidence": [],
+      "coverage_conditions": [],
+      "verification_steps": [
+        "查看候选攻击路径、Evidence Validator 和 missing_evidence"
+      ],
+      "limitations": [
+        "Error: Request was aborted"
+      ],
+      "missing_evidence": [
+        "有效的 Finding Analyzer 结论及未覆盖条件"
+      ]
+    }
+  ],
+  "created_at": "2026-12-29T11:49:17.075Z",
+  "source_tool": "pi-llm-finding-analyzer"
+}

@@ -1,0 +1,113 @@
+{
+  "call_id": "055_frida_get_messages",
+  "tool": "mcp__frida_mobile_mcp__get_messages",
+  "args": {
+    "session_id": "f51dac21-cae5-4b23-9595-638f24c14f27",
+    "limit": 1,
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "bb3ebbe5-e695-45fd-b099-95d34e8b1c23",
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"session_id\": \"f51dac21-cae5-4b23-9595-638f24c14f27\",\n    \"messages_count\": 1,\n    \"messages\": [\n      {\n        \"script_id\": \"596ab639-4a07-4c51-9830-5d91f33b0edb\",\n        \"script_name\": \"hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n        \"index\": 0,\n        \"seq\": 11,\n        \"timestamp\": 1798473663938,\n        \"type\": \"hook_status\",\n        \"payload\": {\n          \"status\": \"hook_installed\",\n          \"method\": \"com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n          \"classResolved\": true,\n          \"overloads\": 1\n        }\n      }\n    ],\n    \"last_index\": 11,\n    \"truncated\": true,\n    \"remaining\": 1,\n    \"active_scripts\": [\n      {\n        \"id\": \"596ab639-4a07-4c51-9830-5d91f33b0edb\",\n        \"name\": \"hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError\",\n        \"message_count\": 1\n      },\n      {\n        \"id\": \"7b2cbc2f-010a-409e-8304-dd5d2259b178\",\n        \"name\": \"hook:android.webkit.SslErrorHandler.proceed()\",\n        \"message_count\": 1\n      }\n    ]\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"f51dac21-cae5-4b23-9595-638f24c14f27\",\n        \"target\": \"18393\",\n        \"pid\": 18393\n      }\n    ],\n    \"active_hooks\": 2,\n    \"active_oracles\": 0,\n    \"active_scripts\": 2,\n    \"last_detach\": {\n      \"target\": \"com.insecureshop\",\n      \"reason\": \"process-crashed\",\n      \"crash_summary\": \"Bad access due to protection failure\",\n      \"timestamp\": 1798473631696\n    }\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"get_messages\",\n      \"args\": {\n        \"session_id\": \"f51dac21-cae5-4b23-9595-638f24c14f27\",\n        \"since\": 11\n      },\n      \"reason\": \"Get the 1 remaining messages\"\n    },\n    {\n      \"tool\": \"hook_method\",\n      \"reason\": \"Add more hooks to capture more data\"\n    },\n    {\n      \"tool\": \"stop_instrumentation\",\n      \"args\": {\n        \"session_id\": \"f51dac21-cae5-4b23-9595-638f24c14f27\"\n      },\n      \"reason\": \"Clean up when done\"\n    }\n  ],\n  \"evidence_id\": \"bb3ebbe5-e695-45fd-b099-95d34e8b1c23\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"partial\",\n    \"scope\": \"session:f51dac21-cae5-4b23-9595-638f24c14f27\",\n    \"next_offset\": 11,\n    \"truncated\": true\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "session_id": "f51dac21-cae5-4b23-9595-638f24c14f27",
+        "messages_count": 1,
+        "messages": [
+          {
+            "script_id": "596ab639-4a07-4c51-9830-5d91f33b0edb",
+            "script_name": "hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+            "index": 0,
+            "seq": 11,
+            "timestamp": 1798473663938,
+            "type": "hook_status",
+            "payload": {
+              "status": "hook_installed",
+              "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+              "classResolved": true,
+              "overloads": 1
+            }
+          }
+        ],
+        "last_index": 11,
+        "truncated": true,
+        "remaining": 1,
+        "active_scripts": [
+          {
+            "id": "596ab639-4a07-4c51-9830-5d91f33b0edb",
+            "name": "hook:com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+            "message_count": 1
+          },
+          {
+            "id": "7b2cbc2f-010a-409e-8304-dd5d2259b178",
+            "name": "hook:android.webkit.SslErrorHandler.proceed()",
+            "message_count": 1
+          }
+        ]
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [
+          {
+            "id": "f51dac21-cae5-4b23-9595-638f24c14f27",
+            "target": "18393",
+            "pid": 18393
+          }
+        ],
+        "active_hooks": 2,
+        "active_oracles": 0,
+        "active_scripts": 2,
+        "last_detach": {
+          "target": "com.insecureshop",
+          "reason": "process-crashed",
+          "crash_summary": "Bad access due to protection failure",
+          "timestamp": 1798473631696
+        }
+      },
+      "suggested_next": [
+        {
+          "tool": "get_messages",
+          "args": {
+            "session_id": "f51dac21-cae5-4b23-9595-638f24c14f27",
+            "since": 11
+          },
+          "reason": "Get the 1 remaining messages"
+        },
+        {
+          "tool": "hook_method",
+          "reason": "Add more hooks to capture more data"
+        },
+        {
+          "tool": "stop_instrumentation",
+          "args": {
+            "session_id": "f51dac21-cae5-4b23-9595-638f24c14f27"
+          },
+          "reason": "Clean up when done"
+        }
+      ],
+      "evidence_id": "bb3ebbe5-e695-45fd-b099-95d34e8b1c23",
+      "limitations": [],
+      "coverage": {
+        "status": "partial",
+        "scope": "session:f51dac21-cae5-4b23-9595-638f24c14f27",
+        "next_offset": 11,
+        "truncated": true
+      }
+    }
+  },
+  "created_at": "2026-12-28T16:01:05.045Z",
+  "source_tool": "mcp__frida_mobile_mcp__get_messages"
+}

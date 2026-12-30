@@ -1,0 +1,71 @@
+{
+  "call_id": "020_frida_list_devices",
+  "tool": "mcp__frida_mobile_mcp__list_devices",
+  "args": {
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "afaa3ec1-6f0e-48b4-9fd9-825084c39700"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"devices\": [\n      {\n        \"id\": \"local\",\n        \"name\": \"Local System\",\n        \"type\": \"local\"\n      },\n      {\n        \"id\": \"socket\",\n        \"name\": \"Local Socket\",\n        \"type\": \"remote\"\n      },\n      {\n        \"id\": \"barebone\",\n        \"name\": \"GDB Remote Stub\",\n        \"type\": \"remote\"\n      },\n      {\n        \"id\": \"9B071FFBA005TL\",\n        \"name\": \"Pixel 4 XL\",\n        \"type\": \"usb\"\n      }\n    ]\n  },\n  \"session_context\": {\n    \"device\": null,\n    \"platform\": null,\n    \"active_sessions\": [],\n    \"active_hooks\": 0,\n    \"active_oracles\": 0,\n    \"active_scripts\": 0,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"select_device\",\n      \"reason\": \"Select a specific device\"\n    },\n    {\n      \"tool\": \"explore_app\",\n      \"reason\": \"Start exploring an app\"\n    }\n  ],\n  \"evidence_id\": \"afaa3ec1-6f0e-48b4-9fd9-825084c39700\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "devices": [
+          {
+            "id": "local",
+            "name": "Local System",
+            "type": "local"
+          },
+          {
+            "id": "socket",
+            "name": "Local Socket",
+            "type": "remote"
+          },
+          {
+            "id": "barebone",
+            "name": "GDB Remote Stub",
+            "type": "remote"
+          },
+          {
+            "id": "9B071FFBA005TL",
+            "name": "Pixel 4 XL",
+            "type": "usb"
+          }
+        ]
+      },
+      "session_context": {
+        "device": null,
+        "platform": null,
+        "active_sessions": [],
+        "active_hooks": 0,
+        "active_oracles": 0,
+        "active_scripts": 0,
+        "last_detach": null
+      },
+      "suggested_next": [
+        {
+          "tool": "select_device",
+          "reason": "Select a specific device"
+        },
+        {
+          "tool": "explore_app",
+          "reason": "Start exploring an app"
+        }
+      ],
+      "evidence_id": "afaa3ec1-6f0e-48b4-9fd9-825084c39700",
+      "limitations": [],
+      "coverage": {
+        "status": "unknown"
+      }
+    }
+  },
+  "created_at": "2026-12-28T16:03:27.010Z",
+  "source_tool": "mcp__frida_mobile_mcp__list_devices"
+}

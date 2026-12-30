@@ -1,0 +1,191 @@
+{
+  "call_id": "041_frida_get_messages",
+  "tool": "mcp__frida_mobile_mcp__get_messages",
+  "args": {
+    "session_id": "84bdf9a8-f270-474b-aff0-d20668fc88c7",
+    "since": 5,
+    "limit": 500,
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "ec682a32-2f2c-4f25-96d4-d86404fad8da",
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"session_id\": \"84bdf9a8-f270-474b-aff0-d20668fc88c7\",\n    \"messages_count\": 5,\n    \"messages\": [\n      {\n        \"script_id\": \"fc419c26-700f-4ca8-b941-fa49899a2fea\",\n        \"script_name\": \"hook:android.webkit.WebSettings.setJavaScriptEnabled(boolean)\",\n        \"index\": 0,\n        \"seq\": 6,\n        \"timestamp\": 1798474007577,\n        \"type\": \"hook_status\",\n        \"payload\": {\n          \"status\": \"hook_installed\",\n          \"method\": \"android.webkit.WebSettings.setJavaScriptEnabled(boolean)\",\n          \"classResolved\": true,\n          \"overloads\": 1\n        }\n      },\n      {\n        \"script_id\": \"f0351d32-7f9d-4c6b-9643-029436b253a0\",\n        \"script_name\": \"hook:android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)\",\n        \"index\": 0,\n        \"seq\": 7,\n        \"timestamp\": 1798474008702,\n        \"type\": \"hook_status\",\n        \"payload\": {\n          \"status\": \"hook_installed\",\n          \"method\": \"android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)\",\n          \"classResolved\": true,\n          \"overloads\": 1\n        }\n      },\n      {\n        \"script_id\": \"91f3d9b2-05a0-4d53-a8b3-96b2bb5fdfca\",\n        \"script_name\": \"hook:android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)\",\n        \"index\": 0,\n        \"seq\": 8,\n        \"timestamp\": 1798474009816,\n        \"type\": \"hook_status\",\n        \"payload\": {\n          \"status\": \"hook_installed\",\n          \"method\": \"android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)\",\n          \"classResolved\": true,\n          \"overloads\": 1\n        }\n      },\n      {\n        \"script_id\": \"91f3d9b2-05a0-4d53-a8b3-96b2bb5fdfca\",\n        \"script_name\": \"hook:android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)\",\n        \"index\": 1,\n        \"seq\": 9,\n        \"timestamp\": 1798474010050,\n        \"type\": \"hook_invocation\",\n        \"payload\": {\n          \"method\": \"android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)\",\n          \"type\": \"java\",\n          \"threadId\": 18393,\n          \"args\": [\n            \"com.insecureshop.util.CustomWebViewClient@b26fa0\"\n          ]\n        }\n      },\n      {\n        \"script_id\": \"d6a066c7-5935-4045-8e05-05c6ec7cf27b\",\n        \"script_name\": \"hook:android.webkit.WebView.loadUrl(java.lang.String)\",\n        \"index\": 1,\n        \"seq\": 10,\n        \"timestamp\": 1798474010059,\n        \"type\": \"hook_invocation\",\n        \"payload\": {\n          \"method\": \"android.webkit.WebView.loadUrl(java.lang.String)\",\n          \"type\": \"java\",\n          \"threadId\": 18393,\n          \"args\": [\n            \"https://example.com/android-appsec-canary?run_id=run_20261228T160623Z_aead7ddf&probe_id=probe_002\"\n          ],\n          \"backtrace\": [\n            \"java.lang.Exception\",\n            \"at android.webkit.WebView.loadUrl(Native Method)\",\n            \"at com.insecureshop.WebViewActivity.onCreate(WebViewActivity.kt:45)\",\n            \"at android.app.Activity.performCreate(Activity.java:8290)\",\n            \"at android.app.Activity.performCreate(Activity.java:8269)\",\n            \"at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)\",\n            \"at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3657)\",\n            \"at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3813)\",\n            \"at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)\",\n            \"at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)\",\n            \"at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)\",\n            \"at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2308)\",\n            \"at android.os.Handler.dispatchMessage(Handler.java:106)\",\n            \"at android.os.Looper.loopOnce(Looper.java:201)\",\n            \"at android.os.Looper.loop(Looper.java:288)\",\n            \"at android.app.ActivityThread.main(ActivityThread.java:7898)\",\n            \"at java.lang.reflect.Method.invoke(Native Method)\",\n            \"at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)\",\n            \"at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)\"\n          ]\n        }\n      }\n    ],\n    \"last_index\": 10,\n    \"truncated\": false,\n    \"remaining\": 0,\n    \"active_scripts\": [\n      {\n        \"id\": \"d6a066c7-5935-4045-8e05-05c6ec7cf27b\",\n        \"name\": \"hook:android.webkit.WebView.loadUrl(java.lang.String)\",\n        \"message_count\": 2\n      },\n      {\n        \"id\": \"fc419c26-700f-4ca8-b941-fa49899a2fea\",\n        \"name\": \"hook:android.webkit.WebSettings.setJavaScriptEnabled(boolean)\",\n        \"message_count\": 1\n      },\n      {\n        \"id\": \"f0351d32-7f9d-4c6b-9643-029436b253a0\",\n        \"name\": \"hook:android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)\",\n        \"message_count\": 1\n      },\n      {\n        \"id\": \"91f3d9b2-05a0-4d53-a8b3-96b2bb5fdfca\",\n        \"name\": \"hook:android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)\",\n        \"message_count\": 2\n      }\n    ]\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"84bdf9a8-f270-474b-aff0-d20668fc88c7\",\n        \"target\": \"18393\",\n        \"pid\": 18393\n      }\n    ],\n    \"active_hooks\": 4,\n    \"active_oracles\": 0,\n    \"active_scripts\": 4,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"hook_method\",\n      \"reason\": \"Add more hooks to capture more data\"\n    },\n    {\n      \"tool\": \"stop_instrumentation\",\n      \"args\": {\n        \"session_id\": \"84bdf9a8-f270-474b-aff0-d20668fc88c7\"\n      },\n      \"reason\": \"Clean up when done\"\n    }\n  ],\n  \"evidence_id\": \"ec682a32-2f2c-4f25-96d4-d86404fad8da\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"complete\",\n    \"scope\": \"session:84bdf9a8-f270-474b-aff0-d20668fc88c7\",\n    \"next_offset\": 10\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "session_id": "84bdf9a8-f270-474b-aff0-d20668fc88c7",
+        "messages_count": 5,
+        "messages": [
+          {
+            "script_id": "fc419c26-700f-4ca8-b941-fa49899a2fea",
+            "script_name": "hook:android.webkit.WebSettings.setJavaScriptEnabled(boolean)",
+            "index": 0,
+            "seq": 6,
+            "timestamp": 1798474007577,
+            "type": "hook_status",
+            "payload": {
+              "status": "hook_installed",
+              "method": "android.webkit.WebSettings.setJavaScriptEnabled(boolean)",
+              "classResolved": true,
+              "overloads": 1
+            }
+          },
+          {
+            "script_id": "f0351d32-7f9d-4c6b-9643-029436b253a0",
+            "script_name": "hook:android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)",
+            "index": 0,
+            "seq": 7,
+            "timestamp": 1798474008702,
+            "type": "hook_status",
+            "payload": {
+              "status": "hook_installed",
+              "method": "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)",
+              "classResolved": true,
+              "overloads": 1
+            }
+          },
+          {
+            "script_id": "91f3d9b2-05a0-4d53-a8b3-96b2bb5fdfca",
+            "script_name": "hook:android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)",
+            "index": 0,
+            "seq": 8,
+            "timestamp": 1798474009816,
+            "type": "hook_status",
+            "payload": {
+              "status": "hook_installed",
+              "method": "android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)",
+              "classResolved": true,
+              "overloads": 1
+            }
+          },
+          {
+            "script_id": "91f3d9b2-05a0-4d53-a8b3-96b2bb5fdfca",
+            "script_name": "hook:android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)",
+            "index": 1,
+            "seq": 9,
+            "timestamp": 1798474010050,
+            "type": "hook_invocation",
+            "payload": {
+              "method": "android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)",
+              "type": "java",
+              "threadId": 18393,
+              "args": [
+                "com.insecureshop.util.CustomWebViewClient@b26fa0"
+              ]
+            }
+          },
+          {
+            "script_id": "d6a066c7-5935-4045-8e05-05c6ec7cf27b",
+            "script_name": "hook:android.webkit.WebView.loadUrl(java.lang.String)",
+            "index": 1,
+            "seq": 10,
+            "timestamp": 1798474010059,
+            "type": "hook_invocation",
+            "payload": {
+              "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+              "type": "java",
+              "threadId": 18393,
+              "args": [
+                "https://example.com/android-appsec-canary?run_id=run_20261228T160623Z_aead7ddf&probe_id=probe_002"
+              ],
+              "backtrace": [
+                "java.lang.Exception",
+                "at android.webkit.WebView.loadUrl(Native Method)",
+                "at com.insecureshop.WebViewActivity.onCreate(WebViewActivity.kt:45)",
+                "at android.app.Activity.performCreate(Activity.java:8290)",
+                "at android.app.Activity.performCreate(Activity.java:8269)",
+                "at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)",
+                "at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3657)",
+                "at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3813)",
+                "at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)",
+                "at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)",
+                "at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)",
+                "at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2308)",
+                "at android.os.Handler.dispatchMessage(Handler.java:106)",
+                "at android.os.Looper.loopOnce(Looper.java:201)",
+                "at android.os.Looper.loop(Looper.java:288)",
+                "at android.app.ActivityThread.main(ActivityThread.java:7898)",
+                "at java.lang.reflect.Method.invoke(Native Method)",
+                "at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)",
+                "at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)"
+              ]
+            }
+          }
+        ],
+        "last_index": 10,
+        "truncated": false,
+        "remaining": 0,
+        "active_scripts": [
+          {
+            "id": "d6a066c7-5935-4045-8e05-05c6ec7cf27b",
+            "name": "hook:android.webkit.WebView.loadUrl(java.lang.String)",
+            "message_count": 2
+          },
+          {
+            "id": "fc419c26-700f-4ca8-b941-fa49899a2fea",
+            "name": "hook:android.webkit.WebSettings.setJavaScriptEnabled(boolean)",
+            "message_count": 1
+          },
+          {
+            "id": "f0351d32-7f9d-4c6b-9643-029436b253a0",
+            "name": "hook:android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)",
+            "message_count": 1
+          },
+          {
+            "id": "91f3d9b2-05a0-4d53-a8b3-96b2bb5fdfca",
+            "name": "hook:android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)",
+            "message_count": 2
+          }
+        ]
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [
+          {
+            "id": "84bdf9a8-f270-474b-aff0-d20668fc88c7",
+            "target": "18393",
+            "pid": 18393
+          }
+        ],
+        "active_hooks": 4,
+        "active_oracles": 0,
+        "active_scripts": 4,
+        "last_detach": null
+      },
+      "suggested_next": [
+        {
+          "tool": "hook_method",
+          "reason": "Add more hooks to capture more data"
+        },
+        {
+          "tool": "stop_instrumentation",
+          "args": {
+            "session_id": "84bdf9a8-f270-474b-aff0-d20668fc88c7"
+          },
+          "reason": "Clean up when done"
+        }
+      ],
+      "evidence_id": "ec682a32-2f2c-4f25-96d4-d86404fad8da",
+      "limitations": [],
+      "coverage": {
+        "status": "complete",
+        "scope": "session:84bdf9a8-f270-474b-aff0-d20668fc88c7",
+        "next_offset": 10
+      }
+    }
+  },
+  "created_at": "2026-12-28T16:06:55.540Z",
+  "source_tool": "mcp__frida_mobile_mcp__get_messages"
+}

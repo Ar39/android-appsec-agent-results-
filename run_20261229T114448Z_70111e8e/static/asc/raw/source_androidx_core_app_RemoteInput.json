@@ -1,0 +1,1529 @@
+{
+  "call_id": "039_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "4-QUlJmro6LPxfzMVAptbWpT",
+    "class_name": "androidx.core.app.RemoteInput"
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_00_ppcdr1b36j09qvfq9hpen57h/39",
+      "name": "mcp__asc_mcp__apk_get_class_source",
+      "arguments": {
+        "analysis_id": "4-QUlJmro6LPxfzMVAptbWpT",
+        "class_name": "androidx.core.app.RemoteInput"
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Warning: truncated output (original token count: 10696)\nTotal output lines: 1\n\n{\"class_name\":\"Landroidx/core/app/RemoteInput;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.app;\\npublic final class RemoteInput {\\n    public static final int EDIT_CHOICES_BEFORE_SENDING_AUTO = 0;\\n    public static final int EDIT_CHOICES_BEFORE_SENDING_DISABLED = 1;\\n    public static final int EDIT_CHOICES_BEFORE_SENDING_ENABLED = 2;\\n    private static final String EXTRA_DATA_TYPE_RESULTS_DATA = \\\"android.remoteinput.dataTypeResultsData\\\";\\n    public static final String EXTRA_RESULTS_DATA = \\\"android.remoteinput.resultsData\\\";\\n    private static final String EXTRA_RESULTS_SOURCE = \\\"android.remoteinput.resultsSource\\\";\\n    public static final String RESULTS_CLIP_LABEL = \\\"android.remoteinput.results\\\";\\n    public static final int SOURCE_CHOICE = 1;\\n    public static final int SOURCE_FREE_FORM_INPUT = 0;\\n    private static final String TAG = \\\"RemoteInput\\\";\\n    private final boolean mAllowFreeFormTextInput;\\n    private final java.util.Set mAllowedDataTypes;\\n    private final CharSequence[] mChoices;\\n    private final int mEditChoicesBeforeSending;\\n    private final android.os.Bundle mExtras;\\n    private final CharSequence mLabel;\\n    private final String mResultKey;\\n\\n    static android.app.RemoteInput fromCompat(androidx.core.app.RemoteInput p3)\\n    {\\n        android.app.RemoteInput$Builder v0_3 = new android.app.RemoteInput$Builder(p3.getResultKey()).setLabel(p3.getLabel()).setChoices(p3.getChoices()).setAllowFreeFormInput(p3.getAllowFreeFormInput()).addExtras(p3.getExtras());\\n        if (android.os.Build$VERSION.SDK_INT >= 29) {\\n            v0_3.setEditChoicesBeforeSending(p3.getEditChoicesBeforeSending());\\n        }\\n        return v0_3.build();\\n    }\\n\\n    private static android.content.Intent getClipDataIntentFromIntent(android.content.Intent p5)\\n    {\\n        android.content.ClipData v0 = p5.getClipData();\\n        if (v0 != null) {\\n            android.content.ClipDescription v2 = v0.getDescription();\\n            if (v2.hasMimeType(\\\"text/vnd.android.intent\\\")) {\\n                if (v2.getLabel().toString().contentEquals(\\\"android.remoteinput.results\\\")) {\\n                    return v0.getItemAt(0).getIntent();\\n                } else {\\n                    return 0;\\n                }\\n            } else {\\n                return 0;\\n            }\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    private static String getExtraResultsKeyForData(String p2)\\n    {\\n        String v0_1 = new StringBuilder();\\n        v0_1.append(\\\"android.remoteinput.dataTypeResultsData\\\");\\n        v0_1.append(p2);\\n        return v0_1.toString();\\n    }\\n\\n    static android.app.RemoteInput[] fromCompat(androidx.core.app.RemoteInput[] p3)\\n    {\\n        if (p3 != null) {\\n            android.app.RemoteInput[] v0_2 = new android.app.RemoteInput[p3.length];\\n            int v1 = 0;\\n            while (v1 < p3.length) {\\n                v0_2[v1] = androidx.core.app.RemoteInput.fromCompat(p3[v1]);\\n                v1++;\\n            }\\n            return v0_2;\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    public static android.os.Bundle getResultsFromIntent(android.content.Intent p3)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 20) {\\n            if (android.os.Build$VERSION.SDK_INT < 16) {\\n                return 0;\\n            } else {\\n                android.content.Intent v0_3 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p3);\\n                if (v0_3 != null) {\\n                    return ((android.os.Bundle) v0_3.getExtras().getParcelable(\\\"android.remoteinput.resultsData\\\");\\n                } else {\\n                    return 0;\\n                }\\n            }\\n        } else {\\n            return android.app.RemoteInput.getResultsFromIntent(p3);\\n        }\\n    }\\n\\n    public static int getResultsSource(android.content.Intent p4)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 28) {\\n            if (android.os.Build$VERSION.SDK_INT < 16) {\\n                return 0;\\n            } else {\\n                android.content.Intent v0_3 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p4);\\n                if (v0_3 != null) {\\n                    return v0_3.getExtras().getInt(\\\"android.remoteinput.resultsSource\\\", 0);\\n                } else {\\n                    return 0;\\n                }\\n            }\\n        } else {\\n            return android.app.RemoteInput.getResultsSource(p4);\\n        }\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Landroid/content/Intent;\\\", \\\"Ljava/lang/String;\\\", \\\")\\\", \\\"Ljava/util/Map<\\\", \\\"Ljava/lang/String;\\\", \\\"Landroid/net/Uri;\\\", \\\">;\\\"})\\n    public static java.util.Map getDataResultsFromIntent(android.content.Intent p10, String p11)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 26) {\\n            java.util.HashMap v2 = 0;\\n            if (android.os.Build$VERSION.SDK_INT < 16) {\\n                return 0;\\n            } else {\\n                android.content.Intent v0_3 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p10);\\n                if (v0_3 != null) {\\n                    java.util.HashMap v1_2 = new java.util.HashMap();\\n                    boolean v4_1 = v0_3.getExtras().keySet().iterator();\\n                    while (v4_1.hasNext()) {\\n                        String v5_2 = ((String) v4_1.next();\\n                        if (v5_2.startsWith(\\\"android.remoteinput.dataTypeResultsData\\\")) {\\n                            String v6_2 = v5_2.substring(\\\"android.remoteinput.dataTypeResultsData\\\".length());\\n                            if (!v6_2.isEmpty()) {\\n                                String v8 = v0_3.getBundleExtra(v5_2).getString(p11);\\n                                if ((v8 != null) && (!v8.isEmpty())) {\\n                                    v1_2.put(v6_2, android.net.Uri.parse(v8));\\n                                }\\n                            }\\n                        }\\n                    }\\n                    if (!v1_2.isEmpty()) {\\n                        v2 = v1_2;\\n                    }\\n                    return v2;\\n                } else {\\n                    return 0;\\n                }\\n            }\\n        } else {\\n            return android.app.RemoteInput.getDataResultsFromIntent(p10, p11);\\n        }\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Landroidx/core/app/RemoteInput;\\\", \\\"Landroid/content/Intent;\\\", \\\"Ljava/util/Map<\\\", \\\"Ljava/lang/String;\\\", \\\"Landroid/net/Uri;\\\", \\\">;)V\\\"})\\n    public static void addDataResultToIntent(androidx.core.app.RemoteInput p8, android.content.Intent p9, java.util.Map p10)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 26) {\\n            if (android.os.Build$VERSION.SDK_INT >= 16) {\\n                android.content.Intent v0_1 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p9);\\n                if (v0_1 == null) {\\n                    v0_1 = new android.content.Intent();\\n                }\\n                android.content.ClipData v1_3 = p10.entrySet().iterator();\\n                while (v1_3.hasNext()) {\\n                    java.util.Map$Entry v2_2 = ((java.util.Map$Entry) v1_3.next();\\n                    String v3_1 = ((String) v2_2.getKey();\\n                    android.net.Uri v4_1 = ((android.net.Uri) v2_2.getValue();\\n                    if (v3_1 != null) {\\n                        android.os.Bundle v5_1 = v0_1.getBundleExtra(androidx.core.app.RemoteInput.getExtraResultsKeyForData(v3_1));\\n                        if (v5_1 == null) {\\n                            v5_1 = new android.os.Bundle();\\n                        }\\n                        v5_1.putString(p8.getResultKey(), v4_1.toString());\\n                        v0_1.putExtra(androidx.core.app.RemoteInput.getExtraResultsKeyForData(v3_1), v5_1);\\n                    }\\n                }\\n                p9.setClipData(android.content.ClipData.newIntent(\\\"android.remoteinput.results\\\", v0_1));\\n            }\\n        } else {\\n            android.app.RemoteInput.addDataResultToIntent(androidx.core.app.RemoteInput.fromCompat(p8), p9, p10);\\n        }\\n        return;\\n    }\\n\\n    public static void setResultsSource(android.content.Intent p2, int p3)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 28) {\\n            if (android.os.Build$VERSION.SDK_INT >= 16) {\\n                android.content.Intent v0_1 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p2);\\n                if (v0_1 == null) {\\n                    v0_1 = new android.content.Intent();\\n                }\\n                v0_1.putExtra(\\\"android.remoteinput.resultsSource\\\", p3);\\n                p2.setClipData(android.content.ClipData.newIntent(\\\"android.remoteinput.results\\\", v0_1));\\n            }\\n        } else {\\n            android.app.RemoteInput.setResultsSource(p2, p3);\\n        }\\n        return;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/lang/String;\\\", \\\"Ljava/lang/CharSequence;\\\", \\\"[\\\", \\\"Ljava/lang/CharSequence;\\\", \\\"ZI\\\", \\\"Landroid/os/Bundle;\\\", \\\"Ljava/util/Set<\\\", \\\"Ljava/lang/String;\\\", \\\">;)V\\\"})\\n    RemoteInput(String p3, CharSequence p4, CharSequence[] p5, boolean p6, int p7, android.os.Bundle p8, java.util.Set p9)\\n    {\\n        this.mResultKey = p3;\\n        this.mLabel = p4;\\n        this.mChoices = p5;\\n        this.mAllowFreeFormTextInput = p6;\\n        this.mEditChoicesBeforeSending = p7;\\n        this.mExtras = p8;\\n        this.mAllowedDataTypes = p9;\\n        if ((this.getEditChoicesBeforeSending() == 2) && (!this.getAllowFreeFormInput())) {\\n            throw new IllegalArgumentException(\\\"setEditChoicesBeforeSending requires setAllowFreeFormInput\\\");\\n        } else {\\n            return;\\n        }\\n    }\\n\\n    public static void addResultsToIntent(androidx.core.app.RemoteInput[] p9, android.content.Intent p10, android.os.Bundle p11)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 26) {\\n            int v2 = 0;\\n            if (android.os.Build$VERSION.SDK_INT < 20) {\\n                if (android.os.Build$VERSION.SDK_INT >= 16) {\\n                    android.content.Intent v0_1 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p10);\\n                    if (v0_1 == null) {\\n  …22302 chars truncated…,\"descriptor\":\"(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData;\",\"declaration\":false},{\"start\":8502,\"end\":8518,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"setResultsSource\",\"descriptor\":\"(Landroid/content/Intent;I)V\",\"declaration\":false},{\"start\":8754,\"end\":8765,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"<init>\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/CharSequence;[Ljava/lang/CharSequence;ZILandroid/os/Bundle;Ljava/util/Set;)V\",\"declaration\":true},{\"start\":8892,\"end\":8902,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mResultKey\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":8922,\"end\":8928,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mLabel\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":8948,\"end\":8956,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mChoices\",\"descriptor\":\"[Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":8976,\"end\":8999,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mAllowFreeFormTextInput\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":9019,\"end\":9044,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mEditChoicesBeforeSending\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9064,\"end\":9071,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mExtras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":9091,\"end\":9108,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mAllowedDataTypes\",\"descriptor\":\"Ljava/util/Set;\",\"declaration\":false},{\"start\":9133,\"end\":9160,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getEditChoicesBeforeSending\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":9179,\"end\":9200,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowFreeFormInput\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":9394,\"end\":9412,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"addResultsToIntent\",\"descriptor\":\"([Landroidx/core/app/RemoteInput;Landroid/content/Intent;Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":9543,\"end\":9550,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9624,\"end\":9631,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9685,\"end\":9692,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9782,\"end\":9809,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getClipDataIntentFromIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":9989,\"end\":10003,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getBundleExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":10351,\"end\":10354,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":10360,\"end\":10372,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":10472,\"end\":10487,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putCharSequence\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/CharSequence;)V\",\"declaration\":false},{\"start\":10493,\"end\":10505,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":10635,\"end\":10643,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":10710,\"end\":10721,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setClipData\",\"descriptor\":\"(Landroid/content/ClipData;)V\",\"declaration\":false},{\"start\":10747,\"end\":10756,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/ClipData;\",\"name\":\"newIntent\",\"descriptor\":\"(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData;\",\"declaration\":false},{\"start\":10939,\"end\":10959,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultsFromIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":11044,\"end\":11060,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultsSource\",\"descriptor\":\"(Landroid/content/Intent;)I\",\"declaration\":false},{\"start\":11128,\"end\":11134,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putAll\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":11467,\"end\":11491,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getDataResultsFromIntent\",\"descriptor\":\"(Landroid/content/Intent;Ljava/lang/String;)Ljava/util/Map;\",\"declaration\":false},{\"start\":11502,\"end\":11514,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":11671,\"end\":11689,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"addResultsToIntent\",\"descriptor\":\"([Landroid/app/RemoteInput;Landroid/content/Intent;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":11720,\"end\":11730,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"fromCompat\",\"descriptor\":\"([Landroidx/core/app/RemoteInput;)[Landroid/app/RemoteInput;\",\"declaration\":false},{\"start\":11844,\"end\":11865,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"addDataResultToIntent\",\"descriptor\":\"(Landroidx/core/app/RemoteInput;Landroid/content/Intent;Ljava/util/Map;)V\",\"declaration\":false},{\"start\":11998,\"end\":12014,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"setResultsSource\",\"descriptor\":\"(Landroid/content/Intent;I)V\",\"declaration\":false},{\"start\":12094,\"end\":12112,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"addResultsToIntent\",\"descriptor\":\"([Landroid/app/RemoteInput;Landroid/content/Intent;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":12143,\"end\":12153,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"fromCompat\",\"descriptor\":\"([Landroidx/core/app/RemoteInput;)[Landroid/app/RemoteInput;\",\"declaration\":false},{\"start\":12218,\"end\":12245,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getEditChoicesBeforeSending\",\"descriptor\":\"()I\",\"declaration\":true},{\"start\":12274,\"end\":12299,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mEditChoicesBeforeSending\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":12327,\"end\":12348,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowFreeFormInput\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":12377,\"end\":12400,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mAllowFreeFormTextInput\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":12427,\"end\":12439,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":true},{\"start\":12468,\"end\":12478,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mResultKey\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":12511,\"end\":12519,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getLabel\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":12548,\"end\":12554,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mLabel\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":12589,\"end\":12599,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getChoices\",\"descriptor\":\"()[Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":12628,\"end\":12636,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mChoices\",\"descriptor\":\"[Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":12674,\"end\":12683,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":true},{\"start\":12712,\"end\":12719,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mExtras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":12829,\"end\":12848,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowedDataTypes\",\"descriptor\":\"()Ljava/util/Set;\",\"declaration\":true},{\"start\":12877,\"end\":12894,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mAllowedDataTypes\",\"descriptor\":\"Ljava/util/Set;\",\"declaration\":false},{\"start\":12922,\"end\":12932,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"isDataOnly\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":12960,\"end\":12981,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowFreeFormInput\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":12995,\"end\":13005,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getChoices\",\"descriptor\":\"()[Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":13026,\"end\":13036,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getChoices\",\"descriptor\":\"()[Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":13064,\"end\":13083,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowedDataTypes\",\"descriptor\":\"()Ljava/util/Set;\",\"declaration\":false},{\"start\":13104,\"end\":13123,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowedDataTypes\",\"descriptor\":\"()Ljava/util/Set;\",\"declaration\":false},{\"start\":13126,\"end\":13133,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Set;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false}]}\n\n[Full output: /var/folders/zp/09w4tcls5x3g1vmjqjfwkk300000gn/T/pi-mcp-d61b41e1fd97dd2f.txt (read it with offset/limit)]"
+        }
+      ],
+      "details": {
+        "server": "asc-mcp",
+        "tool": "apk_get_class_source",
+        "fullOutputPath": "/var/folders/zp/09w4tcls5x3g1vmjqjfwkk300000gn/T/pi-mcp-d61b41e1fd97dd2f.txt"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "text": "{\"class_name\":\"Landroidx/core/app/RemoteInput;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.app;\\npublic final class RemoteInput {\\n    public static final int EDIT_CHOICES_BEFORE_SENDING_AUTO = 0;\\n    public static final int EDIT_CHOICES_BEFORE_SENDING_DISABLED = 1;\\n    public static final int EDIT_CHOICES_BEFORE_SENDING_ENABLED = 2;\\n    private static final String EXTRA_DATA_TYPE_RESULTS_DATA = \\\"android.remoteinput.dataTypeResultsData\\\";\\n    public static final String EXTRA_RESULTS_DATA = \\\"android.remoteinput.resultsData\\\";\\n    private static final String EXTRA_RESULTS_SOURCE = \\\"android.remoteinput.resultsSource\\\";\\n    public static final String RESULTS_CLIP_LABEL = \\\"android.remoteinput.results\\\";\\n    public static final int SOURCE_CHOICE = 1;\\n    public static final int SOURCE_FREE_FORM_INPUT = 0;\\n    private static final String TAG = \\\"RemoteInput\\\";\\n    private final boolean mAllowFreeFormTextInput;\\n    private final java.util.Set mAllowedDataTypes;\\n    private final CharSequence[] mChoices;\\n    private final int mEditChoicesBeforeSending;\\n    private final android.os.Bundle mExtras;\\n    private final CharSequence mLabel;\\n    private final String mResultKey;\\n\\n    static android.app.RemoteInput fromCompat(androidx.core.app.RemoteInput p3)\\n    {\\n        android.app.RemoteInput$Builder v0_3 = new android.app.RemoteInput$Builder(p3.getResultKey()).setLabel(p3.getLabel()).setChoices(p3.getChoices()).setAllowFreeFormInput(p3.getAllowFreeFormInput()).addExtras(p3.getExtras());\\n        if (android.os.Build$VERSION.SDK_INT >= 29) {\\n            v0_3.setEditChoicesBeforeSending(p3.getEditChoicesBeforeSending());\\n        }\\n        return v0_3.build();\\n    }\\n\\n    private static android.content.Intent getClipDataIntentFromIntent(android.content.Intent p5)\\n    {\\n        android.content.ClipData v0 = p5.getClipData();\\n        if (v0 != null) {\\n            android.content.ClipDescription v2 = v0.getDescription();\\n            if (v2.hasMimeType(\\\"text/vnd.android.intent\\\")) {\\n                if (v2.getLabel().toString().contentEquals(\\\"android.remoteinput.results\\\")) {\\n                    return v0.getItemAt(0).getIntent();\\n                } else {\\n                    return 0;\\n                }\\n            } else {\\n                return 0;\\n            }\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    private static String getExtraResultsKeyForData(String p2)\\n    {\\n        String v0_1 = new StringBuilder();\\n        v0_1.append(\\\"android.remoteinput.dataTypeResultsData\\\");\\n        v0_1.append(p2);\\n        return v0_1.toString();\\n    }\\n\\n    static android.app.RemoteInput[] fromCompat(androidx.core.app.RemoteInput[] p3)\\n    {\\n        if (p3 != null) {\\n            android.app.RemoteInput[] v0_2 = new android.app.RemoteInput[p3.length];\\n            int v1 = 0;\\n            while (v1 < p3.length) {\\n                v0_2[v1] = androidx.core.app.RemoteInput.fromCompat(p3[v1]);\\n                v1++;\\n            }\\n            return v0_2;\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    public static android.os.Bundle getResultsFromIntent(android.content.Intent p3)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 20) {\\n            if (android.os.Build$VERSION.SDK_INT < 16) {\\n                return 0;\\n            } else {\\n                android.content.Intent v0_3 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p3);\\n                if (v0_3 != null) {\\n                    return ((android.os.Bundle) v0_3.getExtras().getParcelable(\\\"android.remoteinput.resultsData\\\");\\n                } else {\\n                    return 0;\\n                }\\n            }\\n        } else {\\n            return android.app.RemoteInput.getResultsFromIntent(p3);\\n        }\\n    }\\n\\n    public static int getResultsSource(android.content.Intent p4)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 28) {\\n            if (android.os.Build$VERSION.SDK_INT < 16) {\\n                return 0;\\n            } else {\\n                android.content.Intent v0_3 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p4);\\n                if (v0_3 != null) {\\n                    return v0_3.getExtras().getInt(\\\"android.remoteinput.resultsSource\\\", 0);\\n                } else {\\n                    return 0;\\n                }\\n            }\\n        } else {\\n            return android.app.RemoteInput.getResultsSource(p4);\\n        }\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Landroid/content/Intent;\\\", \\\"Ljava/lang/String;\\\", \\\")\\\", \\\"Ljava/util/Map<\\\", \\\"Ljava/lang/String;\\\", \\\"Landroid/net/Uri;\\\", \\\">;\\\"})\\n    public static java.util.Map getDataResultsFromIntent(android.content.Intent p10, String p11)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 26) {\\n            java.util.HashMap v2 = 0;\\n            if (android.os.Build$VERSION.SDK_INT < 16) {\\n                return 0;\\n            } else {\\n                android.content.Intent v0_3 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p10);\\n                if (v0_3 != null) {\\n                    java.util.HashMap v1_2 = new java.util.HashMap();\\n                    boolean v4_1 = v0_3.getExtras().keySet().iterator();\\n                    while (v4_1.hasNext()) {\\n                        String v5_2 = ((String) v4_1.next();\\n                        if (v5_2.startsWith(\\\"android.remoteinput.dataTypeResultsData\\\")) {\\n                            String v6_2 = v5_2.substring(\\\"android.remoteinput.dataTypeResultsData\\\".length());\\n                            if (!v6_2.isEmpty()) {\\n                                String v8 = v0_3.getBundleExtra(v5_2).getString(p11);\\n                                if ((v8 != null) && (!v8.isEmpty())) {\\n                                    v1_2.put(v6_2, android.net.Uri.parse(v8));\\n                                }\\n                            }\\n                        }\\n                    }\\n                    if (!v1_2.isEmpty()) {\\n                        v2 = v1_2;\\n                    }\\n                    return v2;\\n                } else {\\n                    return 0;\\n                }\\n            }\\n        } else {\\n            return android.app.RemoteInput.getDataResultsFromIntent(p10, p11);\\n        }\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Landroidx/core/app/RemoteInput;\\\", \\\"Landroid/content/Intent;\\\", \\\"Ljava/util/Map<\\\", \\\"Ljava/lang/String;\\\", \\\"Landroid/net/Uri;\\\", \\\">;)V\\\"})\\n    public static void addDataResultToIntent(androidx.core.app.RemoteInput p8, android.content.Intent p9, java.util.Map p10)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 26) {\\n            if (android.os.Build$VERSION.SDK_INT >= 16) {\\n                android.content.Intent v0_1 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p9);\\n                if (v0_1 == null) {\\n                    v0_1 = new android.content.Intent();\\n                }\\n                android.content.ClipData v1_3 = p10.entrySet().iterator();\\n                while (v1_3.hasNext()) {\\n                    java.util.Map$Entry v2_2 = ((java.util.Map$Entry) v1_3.next();\\n                    String v3_1 = ((String) v2_2.getKey();\\n                    android.net.Uri v4_1 = ((android.net.Uri) v2_2.getValue();\\n                    if (v3_1 != null) {\\n                        android.os.Bundle v5_1 = v0_1.getBundleExtra(androidx.core.app.RemoteInput.getExtraResultsKeyForData(v3_1));\\n                        if (v5_1 == null) {\\n                            v5_1 = new android.os.Bundle();\\n                        }\\n                        v5_1.putString(p8.getResultKey(), v4_1.toString());\\n                        v0_1.putExtra(androidx.core.app.RemoteInput.getExtraResultsKeyForData(v3_1), v5_1);\\n                    }\\n                }\\n                p9.setClipData(android.content.ClipData.newIntent(\\\"android.remoteinput.results\\\", v0_1));\\n            }\\n        } else {\\n            android.app.RemoteInput.addDataResultToIntent(androidx.core.app.RemoteInput.fromCompat(p8), p9, p10);\\n        }\\n        return;\\n    }\\n\\n    public static void setResultsSource(android.content.Intent p2, int p3)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 28) {\\n            if (android.os.Build$VERSION.SDK_INT >= 16) {\\n                android.content.Intent v0_1 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p2);\\n                if (v0_1 == null) {\\n                    v0_1 = new android.content.Intent();\\n                }\\n                v0_1.putExtra(\\\"android.remoteinput.resultsSource\\\", p3);\\n                p2.setClipData(android.content.ClipData.newIntent(\\\"android.remoteinput.results\\\", v0_1));\\n            }\\n        } else {\\n            android.app.RemoteInput.setResultsSource(p2, p3);\\n        }\\n        return;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/lang/String;\\\", \\\"Ljava/lang/CharSequence;\\\", \\\"[\\\", \\\"Ljava/lang/CharSequence;\\\", \\\"ZI\\\", \\\"Landroid/os/Bundle;\\\", \\\"Ljava/util/Set<\\\", \\\"Ljava/lang/String;\\\", \\\">;)V\\\"})\\n    RemoteInput(String p3, CharSequence p4, CharSequence[] p5, boolean p6, int p7, android.os.Bundle p8, java.util.Set p9)\\n    {\\n        this.mResultKey = p3;\\n        this.mLabel = p4;\\n        this.mChoices = p5;\\n        this.mAllowFreeFormTextInput = p6;\\n        this.mEditChoicesBeforeSending = p7;\\n        this.mExtras = p8;\\n        this.mAllowedDataTypes = p9;\\n        if ((this.getEditChoicesBeforeSending() == 2) && (!this.getAllowFreeFormInput())) {\\n            throw new IllegalArgumentException(\\\"setEditChoicesBeforeSending requires setAllowFreeFormInput\\\");\\n        } else {\\n            return;\\n        }\\n    }\\n\\n    public static void addResultsToIntent(androidx.core.app.RemoteInput[] p9, android.content.Intent p10, android.os.Bundle p11)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 26) {\\n            int v2 = 0;\\n            if (android.os.Build$VERSION.SDK_INT < 20) {\\n                if (android.os.Build$VERSION.SDK_INT >= 16) {\\n                    android.content.Intent v0_1 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p10);\\n                    if (v0_1 == null) {\\n                        v0_1 = new android.content.Intent();\\n                    }\\n                    android.os.Bundle v3_0 = v0_1.getBundleExtra(\\\"android.remoteinput.resultsData\\\");\\n                    if (v3_0 == null) {\\n                        v3_0 = new android.os.Bundle();\\n                    }\\n                    int v4_2 = p9.length;\\n                    while (v2 < v4_2) {\\n                        androidx.core.app.RemoteInput v5_0 = p9[v2];\\n                        Object v6_1 = p11.get(v5_0.getResultKey());\\n                        if ((v6_1 instanceof CharSequence)) {\\n                            v3_0.putCharSequence(v5_0.getResultKey(), ((CharSequence) v6_1);\\n                        }\\n                        v2++;\\n                    }\\n                    v0_1.putExtra(\\\"android.remoteinput.resultsData\\\", v3_0);\\n                    p10.setClipData(android.content.ClipData.newIntent(\\\"android.remoteinput.results\\\", v0_1));\\n                    return;\\n                }\\n            } else {\\n                android.content.Intent v0_3 = androidx.core.app.RemoteInput.getResultsFromIntent(p10);\\n                android.content.ClipData v1_7 = androidx.core.app.RemoteInput.getResultsSource(p10);\\n                if (v0_3 != null) {\\n                    v0_3.putAll(p11);\\n                } else {\\n                    v0_3 = p11;\\n                }\\n                android.os.Bundle v3_1 = p9.length;\\n                int v4_3 = 0;\\n                while (v4_3 < v3_1) {\\n                    androidx.core.app.RemoteInput v5_1 = p9[v4_3];\\n                    Object v6_3 = androidx.core.app.RemoteInput.getDataResultsFromIntent(p10, v5_1.getResultKey());\\n                    String v7_3 = new androidx.core.app.RemoteInput[1];\\n                    v7_3[0] = v5_1;\\n                    android.app.RemoteInput.addResultsToIntent(androidx.core.app.RemoteInput.fromCompat(v7_3), p10, v0_3);\\n                    if (v6_3 != null) {\\n                        androidx.core.app.RemoteInput.addDataResultToIntent(v5_1, p10, v6_3);\\n                    }\\n                    v4_3++;\\n                }\\n                androidx.core.app.RemoteInput.setResultsSource(p10, v1_7);\\n            }\\n        } else {\\n            android.app.RemoteInput.addResultsToIntent(androidx.core.app.RemoteInput.fromCompat(p9), p10, p11);\\n        }\\n        return;\\n    }\\n\\n    public int getEditChoicesBeforeSending()\\n    {\\n        return this.mEditChoicesBeforeSending;\\n    }\\n\\n    public boolean getAllowFreeFormInput()\\n    {\\n        return this.mAllowFreeFormTextInput;\\n    }\\n\\n    public String getResultKey()\\n    {\\n        return this.mResultKey;\\n    }\\n\\n    public CharSequence getLabel()\\n    {\\n        return this.mLabel;\\n    }\\n\\n    public CharSequence[] getChoices()\\n    {\\n        return this.mChoices;\\n    }\\n\\n    public android.os.Bundle getExtras()\\n    {\\n        return this.mExtras;\\n    }\\n\\n    @Signature(value={\\\"()\\\", \\\"Ljava/util/Set<\\\", \\\"Ljava/lang/String;\\\", \\\">;\\\"})\\n    public java.util.Set getAllowedDataTypes()\\n    {\\n        return this.mAllowedDataTypes;\\n    }\\n\\n    public boolean isDataOnly()\\n    {\\n        if (((this.getAllowFreeFormInput()) || ((this.getChoices() != null) && (this.getChoices().length != 0))) || ((this.getAllowedDataTypes() == null) || (this.getAllowedDataTypes().isEmpty()))) {\\n            int v0_4 = 0;\\n        } else {\\n            v0_4 = 1;\\n        }\\n        return v0_4;\\n    }\\n}\\n\",\"member_references\":[{\"start\":88,\"end\":120,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"EDIT_CHOICES_BEFORE_SENDING_AUTO\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":154,\"end\":190,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"EDIT_CHOICES_BEFORE_SENDING_DISABLED\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":224,\"end\":259,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"EDIT_CHOICES_BEFORE_SENDING_ENABLED\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":297,\"end\":325,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"EXTRA_DATA_TYPE_RESULTS_DATA\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":402,\"end\":420,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"EXTRA_RESULTS_DATA\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":490,\"end\":510,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"EXTRA_RESULTS_SOURCE\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":581,\"end\":599,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"RESULTS_CLIP_LABEL\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":661,\"end\":674,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"SOURCE_CHOICE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":708,\"end\":730,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"SOURCE_FREE_FORM_INPUT\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":768,\"end\":771,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":815,\"end\":838,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mAllowFreeFormTextInput\",\"descriptor\":\"Z\",\"declaration\":true},{\"start\":872,\"end\":889,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mAllowedDataTypes\",\"descriptor\":\"Ljava/util/Set;\",\"declaration\":true},{\"start\":924,\"end\":932,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mChoices\",\"descriptor\":\"[Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":956,\"end\":981,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mEditChoicesBeforeSending\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":1019,\"end\":1026,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mExtras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":true},{\"start\":1059,\"end\":1065,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mLabel\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":1092,\"end\":1102,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mResultKey\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1140,\"end\":1150,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"fromCompat\",\"descriptor\":\"(Landroidx/core/app/RemoteInput;)Landroid/app/RemoteInput;\",\"declaration\":true},{\"start\":1277,\"end\":1289,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1293,\"end\":1301,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput$Builder;\",\"name\":\"setLabel\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroid/app/RemoteInput$Builder;\",\"declaration\":false},{\"start\":1305,\"end\":1313,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getLabel\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":1317,\"end\":1327,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput$Builder;\",\"name\":\"setChoices\",\"descriptor\":\"([Ljava/lang/CharSequence;)Landroid/app/RemoteInput$Builder;\",\"declaration\":false},{\"start\":1331,\"end\":1341,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getChoices\",\"descriptor\":\"()[Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":1345,\"end\":1366,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput$Builder;\",\"name\":\"setAllowFreeFormInput\",\"descriptor\":\"(Z)Landroid/app/RemoteInput$Builder;\",\"declaration\":false},{\"start\":1370,\"end\":1391,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowFreeFormInput\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":1395,\"end\":1404,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput$Builder;\",\"name\":\"addExtras\",\"descriptor\":\"(Landroid/os/Bundle;)Landroid/app/RemoteInput$Builder;\",\"declaration\":false},{\"start\":1408,\"end\":1417,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":1459,\"end\":1466,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1493,\"end\":1520,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput$Builder;\",\"name\":\"setEditChoicesBeforeSending\",\"descriptor\":\"(I)Landroid/app/RemoteInput$Builder;\",\"declaration\":false},{\"start\":1524,\"end\":1551,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getEditChoicesBeforeSending\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":1586,\"end\":1591,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput$Builder;\",\"name\":\"build\",\"descriptor\":\"()Landroid/app/RemoteInput;\",\"declaration\":false},{\"start\":1644,\"end\":1671,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getClipDataIntentFromIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/content/Intent;\",\"declaration\":true},{\"start\":1746,\"end\":1757,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getClipData\",\"descriptor\":\"()Landroid/content/ClipData;\",\"declaration\":false},{\"start\":1839,\"end\":1853,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/ClipData;\",\"name\":\"getDescription\",\"descriptor\":\"()Landroid/content/ClipDescription;\",\"declaration\":false},{\"start\":1876,\"end\":1887,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/ClipDescription;\",\"name\":\"hasMimeType\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":1941,\"end\":1949,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/ClipDescription;\",\"name\":\"getLabel\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":1952,\"end\":1960,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/CharSequence;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1963,\"end\":1976,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"contentEquals\",\"descriptor\":\"(Ljava/lang/CharSequence;)Z\",\"declaration\":false},{\"start\":2041,\"end\":2050,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/ClipData;\",\"name\":\"getItemAt\",\"descriptor\":\"(I)Landroid/content/ClipData$Item;\",\"declaration\":false},{\"start\":2054,\"end\":2063,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/ClipData$Item;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":2283,\"end\":2308,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getExtraResultsKeyForData\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":true},{\"start\":2382,\"end\":2388,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2446,\"end\":2452,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2478,\"end\":2486,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2534,\"end\":2544,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"fromCompat\",\"descriptor\":\"([Landroidx/core/app/RemoteInput;)[Landroid/app/RemoteInput;\",\"declaration\":true},{\"start\":2816,\"end\":2826,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"fromCompat\",\"descriptor\":\"(Landroidx/core/app/RemoteInput;)Landroid/app/RemoteInput;\",\"declaration\":false},{\"start\":2989,\"end\":3009,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultsFromIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/os/Bundle;\",\"declaration\":true},{\"start\":3080,\"end\":3087,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3137,\"end\":3144,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3276,\"end\":3303,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getClipDataIntentFromIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":3398,\"end\":3407,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":3410,\"end\":3423,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":3607,\"end\":3627,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"getResultsFromIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":3672,\"end\":3688,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultsSource\",\"descriptor\":\"(Landroid/content/Intent;)I\",\"declaration\":true},{\"start\":3759,\"end\":3766,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3816,\"end\":3823,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3955,\"end\":3982,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getClipDataIntentFromIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":4056,\"end\":4065,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":4068,\"end\":4074,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;I)I\",\"declaration\":false},{\"start\":4263,\"end\":4279,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"getResultsSource\",\"descriptor\":\"(Landroid/content/Intent;)I\",\"declaration\":false},{\"start\":4485,\"end\":4509,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getDataResultsFromIntent\",\"descriptor\":\"(Landroid/content/Intent;Ljava/lang/String;)Ljava/util/Map;\",\"declaration\":true},{\"start\":4593,\"end\":4600,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":4688,\"end\":4695,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":4827,\"end\":4854,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getClipDataIntentFromIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":5007,\"end\":5016,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":5019,\"end\":5025,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"keySet\",\"descriptor\":\"()Ljava/util/Set;\",\"declaration\":false},{\"start\":5028,\"end\":5036,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Set;\",\"name\":\"iterator\",\"descriptor\":\"()Ljava/util/Iterator;\",\"declaration\":false},{\"start\":5072,\"end\":5079,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Iterator;\",\"name\":\"hasNext\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":5138,\"end\":5142,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Iterator;\",\"name\":\"next\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":5179,\"end\":5189,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"startsWith\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":5283,\"end\":5292,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"substring\",\"descriptor\":\"(I)Ljava/lang/String;\",\"declaration\":false},{\"start\":5335,\"end\":5341,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"length\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":5384,\"end\":5391,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":5446,\"end\":5460,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getBundleExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":5467,\"end\":5476,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":5540,\"end\":5547,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":5595,\"end\":5598,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"put\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":5621,\"end\":5626,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/Uri;\",\"name\":\"parse\",\"descriptor\":\"(Ljava/lang/String;)Landroid/net/Uri;\",\"declaration\":false},{\"start\":5775,\"end\":5782,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":6023,\"end\":6047,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"getDataResultsFromIntent\",\"descriptor\":\"(Landroid/content/Intent;Ljava/lang/String;)Ljava/util/Map;\",\"declaration\":false},{\"start\":6260,\"end\":6281,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"addDataResultToIntent\",\"descriptor\":\"(Landroidx/core/app/RemoteInput;Landroid/content/Intent;Ljava/util/Map;)V\",\"declaration\":true},{\"start\":6405,\"end\":6412,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":6462,\"end\":6469,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":6555,\"end\":6582,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getClipDataIntentFromIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":6751,\"end\":6759,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map;\",\"name\":\"entrySet\",\"descriptor\":\"()Ljava/util/Set;\",\"declaration\":false},{\"start\":6762,\"end\":6770,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Set;\",\"name\":\"iterator\",\"descriptor\":\"()Ljava/util/Iterator;\",\"declaration\":false},{\"start\":6802,\"end\":6809,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Iterator;\",\"name\":\"hasNext\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":6890,\"end\":6894,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Iterator;\",\"name\":\"next\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":6947,\"end\":6953,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map$Entry;\",\"name\":\"getKey\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":7024,\"end\":7032,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Map$Entry;\",\"name\":\"getValue\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":7130,\"end\":7144,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getBundleExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":7175,\"end\":7200,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getExtraResultsKeyForData\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":7368,\"end\":7377,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putString\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":7381,\"end\":7393,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":7402,\"end\":7410,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/Uri;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":7444,\"end\":7452,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":7483,\"end\":7508,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getExtraResultsKeyForData\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":7582,\"end\":7593,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setClipData\",\"descriptor\":\"(Landroid/content/ClipData;)V\",\"declaration\":false},{\"start\":7619,\"end\":7628,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/ClipData;\",\"name\":\"newIntent\",\"descriptor\":\"(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData;\",\"declaration\":false},{\"start\":7735,\"end\":7756,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"addDataResultToIntent\",\"descriptor\":\"(Landroid/app/RemoteInput;Landroid/content/Intent;Ljava/util/Map;)V\",\"declaration\":false},{\"start\":7787,\"end\":7797,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"fromCompat\",\"descriptor\":\"(Landroidx/core/app/RemoteInput;)Landroid/app/RemoteInput;\",\"declaration\":false},{\"start\":7869,\"end\":7885,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"setResultsSource\",\"descriptor\":\"(Landroid/content/Intent;I)V\",\"declaration\":true},{\"start\":7964,\"end\":7971,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8021,\"end\":8028,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8114,\"end\":8141,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getClipDataIntentFromIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":8279,\"end\":8287,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;I)Landroid/content/Intent;\",\"declaration\":false},{\"start\":8349,\"end\":8360,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setClipData\",\"descriptor\":\"(Landroid/content/ClipData;)V\",\"declaration\":false},{\"start\":8386,\"end\":8395,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/ClipData;\",\"name\":\"newIntent\",\"descriptor\":\"(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData;\",\"declaration\":false},{\"start\":8502,\"end\":8518,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"setResultsSource\",\"descriptor\":\"(Landroid/content/Intent;I)V\",\"declaration\":false},{\"start\":8754,\"end\":8765,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"<init>\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/CharSequence;[Ljava/lang/CharSequence;ZILandroid/os/Bundle;Ljava/util/Set;)V\",\"declaration\":true},{\"start\":8892,\"end\":8902,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mResultKey\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":8922,\"end\":8928,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mLabel\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":8948,\"end\":8956,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mChoices\",\"descriptor\":\"[Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":8976,\"end\":8999,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mAllowFreeFormTextInput\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":9019,\"end\":9044,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mEditChoicesBeforeSending\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9064,\"end\":9071,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mExtras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":9091,\"end\":9108,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mAllowedDataTypes\",\"descriptor\":\"Ljava/util/Set;\",\"declaration\":false},{\"start\":9133,\"end\":9160,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getEditChoicesBeforeSending\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":9179,\"end\":9200,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowFreeFormInput\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":9394,\"end\":9412,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"addResultsToIntent\",\"descriptor\":\"([Landroidx/core/app/RemoteInput;Landroid/content/Intent;Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":9543,\"end\":9550,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9624,\"end\":9631,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9685,\"end\":9692,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":9782,\"end\":9809,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getClipDataIntentFromIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":9989,\"end\":10003,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getBundleExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":10351,\"end\":10354,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":10360,\"end\":10372,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":10472,\"end\":10487,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putCharSequence\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/CharSequence;)V\",\"declaration\":false},{\"start\":10493,\"end\":10505,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":10635,\"end\":10643,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":10710,\"end\":10721,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setClipData\",\"descriptor\":\"(Landroid/content/ClipData;)V\",\"declaration\":false},{\"start\":10747,\"end\":10756,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/ClipData;\",\"name\":\"newIntent\",\"descriptor\":\"(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData;\",\"declaration\":false},{\"start\":10939,\"end\":10959,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultsFromIntent\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":11044,\"end\":11060,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultsSource\",\"descriptor\":\"(Landroid/content/Intent;)I\",\"declaration\":false},{\"start\":11128,\"end\":11134,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putAll\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":11467,\"end\":11491,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getDataResultsFromIntent\",\"descriptor\":\"(Landroid/content/Intent;Ljava/lang/String;)Ljava/util/Map;\",\"declaration\":false},{\"start\":11502,\"end\":11514,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":11671,\"end\":11689,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"addResultsToIntent\",\"descriptor\":\"([Landroid/app/RemoteInput;Landroid/content/Intent;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":11720,\"end\":11730,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"fromCompat\",\"descriptor\":\"([Landroidx/core/app/RemoteInput;)[Landroid/app/RemoteInput;\",\"declaration\":false},{\"start\":11844,\"end\":11865,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"addDataResultToIntent\",\"descriptor\":\"(Landroidx/core/app/RemoteInput;Landroid/content/Intent;Ljava/util/Map;)V\",\"declaration\":false},{\"start\":11998,\"end\":12014,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"setResultsSource\",\"descriptor\":\"(Landroid/content/Intent;I)V\",\"declaration\":false},{\"start\":12094,\"end\":12112,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/RemoteInput;\",\"name\":\"addResultsToIntent\",\"descriptor\":\"([Landroid/app/RemoteInput;Landroid/content/Intent;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":12143,\"end\":12153,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"fromCompat\",\"descriptor\":\"([Landroidx/core/app/RemoteInput;)[Landroid/app/RemoteInput;\",\"declaration\":false},{\"start\":12218,\"end\":12245,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getEditChoicesBeforeSending\",\"descriptor\":\"()I\",\"declaration\":true},{\"start\":12274,\"end\":12299,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mEditChoicesBeforeSending\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":12327,\"end\":12348,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowFreeFormInput\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":12377,\"end\":12400,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mAllowFreeFormTextInput\",\"descriptor\":\"Z\",\"declaration\":false},{\"start\":12427,\"end\":12439,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getResultKey\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":true},{\"start\":12468,\"end\":12478,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mResultKey\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":12511,\"end\":12519,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getLabel\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":12548,\"end\":12554,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mLabel\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":12589,\"end\":12599,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getChoices\",\"descriptor\":\"()[Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":12628,\"end\":12636,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mChoices\",\"descriptor\":\"[Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":12674,\"end\":12683,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":true},{\"start\":12712,\"end\":12719,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mExtras\",\"descriptor\":\"Landroid/os/Bundle;\",\"declaration\":false},{\"start\":12829,\"end\":12848,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowedDataTypes\",\"descriptor\":\"()Ljava/util/Set;\",\"declaration\":true},{\"start\":12877,\"end\":12894,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"mAllowedDataTypes\",\"descriptor\":\"Ljava/util/Set;\",\"declaration\":false},{\"start\":12922,\"end\":12932,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"isDataOnly\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":12960,\"end\":12981,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowFreeFormInput\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":12995,\"end\":13005,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getChoices\",\"descriptor\":\"()[Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":13026,\"end\":13036,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getChoices\",\"descriptor\":\"()[Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":13064,\"end\":13083,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowedDataTypes\",\"descriptor\":\"()Ljava/util/Set;\",\"declaration\":false},{\"start\":13104,\"end\":13123,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"getAllowedDataTypes\",\"descriptor\":\"()Ljava/util/Set;\",\"declaration\":false},{\"start\":13126,\"end\":13133,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Set;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "class_name": "Landroidx/core/app/RemoteInput;",
+          "dex_name": "classes.dex",
+          "source": "package androidx.core.app;\npublic final class RemoteInput {\n    public static final int EDIT_CHOICES_BEFORE_SENDING_AUTO = 0;\n    public static final int EDIT_CHOICES_BEFORE_SENDING_DISABLED = 1;\n    public static final int EDIT_CHOICES_BEFORE_SENDING_ENABLED = 2;\n    private static final String EXTRA_DATA_TYPE_RESULTS_DATA = \"android.remoteinput.dataTypeResultsData\";\n    public static final String EXTRA_RESULTS_DATA = \"android.remoteinput.resultsData\";\n    private static final String EXTRA_RESULTS_SOURCE = \"android.remoteinput.resultsSource\";\n    public static final String RESULTS_CLIP_LABEL = \"android.remoteinput.results\";\n    public static final int SOURCE_CHOICE = 1;\n    public static final int SOURCE_FREE_FORM_INPUT = 0;\n    private static final String TAG = \"RemoteInput\";\n    private final boolean mAllowFreeFormTextInput;\n    private final java.util.Set mAllowedDataTypes;\n    private final CharSequence[] mChoices;\n    private final int mEditChoicesBeforeSending;\n    private final android.os.Bundle mExtras;\n    private final CharSequence mLabel;\n    private final String mResultKey;\n\n    static android.app.RemoteInput fromCompat(androidx.core.app.RemoteInput p3)\n    {\n        android.app.RemoteInput$Builder v0_3 = new android.app.RemoteInput$Builder(p3.getResultKey()).setLabel(p3.getLabel()).setChoices(p3.getChoices()).setAllowFreeFormInput(p3.getAllowFreeFormInput()).addExtras(p3.getExtras());\n        if (android.os.Build$VERSION.SDK_INT >= 29) {\n            v0_3.setEditChoicesBeforeSending(p3.getEditChoicesBeforeSending());\n        }\n        return v0_3.build();\n    }\n\n    private static android.content.Intent getClipDataIntentFromIntent(android.content.Intent p5)\n    {\n        android.content.ClipData v0 = p5.getClipData();\n        if (v0 != null) {\n            android.content.ClipDescription v2 = v0.getDescription();\n            if (v2.hasMimeType(\"text/vnd.android.intent\")) {\n                if (v2.getLabel().toString().contentEquals(\"android.remoteinput.results\")) {\n                    return v0.getItemAt(0).getIntent();\n                } else {\n                    return 0;\n                }\n            } else {\n                return 0;\n            }\n        } else {\n            return 0;\n        }\n    }\n\n    private static String getExtraResultsKeyForData(String p2)\n    {\n        String v0_1 = new StringBuilder();\n        v0_1.append(\"android.remoteinput.dataTypeResultsData\");\n        v0_1.append(p2);\n        return v0_1.toString();\n    }\n\n    static android.app.RemoteInput[] fromCompat(androidx.core.app.RemoteInput[] p3)\n    {\n        if (p3 != null) {\n            android.app.RemoteInput[] v0_2 = new android.app.RemoteInput[p3.length];\n            int v1 = 0;\n            while (v1 < p3.length) {\n                v0_2[v1] = androidx.core.app.RemoteInput.fromCompat(p3[v1]);\n                v1++;\n            }\n            return v0_2;\n        } else {\n            return 0;\n        }\n    }\n\n    public static android.os.Bundle getResultsFromIntent(android.content.Intent p3)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 20) {\n            if (android.os.Build$VERSION.SDK_INT < 16) {\n                return 0;\n            } else {\n                android.content.Intent v0_3 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p3);\n                if (v0_3 != null) {\n                    return ((android.os.Bundle) v0_3.getExtras().getParcelable(\"android.remoteinput.resultsData\");\n                } else {\n                    return 0;\n                }\n            }\n        } else {\n            return android.app.RemoteInput.getResultsFromIntent(p3);\n        }\n    }\n\n    public static int getResultsSource(android.content.Intent p4)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 28) {\n            if (android.os.Build$VERSION.SDK_INT < 16) {\n                return 0;\n            } else {\n                android.content.Intent v0_3 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p4);\n                if (v0_3 != null) {\n                    return v0_3.getExtras().getInt(\"android.remoteinput.resultsSource\", 0);\n                } else {\n                    return 0;\n                }\n            }\n        } else {\n            return android.app.RemoteInput.getResultsSource(p4);\n        }\n    }\n\n    @Signature(value={\"(\", \"Landroid/content/Intent;\", \"Ljava/lang/String;\", \")\", \"Ljava/util/Map<\", \"Ljava/lang/String;\", \"Landroid/net/Uri;\", \">;\"})\n    public static java.util.Map getDataResultsFromIntent(android.content.Intent p10, String p11)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 26) {\n            java.util.HashMap v2 = 0;\n            if (android.os.Build$VERSION.SDK_INT < 16) {\n                return 0;\n            } else {\n                android.content.Intent v0_3 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p10);\n                if (v0_3 != null) {\n                    java.util.HashMap v1_2 = new java.util.HashMap();\n                    boolean v4_1 = v0_3.getExtras().keySet().iterator();\n                    while (v4_1.hasNext()) {\n                        String v5_2 = ((String) v4_1.next();\n                        if (v5_2.startsWith(\"android.remoteinput.dataTypeResultsData\")) {\n                            String v6_2 = v5_2.substring(\"android.remoteinput.dataTypeResultsData\".length());\n                            if (!v6_2.isEmpty()) {\n                                String v8 = v0_3.getBundleExtra(v5_2).getString(p11);\n                                if ((v8 != null) && (!v8.isEmpty())) {\n                                    v1_2.put(v6_2, android.net.Uri.parse(v8));\n                                }\n                            }\n                        }\n                    }\n                    if (!v1_2.isEmpty()) {\n                        v2 = v1_2;\n                    }\n                    return v2;\n                } else {\n                    return 0;\n                }\n            }\n        } else {\n            return android.app.RemoteInput.getDataResultsFromIntent(p10, p11);\n        }\n    }\n\n    @Signature(value={\"(\", \"Landroidx/core/app/RemoteInput;\", \"Landroid/content/Intent;\", \"Ljava/util/Map<\", \"Ljava/lang/String;\", \"Landroid/net/Uri;\", \">;)V\"})\n    public static void addDataResultToIntent(androidx.core.app.RemoteInput p8, android.content.Intent p9, java.util.Map p10)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 26) {\n            if (android.os.Build$VERSION.SDK_INT >= 16) {\n                android.content.Intent v0_1 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p9);\n                if (v0_1 == null) {\n                    v0_1 = new android.content.Intent();\n                }\n                android.content.ClipData v1_3 = p10.entrySet().iterator();\n                while (v1_3.hasNext()) {\n                    java.util.Map$Entry v2_2 = ((java.util.Map$Entry) v1_3.next();\n                    String v3_1 = ((String) v2_2.getKey();\n                    android.net.Uri v4_1 = ((android.net.Uri) v2_2.getValue();\n                    if (v3_1 != null) {\n                        android.os.Bundle v5_1 = v0_1.getBundleExtra(androidx.core.app.RemoteInput.getExtraResultsKeyForData(v3_1));\n                        if (v5_1 == null) {\n                            v5_1 = new android.os.Bundle();\n                        }\n                        v5_1.putString(p8.getResultKey(), v4_1.toString());\n                        v0_1.putExtra(androidx.core.app.RemoteInput.getExtraResultsKeyForData(v3_1), v5_1);\n                    }\n                }\n                p9.setClipData(android.content.ClipData.newIntent(\"android.remoteinput.results\", v0_1));\n            }\n        } else {\n            android.app.RemoteInput.addDataResultToIntent(androidx.core.app.RemoteInput.fromCompat(p8), p9, p10);\n        }\n        return;\n    }\n\n    public static void setResultsSource(android.content.Intent p2, int p3)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 28) {\n            if (android.os.Build$VERSION.SDK_INT >= 16) {\n                android.content.Intent v0_1 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p2);\n                if (v0_1 == null) {\n                    v0_1 = new android.content.Intent();\n                }\n                v0_1.putExtra(\"android.remoteinput.resultsSource\", p3);\n                p2.setClipData(android.content.ClipData.newIntent(\"android.remoteinput.results\", v0_1));\n            }\n        } else {\n            android.app.RemoteInput.setResultsSource(p2, p3);\n        }\n        return;\n    }\n\n    @Signature(value={\"(\", \"Ljava/lang/String;\", \"Ljava/lang/CharSequence;\", \"[\", \"Ljava/lang/CharSequence;\", \"ZI\", \"Landroid/os/Bundle;\", \"Ljava/util/Set<\", \"Ljava/lang/String;\", \">;)V\"})\n    RemoteInput(String p3, CharSequence p4, CharSequence[] p5, boolean p6, int p7, android.os.Bundle p8, java.util.Set p9)\n    {\n        this.mResultKey = p3;\n        this.mLabel = p4;\n        this.mChoices = p5;\n        this.mAllowFreeFormTextInput = p6;\n        this.mEditChoicesBeforeSending = p7;\n        this.mExtras = p8;\n        this.mAllowedDataTypes = p9;\n        if ((this.getEditChoicesBeforeSending() == 2) && (!this.getAllowFreeFormInput())) {\n            throw new IllegalArgumentException(\"setEditChoicesBeforeSending requires setAllowFreeFormInput\");\n        } else {\n            return;\n        }\n    }\n\n    public static void addResultsToIntent(androidx.core.app.RemoteInput[] p9, android.content.Intent p10, android.os.Bundle p11)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 26) {\n            int v2 = 0;\n            if (android.os.Build$VERSION.SDK_INT < 20) {\n                if (android.os.Build$VERSION.SDK_INT >= 16) {\n                    android.content.Intent v0_1 = androidx.core.app.RemoteInput.getClipDataIntentFromIntent(p10);\n                    if (v0_1 == null) {\n                        v0_1 = new android.content.Intent();\n                    }\n                    android.os.Bundle v3_0 = v0_1.getBundleExtra(\"android.remoteinput.resultsData\");\n                    if (v3_0 == null) {\n                        v3_0 = new android.os.Bundle();\n                    }\n                    int v4_2 = p9.length;\n                    while (v2 < v4_2) {\n                        androidx.core.app.RemoteInput v5_0 = p9[v2];\n                        Object v6_1 = p11.get(v5_0.getResultKey());\n                        if ((v6_1 instanceof CharSequence)) {\n                            v3_0.putCharSequence(v5_0.getResultKey(), ((CharSequence) v6_1);\n                        }\n                        v2++;\n                    }\n                    v0_1.putExtra(\"android.remoteinput.resultsData\", v3_0);\n                    p10.setClipData(android.content.ClipData.newIntent(\"android.remoteinput.results\", v0_1));\n                    return;\n                }\n            } else {\n                android.content.Intent v0_3 = androidx.core.app.RemoteInput.getResultsFromIntent(p10);\n                android.content.ClipData v1_7 = androidx.core.app.RemoteInput.getResultsSource(p10);\n                if (v0_3 != null) {\n                    v0_3.putAll(p11);\n                } else {\n                    v0_3 = p11;\n                }\n                android.os.Bundle v3_1 = p9.length;\n                int v4_3 = 0;\n                while (v4_3 < v3_1) {\n                    androidx.core.app.RemoteInput v5_1 = p9[v4_3];\n                    Object v6_3 = androidx.core.app.RemoteInput.getDataResultsFromIntent(p10, v5_1.getResultKey());\n                    String v7_3 = new androidx.core.app.RemoteInput[1];\n                    v7_3[0] = v5_1;\n                    android.app.RemoteInput.addResultsToIntent(androidx.core.app.RemoteInput.fromCompat(v7_3), p10, v0_3);\n                    if (v6_3 != null) {\n                        androidx.core.app.RemoteInput.addDataResultToIntent(v5_1, p10, v6_3);\n                    }\n                    v4_3++;\n                }\n                androidx.core.app.RemoteInput.setResultsSource(p10, v1_7);\n            }\n        } else {\n            android.app.RemoteInput.addResultsToIntent(androidx.core.app.RemoteInput.fromCompat(p9), p10, p11);\n        }\n        return;\n    }\n\n    public int getEditChoicesBeforeSending()\n    {\n        return this.mEditChoicesBeforeSending;\n    }\n\n    public boolean getAllowFreeFormInput()\n    {\n        return this.mAllowFreeFormTextInput;\n    }\n\n    public String getResultKey()\n    {\n        return this.mResultKey;\n    }\n\n    public CharSequence getLabel()\n    {\n        return this.mLabel;\n    }\n\n    public CharSequence[] getChoices()\n    {\n        return this.mChoices;\n    }\n\n    public android.os.Bundle getExtras()\n    {\n        return this.mExtras;\n    }\n\n    @Signature(value={\"()\", \"Ljava/util/Set<\", \"Ljava/lang/String;\", \">;\"})\n    public java.util.Set getAllowedDataTypes()\n    {\n        return this.mAllowedDataTypes;\n    }\n\n    public boolean isDataOnly()\n    {\n        if (((this.getAllowFreeFormInput()) || ((this.getChoices() != null) && (this.getChoices().length != 0))) || ((this.getAllowedDataTypes() == null) || (this.getAllowedDataTypes().isEmpty()))) {\n            int v0_4 = 0;\n        } else {\n            v0_4 = 1;\n        }\n        return v0_4;\n    }\n}\n",
+          "member_references": [
+            {
+              "start": 88,
+              "end": 120,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "EDIT_CHOICES_BEFORE_SENDING_AUTO",
+              "descriptor": "I",
+              "declaration": true
+            },
+            {
+              "start": 154,
+              "end": 190,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "EDIT_CHOICES_BEFORE_SENDING_DISABLED",
+              "descriptor": "I",
+              "declaration": true
+            },
+            {
+              "start": 224,
+              "end": 259,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "EDIT_CHOICES_BEFORE_SENDING_ENABLED",
+              "descriptor": "I",
+              "declaration": true
+            },
+            {
+              "start": 297,
+              "end": 325,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "EXTRA_DATA_TYPE_RESULTS_DATA",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": true
+            },
+            {
+              "start": 402,
+              "end": 420,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "EXTRA_RESULTS_DATA",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": true
+            },
+            {
+              "start": 490,
+              "end": 510,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "EXTRA_RESULTS_SOURCE",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": true
+            },
+            {
+              "start": 581,
+              "end": 599,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "RESULTS_CLIP_LABEL",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": true
+            },
+            {
+              "start": 661,
+              "end": 674,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "SOURCE_CHOICE",
+              "descriptor": "I",
+              "declaration": true
+            },
+            {
+              "start": 708,
+              "end": 730,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "SOURCE_FREE_FORM_INPUT",
+              "descriptor": "I",
+              "declaration": true
+            },
+            {
+              "start": 768,
+              "end": 771,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "TAG",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": true
+            },
+            {
+              "start": 815,
+              "end": 838,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mAllowFreeFormTextInput",
+              "descriptor": "Z",
+              "declaration": true
+            },
+            {
+              "start": 872,
+              "end": 889,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mAllowedDataTypes",
+              "descriptor": "Ljava/util/Set;",
+              "declaration": true
+            },
+            {
+              "start": 924,
+              "end": 932,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mChoices",
+              "descriptor": "[Ljava/lang/CharSequence;",
+              "declaration": true
+            },
+            {
+              "start": 956,
+              "end": 981,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mEditChoicesBeforeSending",
+              "descriptor": "I",
+              "declaration": true
+            },
+            {
+              "start": 1019,
+              "end": 1026,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mExtras",
+              "descriptor": "Landroid/os/Bundle;",
+              "declaration": true
+            },
+            {
+              "start": 1059,
+              "end": 1065,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mLabel",
+              "descriptor": "Ljava/lang/CharSequence;",
+              "declaration": true
+            },
+            {
+              "start": 1092,
+              "end": 1102,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mResultKey",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": true
+            },
+            {
+              "start": 1140,
+              "end": 1150,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "fromCompat",
+              "descriptor": "(Landroidx/core/app/RemoteInput;)Landroid/app/RemoteInput;",
+              "declaration": true
+            },
+            {
+              "start": 1277,
+              "end": 1289,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getResultKey",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 1293,
+              "end": 1301,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput$Builder;",
+              "name": "setLabel",
+              "descriptor": "(Ljava/lang/CharSequence;)Landroid/app/RemoteInput$Builder;",
+              "declaration": false
+            },
+            {
+              "start": 1305,
+              "end": 1313,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getLabel",
+              "descriptor": "()Ljava/lang/CharSequence;",
+              "declaration": false
+            },
+            {
+              "start": 1317,
+              "end": 1327,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput$Builder;",
+              "name": "setChoices",
+              "descriptor": "([Ljava/lang/CharSequence;)Landroid/app/RemoteInput$Builder;",
+              "declaration": false
+            },
+            {
+              "start": 1331,
+              "end": 1341,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getChoices",
+              "descriptor": "()[Ljava/lang/CharSequence;",
+              "declaration": false
+            },
+            {
+              "start": 1345,
+              "end": 1366,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput$Builder;",
+              "name": "setAllowFreeFormInput",
+              "descriptor": "(Z)Landroid/app/RemoteInput$Builder;",
+              "declaration": false
+            },
+            {
+              "start": 1370,
+              "end": 1391,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getAllowFreeFormInput",
+              "descriptor": "()Z",
+              "declaration": false
+            },
+            {
+              "start": 1395,
+              "end": 1404,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput$Builder;",
+              "name": "addExtras",
+              "descriptor": "(Landroid/os/Bundle;)Landroid/app/RemoteInput$Builder;",
+              "declaration": false
+            },
+            {
+              "start": 1408,
+              "end": 1417,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getExtras",
+              "descriptor": "()Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 1459,
+              "end": 1466,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 1493,
+              "end": 1520,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput$Builder;",
+              "name": "setEditChoicesBeforeSending",
+              "descriptor": "(I)Landroid/app/RemoteInput$Builder;",
+              "declaration": false
+            },
+            {
+              "start": 1524,
+              "end": 1551,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getEditChoicesBeforeSending",
+              "descriptor": "()I",
+              "declaration": false
+            },
+            {
+              "start": 1586,
+              "end": 1591,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput$Builder;",
+              "name": "build",
+              "descriptor": "()Landroid/app/RemoteInput;",
+              "declaration": false
+            },
+            {
+              "start": 1644,
+              "end": 1671,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getClipDataIntentFromIntent",
+              "descriptor": "(Landroid/content/Intent;)Landroid/content/Intent;",
+              "declaration": true
+            },
+            {
+              "start": 1746,
+              "end": 1757,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "getClipData",
+              "descriptor": "()Landroid/content/ClipData;",
+              "declaration": false
+            },
+            {
+              "start": 1839,
+              "end": 1853,
+              "kind": "method",
+              "declaring_class": "Landroid/content/ClipData;",
+              "name": "getDescription",
+              "descriptor": "()Landroid/content/ClipDescription;",
+              "declaration": false
+            },
+            {
+              "start": 1876,
+              "end": 1887,
+              "kind": "method",
+              "declaring_class": "Landroid/content/ClipDescription;",
+              "name": "hasMimeType",
+              "descriptor": "(Ljava/lang/String;)Z",
+              "declaration": false
+            },
+            {
+              "start": 1941,
+              "end": 1949,
+              "kind": "method",
+              "declaring_class": "Landroid/content/ClipDescription;",
+              "name": "getLabel",
+              "descriptor": "()Ljava/lang/CharSequence;",
+              "declaration": false
+            },
+            {
+              "start": 1952,
+              "end": 1960,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/CharSequence;",
+              "name": "toString",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 1963,
+              "end": 1976,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "contentEquals",
+              "descriptor": "(Ljava/lang/CharSequence;)Z",
+              "declaration": false
+            },
+            {
+              "start": 2041,
+              "end": 2050,
+              "kind": "method",
+              "declaring_class": "Landroid/content/ClipData;",
+              "name": "getItemAt",
+              "descriptor": "(I)Landroid/content/ClipData$Item;",
+              "declaration": false
+            },
+            {
+              "start": 2054,
+              "end": 2063,
+              "kind": "method",
+              "declaring_class": "Landroid/content/ClipData$Item;",
+              "name": "getIntent",
+              "descriptor": "()Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 2283,
+              "end": 2308,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getExtraResultsKeyForData",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+              "declaration": true
+            },
+            {
+              "start": 2382,
+              "end": 2388,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/StringBuilder;",
+              "name": "append",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "declaration": false
+            },
+            {
+              "start": 2446,
+              "end": 2452,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/StringBuilder;",
+              "name": "append",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+              "declaration": false
+            },
+            {
+              "start": 2478,
+              "end": 2486,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/StringBuilder;",
+              "name": "toString",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 2534,
+              "end": 2544,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "fromCompat",
+              "descriptor": "([Landroidx/core/app/RemoteInput;)[Landroid/app/RemoteInput;",
+              "declaration": true
+            },
+            {
+              "start": 2816,
+              "end": 2826,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "fromCompat",
+              "descriptor": "(Landroidx/core/app/RemoteInput;)Landroid/app/RemoteInput;",
+              "declaration": false
+            },
+            {
+              "start": 2989,
+              "end": 3009,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getResultsFromIntent",
+              "descriptor": "(Landroid/content/Intent;)Landroid/os/Bundle;",
+              "declaration": true
+            },
+            {
+              "start": 3080,
+              "end": 3087,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 3137,
+              "end": 3144,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 3276,
+              "end": 3303,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getClipDataIntentFromIntent",
+              "descriptor": "(Landroid/content/Intent;)Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 3398,
+              "end": 3407,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "getExtras",
+              "descriptor": "()Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 3410,
+              "end": 3423,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getParcelable",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+              "declaration": false
+            },
+            {
+              "start": 3607,
+              "end": 3627,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput;",
+              "name": "getResultsFromIntent",
+              "descriptor": "(Landroid/content/Intent;)Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 3672,
+              "end": 3688,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getResultsSource",
+              "descriptor": "(Landroid/content/Intent;)I",
+              "declaration": true
+            },
+            {
+              "start": 3759,
+              "end": 3766,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 3816,
+              "end": 3823,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 3955,
+              "end": 3982,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getClipDataIntentFromIntent",
+              "descriptor": "(Landroid/content/Intent;)Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 4056,
+              "end": 4065,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "getExtras",
+              "descriptor": "()Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 4068,
+              "end": 4074,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getInt",
+              "descriptor": "(Ljava/lang/String;I)I",
+              "declaration": false
+            },
+            {
+              "start": 4263,
+              "end": 4279,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput;",
+              "name": "getResultsSource",
+              "descriptor": "(Landroid/content/Intent;)I",
+              "declaration": false
+            },
+            {
+              "start": 4485,
+              "end": 4509,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getDataResultsFromIntent",
+              "descriptor": "(Landroid/content/Intent;Ljava/lang/String;)Ljava/util/Map;",
+              "declaration": true
+            },
+            {
+              "start": 4593,
+              "end": 4600,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 4688,
+              "end": 4695,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 4827,
+              "end": 4854,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getClipDataIntentFromIntent",
+              "descriptor": "(Landroid/content/Intent;)Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 5007,
+              "end": 5016,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "getExtras",
+              "descriptor": "()Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 5019,
+              "end": 5025,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "keySet",
+              "descriptor": "()Ljava/util/Set;",
+              "declaration": false
+            },
+            {
+              "start": 5028,
+              "end": 5036,
+              "kind": "method",
+              "declaring_class": "Ljava/util/Set;",
+              "name": "iterator",
+              "descriptor": "()Ljava/util/Iterator;",
+              "declaration": false
+            },
+            {
+              "start": 5072,
+              "end": 5079,
+              "kind": "method",
+              "declaring_class": "Ljava/util/Iterator;",
+              "name": "hasNext",
+              "descriptor": "()Z",
+              "declaration": false
+            },
+            {
+              "start": 5138,
+              "end": 5142,
+              "kind": "method",
+              "declaring_class": "Ljava/util/Iterator;",
+              "name": "next",
+              "descriptor": "()Ljava/lang/Object;",
+              "declaration": false
+            },
+            {
+              "start": 5179,
+              "end": 5189,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "startsWith",
+              "descriptor": "(Ljava/lang/String;)Z",
+              "declaration": false
+            },
+            {
+              "start": 5283,
+              "end": 5292,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "substring",
+              "descriptor": "(I)Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 5335,
+              "end": 5341,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "length",
+              "descriptor": "()I",
+              "declaration": false
+            },
+            {
+              "start": 5384,
+              "end": 5391,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "isEmpty",
+              "descriptor": "()Z",
+              "declaration": false
+            },
+            {
+              "start": 5446,
+              "end": 5460,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "getBundleExtra",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 5467,
+              "end": 5476,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "getString",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 5540,
+              "end": 5547,
+              "kind": "method",
+              "declaring_class": "Ljava/lang/String;",
+              "name": "isEmpty",
+              "descriptor": "()Z",
+              "declaration": false
+            },
+            {
+              "start": 5595,
+              "end": 5598,
+              "kind": "method",
+              "declaring_class": "Ljava/util/Map;",
+              "name": "put",
+              "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+              "declaration": false
+            },
+            {
+              "start": 5621,
+              "end": 5626,
+              "kind": "method",
+              "declaring_class": "Landroid/net/Uri;",
+              "name": "parse",
+              "descriptor": "(Ljava/lang/String;)Landroid/net/Uri;",
+              "declaration": false
+            },
+            {
+              "start": 5775,
+              "end": 5782,
+              "kind": "method",
+              "declaring_class": "Ljava/util/Map;",
+              "name": "isEmpty",
+              "descriptor": "()Z",
+              "declaration": false
+            },
+            {
+              "start": 6023,
+              "end": 6047,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput;",
+              "name": "getDataResultsFromIntent",
+              "descriptor": "(Landroid/content/Intent;Ljava/lang/String;)Ljava/util/Map;",
+              "declaration": false
+            },
+            {
+              "start": 6260,
+              "end": 6281,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "addDataResultToIntent",
+              "descriptor": "(Landroidx/core/app/RemoteInput;Landroid/content/Intent;Ljava/util/Map;)V",
+              "declaration": true
+            },
+            {
+              "start": 6405,
+              "end": 6412,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 6462,
+              "end": 6469,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 6555,
+              "end": 6582,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getClipDataIntentFromIntent",
+              "descriptor": "(Landroid/content/Intent;)Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 6751,
+              "end": 6759,
+              "kind": "method",
+              "declaring_class": "Ljava/util/Map;",
+              "name": "entrySet",
+              "descriptor": "()Ljava/util/Set;",
+              "declaration": false
+            },
+            {
+              "start": 6762,
+              "end": 6770,
+              "kind": "method",
+              "declaring_class": "Ljava/util/Set;",
+              "name": "iterator",
+              "descriptor": "()Ljava/util/Iterator;",
+              "declaration": false
+            },
+            {
+              "start": 6802,
+              "end": 6809,
+              "kind": "method",
+              "declaring_class": "Ljava/util/Iterator;",
+              "name": "hasNext",
+              "descriptor": "()Z",
+              "declaration": false
+            },
+            {
+              "start": 6890,
+              "end": 6894,
+              "kind": "method",
+              "declaring_class": "Ljava/util/Iterator;",
+              "name": "next",
+              "descriptor": "()Ljava/lang/Object;",
+              "declaration": false
+            },
+            {
+              "start": 6947,
+              "end": 6953,
+              "kind": "method",
+              "declaring_class": "Ljava/util/Map$Entry;",
+              "name": "getKey",
+              "descriptor": "()Ljava/lang/Object;",
+              "declaration": false
+            },
+            {
+              "start": 7024,
+              "end": 7032,
+              "kind": "method",
+              "declaring_class": "Ljava/util/Map$Entry;",
+              "name": "getValue",
+              "descriptor": "()Ljava/lang/Object;",
+              "declaration": false
+            },
+            {
+              "start": 7130,
+              "end": 7144,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "getBundleExtra",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 7175,
+              "end": 7200,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getExtraResultsKeyForData",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 7368,
+              "end": 7377,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "putString",
+              "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+              "declaration": false
+            },
+            {
+              "start": 7381,
+              "end": 7393,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getResultKey",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 7402,
+              "end": 7410,
+              "kind": "method",
+              "declaring_class": "Landroid/net/Uri;",
+              "name": "toString",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 7444,
+              "end": 7452,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "putExtra",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 7483,
+              "end": 7508,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getExtraResultsKeyForData",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 7582,
+              "end": 7593,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "setClipData",
+              "descriptor": "(Landroid/content/ClipData;)V",
+              "declaration": false
+            },
+            {
+              "start": 7619,
+              "end": 7628,
+              "kind": "method",
+              "declaring_class": "Landroid/content/ClipData;",
+              "name": "newIntent",
+              "descriptor": "(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData;",
+              "declaration": false
+            },
+            {
+              "start": 7735,
+              "end": 7756,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput;",
+              "name": "addDataResultToIntent",
+              "descriptor": "(Landroid/app/RemoteInput;Landroid/content/Intent;Ljava/util/Map;)V",
+              "declaration": false
+            },
+            {
+              "start": 7787,
+              "end": 7797,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "fromCompat",
+              "descriptor": "(Landroidx/core/app/RemoteInput;)Landroid/app/RemoteInput;",
+              "declaration": false
+            },
+            {
+              "start": 7869,
+              "end": 7885,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "setResultsSource",
+              "descriptor": "(Landroid/content/Intent;I)V",
+              "declaration": true
+            },
+            {
+              "start": 7964,
+              "end": 7971,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 8021,
+              "end": 8028,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 8114,
+              "end": 8141,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getClipDataIntentFromIntent",
+              "descriptor": "(Landroid/content/Intent;)Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 8279,
+              "end": 8287,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "putExtra",
+              "descriptor": "(Ljava/lang/String;I)Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 8349,
+              "end": 8360,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "setClipData",
+              "descriptor": "(Landroid/content/ClipData;)V",
+              "declaration": false
+            },
+            {
+              "start": 8386,
+              "end": 8395,
+              "kind": "method",
+              "declaring_class": "Landroid/content/ClipData;",
+              "name": "newIntent",
+              "descriptor": "(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData;",
+              "declaration": false
+            },
+            {
+              "start": 8502,
+              "end": 8518,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput;",
+              "name": "setResultsSource",
+              "descriptor": "(Landroid/content/Intent;I)V",
+              "declaration": false
+            },
+            {
+              "start": 8754,
+              "end": 8765,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "<init>",
+              "descriptor": "(Ljava/lang/String;Ljava/lang/CharSequence;[Ljava/lang/CharSequence;ZILandroid/os/Bundle;Ljava/util/Set;)V",
+              "declaration": true
+            },
+            {
+              "start": 8892,
+              "end": 8902,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mResultKey",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 8922,
+              "end": 8928,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mLabel",
+              "descriptor": "Ljava/lang/CharSequence;",
+              "declaration": false
+            },
+            {
+              "start": 8948,
+              "end": 8956,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mChoices",
+              "descriptor": "[Ljava/lang/CharSequence;",
+              "declaration": false
+            },
+            {
+              "start": 8976,
+              "end": 8999,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mAllowFreeFormTextInput",
+              "descriptor": "Z",
+              "declaration": false
+            },
+            {
+              "start": 9019,
+              "end": 9044,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mEditChoicesBeforeSending",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 9064,
+              "end": 9071,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mExtras",
+              "descriptor": "Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 9091,
+              "end": 9108,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mAllowedDataTypes",
+              "descriptor": "Ljava/util/Set;",
+              "declaration": false
+            },
+            {
+              "start": 9133,
+              "end": 9160,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getEditChoicesBeforeSending",
+              "descriptor": "()I",
+              "declaration": false
+            },
+            {
+              "start": 9179,
+              "end": 9200,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getAllowFreeFormInput",
+              "descriptor": "()Z",
+              "declaration": false
+            },
+            {
+              "start": 9394,
+              "end": 9412,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "addResultsToIntent",
+              "descriptor": "([Landroidx/core/app/RemoteInput;Landroid/content/Intent;Landroid/os/Bundle;)V",
+              "declaration": true
+            },
+            {
+              "start": 9543,
+              "end": 9550,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 9624,
+              "end": 9631,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 9685,
+              "end": 9692,
+              "kind": "field",
+              "declaring_class": "Landroid/os/Build$VERSION;",
+              "name": "SDK_INT",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 9782,
+              "end": 9809,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getClipDataIntentFromIntent",
+              "descriptor": "(Landroid/content/Intent;)Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 9989,
+              "end": 10003,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "getBundleExtra",
+              "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 10351,
+              "end": 10354,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "get",
+              "descriptor": "(Ljava/lang/String;)Ljava/lang/Object;",
+              "declaration": false
+            },
+            {
+              "start": 10360,
+              "end": 10372,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getResultKey",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 10472,
+              "end": 10487,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "putCharSequence",
+              "descriptor": "(Ljava/lang/String;Ljava/lang/CharSequence;)V",
+              "declaration": false
+            },
+            {
+              "start": 10493,
+              "end": 10505,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getResultKey",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 10635,
+              "end": 10643,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "putExtra",
+              "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)Landroid/content/Intent;",
+              "declaration": false
+            },
+            {
+              "start": 10710,
+              "end": 10721,
+              "kind": "method",
+              "declaring_class": "Landroid/content/Intent;",
+              "name": "setClipData",
+              "descriptor": "(Landroid/content/ClipData;)V",
+              "declaration": false
+            },
+            {
+              "start": 10747,
+              "end": 10756,
+              "kind": "method",
+              "declaring_class": "Landroid/content/ClipData;",
+              "name": "newIntent",
+              "descriptor": "(Ljava/lang/CharSequence;Landroid/content/Intent;)Landroid/content/ClipData;",
+              "declaration": false
+            },
+            {
+              "start": 10939,
+              "end": 10959,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getResultsFromIntent",
+              "descriptor": "(Landroid/content/Intent;)Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 11044,
+              "end": 11060,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getResultsSource",
+              "descriptor": "(Landroid/content/Intent;)I",
+              "declaration": false
+            },
+            {
+              "start": 11128,
+              "end": 11134,
+              "kind": "method",
+              "declaring_class": "Landroid/os/Bundle;",
+              "name": "putAll",
+              "descriptor": "(Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 11467,
+              "end": 11491,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getDataResultsFromIntent",
+              "descriptor": "(Landroid/content/Intent;Ljava/lang/String;)Ljava/util/Map;",
+              "declaration": false
+            },
+            {
+              "start": 11502,
+              "end": 11514,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getResultKey",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 11671,
+              "end": 11689,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput;",
+              "name": "addResultsToIntent",
+              "descriptor": "([Landroid/app/RemoteInput;Landroid/content/Intent;Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 11720,
+              "end": 11730,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "fromCompat",
+              "descriptor": "([Landroidx/core/app/RemoteInput;)[Landroid/app/RemoteInput;",
+              "declaration": false
+            },
+            {
+              "start": 11844,
+              "end": 11865,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "addDataResultToIntent",
+              "descriptor": "(Landroidx/core/app/RemoteInput;Landroid/content/Intent;Ljava/util/Map;)V",
+              "declaration": false
+            },
+            {
+              "start": 11998,
+              "end": 12014,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "setResultsSource",
+              "descriptor": "(Landroid/content/Intent;I)V",
+              "declaration": false
+            },
+            {
+              "start": 12094,
+              "end": 12112,
+              "kind": "method",
+              "declaring_class": "Landroid/app/RemoteInput;",
+              "name": "addResultsToIntent",
+              "descriptor": "([Landroid/app/RemoteInput;Landroid/content/Intent;Landroid/os/Bundle;)V",
+              "declaration": false
+            },
+            {
+              "start": 12143,
+              "end": 12153,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "fromCompat",
+              "descriptor": "([Landroidx/core/app/RemoteInput;)[Landroid/app/RemoteInput;",
+              "declaration": false
+            },
+            {
+              "start": 12218,
+              "end": 12245,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getEditChoicesBeforeSending",
+              "descriptor": "()I",
+              "declaration": true
+            },
+            {
+              "start": 12274,
+              "end": 12299,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mEditChoicesBeforeSending",
+              "descriptor": "I",
+              "declaration": false
+            },
+            {
+              "start": 12327,
+              "end": 12348,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getAllowFreeFormInput",
+              "descriptor": "()Z",
+              "declaration": true
+            },
+            {
+              "start": 12377,
+              "end": 12400,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mAllowFreeFormTextInput",
+              "descriptor": "Z",
+              "declaration": false
+            },
+            {
+              "start": 12427,
+              "end": 12439,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getResultKey",
+              "descriptor": "()Ljava/lang/String;",
+              "declaration": true
+            },
+            {
+              "start": 12468,
+              "end": 12478,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mResultKey",
+              "descriptor": "Ljava/lang/String;",
+              "declaration": false
+            },
+            {
+              "start": 12511,
+              "end": 12519,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getLabel",
+              "descriptor": "()Ljava/lang/CharSequence;",
+              "declaration": true
+            },
+            {
+              "start": 12548,
+              "end": 12554,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mLabel",
+              "descriptor": "Ljava/lang/CharSequence;",
+              "declaration": false
+            },
+            {
+              "start": 12589,
+              "end": 12599,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getChoices",
+              "descriptor": "()[Ljava/lang/CharSequence;",
+              "declaration": true
+            },
+            {
+              "start": 12628,
+              "end": 12636,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mChoices",
+              "descriptor": "[Ljava/lang/CharSequence;",
+              "declaration": false
+            },
+            {
+              "start": 12674,
+              "end": 12683,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getExtras",
+              "descriptor": "()Landroid/os/Bundle;",
+              "declaration": true
+            },
+            {
+              "start": 12712,
+              "end": 12719,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mExtras",
+              "descriptor": "Landroid/os/Bundle;",
+              "declaration": false
+            },
+            {
+              "start": 12829,
+              "end": 12848,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getAllowedDataTypes",
+              "descriptor": "()Ljava/util/Set;",
+              "declaration": true
+            },
+            {
+              "start": 12877,
+              "end": 12894,
+              "kind": "field",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "mAllowedDataTypes",
+              "descriptor": "Ljava/util/Set;",
+              "declaration": false
+            },
+            {
+              "start": 12922,
+              "end": 12932,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "isDataOnly",
+              "descriptor": "()Z",
+              "declaration": true
+            },
+            {
+              "start": 12960,
+              "end": 12981,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getAllowFreeFormInput",
+              "descriptor": "()Z",
+              "declaration": false
+            },
+            {
+              "start": 12995,
+              "end": 13005,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getChoices",
+              "descriptor": "()[Ljava/lang/CharSequence;",
+              "declaration": false
+            },
+            {
+              "start": 13026,
+              "end": 13036,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getChoices",
+              "descriptor": "()[Ljava/lang/CharSequence;",
+              "declaration": false
+            },
+            {
+              "start": 13064,
+              "end": 13083,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getAllowedDataTypes",
+              "descriptor": "()Ljava/util/Set;",
+              "declaration": false
+            },
+            {
+              "start": 13104,
+              "end": 13123,
+              "kind": "method",
+              "declaring_class": "Landroidx/core/app/RemoteInput;",
+              "name": "getAllowedDataTypes",
+              "descriptor": "()Ljava/util/Set;",
+              "declaration": false
+            },
+            {
+              "start": 13126,
+              "end": 13133,
+              "kind": "method",
+              "declaring_class": "Ljava/util/Set;",
+              "name": "isEmpty",
+              "descriptor": "()Z",
+              "declaration": false
+            }
+          ]
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 45
+  },
+  "created_at": "2026-12-29T11:44:55.276Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

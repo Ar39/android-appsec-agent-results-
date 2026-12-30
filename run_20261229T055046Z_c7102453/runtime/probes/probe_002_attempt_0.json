@@ -1,0 +1,121 @@
+{
+  "probe_id": "probe_002",
+  "run_id": "run_20261229T055046Z_c7102453",
+  "started_at": "2026-12-29T05:51:05.996Z",
+  "finished_at": "2026-12-29T05:51:15.901Z",
+  "session_id": "session_5803b93a1469a108",
+  "frida_session_id": "a4adf02b-f241-4da2-b9ed-688b1cd6f5ca",
+  "frida_pid": 18393,
+  "pid_before": [
+    {
+      "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+      "cmdline": "com.insecureshop",
+      "pid": 18393,
+      "start_ticks": 236008572
+    }
+  ],
+  "pid_after": [
+    {
+      "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+      "cmdline": "com.insecureshop",
+      "pid": 18393,
+      "start_ticks": 236008572
+    }
+  ],
+  "hook_status": "installed",
+  "hook_installations": [
+    {
+      "template_id": "H03_URL_LOAD",
+      "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+      "required": true,
+      "status": "installed",
+      "hook_id": "b324e291-de70-4cc5-b892-96f54e63ecf9",
+      "script_id": "1ac96da0-dca9-47d6-ab85-94972926528f",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_002_attempt_0_hook_H03_URL_LOAD.json"
+    }
+  ],
+  "hook_hits": [
+    {
+      "script_id": "1ac96da0-dca9-47d6-ab85-94972926528f",
+      "script_name": "hook:android.webkit.WebView.loadUrl(java.lang.String)",
+      "index": 1,
+      "seq": 4,
+      "timestamp": 1798523469087,
+      "type": "hook_invocation",
+      "payload": {
+        "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+        "type": "java",
+        "threadId": 18393,
+        "args": [
+          "https://example.com/android-appsec-canary/bafa9544c6df90762b012723?run_id=run_20261229T055046Z_c7102453"
+        ],
+        "backtrace": [
+          "java.lang.Exception",
+          "at android.webkit.WebView.loadUrl(Native Method)",
+          "at com.insecureshop.WebView2Activity.onCreate(WebView2Activity.kt:40)",
+          "at android.app.Activity.performCreate(Activity.java:8290)",
+          "at android.app.Activity.performCreate(Activity.java:8269)",
+          "at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)",
+          "at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3657)",
+          "at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3813)",
+          "at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)",
+          "at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)",
+          "at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)",
+          "at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2308)",
+          "at android.os.Handler.dispatchMessage(Handler.java:106)",
+          "at android.os.Looper.loopOnce(Looper.java:201)",
+          "at android.os.Looper.loop(Looper.java:288)",
+          "at android.app.ActivityThread.main(ActivityThread.java:7898)",
+          "at java.lang.reflect.Method.invoke(Native Method)",
+          "at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)",
+          "at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)"
+        ]
+      }
+    }
+  ],
+  "trigger_status": "success",
+  "process_changed": false,
+  "process_change": {
+    "created_at": "2026-12-29T05:51:15.787659+00:00",
+    "exited": [],
+    "pid_after": [
+      18393
+    ],
+    "pid_before": [
+      18393
+    ],
+    "process_changed": false,
+    "same_pid_reused": false,
+    "session_id": "session_5803b93a1469a108",
+    "source_tool": "session-trigger",
+    "started": [],
+    "status": "success",
+    "process": {
+      "exit_code": 0,
+      "killed": false,
+      "truncated": false,
+      "stderr": ""
+    }
+  },
+  "artifact_paths": [
+    "runtime/probes/probe_002_attempt_0_before.json",
+    "runtime/frida/probe_002_attempt_0_processes.json",
+    "runtime/frida/probe_002_attempt_0_attach.json",
+    "runtime/frida/probe_002_attempt_0_hook_H03_URL_LOAD.json",
+    "runtime/frida/probe_002_attempt_0_messages_initial.json",
+    "runtime/probes/probe_002_attempt_0_trigger.json",
+    "runtime/frida/probe_002_attempt_0_messages.json",
+    "runtime/frida/probe_002_attempt_0_messages_late.json",
+    "runtime/probes/probe_002_attempt_0_after.json",
+    "runtime/probes/probe_002_attempt_0_process_change.json",
+    "runtime/frida/probe_002_attempt_0_evidence_export.json",
+    "runtime/frida/probe_002_attempt_0_evidence.json",
+    "runtime/frida/probe_002_attempt_0_detach.json"
+  ],
+  "limitations": [],
+  "retry_count": 0,
+  "status": "REACHED",
+  "created_at": "2026-12-29T05:51:15.901Z",
+  "source_tool": "pi-planner"
+}

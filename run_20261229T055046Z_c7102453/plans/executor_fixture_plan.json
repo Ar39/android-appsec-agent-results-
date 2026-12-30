@@ -1,0 +1,261 @@
+{
+  "run_id": "run_20261229T055046Z_c7102453",
+  "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+  "package_name": "com.insecureshop",
+  "attackSurface": "Executor fixture; not LLM attack analysis",
+  "candidates": [
+    {
+      "finding_candidate_id": "candidate_url",
+      "vulnerability_type": "executor_url_observation",
+      "affected_component": "com.insecureshop.WebViewActivity",
+      "entry_component": "com.insecureshop.WebViewActivity",
+      "external_attack_claimed": true,
+      "source": "DeepLink url",
+      "sink": "loadUrl",
+      "attack_path": "fixture only",
+      "preconditions": [],
+      "static_evidence_refs": [
+        "sm_003"
+      ],
+      "manifest_reachability": "PUBLIC",
+      "model_manifest_reachability": "PUBLIC"
+    },
+    {
+      "finding_candidate_id": "candidate_url2",
+      "vulnerability_type": "executor_url_observation",
+      "affected_component": "com.insecureshop.WebView2Activity",
+      "entry_component": "com.insecureshop.WebView2Activity",
+      "external_attack_claimed": true,
+      "source": "Intent url extra",
+      "sink": "loadUrl",
+      "attack_path": "fixture only",
+      "preconditions": [],
+      "static_evidence_refs": [
+        "sm_002"
+      ],
+      "manifest_reachability": "PUBLIC",
+      "model_manifest_reachability": "PUBLIC"
+    },
+    {
+      "finding_candidate_id": "candidate_ssl",
+      "vulnerability_type": "executor_ssl_observation",
+      "affected_component": "com.insecureshop.util.CustomWebViewClient",
+      "entry_component": "com.insecureshop.WebViewActivity",
+      "external_attack_claimed": true,
+      "source": "invalid TLS URL",
+      "sink": "SSL callback",
+      "attack_path": "fixture only",
+      "preconditions": [],
+      "static_evidence_refs": [
+        "sm_011",
+        "sm_004"
+      ],
+      "manifest_reachability": "PUBLIC",
+      "model_manifest_reachability": "PUBLIC"
+    }
+  ],
+  "probes": [
+    {
+      "finding_candidate_id": "candidate_url",
+      "attack_surface": "executor fixture",
+      "source": "fixture input",
+      "sink": "fixture observation",
+      "attack_path": "fixture only",
+      "preconditions": [],
+      "static_evidence_refs": [
+        "sm_003"
+      ],
+      "template_id": "H03_URL_LOAD",
+      "template_parameters": {
+        "methods": [
+          "android.webkit.WebView.loadUrl(java.lang.String)"
+        ]
+      },
+      "canary_profile": "WEB",
+      "trigger": {
+        "type": "deeplink",
+        "activity": "com.insecureshop.WebViewActivity",
+        "value": "insecureshop://com.insecureshop/web?url=https%3A%2F%2Fexample.com%2Fandroid-appsec-canary%2F3c75455b982a165c6ea00dcd%3Frun_id%3Drun_20261229T055046Z_c7102453%26probe_id%3Dprobe_001%26nonce%3D3c75455b982a165c6ea00dcd",
+        "allowed_schemes": [
+          "insecureshop"
+        ]
+      },
+      "expected_evidence": [
+        "structured hook_invocation"
+      ],
+      "success_criteria": [
+        "objective evidence validation"
+      ],
+      "coverage_limitations": [
+        "fixture path only"
+      ],
+      "probe_id": "probe_001",
+      "run_id": "run_20261229T055046Z_c7102453",
+      "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+      "vulnerability_type": "executor_url_observation",
+      "target_class": "com.insecureshop.WebViewActivity",
+      "target_method": "fixture observation",
+      "manifest_reachability": "PUBLIC",
+      "canary_url": "https://example.com/android-appsec-canary/3c75455b982a165c6ea00dcd?run_id=run_20261229T055046Z_c7102453&probe_id=probe_001&nonce=3c75455b982a165c6ea00dcd",
+      "canary_nonce": "3c75455b982a165c6ea00dcd",
+      "canary_required": true,
+      "hook_targets": [
+        {
+          "template_id": "H03_URL_LOAD",
+          "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "url_sink"
+        }
+      ],
+      "supplemental_round": 0
+    },
+    {
+      "finding_candidate_id": "candidate_url2",
+      "attack_surface": "executor fixture",
+      "source": "fixture input",
+      "sink": "fixture observation",
+      "attack_path": "fixture only",
+      "preconditions": [],
+      "static_evidence_refs": [
+        "sm_002"
+      ],
+      "template_id": "H03_URL_LOAD",
+      "template_parameters": {
+        "methods": [
+          "android.webkit.WebView.loadUrl(java.lang.String)"
+        ]
+      },
+      "canary_profile": "WEB",
+      "trigger": {
+        "type": "intent",
+        "activity": "com.insecureshop.WebView2Activity",
+        "action": "com.insecureshop.action.WEBVIEW",
+        "string_extras": {
+          "url": "https://example.com/android-appsec-canary/bafa9544c6df90762b012723?run_id=run_20261229T055046Z_c7102453&probe_id=probe_002&nonce=bafa9544c6df90762b012723"
+        },
+        "allowed_actions": [
+          "com.insecureshop.action.WEBVIEW"
+        ]
+      },
+      "expected_evidence": [
+        "structured hook_invocation"
+      ],
+      "success_criteria": [
+        "objective evidence validation"
+      ],
+      "coverage_limitations": [
+        "fixture path only"
+      ],
+      "probe_id": "probe_002",
+      "run_id": "run_20261229T055046Z_c7102453",
+      "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+      "vulnerability_type": "executor_url_observation",
+      "target_class": "com.insecureshop.WebView2Activity",
+      "target_method": "fixture observation",
+      "manifest_reachability": "PUBLIC",
+      "canary_url": "https://example.com/android-appsec-canary/bafa9544c6df90762b012723?run_id=run_20261229T055046Z_c7102453&probe_id=probe_002&nonce=bafa9544c6df90762b012723",
+      "canary_nonce": "bafa9544c6df90762b012723",
+      "canary_required": true,
+      "hook_targets": [
+        {
+          "template_id": "H03_URL_LOAD",
+          "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "url_sink"
+        }
+      ],
+      "supplemental_round": 0
+    },
+    {
+      "finding_candidate_id": "candidate_ssl",
+      "attack_surface": "executor fixture",
+      "source": "fixture input",
+      "sink": "fixture observation",
+      "attack_path": "fixture only",
+      "preconditions": [],
+      "static_evidence_refs": [
+        "sm_011"
+      ],
+      "template_id": "H05_SSL_ERROR",
+      "template_parameters": {
+        "methods": [
+          "android.webkit.SslErrorHandler.proceed()"
+        ],
+        "static_method_refs": [
+          "sm_011"
+        ]
+      },
+      "canary_profile": "SSL_SELF_SIGNED",
+      "trigger": {
+        "type": "deeplink",
+        "activity": "com.insecureshop.WebViewActivity",
+        "value": "insecureshop://com.insecureshop/web?url=https%3A%2F%2Fself-signed.badssl.com%2Fandroid-appsec-canary%2F373d34bf79741024db11f91d%3Frun_id%3Drun_20261229T055046Z_c7102453%26probe_id%3Dprobe_003%26nonce%3D373d34bf79741024db11f91d",
+        "allowed_schemes": [
+          "insecureshop"
+        ]
+      },
+      "expected_evidence": [
+        "structured hook_invocation"
+      ],
+      "success_criteria": [
+        "objective evidence validation"
+      ],
+      "coverage_limitations": [
+        "fixture path only"
+      ],
+      "probe_id": "probe_003",
+      "run_id": "run_20261229T055046Z_c7102453",
+      "target_apk": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+      "vulnerability_type": "executor_ssl_observation",
+      "target_class": "com.insecureshop.WebViewActivity",
+      "target_method": "fixture observation",
+      "manifest_reachability": "PUBLIC",
+      "canary_url": "https://self-signed.badssl.com/android-appsec-canary/373d34bf79741024db11f91d?run_id=run_20261229T055046Z_c7102453&probe_id=probe_003&nonce=373d34bf79741024db11f91d",
+      "canary_nonce": "373d34bf79741024db11f91d",
+      "canary_required": false,
+      "hook_targets": [
+        {
+          "template_id": "H05_SSL_ERROR",
+          "method": "android.webkit.SslErrorHandler.proceed()",
+          "required": true,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "ssl_proceed"
+        },
+        {
+          "template_id": "H05_SSL_ERROR",
+          "method": "com.insecureshop.util.CustomWebViewClient.onReceivedSslError",
+          "required": false,
+          "capture": {
+            "log_args": true,
+            "log_retval": false,
+            "log_backtrace": true
+          },
+          "evidence_role": "static_method_observation",
+          "static_evidence_ref": "sm_011"
+        }
+      ],
+      "supplemental_round": 0
+    }
+  ],
+  "uncovered_conditions": [
+    "No LLM Finding analysis in this fixture"
+  ],
+  "planning_warnings": [],
+  "supplemental_round": 0,
+  "created_at": "2026-12-29T05:50:54.942Z",
+  "source_tool": "executor-fixture"
+}

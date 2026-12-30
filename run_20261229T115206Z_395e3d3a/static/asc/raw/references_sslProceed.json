@@ -1,0 +1,77 @@
+{
+  "call_id": "024_asc_apk_find_method_references",
+  "tool": "mcp__asc_mcp__apk_find_method_references",
+  "args": {
+    "analysis_id": "wT2it4f4CXOWHEaVE-7kncWD",
+    "class_name": "android.webkit.SslErrorHandler",
+    "method_name": "proceed",
+    "limit": 500
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_00_79bdu91rzfu9azip0lyrfurb/24",
+      "name": "mcp__asc_mcp__apk_find_method_references",
+      "arguments": {
+        "analysis_id": "wT2it4f4CXOWHEaVE-7kncWD",
+        "class_name": "android.webkit.SslErrorHandler",
+        "method_name": "proceed",
+        "limit": 500
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"hits\":[{\"dex_name\":\"classes.dex\",\"method_class\":\"Lcom/insecureshop/util/CustomWebViewClient;\",\"method_name\":\"onReceivedSslError\",\"method_descriptor\":\"(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V\",\"match_type\":\"method\",\"matches\":[\"Landroid/webkit/SslErrorHandler;->proceed\"],\"evidence\":[{\"offset\":4,\"opcode\":\"invoke-virtual\",\"access\":\"invoke\",\"target_class\":\"Landroid/webkit/SslErrorHandler;\",\"target_name\":\"proceed\",\"target_descriptor\":\"()V\",\"target_value\":null}]}],\"total\":1,\"next_cursor\":null,\"hint\":null}"
+        }
+      ],
+      "details": {
+        "server": "asc-mcp",
+        "tool": "apk_find_method_references"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "text": "{\"hits\":[{\"dex_name\":\"classes.dex\",\"method_class\":\"Lcom/insecureshop/util/CustomWebViewClient;\",\"method_name\":\"onReceivedSslError\",\"method_descriptor\":\"(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V\",\"match_type\":\"method\",\"matches\":[\"Landroid/webkit/SslErrorHandler;->proceed\"],\"evidence\":[{\"offset\":4,\"opcode\":\"invoke-virtual\",\"access\":\"invoke\",\"target_class\":\"Landroid/webkit/SslErrorHandler;\",\"target_name\":\"proceed\",\"target_descriptor\":\"()V\",\"target_value\":null}]}],\"total\":1,\"next_cursor\":null,\"hint\":null}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "hits": [
+            {
+              "dex_name": "classes.dex",
+              "method_class": "Lcom/insecureshop/util/CustomWebViewClient;",
+              "method_name": "onReceivedSslError",
+              "method_descriptor": "(Landroid/webkit/WebView;Landroid/webkit/SslErrorHandler;Landroid/net/http/SslError;)V",
+              "match_type": "method",
+              "matches": [
+                "Landroid/webkit/SslErrorHandler;->proceed"
+              ],
+              "evidence": [
+                {
+                  "offset": 4,
+                  "opcode": "invoke-virtual",
+                  "access": "invoke",
+                  "target_class": "Landroid/webkit/SslErrorHandler;",
+                  "target_name": "proceed",
+                  "target_descriptor": "()V",
+                  "target_value": null
+                }
+              ]
+            }
+          ],
+          "total": 1,
+          "next_cursor": null,
+          "hint": null
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 261
+  },
+  "created_at": "2026-12-29T11:52:13.439Z",
+  "source_tool": "mcp__asc_mcp__apk_find_method_references"
+}

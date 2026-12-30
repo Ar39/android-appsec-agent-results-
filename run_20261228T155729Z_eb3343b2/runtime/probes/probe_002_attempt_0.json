@@ -1,0 +1,79 @@
+{
+  "probe_id": "probe_002",
+  "session_id": "session_5c0673b14e3379bd",
+  "frida_session_id": "ba72f6bf-8e5a-448c-9dea-d3e12b0550c8",
+  "pid_before": [
+    {
+      "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+      "cmdline": "com.insecureshop",
+      "pid": 17920,
+      "start_ticks": 235991423
+    }
+  ],
+  "pid_after": [],
+  "hook_status": "installed",
+  "hook_installations": [
+    {
+      "template_id": "webview_load_url",
+      "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+      "required": true,
+      "status": "installed",
+      "hook_id": "c86ed296-9050-4e67-8a43-b2fb3e8c72c7",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_002_attempt_0_hook_webview_load_url.json"
+    },
+    {
+      "template_id": "webview_setJavaScriptEnabled",
+      "method": "android.webkit.WebSettings.setJavaScriptEnabled(boolean)",
+      "required": false,
+      "status": "installed",
+      "hook_id": "866f640b-40cf-46e3-88fe-ff3ea1bccd6e",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_002_attempt_0_hook_webview_setJavaScriptEnabled.json"
+    },
+    {
+      "template_id": "webview_setAllowUniversalAccessFromFileURLs",
+      "method": "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)",
+      "required": false,
+      "status": "installed",
+      "hook_id": "ca81827a-34d6-424f-bc4e-ea0d6d33727c",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_002_attempt_0_hook_webview_setAllowUniversalAccessFromFileURLs.json"
+    },
+    {
+      "template_id": "webview_client",
+      "method": "android.webkit.WebView.setWebViewClient(android.webkit.WebViewClient)",
+      "required": false,
+      "status": "installed",
+      "hook_id": "4b0d71ed-c5e2-47b1-a2cc-43dea22fc47c",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_002_attempt_0_hook_webview_client.json"
+    }
+  ],
+  "hook_hits": [],
+  "trigger_status": "success",
+  "process_changed": false,
+  "process_change": null,
+  "artifact_paths": [
+    "runtime/probes/probe_002_attempt_0_before.json",
+    "runtime/frida/probe_002_attempt_0_processes.json",
+    "runtime/frida/probe_002_attempt_0_spawn.json",
+    "runtime/frida/probe_002_attempt_0_attach.json",
+    "runtime/frida/probe_002_attempt_0_hook_webview_load_url.json",
+    "runtime/frida/probe_002_attempt_0_hook_webview_setJavaScriptEnabled.json",
+    "runtime/frida/probe_002_attempt_0_hook_webview_setAllowUniversalAccessFromFileURLs.json",
+    "runtime/frida/probe_002_attempt_0_hook_webview_client.json",
+    "runtime/frida/probe_002_attempt_0_messages_initial.json",
+    "runtime/frida/probe_002_attempt_0_resume.json",
+    "runtime/probes/probe_002_attempt_0_trigger.json",
+    "runtime/frida/probe_002_attempt_0_detach.json"
+  ],
+  "limitations": [
+    "Error: mcp__frida_mobile_mcp__get_messages: {\n  \"error\": {\n    \"code\": \"SESSION_NOT_FOUND\",\n    \"category\": \"request\",\n    \"message\": \"Session \\\"ba72f6bf-8e5a-448c-9dea-d3e12b0550c8\\\" not found.\",\n    \"retryable\": false,\n    \"recovery_actions\": [\n      {\n        \"tool\": \"get_status\",\n        \"reason\": \"List active sessions\"\n      }\n    ],\n    \"context\": {},\n    \"evidence_id\": \"b289af96-64a1-40c3-bb9d-5e6763be3d4d\"\n  }\n}",
+    "Frida detach failed: {\n  \"error\": {\n    \"code\": \"SESSION_NOT_FOUND\",\n    \"category\": \"request\",\n    \"message\": \"Session \\\"ba72f6bf-8e5a-448c-9dea-d3e12b0550c8\\\" not found.\",\n    \"retryable\": false,\n    \"recovery_actions\": [],\n    \"context\": {},\n    \"evidence_id\": \"ddd26f4a-c0f7-4fa1-8e07-dc5921877fe8\"\n  }\n}"
+  ],
+  "retry_count": 0,
+  "status": "BLOCKED",
+  "created_at": "2026-12-28T15:57:50.447Z",
+  "source_tool": "pi-planner"
+}

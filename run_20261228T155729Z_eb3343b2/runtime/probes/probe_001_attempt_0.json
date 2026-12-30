@@ -1,0 +1,69 @@
+{
+  "probe_id": "probe_001",
+  "session_id": "session_5c0673b14e3379bd",
+  "frida_session_id": "43c7a7f0-8631-4eb7-acc1-a30f2367be9d",
+  "pid_before": [
+    {
+      "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+      "cmdline": "com.insecureshop",
+      "pid": 13828,
+      "start_ticks": 200320462
+    }
+  ],
+  "pid_after": [],
+  "hook_status": "installed",
+  "hook_installations": [
+    {
+      "template_id": "webview_load_url",
+      "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+      "required": true,
+      "status": "installed",
+      "hook_id": "45f473af-c946-49dd-8391-c9b463a9d431",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_001_attempt_0_hook_webview_load_url.json"
+    },
+    {
+      "template_id": "webview_setJavaScriptEnabled",
+      "method": "android.webkit.WebSettings.setJavaScriptEnabled(boolean)",
+      "required": false,
+      "status": "installed",
+      "hook_id": "186255f3-3fe1-4363-b889-b8dc0f6ea02d",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_001_attempt_0_hook_webview_setJavaScriptEnabled.json"
+    },
+    {
+      "template_id": "webview_setAllowUniversalAccessFromFileURLs",
+      "method": "android.webkit.WebSettings.setAllowUniversalAccessFromFileURLs(boolean)",
+      "required": false,
+      "status": "installed",
+      "hook_id": "61d92a33-8d90-4216-83cb-831b96220b69",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_001_attempt_0_hook_webview_setAllowUniversalAccessFromFileURLs.json"
+    }
+  ],
+  "hook_hits": [],
+  "trigger_status": "success",
+  "process_changed": false,
+  "process_change": null,
+  "artifact_paths": [
+    "runtime/probes/probe_001_attempt_0_before.json",
+    "runtime/frida/probe_001_attempt_0_processes.json",
+    "runtime/frida/probe_001_attempt_0_spawn.json",
+    "runtime/frida/probe_001_attempt_0_attach.json",
+    "runtime/frida/probe_001_attempt_0_hook_webview_load_url.json",
+    "runtime/frida/probe_001_attempt_0_hook_webview_setJavaScriptEnabled.json",
+    "runtime/frida/probe_001_attempt_0_hook_webview_setAllowUniversalAccessFromFileURLs.json",
+    "runtime/frida/probe_001_attempt_0_messages_initial.json",
+    "runtime/frida/probe_001_attempt_0_resume.json",
+    "runtime/probes/probe_001_attempt_0_trigger.json",
+    "runtime/frida/probe_001_attempt_0_detach.json"
+  ],
+  "limitations": [
+    "Error: mcp__frida_mobile_mcp__get_messages: {\n  \"error\": {\n    \"code\": \"SESSION_NOT_FOUND\",\n    \"category\": \"request\",\n    \"message\": \"Session \\\"43c7a7f0-8631-4eb7-acc1-a30f2367be9d\\\" not found.\",\n    \"retryable\": false,\n    \"recovery_actions\": [\n      {\n        \"tool\": \"get_status\",\n        \"reason\": \"List active sessions\"\n      }\n    ],\n    \"context\": {},\n    \"evidence_id\": \"3a5b1573-d55e-4edf-b7c1-f72080d3c7f5\"\n  }\n}",
+    "Frida detach failed: {\n  \"error\": {\n    \"code\": \"SESSION_NOT_FOUND\",\n    \"category\": \"request\",\n    \"message\": \"Session \\\"43c7a7f0-8631-4eb7-acc1-a30f2367be9d\\\" not found.\",\n    \"retryable\": false,\n    \"recovery_actions\": [],\n    \"context\": {},\n    \"evidence_id\": \"37c8a79b-5320-40d7-bf4a-7d481c7f192f\"\n  }\n}"
+  ],
+  "retry_count": 0,
+  "status": "BLOCKED",
+  "created_at": "2026-12-28T15:57:42.457Z",
+  "source_tool": "pi-planner"
+}

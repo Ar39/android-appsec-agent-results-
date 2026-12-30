@@ -1,0 +1,742 @@
+{
+  "call_id": "055_asc_apk_disassemble_method",
+  "tool": "mcp__asc_mcp__apk_disassemble_method",
+  "args": {
+    "analysis_id": "wT2it4f4CXOWHEaVE-7kncWD",
+    "class_name": "com.insecureshop.WebView2Activity",
+    "method_name": "onCreate",
+    "descriptor": "(Landroid/os/Bundle;)V"
+  },
+  "is_error": false,
+  "raw_result": {
+    "toolCall": {
+      "type": "toolCall",
+      "id": "call_00_79bdu91rzfu9azip0lyrfurb/55",
+      "name": "mcp__asc_mcp__apk_disassemble_method",
+      "arguments": {
+        "analysis_id": "wT2it4f4CXOWHEaVE-7kncWD",
+        "class_name": "com.insecureshop.WebView2Activity",
+        "method_name": "onCreate",
+        "descriptor": "(Landroid/os/Bundle;)V"
+      }
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"class_name\":\"Lcom/insecureshop/WebView2Activity;\",\"method_name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"dex_name\":\"classes.dex\",\"instructions\":[{\"offset\":0,\"opcode\":\"invoke-super\",\"operands\":\"v8, v9, Landroidx/appcompat/app/AppCompatActivity;->onCreate(Landroid/os/Bundle;)V\"},{\"offset\":6,\"opcode\":\"const\",\"operands\":\"v0, 2131492900\"},{\"offset\":12,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v0, Lcom/insecureshop/WebView2Activity;->setContentView(I)V\"},{\"offset\":18,\"opcode\":\"sget\",\"operands\":\"v0, Lcom/insecureshop/R$id;->toolbar I\"},{\"offset\":22,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v0, Lcom/insecureshop/WebView2Activity;->_$_findCachedViewById(I)Landroid/view/View;\"},{\"offset\":28,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":30,\"opcode\":\"check-cast\",\"operands\":\"v0, Landroidx/appcompat/widget/Toolbar;\"},{\"offset\":34,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v0, Lcom/insecureshop/WebView2Activity;->setSupportActionBar(Landroidx/appcompat/widget/Toolbar;)V\"},{\"offset\":40,\"opcode\":\"const\",\"operands\":\"v0, 2131755111\"},{\"offset\":46,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v0, Lcom/insecureshop/WebView2Activity;->getString(I)Ljava/lang/String;\"},{\"offset\":52,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":54,\"opcode\":\"check-cast\",\"operands\":\"v0, Ljava/lang/CharSequence;\"},{\"offset\":58,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v0, Lcom/insecureshop/WebView2Activity;->setTitle(Ljava/lang/CharSequence;)V\"},{\"offset\":64,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":70,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":72,\"opcode\":\"const-string\",\"operands\":\"v1, \\\"extra_intent\\\"\"},{\"offset\":76,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, v1, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;\"},{\"offset\":82,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":84,\"opcode\":\"check-cast\",\"operands\":\"v0, Landroid/content/Intent;\"},{\"offset\":88,\"opcode\":\"if-eqz\",\"operands\":\"v0, +009h\"},{\"offset\":92,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v0, Lcom/insecureshop/WebView2Activity;->startActivity(Landroid/content/Intent;)V\"},{\"offset\":98,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->finish()V\"},{\"offset\":104,\"opcode\":\"return-void\",\"operands\":\"\"},{\"offset\":106,\"opcode\":\"const\",\"operands\":\"v1, 2131296586\"},{\"offset\":112,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v1, Lcom/insecureshop/WebView2Activity;->findViewById(I)Landroid/view/View;\"},{\"offset\":118,\"opcode\":\"move-result-object\",\"operands\":\"v1\"},{\"offset\":120,\"opcode\":\"check-cast\",\"operands\":\"v1, Landroid/webkit/WebView;\"},{\"offset\":124,\"opcode\":\"const-string\",\"operands\":\"v2, \\\"webview\\\"\"},{\"offset\":128,\"opcode\":\"invoke-static\",\"operands\":\"v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":134,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;\"},{\"offset\":140,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":142,\"opcode\":\"const-string\",\"operands\":\"v3, \\\"webview.settings\\\"\"},{\"offset\":146,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":152,\"opcode\":\"const/4\",\"operands\":\"v4, 1\"},{\"offset\":154,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v4, Landroid/webkit/WebSettings;->setJavaScriptEnabled(Z)V\"},{\"offset\":160,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;\"},{\"offset\":166,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":168,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":174,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v4, Landroid/webkit/WebSettings;->setLoadWithOverviewMode(Z)V\"},{\"offset\":180,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;\"},{\"offset\":186,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":188,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":194,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v4, Landroid/webkit/WebSettings;->setUseWideViewPort(Z)V\"},{\"offset\":200,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;\"},{\"offset\":206,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":208,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":214,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v4, Landroid/webkit/WebSettings;->setAllowUniversalAccessFromFileURLs(Z)V\"},{\"offset\":220,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;\"},{\"offset\":226,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":228,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":234,\"opcode\":\"iget-object\",\"operands\":\"v3, v8, Lcom/insecureshop/WebView2Activity;->USER_AGENT Ljava/lang/String;\"},{\"offset\":238,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v3, Landroid/webkit/WebSettings;->setUserAgentString(Ljava/lang/String;)V\"},{\"offset\":244,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":250,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":252,\"opcode\":\"const-string\",\"operands\":\"v3, \\\"intent\\\"\"},{\"offset\":256,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":262,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/content/Intent;->getDataString()Ljava/lang/String;\"},{\"offset\":268,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":270,\"opcode\":\"check-cast\",\"operands\":\"v2, Ljava/lang/CharSequence;\"},{\"offset\":274,\"opcode\":\"const/4\",\"operands\":\"v5, 0\"},{\"offset\":276,\"opcode\":\"if-eqz\",\"operands\":\"v2, +00bh\"},{\"offset\":280,\"opcode\":\"invoke-static\",\"operands\":\"v2, Lkotlin/text/StringsKt;->isBlank(Ljava/lang/CharSequence;)Z\"},{\"offset\":286,\"opcode\":\"move-result\",\"operands\":\"v2\"},{\"offset\":288,\"opcode\":\"if-eqz\",\"operands\":\"v2, +003h\"},{\"offset\":292,\"opcode\":\"goto\",\"operands\":\"+3h\"},{\"offset\":294,\"opcode\":\"const/4\",\"operands\":\"v2, 0\"},{\"offset\":296,\"opcode\":\"goto\",\"operands\":\"+2h\"},{\"offset\":298,\"opcode\":\"const/4\",\"operands\":\"v2, 1\"},{\"offset\":300,\"opcode\":\"if-nez\",\"operands\":\"v2, +012h\"},{\"offset\":304,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":310,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":312,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":318,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/content/Intent;->getDataString()Ljava/lang/String;\"},{\"offset\":324,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":326,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, v2, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V\"},{\"offset\":332,\"opcode\":\"goto/16\",\"operands\":\"+072h\"},{\"offset\":336,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":342,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":344,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":350,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/content/Intent;->getData()Landroid/net/Uri;\"},{\"offset\":356,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":358,\"opcode\":\"const-string\",\"operands\":\"v6, \\\"url\\\"\"},{\"offset\":362,\"opcode\":\"const/4\",\"operands\":\"v7, 0\"},{\"offset\":364,\"opcode\":\"if-eqz\",\"operands\":\"v2, +007h\"},{\"offset\":368,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v6, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;\"},{\"offset\":374,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":376,\"opcode\":\"goto\",\"operands\":\"+2h\"},{\"offset\":378,\"opcode\":\"move-object\",\"operands\":\"v2, v7\"},{\"offset\":380,\"opcode\":\"check-cast\",\"operands\":\"v2, Ljava/lang/CharSequence;\"},{\"offset\":384,\"opcode\":\"if-eqz\",\"operands\":\"v2, +00bh\"},{\"offset\":388,\"opcode\":\"invoke-static\",\"operands\":\"v2, Lkotlin/text/StringsKt;->isBlank(Ljava/lang/CharSequence;)Z\"},{\"offset\":394,\"opcode\":\"move-result\",\"operands\":\"v2\"},{\"offset\":396,\"opcode\":\"if-eqz\",\"operands\":\"v2, +003h\"},{\"offset\":400,\"opcode\":\"goto\",\"operands\":\"+3h\"},{\"offset\":402,\"opcode\":\"const/4\",\"operands\":\"v2, 0\"},{\"offset\":404,\"opcode\":\"goto\",\"operands\":\"+2h\"},{\"offset\":406,\"opcode\":\"const/4\",\"operands\":\"v2, 1\"},{\"offset\":408,\"opcode\":\"if-nez\",\"operands\":\"v2, +017h\"},{\"offset\":412,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":418,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":420,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":426,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/content/Intent;->getData()Landroid/net/Uri;\"},{\"offset\":432,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":434,\"opcode\":\"if-eqz\",\"operands\":\"v2, +006h\"},{\"offset\":438,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v6, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;\"},{\"offset\":444,\"opcode\":\"move-result-object\",\"operands\":\"v7\"},{\"offset\":446,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, v7, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V\"},{\"offset\":452,\"opcode\":\"goto\",\"operands\":\"+36h\"},{\"offset\":454,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":460,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":462,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":468,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;\"},{\"offset\":474,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":476,\"opcode\":\"if-eqz\",\"operands\":\"v2, +007h\"},{\"offset\":480,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v6, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;\"},{\"offset\":486,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":488,\"opcode\":\"goto\",\"operands\":\"+2h\"},{\"offset\":490,\"opcode\":\"move-object\",\"operands\":\"v2, v7\"},{\"offset\":492,\"opcode\":\"check-cast\",\"operands\":\"v2, Ljava/lang/CharSequence;\"},{\"offset\":496,\"opcode\":\"if-eqz\",\"operands\":\"v2, +00ah\"},{\"offset\":500,\"opcode\":\"invoke-interface\",\"operands\":\"v2, Ljava/lang/CharSequence;->length()I\"},{\"offset\":506,\"opcode\":\"move-result\",\"operands\":\"v2\"},{\"offset\":508,\"opcode\":\"if-nez\",\"operands\":\"v2, +003h\"},{\"offset\":512,\"opcode\":\"goto\",\"operands\":\"+2h\"},{\"offset\":514,\"opcode\":\"const/4\",\"operands\":\"v4, 0\"},{\"offset\":516,\"opcode\":\"if-nez\",\"operands\":\"v4, +016h\"},{\"offset\":520,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":526,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":528,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":534,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;\"},{\"offset\":540,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":542,\"opcode\":\"if-eqz\",\"operands\":\"v2, +006h\"},{\"offset\":546,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v6, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;\"},{\"offset\":552,\"opcode\":\"move-result-object\",\"operands\":\"v7\"},{\"offset\":554,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, v7, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V\"},{\"offset\":560,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":562,\"opcode\":\"return-void\",\"operands\":\"\"}]}"
+        }
+      ],
+      "details": {
+        "server": "asc-mcp",
+        "tool": "apk_disassemble_method"
+      },
+      "structuredContent": {
+        "content": [
+          {
+            "text": "{\"class_name\":\"Lcom/insecureshop/WebView2Activity;\",\"method_name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"dex_name\":\"classes.dex\",\"instructions\":[{\"offset\":0,\"opcode\":\"invoke-super\",\"operands\":\"v8, v9, Landroidx/appcompat/app/AppCompatActivity;->onCreate(Landroid/os/Bundle;)V\"},{\"offset\":6,\"opcode\":\"const\",\"operands\":\"v0, 2131492900\"},{\"offset\":12,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v0, Lcom/insecureshop/WebView2Activity;->setContentView(I)V\"},{\"offset\":18,\"opcode\":\"sget\",\"operands\":\"v0, Lcom/insecureshop/R$id;->toolbar I\"},{\"offset\":22,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v0, Lcom/insecureshop/WebView2Activity;->_$_findCachedViewById(I)Landroid/view/View;\"},{\"offset\":28,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":30,\"opcode\":\"check-cast\",\"operands\":\"v0, Landroidx/appcompat/widget/Toolbar;\"},{\"offset\":34,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v0, Lcom/insecureshop/WebView2Activity;->setSupportActionBar(Landroidx/appcompat/widget/Toolbar;)V\"},{\"offset\":40,\"opcode\":\"const\",\"operands\":\"v0, 2131755111\"},{\"offset\":46,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v0, Lcom/insecureshop/WebView2Activity;->getString(I)Ljava/lang/String;\"},{\"offset\":52,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":54,\"opcode\":\"check-cast\",\"operands\":\"v0, Ljava/lang/CharSequence;\"},{\"offset\":58,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v0, Lcom/insecureshop/WebView2Activity;->setTitle(Ljava/lang/CharSequence;)V\"},{\"offset\":64,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":70,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":72,\"opcode\":\"const-string\",\"operands\":\"v1, \\\"extra_intent\\\"\"},{\"offset\":76,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, v1, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;\"},{\"offset\":82,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":84,\"opcode\":\"check-cast\",\"operands\":\"v0, Landroid/content/Intent;\"},{\"offset\":88,\"opcode\":\"if-eqz\",\"operands\":\"v0, +009h\"},{\"offset\":92,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v0, Lcom/insecureshop/WebView2Activity;->startActivity(Landroid/content/Intent;)V\"},{\"offset\":98,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->finish()V\"},{\"offset\":104,\"opcode\":\"return-void\",\"operands\":\"\"},{\"offset\":106,\"opcode\":\"const\",\"operands\":\"v1, 2131296586\"},{\"offset\":112,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, v1, Lcom/insecureshop/WebView2Activity;->findViewById(I)Landroid/view/View;\"},{\"offset\":118,\"opcode\":\"move-result-object\",\"operands\":\"v1\"},{\"offset\":120,\"opcode\":\"check-cast\",\"operands\":\"v1, Landroid/webkit/WebView;\"},{\"offset\":124,\"opcode\":\"const-string\",\"operands\":\"v2, \\\"webview\\\"\"},{\"offset\":128,\"opcode\":\"invoke-static\",\"operands\":\"v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":134,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;\"},{\"offset\":140,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":142,\"opcode\":\"const-string\",\"operands\":\"v3, \\\"webview.settings\\\"\"},{\"offset\":146,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":152,\"opcode\":\"const/4\",\"operands\":\"v4, 1\"},{\"offset\":154,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v4, Landroid/webkit/WebSettings;->setJavaScriptEnabled(Z)V\"},{\"offset\":160,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;\"},{\"offset\":166,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":168,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":174,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v4, Landroid/webkit/WebSettings;->setLoadWithOverviewMode(Z)V\"},{\"offset\":180,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;\"},{\"offset\":186,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":188,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":194,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v4, Landroid/webkit/WebSettings;->setUseWideViewPort(Z)V\"},{\"offset\":200,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;\"},{\"offset\":206,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":208,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":214,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v4, Landroid/webkit/WebSettings;->setAllowUniversalAccessFromFileURLs(Z)V\"},{\"offset\":220,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;\"},{\"offset\":226,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":228,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":234,\"opcode\":\"iget-object\",\"operands\":\"v3, v8, Lcom/insecureshop/WebView2Activity;->USER_AGENT Ljava/lang/String;\"},{\"offset\":238,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v3, Landroid/webkit/WebSettings;->setUserAgentString(Ljava/lang/String;)V\"},{\"offset\":244,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":250,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":252,\"opcode\":\"const-string\",\"operands\":\"v3, \\\"intent\\\"\"},{\"offset\":256,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":262,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/content/Intent;->getDataString()Ljava/lang/String;\"},{\"offset\":268,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":270,\"opcode\":\"check-cast\",\"operands\":\"v2, Ljava/lang/CharSequence;\"},{\"offset\":274,\"opcode\":\"const/4\",\"operands\":\"v5, 0\"},{\"offset\":276,\"opcode\":\"if-eqz\",\"operands\":\"v2, +00bh\"},{\"offset\":280,\"opcode\":\"invoke-static\",\"operands\":\"v2, Lkotlin/text/StringsKt;->isBlank(Ljava/lang/CharSequence;)Z\"},{\"offset\":286,\"opcode\":\"move-result\",\"operands\":\"v2\"},{\"offset\":288,\"opcode\":\"if-eqz\",\"operands\":\"v2, +003h\"},{\"offset\":292,\"opcode\":\"goto\",\"operands\":\"+3h\"},{\"offset\":294,\"opcode\":\"const/4\",\"operands\":\"v2, 0\"},{\"offset\":296,\"opcode\":\"goto\",\"operands\":\"+2h\"},{\"offset\":298,\"opcode\":\"const/4\",\"operands\":\"v2, 1\"},{\"offset\":300,\"opcode\":\"if-nez\",\"operands\":\"v2, +012h\"},{\"offset\":304,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":310,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":312,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":318,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/content/Intent;->getDataString()Ljava/lang/String;\"},{\"offset\":324,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":326,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, v2, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V\"},{\"offset\":332,\"opcode\":\"goto/16\",\"operands\":\"+072h\"},{\"offset\":336,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":342,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":344,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":350,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/content/Intent;->getData()Landroid/net/Uri;\"},{\"offset\":356,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":358,\"opcode\":\"const-string\",\"operands\":\"v6, \\\"url\\\"\"},{\"offset\":362,\"opcode\":\"const/4\",\"operands\":\"v7, 0\"},{\"offset\":364,\"opcode\":\"if-eqz\",\"operands\":\"v2, +007h\"},{\"offset\":368,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v6, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;\"},{\"offset\":374,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":376,\"opcode\":\"goto\",\"operands\":\"+2h\"},{\"offset\":378,\"opcode\":\"move-object\",\"operands\":\"v2, v7\"},{\"offset\":380,\"opcode\":\"check-cast\",\"operands\":\"v2, Ljava/lang/CharSequence;\"},{\"offset\":384,\"opcode\":\"if-eqz\",\"operands\":\"v2, +00bh\"},{\"offset\":388,\"opcode\":\"invoke-static\",\"operands\":\"v2, Lkotlin/text/StringsKt;->isBlank(Ljava/lang/CharSequence;)Z\"},{\"offset\":394,\"opcode\":\"move-result\",\"operands\":\"v2\"},{\"offset\":396,\"opcode\":\"if-eqz\",\"operands\":\"v2, +003h\"},{\"offset\":400,\"opcode\":\"goto\",\"operands\":\"+3h\"},{\"offset\":402,\"opcode\":\"const/4\",\"operands\":\"v2, 0\"},{\"offset\":404,\"opcode\":\"goto\",\"operands\":\"+2h\"},{\"offset\":406,\"opcode\":\"const/4\",\"operands\":\"v2, 1\"},{\"offset\":408,\"opcode\":\"if-nez\",\"operands\":\"v2, +017h\"},{\"offset\":412,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":418,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":420,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":426,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/content/Intent;->getData()Landroid/net/Uri;\"},{\"offset\":432,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":434,\"opcode\":\"if-eqz\",\"operands\":\"v2, +006h\"},{\"offset\":438,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v6, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;\"},{\"offset\":444,\"opcode\":\"move-result-object\",\"operands\":\"v7\"},{\"offset\":446,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, v7, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V\"},{\"offset\":452,\"opcode\":\"goto\",\"operands\":\"+36h\"},{\"offset\":454,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":460,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":462,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":468,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;\"},{\"offset\":474,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":476,\"opcode\":\"if-eqz\",\"operands\":\"v2, +007h\"},{\"offset\":480,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v6, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;\"},{\"offset\":486,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":488,\"opcode\":\"goto\",\"operands\":\"+2h\"},{\"offset\":490,\"opcode\":\"move-object\",\"operands\":\"v2, v7\"},{\"offset\":492,\"opcode\":\"check-cast\",\"operands\":\"v2, Ljava/lang/CharSequence;\"},{\"offset\":496,\"opcode\":\"if-eqz\",\"operands\":\"v2, +00ah\"},{\"offset\":500,\"opcode\":\"invoke-interface\",\"operands\":\"v2, Ljava/lang/CharSequence;->length()I\"},{\"offset\":506,\"opcode\":\"move-result\",\"operands\":\"v2\"},{\"offset\":508,\"opcode\":\"if-nez\",\"operands\":\"v2, +003h\"},{\"offset\":512,\"opcode\":\"goto\",\"operands\":\"+2h\"},{\"offset\":514,\"opcode\":\"const/4\",\"operands\":\"v4, 0\"},{\"offset\":516,\"opcode\":\"if-nez\",\"operands\":\"v4, +016h\"},{\"offset\":520,\"opcode\":\"invoke-virtual\",\"operands\":\"v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;\"},{\"offset\":526,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":528,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":534,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;\"},{\"offset\":540,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":542,\"opcode\":\"if-eqz\",\"operands\":\"v2, +006h\"},{\"offset\":546,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v6, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;\"},{\"offset\":552,\"opcode\":\"move-result-object\",\"operands\":\"v7\"},{\"offset\":554,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, v7, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V\"},{\"offset\":560,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":562,\"opcode\":\"return-void\",\"operands\":\"\"}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "class_name": "Lcom/insecureshop/WebView2Activity;",
+          "method_name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "dex_name": "classes.dex",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "invoke-super",
+              "operands": "v8, v9, Landroidx/appcompat/app/AppCompatActivity;->onCreate(Landroid/os/Bundle;)V"
+            },
+            {
+              "offset": 6,
+              "opcode": "const",
+              "operands": "v0, 2131492900"
+            },
+            {
+              "offset": 12,
+              "opcode": "invoke-virtual",
+              "operands": "v8, v0, Lcom/insecureshop/WebView2Activity;->setContentView(I)V"
+            },
+            {
+              "offset": 18,
+              "opcode": "sget",
+              "operands": "v0, Lcom/insecureshop/R$id;->toolbar I"
+            },
+            {
+              "offset": 22,
+              "opcode": "invoke-virtual",
+              "operands": "v8, v0, Lcom/insecureshop/WebView2Activity;->_$_findCachedViewById(I)Landroid/view/View;"
+            },
+            {
+              "offset": 28,
+              "opcode": "move-result-object",
+              "operands": "v0"
+            },
+            {
+              "offset": 30,
+              "opcode": "check-cast",
+              "operands": "v0, Landroidx/appcompat/widget/Toolbar;"
+            },
+            {
+              "offset": 34,
+              "opcode": "invoke-virtual",
+              "operands": "v8, v0, Lcom/insecureshop/WebView2Activity;->setSupportActionBar(Landroidx/appcompat/widget/Toolbar;)V"
+            },
+            {
+              "offset": 40,
+              "opcode": "const",
+              "operands": "v0, 2131755111"
+            },
+            {
+              "offset": 46,
+              "opcode": "invoke-virtual",
+              "operands": "v8, v0, Lcom/insecureshop/WebView2Activity;->getString(I)Ljava/lang/String;"
+            },
+            {
+              "offset": 52,
+              "opcode": "move-result-object",
+              "operands": "v0"
+            },
+            {
+              "offset": 54,
+              "opcode": "check-cast",
+              "operands": "v0, Ljava/lang/CharSequence;"
+            },
+            {
+              "offset": 58,
+              "opcode": "invoke-virtual",
+              "operands": "v8, v0, Lcom/insecureshop/WebView2Activity;->setTitle(Ljava/lang/CharSequence;)V"
+            },
+            {
+              "offset": 64,
+              "opcode": "invoke-virtual",
+              "operands": "v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;"
+            },
+            {
+              "offset": 70,
+              "opcode": "move-result-object",
+              "operands": "v0"
+            },
+            {
+              "offset": 72,
+              "opcode": "const-string",
+              "operands": "v1, \"extra_intent\""
+            },
+            {
+              "offset": 76,
+              "opcode": "invoke-virtual",
+              "operands": "v0, v1, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;"
+            },
+            {
+              "offset": 82,
+              "opcode": "move-result-object",
+              "operands": "v0"
+            },
+            {
+              "offset": 84,
+              "opcode": "check-cast",
+              "operands": "v0, Landroid/content/Intent;"
+            },
+            {
+              "offset": 88,
+              "opcode": "if-eqz",
+              "operands": "v0, +009h"
+            },
+            {
+              "offset": 92,
+              "opcode": "invoke-virtual",
+              "operands": "v8, v0, Lcom/insecureshop/WebView2Activity;->startActivity(Landroid/content/Intent;)V"
+            },
+            {
+              "offset": 98,
+              "opcode": "invoke-virtual",
+              "operands": "v8, Lcom/insecureshop/WebView2Activity;->finish()V"
+            },
+            {
+              "offset": 104,
+              "opcode": "return-void",
+              "operands": ""
+            },
+            {
+              "offset": 106,
+              "opcode": "const",
+              "operands": "v1, 2131296586"
+            },
+            {
+              "offset": 112,
+              "opcode": "invoke-virtual",
+              "operands": "v8, v1, Lcom/insecureshop/WebView2Activity;->findViewById(I)Landroid/view/View;"
+            },
+            {
+              "offset": 118,
+              "opcode": "move-result-object",
+              "operands": "v1"
+            },
+            {
+              "offset": 120,
+              "opcode": "check-cast",
+              "operands": "v1, Landroid/webkit/WebView;"
+            },
+            {
+              "offset": 124,
+              "opcode": "const-string",
+              "operands": "v2, \"webview\""
+            },
+            {
+              "offset": 128,
+              "opcode": "invoke-static",
+              "operands": "v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 134,
+              "opcode": "invoke-virtual",
+              "operands": "v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;"
+            },
+            {
+              "offset": 140,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 142,
+              "opcode": "const-string",
+              "operands": "v3, \"webview.settings\""
+            },
+            {
+              "offset": 146,
+              "opcode": "invoke-static",
+              "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 152,
+              "opcode": "const/4",
+              "operands": "v4, 1"
+            },
+            {
+              "offset": 154,
+              "opcode": "invoke-virtual",
+              "operands": "v2, v4, Landroid/webkit/WebSettings;->setJavaScriptEnabled(Z)V"
+            },
+            {
+              "offset": 160,
+              "opcode": "invoke-virtual",
+              "operands": "v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;"
+            },
+            {
+              "offset": 166,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 168,
+              "opcode": "invoke-static",
+              "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 174,
+              "opcode": "invoke-virtual",
+              "operands": "v2, v4, Landroid/webkit/WebSettings;->setLoadWithOverviewMode(Z)V"
+            },
+            {
+              "offset": 180,
+              "opcode": "invoke-virtual",
+              "operands": "v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;"
+            },
+            {
+              "offset": 186,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 188,
+              "opcode": "invoke-static",
+              "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 194,
+              "opcode": "invoke-virtual",
+              "operands": "v2, v4, Landroid/webkit/WebSettings;->setUseWideViewPort(Z)V"
+            },
+            {
+              "offset": 200,
+              "opcode": "invoke-virtual",
+              "operands": "v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;"
+            },
+            {
+              "offset": 206,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 208,
+              "opcode": "invoke-static",
+              "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 214,
+              "opcode": "invoke-virtual",
+              "operands": "v2, v4, Landroid/webkit/WebSettings;->setAllowUniversalAccessFromFileURLs(Z)V"
+            },
+            {
+              "offset": 220,
+              "opcode": "invoke-virtual",
+              "operands": "v1, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;"
+            },
+            {
+              "offset": 226,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 228,
+              "opcode": "invoke-static",
+              "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 234,
+              "opcode": "iget-object",
+              "operands": "v3, v8, Lcom/insecureshop/WebView2Activity;->USER_AGENT Ljava/lang/String;"
+            },
+            {
+              "offset": 238,
+              "opcode": "invoke-virtual",
+              "operands": "v2, v3, Landroid/webkit/WebSettings;->setUserAgentString(Ljava/lang/String;)V"
+            },
+            {
+              "offset": 244,
+              "opcode": "invoke-virtual",
+              "operands": "v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;"
+            },
+            {
+              "offset": 250,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 252,
+              "opcode": "const-string",
+              "operands": "v3, \"intent\""
+            },
+            {
+              "offset": 256,
+              "opcode": "invoke-static",
+              "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 262,
+              "opcode": "invoke-virtual",
+              "operands": "v2, Landroid/content/Intent;->getDataString()Ljava/lang/String;"
+            },
+            {
+              "offset": 268,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 270,
+              "opcode": "check-cast",
+              "operands": "v2, Ljava/lang/CharSequence;"
+            },
+            {
+              "offset": 274,
+              "opcode": "const/4",
+              "operands": "v5, 0"
+            },
+            {
+              "offset": 276,
+              "opcode": "if-eqz",
+              "operands": "v2, +00bh"
+            },
+            {
+              "offset": 280,
+              "opcode": "invoke-static",
+              "operands": "v2, Lkotlin/text/StringsKt;->isBlank(Ljava/lang/CharSequence;)Z"
+            },
+            {
+              "offset": 286,
+              "opcode": "move-result",
+              "operands": "v2"
+            },
+            {
+              "offset": 288,
+              "opcode": "if-eqz",
+              "operands": "v2, +003h"
+            },
+            {
+              "offset": 292,
+              "opcode": "goto",
+              "operands": "+3h"
+            },
+            {
+              "offset": 294,
+              "opcode": "const/4",
+              "operands": "v2, 0"
+            },
+            {
+              "offset": 296,
+              "opcode": "goto",
+              "operands": "+2h"
+            },
+            {
+              "offset": 298,
+              "opcode": "const/4",
+              "operands": "v2, 1"
+            },
+            {
+              "offset": 300,
+              "opcode": "if-nez",
+              "operands": "v2, +012h"
+            },
+            {
+              "offset": 304,
+              "opcode": "invoke-virtual",
+              "operands": "v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;"
+            },
+            {
+              "offset": 310,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 312,
+              "opcode": "invoke-static",
+              "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 318,
+              "opcode": "invoke-virtual",
+              "operands": "v2, Landroid/content/Intent;->getDataString()Ljava/lang/String;"
+            },
+            {
+              "offset": 324,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 326,
+              "opcode": "invoke-virtual",
+              "operands": "v1, v2, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V"
+            },
+            {
+              "offset": 332,
+              "opcode": "goto/16",
+              "operands": "+072h"
+            },
+            {
+              "offset": 336,
+              "opcode": "invoke-virtual",
+              "operands": "v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;"
+            },
+            {
+              "offset": 342,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 344,
+              "opcode": "invoke-static",
+              "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 350,
+              "opcode": "invoke-virtual",
+              "operands": "v2, Landroid/content/Intent;->getData()Landroid/net/Uri;"
+            },
+            {
+              "offset": 356,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 358,
+              "opcode": "const-string",
+              "operands": "v6, \"url\""
+            },
+            {
+              "offset": 362,
+              "opcode": "const/4",
+              "operands": "v7, 0"
+            },
+            {
+              "offset": 364,
+              "opcode": "if-eqz",
+              "operands": "v2, +007h"
+            },
+            {
+              "offset": 368,
+              "opcode": "invoke-virtual",
+              "operands": "v2, v6, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;"
+            },
+            {
+              "offset": 374,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 376,
+              "opcode": "goto",
+              "operands": "+2h"
+            },
+            {
+              "offset": 378,
+              "opcode": "move-object",
+              "operands": "v2, v7"
+            },
+            {
+              "offset": 380,
+              "opcode": "check-cast",
+              "operands": "v2, Ljava/lang/CharSequence;"
+            },
+            {
+              "offset": 384,
+              "opcode": "if-eqz",
+              "operands": "v2, +00bh"
+            },
+            {
+              "offset": 388,
+              "opcode": "invoke-static",
+              "operands": "v2, Lkotlin/text/StringsKt;->isBlank(Ljava/lang/CharSequence;)Z"
+            },
+            {
+              "offset": 394,
+              "opcode": "move-result",
+              "operands": "v2"
+            },
+            {
+              "offset": 396,
+              "opcode": "if-eqz",
+              "operands": "v2, +003h"
+            },
+            {
+              "offset": 400,
+              "opcode": "goto",
+              "operands": "+3h"
+            },
+            {
+              "offset": 402,
+              "opcode": "const/4",
+              "operands": "v2, 0"
+            },
+            {
+              "offset": 404,
+              "opcode": "goto",
+              "operands": "+2h"
+            },
+            {
+              "offset": 406,
+              "opcode": "const/4",
+              "operands": "v2, 1"
+            },
+            {
+              "offset": 408,
+              "opcode": "if-nez",
+              "operands": "v2, +017h"
+            },
+            {
+              "offset": 412,
+              "opcode": "invoke-virtual",
+              "operands": "v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;"
+            },
+            {
+              "offset": 418,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 420,
+              "opcode": "invoke-static",
+              "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 426,
+              "opcode": "invoke-virtual",
+              "operands": "v2, Landroid/content/Intent;->getData()Landroid/net/Uri;"
+            },
+            {
+              "offset": 432,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 434,
+              "opcode": "if-eqz",
+              "operands": "v2, +006h"
+            },
+            {
+              "offset": 438,
+              "opcode": "invoke-virtual",
+              "operands": "v2, v6, Landroid/net/Uri;->getQueryParameter(Ljava/lang/String;)Ljava/lang/String;"
+            },
+            {
+              "offset": 444,
+              "opcode": "move-result-object",
+              "operands": "v7"
+            },
+            {
+              "offset": 446,
+              "opcode": "invoke-virtual",
+              "operands": "v1, v7, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V"
+            },
+            {
+              "offset": 452,
+              "opcode": "goto",
+              "operands": "+36h"
+            },
+            {
+              "offset": 454,
+              "opcode": "invoke-virtual",
+              "operands": "v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;"
+            },
+            {
+              "offset": 460,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 462,
+              "opcode": "invoke-static",
+              "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 468,
+              "opcode": "invoke-virtual",
+              "operands": "v2, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+            },
+            {
+              "offset": 474,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 476,
+              "opcode": "if-eqz",
+              "operands": "v2, +007h"
+            },
+            {
+              "offset": 480,
+              "opcode": "invoke-virtual",
+              "operands": "v2, v6, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;"
+            },
+            {
+              "offset": 486,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 488,
+              "opcode": "goto",
+              "operands": "+2h"
+            },
+            {
+              "offset": 490,
+              "opcode": "move-object",
+              "operands": "v2, v7"
+            },
+            {
+              "offset": 492,
+              "opcode": "check-cast",
+              "operands": "v2, Ljava/lang/CharSequence;"
+            },
+            {
+              "offset": 496,
+              "opcode": "if-eqz",
+              "operands": "v2, +00ah"
+            },
+            {
+              "offset": 500,
+              "opcode": "invoke-interface",
+              "operands": "v2, Ljava/lang/CharSequence;->length()I"
+            },
+            {
+              "offset": 506,
+              "opcode": "move-result",
+              "operands": "v2"
+            },
+            {
+              "offset": 508,
+              "opcode": "if-nez",
+              "operands": "v2, +003h"
+            },
+            {
+              "offset": 512,
+              "opcode": "goto",
+              "operands": "+2h"
+            },
+            {
+              "offset": 514,
+              "opcode": "const/4",
+              "operands": "v4, 0"
+            },
+            {
+              "offset": 516,
+              "opcode": "if-nez",
+              "operands": "v4, +016h"
+            },
+            {
+              "offset": 520,
+              "opcode": "invoke-virtual",
+              "operands": "v8, Lcom/insecureshop/WebView2Activity;->getIntent()Landroid/content/Intent;"
+            },
+            {
+              "offset": 526,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 528,
+              "opcode": "invoke-static",
+              "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 534,
+              "opcode": "invoke-virtual",
+              "operands": "v2, Landroid/content/Intent;->getExtras()Landroid/os/Bundle;"
+            },
+            {
+              "offset": 540,
+              "opcode": "move-result-object",
+              "operands": "v2"
+            },
+            {
+              "offset": 542,
+              "opcode": "if-eqz",
+              "operands": "v2, +006h"
+            },
+            {
+              "offset": 546,
+              "opcode": "invoke-virtual",
+              "operands": "v2, v6, Landroid/os/Bundle;->getString(Ljava/lang/String;)Ljava/lang/String;"
+            },
+            {
+              "offset": 552,
+              "opcode": "move-result-object",
+              "operands": "v7"
+            },
+            {
+              "offset": 554,
+              "opcode": "invoke-virtual",
+              "operands": "v1, v7, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V"
+            },
+            {
+              "offset": 560,
+              "opcode": "nop",
+              "operands": ""
+            },
+            {
+              "offset": 562,
+              "opcode": "return-void",
+              "operands": ""
+            }
+          ]
+        }
+      }
+    },
+    "isError": false,
+    "durationMs": 8
+  },
+  "created_at": "2026-12-29T11:52:21.133Z",
+  "source_tool": "mcp__asc_mcp__apk_disassemble_method"
+}

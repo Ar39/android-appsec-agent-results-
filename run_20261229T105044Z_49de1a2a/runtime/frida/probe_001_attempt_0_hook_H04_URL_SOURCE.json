@@ -1,0 +1,97 @@
+{
+  "call_id": "066_frida_hook_method",
+  "tool": "mcp__frida_mobile_mcp__hook_method",
+  "args": {
+    "target": "com.insecureshop",
+    "session_id": "a04b796f-d431-4a73-ab65-2046646cb446",
+    "device": "9B071FFBA005TL",
+    "method": "android.net.Uri.getQueryParameter(java.lang.String)",
+    "log_args": true,
+    "log_retval": true,
+    "log_backtrace": true,
+    "spawn": false,
+    "response_format": "json"
+  },
+  "is_error": false,
+  "raw_result": {
+    "_meta": {
+      "evidence_id": "0243a4b5-fb83-4dc6-adfc-eb99f4be10b3",
+      "provenance": {
+        "untrusted_content": true,
+        "source": "analysis_target"
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": {\n    \"hook_id\": \"93cef983-1a8e-49a1-ba60-496f53c25f23\",\n    \"session_id\": \"a04b796f-d431-4a73-ab65-2046646cb446\",\n    \"script_id\": \"0347f4ef-43a5-40e6-bd58-16a33ac8e720\",\n    \"source_sha256\": \"e646d199ec890d1744f210ce86e9a4a291fefd122938f5d0b68fc216c9fb5377\",\n    \"pid\": 18393,\n    \"method\": \"android.net.Uri.getQueryParameter(java.lang.String)\",\n    \"hook_type\": \"java\",\n    \"status\": \"active\",\n    \"arg_types\": [\n      \"java.lang.String\"\n    ],\n    \"interceptor_options\": null,\n    \"message\": \"Hook installed on android.net.Uri.getQueryParameter(java.lang.String). Use get_messages to retrieve intercepted calls.\"\n  },\n  \"session_context\": {\n    \"device\": \"Pixel 4 XL (usb:9B071FFBA005TL)\",\n    \"platform\": \"android\",\n    \"active_sessions\": [\n      {\n        \"id\": \"a04b796f-d431-4a73-ab65-2046646cb446\",\n        \"target\": \"18393\",\n        \"pid\": 18393\n      }\n    ],\n    \"active_hooks\": 2,\n    \"active_oracles\": 0,\n    \"active_scripts\": 2,\n    \"last_detach\": null\n  },\n  \"suggested_next\": [\n    {\n      \"tool\": \"get_messages\",\n      \"args\": {\n        \"session_id\": \"a04b796f-d431-4a73-ab65-2046646cb446\"\n      },\n      \"reason\": \"Check for intercepted method calls\"\n    },\n    {\n      \"tool\": \"mobile_action\",\n      \"args\": {\n        \"action\": \"mobile_take_screenshot\"\n      },\n      \"reason\": \"See app state before triggering the hooked method\"\n    },\n    {\n      \"tool\": \"hook_method\",\n      \"reason\": \"Hook additional methods\"\n    },\n    {\n      \"tool\": \"stop_instrumentation\",\n      \"args\": {\n        \"session_id\": \"a04b796f-d431-4a73-ab65-2046646cb446\"\n      },\n      \"reason\": \"Remove all hooks when done\"\n    }\n  ],\n  \"evidence_id\": \"0243a4b5-fb83-4dc6-adfc-eb99f4be10b3\",\n  \"limitations\": [],\n  \"coverage\": {\n    \"status\": \"unknown\"\n  }\n}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "hook_id": "93cef983-1a8e-49a1-ba60-496f53c25f23",
+        "session_id": "a04b796f-d431-4a73-ab65-2046646cb446",
+        "script_id": "0347f4ef-43a5-40e6-bd58-16a33ac8e720",
+        "source_sha256": "e646d199ec890d1744f210ce86e9a4a291fefd122938f5d0b68fc216c9fb5377",
+        "pid": 18393,
+        "method": "android.net.Uri.getQueryParameter(java.lang.String)",
+        "hook_type": "java",
+        "status": "active",
+        "arg_types": [
+          "java.lang.String"
+        ],
+        "interceptor_options": null,
+        "message": "Hook installed on android.net.Uri.getQueryParameter(java.lang.String). Use get_messages to retrieve intercepted calls."
+      },
+      "session_context": {
+        "device": "Pixel 4 XL (usb:9B071FFBA005TL)",
+        "platform": "android",
+        "active_sessions": [
+          {
+            "id": "a04b796f-d431-4a73-ab65-2046646cb446",
+            "target": "18393",
+            "pid": 18393
+          }
+        ],
+        "active_hooks": 2,
+        "active_oracles": 0,
+        "active_scripts": 2,
+        "last_detach": null
+      },
+      "suggested_next": [
+        {
+          "tool": "get_messages",
+          "args": {
+            "session_id": "a04b796f-d431-4a73-ab65-2046646cb446"
+          },
+          "reason": "Check for intercepted method calls"
+        },
+        {
+          "tool": "mobile_action",
+          "args": {
+            "action": "mobile_take_screenshot"
+          },
+          "reason": "See app state before triggering the hooked method"
+        },
+        {
+          "tool": "hook_method",
+          "reason": "Hook additional methods"
+        },
+        {
+          "tool": "stop_instrumentation",
+          "args": {
+            "session_id": "a04b796f-d431-4a73-ab65-2046646cb446"
+          },
+          "reason": "Remove all hooks when done"
+        }
+      ],
+      "evidence_id": "0243a4b5-fb83-4dc6-adfc-eb99f4be10b3",
+      "limitations": [],
+      "coverage": {
+        "status": "unknown"
+      }
+    }
+  },
+  "created_at": "2026-12-29T10:51:35.798Z",
+  "source_tool": "mcp__frida_mobile_mcp__hook_method"
+}
