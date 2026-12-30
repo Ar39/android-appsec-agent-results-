@@ -1,0 +1,189 @@
+{
+  "probe_id": "probe_001",
+  "run_id": "run_20261230T070429Z_62c48e85",
+  "started_at": "2026-12-30T07:04:58.660Z",
+  "finished_at": "2026-12-30T07:05:10.624Z",
+  "session_id": "session_75ed1593aafe6277",
+  "frida_session_id": "c2bb9b36-13e3-49d1-b30f-9feb2f6f69fb",
+  "frida_pid": 18393,
+  "device_id": "9B071FFBA005TL",
+  "pid_before": [
+    {
+      "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+      "cmdline": "com.insecureshop",
+      "pid": 18393,
+      "start_ticks": 236008572
+    }
+  ],
+  "pid_after": [
+    {
+      "boot_id": "fe8f484b-87b7-4ca0-ae4a-7ceeffde2887",
+      "cmdline": "com.insecureshop",
+      "pid": 18393,
+      "start_ticks": 236008572
+    }
+  ],
+  "hook_status": "installed",
+  "hook_installations": [
+    {
+      "template_id": "H03_URL_LOAD",
+      "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+      "event_role": "sink",
+      "evidence_role": "url_sink",
+      "required": true,
+      "status": "installed",
+      "hook_id": "91db5b3f-d14d-43db-9792-e68fc66efd49",
+      "script_id": "fab96441-fee4-4c8f-8693-a3fc0d638dc6",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_001_attempt_0_hook_H03_URL_LOAD.json"
+    },
+    {
+      "template_id": "H04_URL_SOURCE",
+      "method": "android.net.Uri.getQueryParameter(java.lang.String)",
+      "event_role": "source",
+      "evidence_role": "untrusted_url_source",
+      "required": true,
+      "status": "installed",
+      "hook_id": "1326bfef-be33-4a49-9f30-a1af9cfb458e",
+      "script_id": "2fd5648b-f542-4ea0-a10c-a0a0fc510839",
+      "error": null,
+      "artifact_path": "runtime/frida/probe_001_attempt_0_hook_H04_URL_SOURCE.json"
+    }
+  ],
+  "hook_hits": [
+    {
+      "script_id": "2fd5648b-f542-4ea0-a10c-a0a0fc510839",
+      "script_name": "hook:android.net.Uri.getQueryParameter(java.lang.String)",
+      "index": 0,
+      "seq": 2,
+      "timestamp": 1798614303042,
+      "type": "hook_status",
+      "payload": {
+        "status": "hook_installed",
+        "method": "android.net.Uri.getQueryParameter(java.lang.String)",
+        "classResolved": true,
+        "overloads": 1
+      }
+    },
+    {
+      "script_id": "2fd5648b-f542-4ea0-a10c-a0a0fc510839",
+      "script_name": "hook:android.net.Uri.getQueryParameter(java.lang.String)",
+      "index": 1,
+      "seq": 3,
+      "timestamp": 1798614303415,
+      "type": "hook_invocation",
+      "payload": {
+        "method": "android.net.Uri.getQueryParameter(java.lang.String)",
+        "type": "java",
+        "threadId": 18393,
+        "args": [
+          "url"
+        ],
+        "retval": "https://example.com/android-appsec-canary/e5cc8b2eb755422481fc0bee?run_id=run_20261230T070429Z_62c48e85&probe_id=probe_001&nonce=e5cc8b2eb755422481fc0bee",
+        "backtrace": [
+          "java.lang.Exception",
+          "at android.net.Uri.getQueryParameter(Native Method)",
+          "at com.insecureshop.WebViewActivity.onCreate(WebViewActivity.kt:35)",
+          "at android.app.Activity.performCreate(Activity.java:8290)",
+          "at android.app.Activity.performCreate(Activity.java:8269)",
+          "at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)",
+          "at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3657)",
+          "at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3813)",
+          "at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)",
+          "at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)",
+          "at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)",
+          "at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2308)",
+          "at android.os.Handler.dispatchMessage(Handler.java:106)",
+          "at android.os.Looper.loopOnce(Looper.java:201)",
+          "at android.os.Looper.loop(Looper.java:288)",
+          "at android.app.ActivityThread.main(ActivityThread.java:7898)",
+          "at java.lang.reflect.Method.invoke(Native Method)",
+          "at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)",
+          "at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)"
+        ]
+      }
+    },
+    {
+      "script_id": "fab96441-fee4-4c8f-8693-a3fc0d638dc6",
+      "script_name": "hook:android.webkit.WebView.loadUrl(java.lang.String)",
+      "index": 1,
+      "seq": 4,
+      "timestamp": 1798614303423,
+      "type": "hook_invocation",
+      "payload": {
+        "method": "android.webkit.WebView.loadUrl(java.lang.String)",
+        "type": "java",
+        "threadId": 18393,
+        "args": [
+          "https://example.com/android-appsec-canary/e5cc8b2eb755422481fc0bee?run_id=run_20261230T070429Z_62c48e85&probe_id=probe_001&nonce=e5cc8b2eb755422481fc0bee"
+        ],
+        "backtrace": [
+          "java.lang.Exception",
+          "at android.webkit.WebView.loadUrl(Native Method)",
+          "at com.insecureshop.WebViewActivity.onCreate(WebViewActivity.kt:45)",
+          "at android.app.Activity.performCreate(Activity.java:8290)",
+          "at android.app.Activity.performCreate(Activity.java:8269)",
+          "at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1384)",
+          "at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3657)",
+          "at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3813)",
+          "at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:101)",
+          "at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)",
+          "at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)",
+          "at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2308)",
+          "at android.os.Handler.dispatchMessage(Handler.java:106)",
+          "at android.os.Looper.loopOnce(Looper.java:201)",
+          "at android.os.Looper.loop(Looper.java:288)",
+          "at android.app.ActivityThread.main(ActivityThread.java:7898)",
+          "at java.lang.reflect.Method.invoke(Native Method)",
+          "at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)",
+          "at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)"
+        ]
+      }
+    }
+  ],
+  "trigger_status": "success",
+  "process_changed": false,
+  "process_change": {
+    "created_at": "2026-12-30T07:05:10.393008+00:00",
+    "exited": [],
+    "pid_after": [
+      18393
+    ],
+    "pid_before": [
+      18393
+    ],
+    "process_changed": false,
+    "same_pid_reused": false,
+    "session_id": "session_75ed1593aafe6277",
+    "source_tool": "session-trigger",
+    "started": [],
+    "status": "success",
+    "process": {
+      "exit_code": 0,
+      "killed": false,
+      "truncated": false,
+      "stderr": ""
+    }
+  },
+  "artifact_paths": [
+    "runtime/probes/probe_001_attempt_0_before.json",
+    "runtime/frida/probe_001_attempt_0_processes.json",
+    "runtime/frida/probe_001_attempt_0_attach.json",
+    "runtime/frida/probe_001_attempt_0_hook_H03_URL_LOAD.json",
+    "runtime/frida/probe_001_attempt_0_hook_H04_URL_SOURCE.json",
+    "runtime/frida/probe_001_attempt_0_messages_initial.json",
+    "runtime/probes/probe_001_attempt_0_trigger.json",
+    "runtime/frida/probe_001_attempt_0_messages.json",
+    "runtime/frida/probe_001_attempt_0_messages_late.json",
+    "runtime/probes/probe_001_attempt_0_after.json",
+    "runtime/probes/probe_001_attempt_0_process_change.json",
+    "runtime/frida/probe_001_attempt_0_evidence_export.json",
+    "runtime/frida/probe_001_attempt_0_evidence.json",
+    "runtime/frida/probe_001_attempt_0_detach.json"
+  ],
+  "limitations": [],
+  "retry_count": 0,
+  "status": "REACHED",
+  "created_at": "2026-12-30T07:05:10.624Z",
+  "source_tool": "pi-planner"
+}

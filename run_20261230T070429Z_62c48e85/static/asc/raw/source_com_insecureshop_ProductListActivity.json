@@ -1,0 +1,603 @@
+{
+  "call_id": "059_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "SOTn0ybG2anspMmv4A5J-igH",
+    "class_name": "com.insecureshop.ProductListActivity"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Lcom/insecureshop/ProductListActivity;\",\"dex_name\":\"classes.dex\",\"source\":\"package com.insecureshop;\\npublic final class ProductListActivity extends androidx.appcompat.app.AppCompatActivity {\\n    private java.util.HashMap _$_findViewCache;\\n    private final com.insecureshop.broadcast.ProductDetailBroadCast productDetailBroadCast;\\n\\n    public ProductListActivity()\\n    {\\n        this.productDetailBroadCast = new com.insecureshop.broadcast.ProductDetailBroadCast();\\n        return;\\n    }\\n\\n    public android.view.View _$_findCachedViewById(int p3)\\n    {\\n        if (this._$_findViewCache == null) {\\n            this._$_findViewCache = new java.util.HashMap();\\n        }\\n        android.view.View v0_1 = ((android.view.View) this._$_findViewCache.get(Integer.valueOf(p3));\\n        if (v0_1 == null) {\\n            v0_1 = this.findViewById(p3);\\n            this._$_findViewCache.put(Integer.valueOf(p3), v0_1);\\n        }\\n        return v0_1;\\n    }\\n\\n    public void _$_clearFindViewByIdCache()\\n    {\\n        java.util.HashMap v0 = this._$_findViewCache;\\n        if (v0 != null) {\\n            v0.clear();\\n        }\\n        return;\\n    }\\n\\n    protected void onCreate(android.os.Bundle p8)\\n    {\\n        super.onCreate(p8);\\n        com.insecureshop.ProductAdapter v1_5 = this.getApplicationContext();\\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_5, \\\"applicationContext\\\");\\n        if (!android.text.TextUtils.isEmpty(((CharSequence) com.insecureshop.util.Prefs.INSTANCE.getInstance(v1_5).getUsername())) {\\n            this.setContentView(2131492899);\\n            this.setSupportActionBar(((androidx.appcompat.widget.Toolbar) this._$_findCachedViewById(com.insecureshop.R$id.toolbar));\\n            this.registerReceiver(((android.content.BroadcastReceiver) this.productDetailBroadCast, new android.content.IntentFilter(\\\"com.insecureshop.action.PRODUCT_DETAIL\\\"));\\n            com.insecureshop.ProductAdapter v1_4 = new com.insecureshop.ProductAdapter();\\n            java.util.List v2_2 = ((androidx.recyclerview.widget.RecyclerView) this._$_findCachedViewById(com.insecureshop.R$id.recyclerview);\\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_2, \\\"recyclerview\\\");\\n            v2_2.setLayoutManager(((androidx.recyclerview.widget.RecyclerView$LayoutManager) new androidx.recyclerview.widget.GridLayoutManager(this.getApplicationContext(), 2));\\n            java.util.List v2_6 = ((androidx.recyclerview.widget.RecyclerView) this._$_findCachedViewById(com.insecureshop.R$id.recyclerview);\\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_6, \\\"recyclerview\\\");\\n            v2_6.setAdapter(((androidx.recyclerview.widget.RecyclerView$Adapter) v1_4);\\n            v1_4.setProductList(com.insecureshop.util.Util.INSTANCE.getProductsPrefs(((android.content.Context) this));\\n            v1_4.notifyDataSetChanged();\\n            return;\\n        } else {\\n            this.startActivity(new android.content.Intent(((android.content.Context) this, com.insecureshop.LoginActivity));\\n            this.finish();\\n            return;\\n        }\\n    }\\n\\n    public boolean onCreateOptionsMenu(android.view.Menu p3)\\n    {\\n        this.getMenuInflater().inflate(2131558400, p3);\\n        return 1;\\n    }\\n\\n    public boolean onOptionsItemSelected(android.view.MenuItem p4)\\n    {\\n        kotlin.jvm.internal.Intrinsics.checkParameterIsNotNull(p4, \\\"item\\\");\\n        super.onOptionsItemSelected(p4);\\n        if (p4.getItemId() == 2131296422) {\\n            android.content.Context v1_9 = this.getApplicationContext();\\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_9, \\\"applicationContext\\\");\\n            com.insecureshop.util.Prefs.INSTANCE.getInstance(v1_9).clearAll();\\n            this.startActivity(new android.content.Intent(((android.content.Context) this, com.insecureshop.LoginActivity));\\n            this.finish();\\n        }\\n        if (p4.getItemId() == 2131296337) {\\n            this.startActivity(new android.content.Intent(((android.content.Context) this, com.insecureshop.CartListActivity));\\n        }\\n        if (p4.getItemId() == 2131296266) {\\n            this.startActivity(new android.content.Intent(((android.content.Context) this, com.insecureshop.AboutUsActivity));\\n        }\\n        return 1;\\n    }\\n}\\n\",\"member_references\":[{\"start\":146,\"end\":162,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":true},{\"start\":232,\"end\":254,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"productDetailBroadCast\",\"descriptor\":\"Lcom/insecureshop/broadcast/ProductDetailBroadCast;\",\"declaration\":true},{\"start\":268,\"end\":287,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":309,\"end\":331,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"productDetailBroadCast\",\"descriptor\":\"Lcom/insecureshop/broadcast/ProductDetailBroadCast;\",\"declaration\":false},{\"start\":443,\"end\":464,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"_$_findCachedViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":true},{\"start\":496,\"end\":512,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":541,\"end\":557,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":654,\"end\":670,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":671,\"end\":674,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":683,\"end\":690,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Integer;\",\"name\":\"valueOf\",\"descriptor\":\"(I)Ljava/lang/Integer;\",\"declaration\":false},{\"start\":749,\"end\":761,\"kind\":\"method\",\"declaring_class\":\"Landroidx/fragment/app/FragmentActivity;\",\"name\":\"findViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":false},{\"start\":784,\"end\":800,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":801,\"end\":804,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"put\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":813,\"end\":820,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Integer;\",\"name\":\"valueOf\",\"descriptor\":\"(I)Ljava/lang/Integer;\",\"declaration\":false},{\"start\":887,\"end\":912,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"_$_clearFindViewByIdCache\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":957,\"end\":973,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":1016,\"end\":1021,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"clear\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":1077,\"end\":1085,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":1128,\"end\":1136,\"kind\":\"method\",\"declaring_class\":\"Landroidx/appcompat/app/AppCompatActivity;\",\"name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":1194,\"end\":1215,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"getApplicationContext\",\"descriptor\":\"()Landroid/content/Context;\",\"declaration\":false},{\"start\":1258,\"end\":1287,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":1353,\"end\":1360,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/TextUtils;\",\"name\":\"isEmpty\",\"descriptor\":\"(Ljava/lang/CharSequence;)Z\",\"declaration\":false},{\"start\":1405,\"end\":1413,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"INSTANCE\",\"descriptor\":\"Lcom/insecureshop/util/Prefs;\",\"declaration\":false},{\"start\":1414,\"end\":1425,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"getInstance\",\"descriptor\":\"(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;\",\"declaration\":false},{\"start\":1432,\"end\":1443,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"getUsername\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1467,\"end\":1481,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"setContentView\",\"descriptor\":\"(I)V\",\"declaration\":false},{\"start\":1512,\"end\":1531,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"setSupportActionBar\",\"descriptor\":\"(Landroidx/appcompat/widget/Toolbar;)V\",\"declaration\":false},{\"start\":1574,\"end\":1595,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"_$_findCachedViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":false},{\"start\":1618,\"end\":1625,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/R$id;\",\"name\":\"toolbar\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1646,\"end\":1662,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"registerReceiver\",\"descriptor\":\"(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":1705,\"end\":1727,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"productDetailBroadCast\",\"descriptor\":\"Lcom/insecureshop/broadcast/ProductDetailBroadCast;\",\"declaration\":false},{\"start\":1980,\"end\":2001,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"_$_findCachedViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":false},{\"start\":2024,\"end\":2036,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/R$id;\",\"name\":\"recyclerview\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":2082,\"end\":2111,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2152,\"end\":2168,\"kind\":\"method\",\"declaring_class\":\"Landroidx/recyclerview/widget/RecyclerView;\",\"name\":\"setLayoutManager\",\"descriptor\":\"(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V\",\"declaration\":false},{\"start\":2284,\"end\":2305,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"getApplicationContext\",\"descriptor\":\"()Landroid/content/Context;\",\"declaration\":false},{\"start\":2398,\"end\":2419,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"_$_findCachedViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":false},{\"start\":2442,\"end\":2454,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/R$id;\",\"name\":\"recyclerview\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":2500,\"end\":2529,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2570,\"end\":2580,\"kind\":\"method\",\"declaring_class\":\"Landroidx/recyclerview/widget/RecyclerView;\",\"name\":\"setAdapter\",\"descriptor\":\"(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V\",\"declaration\":false},{\"start\":2658,\"end\":2672,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductAdapter;\",\"name\":\"setProductList\",\"descriptor\":\"(Ljava/util/List;)V\",\"declaration\":false},{\"start\":2700,\"end\":2708,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/util/Util;\",\"name\":\"INSTANCE\",\"descriptor\":\"Lcom/insecureshop/util/Util;\",\"declaration\":false},{\"start\":2709,\"end\":2725,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Util;\",\"name\":\"getProductsPrefs\",\"descriptor\":\"(Landroid/content/Context;)Ljava/util/List;\",\"declaration\":false},{\"start\":2778,\"end\":2798,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductAdapter;\",\"name\":\"notifyDataSetChanged\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":2856,\"end\":2869,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"startActivity\",\"descriptor\":\"(Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":2981,\"end\":2987,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":3047,\"end\":3066,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"onCreateOptionsMenu\",\"descriptor\":\"(Landroid/view/Menu;)Z\",\"declaration\":true},{\"start\":3108,\"end\":3123,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"getMenuInflater\",\"descriptor\":\"()Landroid/view/MenuInflater;\",\"declaration\":false},{\"start\":3126,\"end\":3133,\"kind\":\"method\",\"declaring_class\":\"Landroid/view/MenuInflater;\",\"name\":\"inflate\",\"descriptor\":\"(ILandroid/view/Menu;)V\",\"declaration\":false},{\"start\":3195,\"end\":3216,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"onOptionsItemSelected\",\"descriptor\":\"(Landroid/view/MenuItem;)Z\",\"declaration\":true},{\"start\":3288,\"end\":3311,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkParameterIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":3339,\"end\":3360,\"kind\":\"method\",\"declaring_class\":\"Landroidx/appcompat/app/AppCompatActivity;\",\"name\":\"onOptionsItemSelected\",\"descriptor\":\"(Landroid/view/MenuItem;)Z\",\"declaration\":false},{\"start\":3381,\"end\":3390,\"kind\":\"method\",\"declaring_class\":\"Landroid/view/MenuItem;\",\"name\":\"getItemId\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":3458,\"end\":3479,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"getApplicationContext\",\"descriptor\":\"()Landroid/content/Context;\",\"declaration\":false},{\"start\":3526,\"end\":3555,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":3625,\"end\":3633,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"INSTANCE\",\"descriptor\":\"Lcom/insecureshop/util/Prefs;\",\"declaration\":false},{\"start\":3634,\"end\":3645,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"getInstance\",\"descriptor\":\"(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;\",\"declaration\":false},{\"start\":3652,\"end\":3660,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"clearAll\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":3681,\"end\":3694,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"startActivity\",\"descriptor\":\"(Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":3806,\"end\":3812,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":3841,\"end\":3850,\"kind\":\"method\",\"declaring_class\":\"Landroid/view/MenuItem;\",\"name\":\"getItemId\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":3887,\"end\":3900,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"startActivity\",\"descriptor\":\"(Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":4023,\"end\":4032,\"kind\":\"method\",\"declaring_class\":\"Landroid/view/MenuItem;\",\"name\":\"getItemId\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":4069,\"end\":4082,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/ProductListActivity;\",\"name\":\"startActivity\",\"descriptor\":\"(Landroid/content/Intent;)V\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Lcom/insecureshop/ProductListActivity;",
+      "dex_name": "classes.dex",
+      "source": "package com.insecureshop;\npublic final class ProductListActivity extends androidx.appcompat.app.AppCompatActivity {\n    private java.util.HashMap _$_findViewCache;\n    private final com.insecureshop.broadcast.ProductDetailBroadCast productDetailBroadCast;\n\n    public ProductListActivity()\n    {\n        this.productDetailBroadCast = new com.insecureshop.broadcast.ProductDetailBroadCast();\n        return;\n    }\n\n    public android.view.View _$_findCachedViewById(int p3)\n    {\n        if (this._$_findViewCache == null) {\n            this._$_findViewCache = new java.util.HashMap();\n        }\n        android.view.View v0_1 = ((android.view.View) this._$_findViewCache.get(Integer.valueOf(p3));\n        if (v0_1 == null) {\n            v0_1 = this.findViewById(p3);\n            this._$_findViewCache.put(Integer.valueOf(p3), v0_1);\n        }\n        return v0_1;\n    }\n\n    public void _$_clearFindViewByIdCache()\n    {\n        java.util.HashMap v0 = this._$_findViewCache;\n        if (v0 != null) {\n            v0.clear();\n        }\n        return;\n    }\n\n    protected void onCreate(android.os.Bundle p8)\n    {\n        super.onCreate(p8);\n        com.insecureshop.ProductAdapter v1_5 = this.getApplicationContext();\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_5, \"applicationContext\");\n        if (!android.text.TextUtils.isEmpty(((CharSequence) com.insecureshop.util.Prefs.INSTANCE.getInstance(v1_5).getUsername())) {\n            this.setContentView(2131492899);\n            this.setSupportActionBar(((androidx.appcompat.widget.Toolbar) this._$_findCachedViewById(com.insecureshop.R$id.toolbar));\n            this.registerReceiver(((android.content.BroadcastReceiver) this.productDetailBroadCast, new android.content.IntentFilter(\"com.insecureshop.action.PRODUCT_DETAIL\"));\n            com.insecureshop.ProductAdapter v1_4 = new com.insecureshop.ProductAdapter();\n            java.util.List v2_2 = ((androidx.recyclerview.widget.RecyclerView) this._$_findCachedViewById(com.insecureshop.R$id.recyclerview);\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_2, \"recyclerview\");\n            v2_2.setLayoutManager(((androidx.recyclerview.widget.RecyclerView$LayoutManager) new androidx.recyclerview.widget.GridLayoutManager(this.getApplicationContext(), 2));\n            java.util.List v2_6 = ((androidx.recyclerview.widget.RecyclerView) this._$_findCachedViewById(com.insecureshop.R$id.recyclerview);\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v2_6, \"recyclerview\");\n            v2_6.setAdapter(((androidx.recyclerview.widget.RecyclerView$Adapter) v1_4);\n            v1_4.setProductList(com.insecureshop.util.Util.INSTANCE.getProductsPrefs(((android.content.Context) this));\n            v1_4.notifyDataSetChanged();\n            return;\n        } else {\n            this.startActivity(new android.content.Intent(((android.content.Context) this, com.insecureshop.LoginActivity));\n            this.finish();\n            return;\n        }\n    }\n\n    public boolean onCreateOptionsMenu(android.view.Menu p3)\n    {\n        this.getMenuInflater().inflate(2131558400, p3);\n        return 1;\n    }\n\n    public boolean onOptionsItemSelected(android.view.MenuItem p4)\n    {\n        kotlin.jvm.internal.Intrinsics.checkParameterIsNotNull(p4, \"item\");\n        super.onOptionsItemSelected(p4);\n        if (p4.getItemId() == 2131296422) {\n            android.content.Context v1_9 = this.getApplicationContext();\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v1_9, \"applicationContext\");\n            com.insecureshop.util.Prefs.INSTANCE.getInstance(v1_9).clearAll();\n            this.startActivity(new android.content.Intent(((android.content.Context) this, com.insecureshop.LoginActivity));\n            this.finish();\n        }\n        if (p4.getItemId() == 2131296337) {\n            this.startActivity(new android.content.Intent(((android.content.Context) this, com.insecureshop.CartListActivity));\n        }\n        if (p4.getItemId() == 2131296266) {\n            this.startActivity(new android.content.Intent(((android.content.Context) this, com.insecureshop.AboutUsActivity));\n        }\n        return 1;\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 146,
+          "end": 162,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": true
+        },
+        {
+          "start": 232,
+          "end": 254,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "productDetailBroadCast",
+          "descriptor": "Lcom/insecureshop/broadcast/ProductDetailBroadCast;",
+          "declaration": true
+        },
+        {
+          "start": 268,
+          "end": 287,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 309,
+          "end": 331,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "productDetailBroadCast",
+          "descriptor": "Lcom/insecureshop/broadcast/ProductDetailBroadCast;",
+          "declaration": false
+        },
+        {
+          "start": 443,
+          "end": 464,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "_$_findCachedViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": true
+        },
+        {
+          "start": 496,
+          "end": 512,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 541,
+          "end": 557,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 654,
+          "end": 670,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 671,
+          "end": 674,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "get",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 683,
+          "end": 690,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Integer;",
+          "name": "valueOf",
+          "descriptor": "(I)Ljava/lang/Integer;",
+          "declaration": false
+        },
+        {
+          "start": 749,
+          "end": 761,
+          "kind": "method",
+          "declaring_class": "Landroidx/fragment/app/FragmentActivity;",
+          "name": "findViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": false
+        },
+        {
+          "start": 784,
+          "end": 800,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 801,
+          "end": 804,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "put",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 813,
+          "end": 820,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Integer;",
+          "name": "valueOf",
+          "descriptor": "(I)Ljava/lang/Integer;",
+          "declaration": false
+        },
+        {
+          "start": 887,
+          "end": 912,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "_$_clearFindViewByIdCache",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 957,
+          "end": 973,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 1016,
+          "end": 1021,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "clear",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 1077,
+          "end": 1085,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": true
+        },
+        {
+          "start": 1128,
+          "end": 1136,
+          "kind": "method",
+          "declaring_class": "Landroidx/appcompat/app/AppCompatActivity;",
+          "name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 1194,
+          "end": 1215,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "getApplicationContext",
+          "descriptor": "()Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 1258,
+          "end": 1287,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 1353,
+          "end": 1360,
+          "kind": "method",
+          "declaring_class": "Landroid/text/TextUtils;",
+          "name": "isEmpty",
+          "descriptor": "(Ljava/lang/CharSequence;)Z",
+          "declaration": false
+        },
+        {
+          "start": 1405,
+          "end": 1413,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "INSTANCE",
+          "descriptor": "Lcom/insecureshop/util/Prefs;",
+          "declaration": false
+        },
+        {
+          "start": 1414,
+          "end": 1425,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "getInstance",
+          "descriptor": "(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;",
+          "declaration": false
+        },
+        {
+          "start": 1432,
+          "end": 1443,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "getUsername",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1467,
+          "end": 1481,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "setContentView",
+          "descriptor": "(I)V",
+          "declaration": false
+        },
+        {
+          "start": 1512,
+          "end": 1531,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "setSupportActionBar",
+          "descriptor": "(Landroidx/appcompat/widget/Toolbar;)V",
+          "declaration": false
+        },
+        {
+          "start": 1574,
+          "end": 1595,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "_$_findCachedViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": false
+        },
+        {
+          "start": 1618,
+          "end": 1625,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/R$id;",
+          "name": "toolbar",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 1646,
+          "end": 1662,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "registerReceiver",
+          "descriptor": "(Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1705,
+          "end": 1727,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "productDetailBroadCast",
+          "descriptor": "Lcom/insecureshop/broadcast/ProductDetailBroadCast;",
+          "declaration": false
+        },
+        {
+          "start": 1980,
+          "end": 2001,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "_$_findCachedViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": false
+        },
+        {
+          "start": 2024,
+          "end": 2036,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/R$id;",
+          "name": "recyclerview",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 2082,
+          "end": 2111,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2152,
+          "end": 2168,
+          "kind": "method",
+          "declaring_class": "Landroidx/recyclerview/widget/RecyclerView;",
+          "name": "setLayoutManager",
+          "descriptor": "(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V",
+          "declaration": false
+        },
+        {
+          "start": 2284,
+          "end": 2305,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "getApplicationContext",
+          "descriptor": "()Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 2398,
+          "end": 2419,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "_$_findCachedViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": false
+        },
+        {
+          "start": 2442,
+          "end": 2454,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/R$id;",
+          "name": "recyclerview",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 2500,
+          "end": 2529,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2570,
+          "end": 2580,
+          "kind": "method",
+          "declaring_class": "Landroidx/recyclerview/widget/RecyclerView;",
+          "name": "setAdapter",
+          "descriptor": "(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V",
+          "declaration": false
+        },
+        {
+          "start": 2658,
+          "end": 2672,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductAdapter;",
+          "name": "setProductList",
+          "descriptor": "(Ljava/util/List;)V",
+          "declaration": false
+        },
+        {
+          "start": 2700,
+          "end": 2708,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/util/Util;",
+          "name": "INSTANCE",
+          "descriptor": "Lcom/insecureshop/util/Util;",
+          "declaration": false
+        },
+        {
+          "start": 2709,
+          "end": 2725,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Util;",
+          "name": "getProductsPrefs",
+          "descriptor": "(Landroid/content/Context;)Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 2778,
+          "end": 2798,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductAdapter;",
+          "name": "notifyDataSetChanged",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 2856,
+          "end": 2869,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "startActivity",
+          "descriptor": "(Landroid/content/Intent;)V",
+          "declaration": false
+        },
+        {
+          "start": 2981,
+          "end": 2987,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "finish",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 3047,
+          "end": 3066,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "onCreateOptionsMenu",
+          "descriptor": "(Landroid/view/Menu;)Z",
+          "declaration": true
+        },
+        {
+          "start": 3108,
+          "end": 3123,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "getMenuInflater",
+          "descriptor": "()Landroid/view/MenuInflater;",
+          "declaration": false
+        },
+        {
+          "start": 3126,
+          "end": 3133,
+          "kind": "method",
+          "declaring_class": "Landroid/view/MenuInflater;",
+          "name": "inflate",
+          "descriptor": "(ILandroid/view/Menu;)V",
+          "declaration": false
+        },
+        {
+          "start": 3195,
+          "end": 3216,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "onOptionsItemSelected",
+          "descriptor": "(Landroid/view/MenuItem;)Z",
+          "declaration": true
+        },
+        {
+          "start": 3288,
+          "end": 3311,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkParameterIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 3339,
+          "end": 3360,
+          "kind": "method",
+          "declaring_class": "Landroidx/appcompat/app/AppCompatActivity;",
+          "name": "onOptionsItemSelected",
+          "descriptor": "(Landroid/view/MenuItem;)Z",
+          "declaration": false
+        },
+        {
+          "start": 3381,
+          "end": 3390,
+          "kind": "method",
+          "declaring_class": "Landroid/view/MenuItem;",
+          "name": "getItemId",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 3458,
+          "end": 3479,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "getApplicationContext",
+          "descriptor": "()Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 3526,
+          "end": 3555,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 3625,
+          "end": 3633,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "INSTANCE",
+          "descriptor": "Lcom/insecureshop/util/Prefs;",
+          "declaration": false
+        },
+        {
+          "start": 3634,
+          "end": 3645,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "getInstance",
+          "descriptor": "(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;",
+          "declaration": false
+        },
+        {
+          "start": 3652,
+          "end": 3660,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "clearAll",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 3681,
+          "end": 3694,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "startActivity",
+          "descriptor": "(Landroid/content/Intent;)V",
+          "declaration": false
+        },
+        {
+          "start": 3806,
+          "end": 3812,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "finish",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 3841,
+          "end": 3850,
+          "kind": "method",
+          "declaring_class": "Landroid/view/MenuItem;",
+          "name": "getItemId",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 3887,
+          "end": 3900,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "startActivity",
+          "descriptor": "(Landroid/content/Intent;)V",
+          "declaration": false
+        },
+        {
+          "start": 4023,
+          "end": 4032,
+          "kind": "method",
+          "declaring_class": "Landroid/view/MenuItem;",
+          "name": "getItemId",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 4069,
+          "end": 4082,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/ProductListActivity;",
+          "name": "startActivity",
+          "descriptor": "(Landroid/content/Intent;)V",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-30T07:04:49.019Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

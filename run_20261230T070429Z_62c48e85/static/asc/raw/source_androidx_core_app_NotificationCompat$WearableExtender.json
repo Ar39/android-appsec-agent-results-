@@ -1,0 +1,2790 @@
+{
+  "call_id": "039_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "SOTn0ybG2anspMmv4A5J-igH",
+    "class_name": "androidx.core.app.NotificationCompat$WearableExtender"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.app;\\npublic final class NotificationCompat$WearableExtender implements androidx.core.app.NotificationCompat$Extender {\\n    private static final int DEFAULT_CONTENT_ICON_GRAVITY = 8388613;\\n    private static final int DEFAULT_FLAGS = 1;\\n    private static final int DEFAULT_GRAVITY = 80;\\n    private static final String EXTRA_WEARABLE_EXTENSIONS = \\\"android.wearable.EXTENSIONS\\\";\\n    private static final int FLAG_BIG_PICTURE_AMBIENT = 32;\\n    private static final int FLAG_CONTENT_INTENT_AVAILABLE_OFFLINE = 1;\\n    private static final int FLAG_HINT_AVOID_BACKGROUND_CLIPPING = 16;\\n    private static final int FLAG_HINT_CONTENT_INTENT_LAUNCHES_ACTIVITY = 64;\\n    private static final int FLAG_HINT_HIDE_ICON = 2;\\n    private static final int FLAG_HINT_SHOW_BACKGROUND_ONLY = 4;\\n    private static final int FLAG_START_SCROLL_BOTTOM = 8;\\n    private static final String KEY_ACTIONS = \\\"actions\\\";\\n    private static final String KEY_BACKGROUND = \\\"background\\\";\\n    private static final String KEY_BRIDGE_TAG = \\\"bridgeTag\\\";\\n    private static final String KEY_CONTENT_ACTION_INDEX = \\\"contentActionIndex\\\";\\n    private static final String KEY_CONTENT_ICON = \\\"contentIcon\\\";\\n    private static final String KEY_CONTENT_ICON_GRAVITY = \\\"contentIconGravity\\\";\\n    private static final String KEY_CUSTOM_CONTENT_HEIGHT = \\\"customContentHeight\\\";\\n    private static final String KEY_CUSTOM_SIZE_PRESET = \\\"customSizePreset\\\";\\n    private static final String KEY_DISMISSAL_ID = \\\"dismissalId\\\";\\n    private static final String KEY_DISPLAY_INTENT = \\\"displayIntent\\\";\\n    private static final String KEY_FLAGS = \\\"flags\\\";\\n    private static final String KEY_GRAVITY = \\\"gravity\\\";\\n    private static final String KEY_HINT_SCREEN_TIMEOUT = \\\"hintScreenTimeout\\\";\\n    private static final String KEY_PAGES = \\\"pages\\\";\\n    public static final int SCREEN_TIMEOUT_LONG = 255;\\n    public static final int SCREEN_TIMEOUT_SHORT = 0;\\n    public static final int SIZE_DEFAULT = 0;\\n    public static final int SIZE_FULL_SCREEN = 5;\\n    public static final int SIZE_LARGE = 4;\\n    public static final int SIZE_MEDIUM = 3;\\n    public static final int SIZE_SMALL = 2;\\n    public static final int SIZE_XSMALL = 1;\\n    public static final int UNSET_ACTION_INDEX = 255;\\n    private java.util.ArrayList mActions;\\n    private android.graphics.Bitmap mBackground;\\n    private String mBridgeTag;\\n    private int mContentActionIndex;\\n    private int mContentIcon;\\n    private int mContentIconGravity;\\n    private int mCustomContentHeight;\\n    private int mCustomSizePreset;\\n    private String mDismissalId;\\n    private android.app.PendingIntent mDisplayIntent;\\n    private int mFlags;\\n    private int mGravity;\\n    private int mHintScreenTimeout;\\n    private java.util.ArrayList mPages;\\n\\n    public NotificationCompat$WearableExtender()\\n    {\\n        this.mActions = new java.util.ArrayList();\\n        this.mFlags = 1;\\n        this.mPages = new java.util.ArrayList();\\n        this.mContentIconGravity = 8388613;\\n        this.mContentActionIndex = -1;\\n        this.mCustomSizePreset = 0;\\n        this.mGravity = 80;\\n        return;\\n    }\\n\\n    private static android.app.Notification$Action getActionFromActionCompat(androidx.core.app.NotificationCompat$Action p7)\\n    {\\n        int v0_1;\\n        if (android.os.Build$VERSION.SDK_INT < 23) {\\n            int v0_3 = p7.getIconCompat();\\n            android.os.Bundle v1_1 = 0;\\n            if ((v0_3 != 0) && (v0_3.getType() == 2)) {\\n                v1_1 = v0_3.getResId();\\n            }\\n            v0_1 = new android.app.Notification$Action$Builder(v1_1, p7.getTitle(), p7.getActionIntent());\\n        } else {\\n            androidx.core.app.RemoteInput[] v2_2;\\n            int v0_2 = p7.getIconCompat();\\n            if (v0_2 != 0) {\\n                v2_2 = v0_2.toIcon();\\n            } else {\\n                v2_2 = 0;\\n            }\\n            v0_1 = new android.app.Notification$Action$Builder(v2_2, p7.getTitle(), p7.getActionIntent());\\n        }\\n        android.os.Bundle v1_6;\\n        if (p7.getExtras() == null) {\\n            v1_6 = new android.os.Bundle();\\n        } else {\\n            v1_6 = new android.os.Bundle(p7.getExtras());\\n        }\\n        v1_6.putBoolean(\\\"android.support.allowGeneratedReplies\\\", p7.getAllowGeneratedReplies());\\n        if (android.os.Build$VERSION.SDK_INT >= 24) {\\n            v0_1.setAllowGeneratedReplies(p7.getAllowGeneratedReplies());\\n        }\\n        v0_1.addExtras(v1_6);\\n        androidx.core.app.RemoteInput[] v2_7 = p7.getRemoteInputs();\\n        if (v2_7 != null) {\\n            android.app.Notification$Action v3_4 = androidx.core.app.RemoteInput.fromCompat(v2_7);\\n            int v4_2 = v3_4.length;\\n            int v5 = 0;\\n            while (v5 < v4_2) {\\n                v0_1.addRemoteInput(v3_4[v5]);\\n                v5++;\\n            }\\n        }\\n        return v0_1.build();\\n    }\\n\\n    private void setFlag(int p3, boolean p4)\\n    {\\n        if (!p4) {\\n            this.mFlags = (this.mFlags & (p3 ^ -1));\\n        } else {\\n            this.mFlags = (this.mFlags | p3);\\n        }\\n        return;\\n    }\\n\\n    public NotificationCompat$WearableExtender(android.app.Notification p14)\\n    {\\n        int v6_0;\\n        this.mActions = new java.util.ArrayList();\\n        this.mFlags = 1;\\n        this.mPages = new java.util.ArrayList();\\n        this.mContentIconGravity = 8388613;\\n        this.mContentActionIndex = -1;\\n        this.mCustomSizePreset = 0;\\n        this.mGravity = 80;\\n        android.os.Bundle v5 = androidx.core.app.NotificationCompat.getExtras(p14);\\n        if (v5 == null) {\\n            v6_0 = 0;\\n        } else {\\n            v6_0 = v5.getBundle(\\\"android.wearable.EXTENSIONS\\\");\\n        }\\n        if (v6_0 != 0) {\\n            java.util.ArrayList v7_1 = v6_0.getParcelableArrayList(\\\"actions\\\");\\n            if ((android.os.Build$VERSION.SDK_INT >= 16) && (v7_1 != null)) {\\n                String v8_2 = new androidx.core.app.NotificationCompat$Action[v7_1.size()];\\n                int v10 = 0;\\n                while (v10 < v8_2.length) {\\n                    if (android.os.Build$VERSION.SDK_INT < 20) {\\n                        if (android.os.Build$VERSION.SDK_INT >= 16) {\\n                            v8_2[v10] = androidx.core.app.NotificationCompatJellybean.getActionFromBundle(((android.os.Bundle) v7_1.get(v10));\\n                        }\\n                    } else {\\n                        v8_2[v10] = androidx.core.app.NotificationCompat.getActionCompatFromAction(((android.app.Notification$Action) v7_1.get(v10));\\n                    }\\n                    v10++;\\n                }\\n                java.util.Collections.addAll(this.mActions, v8_2);\\n            }\\n            this.mFlags = v6_0.getInt(\\\"flags\\\", 1);\\n            this.mDisplayIntent = ((android.app.PendingIntent) v6_0.getParcelable(\\\"displayIntent\\\");\\n            android.app.Notification[] v0_8 = androidx.core.app.NotificationCompat.getNotificationArrayFromBundle(v6_0, \\\"pages\\\");\\n            if (v0_8 != null) {\\n                java.util.Collections.addAll(this.mPages, v0_8);\\n            }\\n            this.mBackground = ((android.graphics.Bitmap) v6_0.getParcelable(\\\"background\\\");\\n            this.mContentIcon = v6_0.getInt(\\\"contentIcon\\\");\\n            this.mContentIconGravity = v6_0.getInt(\\\"contentIconGravity\\\", 8388613);\\n            this.mContentActionIndex = v6_0.getInt(\\\"contentActionIndex\\\", -1);\\n            this.mCustomSizePreset = v6_0.getInt(\\\"customSizePreset\\\", 0);\\n            this.mCustomContentHeight = v6_0.getInt(\\\"customContentHeight\\\");\\n            this.mGravity = v6_0.getInt(\\\"gravity\\\", 80);\\n            this.mHintScreenTimeout = v6_0.getInt(\\\"hintScreenTimeout\\\");\\n            this.mDismissalId = v6_0.getString(\\\"dismissalId\\\");\\n            this.mBridgeTag = v6_0.getString(\\\"bridgeTag\\\");\\n        }\\n        return;\\n    }\\n\\n    public androidx.core.app.NotificationCompat$WearableExtender clone()\\n    {\\n        androidx.core.app.NotificationCompat$WearableExtender v0_1 = new androidx.core.app.NotificationCompat$WearableExtender();\\n        v0_1.mActions = new java.util.ArrayList(this.mActions);\\n        v0_1.mFlags = this.mFlags;\\n        v0_1.mDisplayIntent = this.mDisplayIntent;\\n        v0_1.mPages = new java.util.ArrayList(this.mPages);\\n        v0_1.mBackground = this.mBackground;\\n        v0_1.mContentIcon = this.mContentIcon;\\n        v0_1.mContentIconGravity = this.mContentIconGravity;\\n        v0_1.mContentActionIndex = this.mContentActionIndex;\\n        v0_1.mCustomSizePreset = this.mCustomSizePreset;\\n        v0_1.mCustomContentHeight = this.mCustomContentHeight;\\n        v0_1.mGravity = this.mGravity;\\n        v0_1.mHintScreenTimeout = this.mHintScreenTimeout;\\n        v0_1.mDismissalId = this.mDismissalId;\\n        v0_1.mBridgeTag = this.mBridgeTag;\\n        return v0_1;\\n    }\\n\\n    public androidx.core.app.NotificationCompat$WearableExtender addAction(androidx.core.app.NotificationCompat$Action p2)\\n    {\\n        this.mActions.add(p2);\\n        return this;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/util/List<\\\", \\\"Landroidx/core/app/NotificationCompat$Action;\\\", \\\">;)\\\", \\\"Landroidx/core/app/NotificationCompat$WearableExtender;\\\"})\\n    public androidx.core.app.NotificationCompat$WearableExtender addActions(java.util.List p2)\\n    {\\n        this.mActions.addAll(p2);\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender addPage(android.app.Notification p2)\\n    {\\n        this.mPages.add(p2);\\n        return this;\\n    }\\n\\n    @Deprecated\\n    @Signature(value={\\\"(\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/app/Notification;\\\", \\\">;)\\\", \\\"Landroidx/core/app/NotificationCompat$WearableExtender;\\\"})\\n    public androidx.core.app.NotificationCompat$WearableExtender addPages(java.util.List p2)\\n    {\\n        this.mPages.addAll(p2);\\n        return this;\\n    }\\n\\n    public androidx.core.app.NotificationCompat$WearableExtender clearActions()\\n    {\\n        this.mActions.clear();\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender clearPages()\\n    {\\n        this.mPages.clear();\\n        return this;\\n    }\\n\\n    @Throws(value={CloneNotSupportedException.class})\\n    public bridge synthetic Object clone()\\n    {\\n        return this.clone();\\n    }\\n\\n    public androidx.core.app.NotificationCompat$Builder extend(androidx.core.app.NotificationCompat$Builder p9)\\n    {\\n        android.os.Bundle v0_1 = new android.os.Bundle();\\n        if (!this.mActions.isEmpty()) {\\n            if (android.os.Build$VERSION.SDK_INT < 16) {\\n                v0_1.putParcelableArrayList(\\\"actions\\\", 0);\\n            } else {\\n                android.os.Bundle v1_2 = new java.util.ArrayList(this.mActions.size());\\n                java.util.Iterator v4_3 = this.mActions.iterator();\\n                while (v4_3.hasNext()) {\\n                    androidx.core.app.NotificationCompat$Action v5_2 = ((androidx.core.app.NotificationCompat$Action) v4_3.next();\\n                    if (android.os.Build$VERSION.SDK_INT < 20) {\\n                        if (android.os.Build$VERSION.SDK_INT >= 16) {\\n                            v1_2.add(androidx.core.app.NotificationCompatJellybean.getBundleForAction(v5_2));\\n                        }\\n                    } else {\\n                        v1_2.add(androidx.core.app.NotificationCompat$WearableExtender.getActionFromActionCompat(v5_2));\\n                    }\\n                }\\n                v0_1.putParcelableArrayList(\\\"actions\\\", v1_2);\\n            }\\n        }\\n        android.os.Bundle v1_4 = this.mFlags;\\n        if (v1_4 != 1) {\\n            v0_1.putInt(\\\"flags\\\", v1_4);\\n        }\\n        android.os.Bundle v1_5 = this.mDisplayIntent;\\n        if (v1_5 != null) {\\n            v0_1.putParcelable(\\\"displayIntent\\\", v1_5);\\n        }\\n        if (!this.mPages.isEmpty()) {\\n            android.os.Bundle v1_8 = this.mPages;\\n            String v2_4 = new android.app.Notification[v1_8.size()];\\n            v0_1.putParcelableArray(\\\"pages\\\", ((android.os.Parcelable[]) v1_8.toArray(v2_4));\\n        }\\n        android.os.Bundle v1_12 = this.mBackground;\\n        if (v1_12 != null) {\\n            v0_1.putParcelable(\\\"background\\\", v1_12);\\n        }\\n        android.os.Bundle v1_13 = this.mContentIcon;\\n        if (v1_13 != null) {\\n            v0_1.putInt(\\\"contentIcon\\\", v1_13);\\n        }\\n        android.os.Bundle v1_14 = this.mContentIconGravity;\\n        if (v1_14 != 8388613) {\\n            v0_1.putInt(\\\"contentIconGravity\\\", v1_14);\\n        }\\n        android.os.Bundle v1_15 = this.mContentActionIndex;\\n        if (v1_15 != -1) {\\n            v0_1.putInt(\\\"contentActionIndex\\\", v1_15);\\n        }\\n        android.os.Bundle v1_17 = this.mCustomSizePreset;\\n        if (v1_17 != null) {\\n            v0_1.putInt(\\\"customSizePreset\\\", v1_17);\\n        }\\n        android.os.Bundle v1_18 = this.mCustomContentHeight;\\n        if (v1_18 != null) {\\n            v0_1.putInt(\\\"customContentHeight\\\", v1_18);\\n        }\\n        android.os.Bundle v1_19 = this.mGravity;\\n        if (v1_19 != 80) {\\n            v0_1.putInt(\\\"gravity\\\", v1_19);\\n        }\\n        android.os.Bundle v1_20 = this.mHintScreenTimeout;\\n        if (v1_20 != null) {\\n            v0_1.putInt(\\\"hintScreenTimeout\\\", v1_20);\\n        }\\n        android.os.Bundle v1_21 = this.mDismissalId;\\n        if (v1_21 != null) {\\n            v0_1.putString(\\\"dismissalId\\\", v1_21);\\n        }\\n        android.os.Bundle v1_22 = this.mBridgeTag;\\n        if (v1_22 != null) {\\n            v0_1.putString(\\\"bridgeTag\\\", v1_22);\\n        }\\n        p9.getExtras().putBundle(\\\"android.wearable.EXTENSIONS\\\", v0_1);\\n        return p9;\\n    }\\n\\n    @Signature(value={\\\"()\\\", \\\"Ljava/util/List<\\\", \\\"Landroidx/core/app/NotificationCompat$Action;\\\", \\\">;\\\"})\\n    public java.util.List getActions()\\n    {\\n        return this.mActions;\\n    }\\n\\n    @Deprecated\\n    public android.graphics.Bitmap getBackground()\\n    {\\n        return this.mBackground;\\n    }\\n\\n    public String getBridgeTag()\\n    {\\n        return this.mBridgeTag;\\n    }\\n\\n    public int getContentAction()\\n    {\\n        return this.mContentActionIndex;\\n    }\\n\\n    @Deprecated\\n    public int getContentIcon()\\n    {\\n        return this.mContentIcon;\\n    }\\n\\n    @Deprecated\\n    public int getContentIconGravity()\\n    {\\n        return this.mContentIconGravity;\\n    }\\n\\n    public boolean getContentIntentAvailableOffline()\\n    {\\n        int v1 = 1;\\n        if ((this.mFlags & 1) == 0) {\\n            v1 = 0;\\n        }\\n        return v1;\\n    }\\n\\n    @Deprecated\\n    public int getCustomContentHeight()\\n    {\\n        return this.mCustomContentHeight;\\n    }\\n\\n    @Deprecated\\n    public int getCustomSizePreset()\\n    {\\n        return this.mCustomSizePreset;\\n    }\\n\\n    public String getDismissalId()\\n    {\\n        return this.mDismissalId;\\n    }\\n\\n    @Deprecated\\n    public android.app.PendingIntent getDisplayIntent()\\n    {\\n        return this.mDisplayIntent;\\n    }\\n\\n    @Deprecated\\n    public int getGravity()\\n    {\\n        return this.mGravity;\\n    }\\n\\n    @Deprecated\\n    public boolean getHintAmbientBigPicture()\\n    {\\n        int v0_2;\\n        if ((this.mFlags & 32) == 0) {\\n            v0_2 = 0;\\n        } else {\\n            v0_2 = 1;\\n        }\\n        return v0_2;\\n    }\\n\\n    @Deprecated\\n    public boolean getHintAvoidBackgroundClipping()\\n    {\\n        int v0_2;\\n        if ((this.mFlags & 16) == 0) {\\n            v0_2 = 0;\\n        } else {\\n            v0_2 = 1;\\n        }\\n        return v0_2;\\n    }\\n\\n    public boolean getHintContentIntentLaunchesActivity()\\n    {\\n        int v0_2;\\n        if ((this.mFlags & 64) == 0) {\\n            v0_2 = 0;\\n        } else {\\n            v0_2 = 1;\\n        }\\n        return v0_2;\\n    }\\n\\n    @Deprecated\\n    public boolean getHintHideIcon()\\n    {\\n        int v0_2;\\n        if ((this.mFlags & 2) == 0) {\\n            v0_2 = 0;\\n        } else {\\n            v0_2 = 1;\\n        }\\n        return v0_2;\\n    }\\n\\n    @Deprecated\\n    public int getHintScreenTimeout()\\n    {\\n        return this.mHintScreenTimeout;\\n    }\\n\\n    @Deprecated\\n    public boolean getHintShowBackgroundOnly()\\n    {\\n        int v0_2;\\n        if ((this.mFlags & 4) == 0) {\\n            v0_2 = 0;\\n        } else {\\n            v0_2 = 1;\\n        }\\n        return v0_2;\\n    }\\n\\n    @Deprecated\\n    @Signature(value={\\\"()\\\", \\\"Ljava/util/List<\\\", \\\"Landroid/app/Notification;\\\", \\\">;\\\"})\\n    public java.util.List getPages()\\n    {\\n        return this.mPages;\\n    }\\n\\n    public boolean getStartScrollBottom()\\n    {\\n        int v0_2;\\n        if ((this.mFlags & 8) == 0) {\\n            v0_2 = 0;\\n        } else {\\n            v0_2 = 1;\\n        }\\n        return v0_2;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender setBackground(android.graphics.Bitmap p1)\\n    {\\n        this.mBackground = p1;\\n        return this;\\n    }\\n\\n    public androidx.core.app.NotificationCompat$WearableExtender setBridgeTag(String p1)\\n    {\\n        this.mBridgeTag = p1;\\n        return this;\\n    }\\n\\n    public androidx.core.app.NotificationCompat$WearableExtender setContentAction(int p1)\\n    {\\n        this.mContentActionIndex = p1;\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender setContentIcon(int p1)\\n    {\\n        this.mContentIcon = p1;\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender setContentIconGravity(int p1)\\n    {\\n        this.mContentIconGravity = p1;\\n        return this;\\n    }\\n\\n    public androidx.core.app.NotificationCompat$WearableExtender setContentIntentAvailableOffline(boolean p2)\\n    {\\n        this.setFlag(1, p2);\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender setCustomContentHeight(int p1)\\n    {\\n        this.mCustomContentHeight = p1;\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender setCustomSizePreset(int p1)\\n    {\\n        this.mCustomSizePreset = p1;\\n        return this;\\n    }\\n\\n    public androidx.core.app.NotificationCompat$WearableExtender setDismissalId(String p1)\\n    {\\n        this.mDismissalId = p1;\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender setDisplayIntent(android.app.PendingIntent p1)\\n    {\\n        this.mDisplayIntent = p1;\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender setGravity(int p1)\\n    {\\n        this.mGravity = p1;\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender setHintAmbientBigPicture(boolean p2)\\n    {\\n        this.setFlag(32, p2);\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender setHintAvoidBackgroundClipping(boolean p2)\\n    {\\n        this.setFlag(16, p2);\\n        return this;\\n    }\\n\\n    public androidx.core.app.NotificationCompat$WearableExtender setHintContentIntentLaunchesActivity(boolean p2)\\n    {\\n        this.setFlag(64, p2);\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender setHintHideIcon(boolean p2)\\n    {\\n        this.setFlag(2, p2);\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender setHintScreenTimeout(int p1)\\n    {\\n        this.mHintScreenTimeout = p1;\\n        return this;\\n    }\\n\\n    @Deprecated\\n    public androidx.core.app.NotificationCompat$WearableExtender setHintShowBackgroundOnly(boolean p2)\\n    {\\n        this.setFlag(4, p2);\\n        return this;\\n    }\\n\\n    public androidx.core.app.NotificationCompat$WearableExtender setStartScrollBottom(boolean p2)\\n    {\\n        this.setFlag(8, p2);\\n        return this;\\n    }\\n}\\n\",\"member_references\":[{\"start\":170,\"end\":198,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"DEFAULT_CONTENT_ICON_GRAVITY\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":239,\"end\":252,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"DEFAULT_FLAGS\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":287,\"end\":302,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"DEFAULT_GRAVITY\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":341,\"end\":366,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"EXTRA_WEARABLE_EXTENSIONS\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":429,\"end\":453,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"FLAG_BIG_PICTURE_AMBIENT\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":489,\"end\":526,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"FLAG_CONTENT_INTENT_AVAILABLE_OFFLINE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":561,\"end\":596,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"FLAG_HINT_AVOID_BACKGROUND_CLIPPING\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":632,\"end\":674,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"FLAG_HINT_CONTENT_INTENT_LAUNCHES_ACTIVITY\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":710,\"end\":729,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"FLAG_HINT_HIDE_ICON\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":764,\"end\":794,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"FLAG_HINT_SHOW_BACKGROUND_ONLY\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":829,\"end\":853,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"FLAG_START_SCROLL_BOTTOM\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":891,\"end\":902,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_ACTIONS\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":948,\"end\":962,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_BACKGROUND\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1011,\"end\":1025,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_BRIDGE_TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1073,\"end\":1097,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_CONTENT_ACTION_INDEX\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1154,\"end\":1170,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_CONTENT_ICON\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1220,\"end\":1244,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_CONTENT_ICON_GRAVITY\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1301,\"end\":1326,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_CUSTOM_CONTENT_HEIGHT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1384,\"end\":1406,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_CUSTOM_SIZE_PRESET\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1461,\"end\":1477,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_DISMISSAL_ID\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1527,\"end\":1545,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_DISPLAY_INTENT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1597,\"end\":1606,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_FLAGS\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1650,\"end\":1661,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_GRAVITY\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1707,\"end\":1730,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_HINT_SCREEN_TIMEOUT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1786,\"end\":1795,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"KEY_PAGES\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":1835,\"end\":1854,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"SCREEN_TIMEOUT_LONG\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":1890,\"end\":1910,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"SCREEN_TIMEOUT_SHORT\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":1944,\"end\":1956,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"SIZE_DEFAULT\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":1990,\"end\":2006,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"SIZE_FULL_SCREEN\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2040,\"end\":2050,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"SIZE_LARGE\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2084,\"end\":2095,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"SIZE_MEDIUM\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2129,\"end\":2139,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"SIZE_SMALL\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2173,\"end\":2184,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"SIZE_XSMALL\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2218,\"end\":2236,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"UNSET_ACTION_INDEX\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2276,\"end\":2284,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":true},{\"start\":2322,\"end\":2333,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBackground\",\"descriptor\":\"Landroid/graphics/Bitmap;\",\"declaration\":true},{\"start\":2354,\"end\":2364,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBridgeTag\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2382,\"end\":2401,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentActionIndex\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2419,\"end\":2431,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIcon\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2449,\"end\":2468,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIconGravity\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2486,\"end\":2506,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomContentHeight\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2524,\"end\":2541,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomSizePreset\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2562,\"end\":2574,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDismissalId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":2614,\"end\":2628,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDisplayIntent\",\"descriptor\":\"Landroid/app/PendingIntent;\",\"declaration\":true},{\"start\":2646,\"end\":2652,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2670,\"end\":2678,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mGravity\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2696,\"end\":2714,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mHintScreenTimeout\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":2748,\"end\":2754,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mPages\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":true},{\"start\":2768,\"end\":2803,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":2825,\"end\":2833,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":2876,\"end\":2882,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":2901,\"end\":2907,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mPages\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":2950,\"end\":2969,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIconGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":2994,\"end\":3013,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentActionIndex\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3033,\"end\":3050,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomSizePreset\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3069,\"end\":3077,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3158,\"end\":3183,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getActionFromActionCompat\",\"descriptor\":\"(Landroidx/core/app/NotificationCompat$Action;)Landroid/app/Notification$Action;\",\"declaration\":true},{\"start\":3293,\"end\":3300,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3335,\"end\":3348,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Action;\",\"name\":\"getIconCompat\",\"descriptor\":\"()Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":false},{\"start\":3429,\"end\":3436,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"name\":\"getType\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":3476,\"end\":3484,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"name\":\"getResId\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":3574,\"end\":3582,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Action;\",\"name\":\"getTitle\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":3589,\"end\":3604,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Action;\",\"name\":\"getActionIntent\",\"descriptor\":\"()Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":3702,\"end\":3715,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Action;\",\"name\":\"getIconCompat\",\"descriptor\":\"()Landroidx/core/graphics/drawable/IconCompat;\",\"declaration\":false},{\"start\":3776,\"end\":3782,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/graphics/drawable/IconCompat;\",\"name\":\"toIcon\",\"descriptor\":\"()Landroid/graphics/drawable/Icon;\",\"declaration\":false},{\"start\":3919,\"end\":3927,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Action;\",\"name\":\"getTitle\",\"descriptor\":\"()Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":3934,\"end\":3949,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Action;\",\"name\":\"getActionIntent\",\"descriptor\":\"()Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":4011,\"end\":4020,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Action;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":4139,\"end\":4148,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Action;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":4176,\"end\":4186,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putBoolean\",\"descriptor\":\"(Ljava/lang/String;Z)V\",\"declaration\":false},{\"start\":4231,\"end\":4255,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Action;\",\"name\":\"getAllowGeneratedReplies\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":4297,\"end\":4304,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":4331,\"end\":4355,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action$Builder;\",\"name\":\"setAllowGeneratedReplies\",\"descriptor\":\"(Z)Landroid/app/Notification$Action$Builder;\",\"declaration\":false},{\"start\":4359,\"end\":4383,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Action;\",\"name\":\"getAllowGeneratedReplies\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":4411,\"end\":4420,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action$Builder;\",\"name\":\"addExtras\",\"descriptor\":\"(Landroid/os/Bundle;)Landroid/app/Notification$Action$Builder;\",\"declaration\":false},{\"start\":4478,\"end\":4493,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Action;\",\"name\":\"getRemoteInputs\",\"descriptor\":\"()[Landroidx/core/app/RemoteInput;\",\"declaration\":false},{\"start\":4606,\"end\":4616,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/RemoteInput;\",\"name\":\"fromCompat\",\"descriptor\":\"([Landroidx/core/app/RemoteInput;)[Landroid/app/RemoteInput;\",\"declaration\":false},{\"start\":4737,\"end\":4751,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action$Builder;\",\"name\":\"addRemoteInput\",\"descriptor\":\"(Landroid/app/RemoteInput;)Landroid/app/Notification$Action$Builder;\",\"declaration\":false},{\"start\":4829,\"end\":4834,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Notification$Action$Builder;\",\"name\":\"build\",\"descriptor\":\"()Landroid/app/Notification$Action;\",\"declaration\":false},{\"start\":4862,\"end\":4869,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setFlag\",\"descriptor\":\"(IZ)V\",\"declaration\":true},{\"start\":4932,\"end\":4938,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":4947,\"end\":4953,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":5002,\"end\":5008,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":5017,\"end\":5023,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":5075,\"end\":5110,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"<init>\",\"descriptor\":\"(Landroid/app/Notification;)V\",\"declaration\":true},{\"start\":5178,\"end\":5186,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":5229,\"end\":5235,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":5254,\"end\":5260,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mPages\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":5303,\"end\":5322,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIconGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":5347,\"end\":5366,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentActionIndex\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":5386,\"end\":5403,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomSizePreset\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":5422,\"end\":5430,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":5505,\"end\":5514,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getExtras\",\"descriptor\":\"(Landroid/app/Notification;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":5608,\"end\":5617,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getBundle\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":5729,\"end\":5751,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelableArrayList\",\"descriptor\":\"(Ljava/lang/String;)Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":5806,\"end\":5813,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":5925,\"end\":5929,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":6056,\"end\":6063,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":6125,\"end\":6132,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":6228,\"end\":6247,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompatJellybean;\",\"name\":\"getActionFromBundle\",\"descriptor\":\"(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$Action;\",\"declaration\":false},{\"start\":6274,\"end\":6277,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":6413,\"end\":6438,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getActionCompatFromAction\",\"descriptor\":\"(Landroid/app/Notification$Action;)Landroidx/core/app/NotificationCompat$Action;\",\"declaration\":false},{\"start\":6479,\"end\":6482,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":6595,\"end\":6601,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Collections;\",\"name\":\"addAll\",\"descriptor\":\"(Ljava/util/Collection;[Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":6607,\"end\":6615,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":6655,\"end\":6661,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":6669,\"end\":6675,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;I)I\",\"declaration\":false},{\"start\":6706,\"end\":6720,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDisplayIntent\",\"descriptor\":\"Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":6757,\"end\":6770,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":6872,\"end\":6902,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat;\",\"name\":\"getNotificationArrayFromBundle\",\"descriptor\":\"(Landroid/os/Bundle;Ljava/lang/String;)[Landroid/app/Notification;\",\"declaration\":false},{\"start\":6989,\"end\":6995,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Collections;\",\"name\":\"addAll\",\"descriptor\":\"(Ljava/util/Collection;[Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":7001,\"end\":7007,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mPages\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":7047,\"end\":7058,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBackground\",\"descriptor\":\"Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":7093,\"end\":7106,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getParcelable\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":7139,\"end\":7151,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIcon\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":7159,\"end\":7165,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;)I\",\"declaration\":false},{\"start\":7199,\"end\":7218,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIconGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":7226,\"end\":7232,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;I)I\",\"declaration\":false},{\"start\":7282,\"end\":7301,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentActionIndex\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":7309,\"end\":7315,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;I)I\",\"declaration\":false},{\"start\":7360,\"end\":7377,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomSizePreset\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":7385,\"end\":7391,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;I)I\",\"declaration\":false},{\"start\":7433,\"end\":7453,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomContentHeight\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":7461,\"end\":7467,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;)I\",\"declaration\":false},{\"start\":7509,\"end\":7517,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":7525,\"end\":7531,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;I)I\",\"declaration\":false},{\"start\":7565,\"end\":7583,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mHintScreenTimeout\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":7591,\"end\":7597,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getInt\",\"descriptor\":\"(Ljava/lang/String;)I\",\"declaration\":false},{\"start\":7637,\"end\":7649,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDismissalId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":7657,\"end\":7666,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":7700,\"end\":7710,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBridgeTag\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":7718,\"end\":7727,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"getString\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":7840,\"end\":7845,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"clone\",\"descriptor\":\"()Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":7997,\"end\":8005,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":8037,\"end\":8045,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":8061,\"end\":8067,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8075,\"end\":8081,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8096,\"end\":8110,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDisplayIntent\",\"descriptor\":\"Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":8118,\"end\":8132,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDisplayIntent\",\"descriptor\":\"Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":8147,\"end\":8153,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mPages\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":8185,\"end\":8191,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mPages\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":8207,\"end\":8218,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBackground\",\"descriptor\":\"Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":8226,\"end\":8237,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBackground\",\"descriptor\":\"Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":8252,\"end\":8264,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIcon\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8272,\"end\":8284,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIcon\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8299,\"end\":8318,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIconGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8326,\"end\":8345,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIconGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8360,\"end\":8379,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentActionIndex\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8387,\"end\":8406,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentActionIndex\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8421,\"end\":8438,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomSizePreset\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8446,\"end\":8463,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomSizePreset\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8478,\"end\":8498,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomContentHeight\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8506,\"end\":8526,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomContentHeight\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8541,\"end\":8549,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8557,\"end\":8565,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8580,\"end\":8598,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mHintScreenTimeout\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8606,\"end\":8624,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mHintScreenTimeout\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":8639,\"end\":8651,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDismissalId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":8659,\"end\":8671,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDismissalId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":8686,\"end\":8696,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBridgeTag\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":8704,\"end\":8714,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBridgeTag\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":8809,\"end\":8818,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"addAction\",\"descriptor\":\"(Landroidx/core/app/NotificationCompat$Action;)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":8886,\"end\":8894,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":8895,\"end\":8898,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":9160,\"end\":9170,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"addActions\",\"descriptor\":\"(Ljava/util/List;)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":9209,\"end\":9217,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":9218,\"end\":9224,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"addAll\",\"descriptor\":\"(Ljava/util/Collection;)Z\",\"declaration\":false},{\"start\":9339,\"end\":9346,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"addPage\",\"descriptor\":\"(Landroid/app/Notification;)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":9395,\"end\":9401,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mPages\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":9402,\"end\":9405,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":9664,\"end\":9672,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"addPages\",\"descriptor\":\"(Ljava/util/List;)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":9711,\"end\":9717,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mPages\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":9718,\"end\":9724,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"addAll\",\"descriptor\":\"(Ljava/util/Collection;)Z\",\"declaration\":false},{\"start\":9823,\"end\":9835,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"clearActions\",\"descriptor\":\"()Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":9857,\"end\":9865,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":9866,\"end\":9871,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"clear\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":9984,\"end\":9994,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"clearPages\",\"descriptor\":\"()Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":10016,\"end\":10022,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mPages\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":10023,\"end\":10028,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"clear\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":10149,\"end\":10154,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"clone\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":true},{\"start\":10183,\"end\":10188,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"clone\",\"descriptor\":\"()Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":false},{\"start\":10255,\"end\":10261,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"extend\",\"descriptor\":\"(Landroidx/core/app/NotificationCompat$Builder;)Landroidx/core/app/NotificationCompat$Builder;\",\"declaration\":true},{\"start\":10393,\"end\":10401,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":10402,\"end\":10409,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":10456,\"end\":10463,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":10493,\"end\":10515,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putParcelableArrayList\",\"descriptor\":\"(Ljava/lang/String;Ljava/util/ArrayList;)V\",\"declaration\":false},{\"start\":10622,\"end\":10630,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":10631,\"end\":10635,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":10687,\"end\":10695,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":10696,\"end\":10704,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"iterator\",\"descriptor\":\"()Ljava/util/Iterator;\",\"declaration\":false},{\"start\":10736,\"end\":10743,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Iterator;\",\"name\":\"hasNext\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":10872,\"end\":10876,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Iterator;\",\"name\":\"next\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":10929,\"end\":10936,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":10998,\"end\":11005,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11048,\"end\":11051,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":11098,\"end\":11116,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompatJellybean;\",\"name\":\"getBundleForAction\",\"descriptor\":\"(Landroidx/core/app/NotificationCompat$Action;)Landroid/os/Bundle;\",\"declaration\":false},{\"start\":11209,\"end\":11212,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":11267,\"end\":11292,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getActionFromActionCompat\",\"descriptor\":\"(Landroidx/core/app/NotificationCompat$Action;)Landroid/app/Notification$Action;\",\"declaration\":false},{\"start\":11362,\"end\":11384,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putParcelableArrayList\",\"descriptor\":\"(Ljava/lang/String;Ljava/util/ArrayList;)V\",\"declaration\":false},{\"start\":11465,\"end\":11471,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":11515,\"end\":11521,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putInt\",\"descriptor\":\"(Ljava/lang/String;I)V\",\"declaration\":false},{\"start\":11586,\"end\":11600,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDisplayIntent\",\"descriptor\":\"Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":11647,\"end\":11660,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putParcelable\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Parcelable;)V\",\"declaration\":false},{\"start\":11713,\"end\":11719,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mPages\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":11720,\"end\":11727,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":11775,\"end\":11781,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mPages\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":11843,\"end\":11847,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":11869,\"end\":11887,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putParcelableArray\",\"descriptor\":\"(Ljava/lang/String;[Landroid/os/Parcelable;)V\",\"declaration\":false},{\"start\":11929,\"end\":11936,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"toArray\",\"descriptor\":\"([Ljava/lang/Object;)[Ljava/lang/Object;\",\"declaration\":false},{\"start\":11994,\"end\":12005,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBackground\",\"descriptor\":\"Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":12053,\"end\":12066,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putParcelable\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Parcelable;)V\",\"declaration\":false},{\"start\":12138,\"end\":12150,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIcon\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":12198,\"end\":12204,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putInt\",\"descriptor\":\"(Ljava/lang/String;I)V\",\"declaration\":false},{\"start\":12277,\"end\":12296,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIconGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":12347,\"end\":12353,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putInt\",\"descriptor\":\"(Ljava/lang/String;I)V\",\"declaration\":false},{\"start\":12433,\"end\":12452,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentActionIndex\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":12498,\"end\":12504,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putInt\",\"descriptor\":\"(Ljava/lang/String;I)V\",\"declaration\":false},{\"start\":12584,\"end\":12601,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomSizePreset\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":12649,\"end\":12655,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putInt\",\"descriptor\":\"(Ljava/lang/String;I)V\",\"declaration\":false},{\"start\":12733,\"end\":12753,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomContentHeight\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":12801,\"end\":12807,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putInt\",\"descriptor\":\"(Ljava/lang/String;I)V\",\"declaration\":false},{\"start\":12888,\"end\":12896,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":12942,\"end\":12948,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putInt\",\"descriptor\":\"(Ljava/lang/String;I)V\",\"declaration\":false},{\"start\":13017,\"end\":13035,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mHintScreenTimeout\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":13083,\"end\":13089,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putInt\",\"descriptor\":\"(Ljava/lang/String;I)V\",\"declaration\":false},{\"start\":13168,\"end\":13180,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDismissalId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":13228,\"end\":13237,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putString\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":13310,\"end\":13320,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBridgeTag\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":13368,\"end\":13377,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putString\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":13420,\"end\":13429,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$Builder;\",\"name\":\"getExtras\",\"descriptor\":\"()Landroid/os/Bundle;\",\"declaration\":false},{\"start\":13432,\"end\":13441,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Bundle;\",\"name\":\"putBundle\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":13636,\"end\":13646,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getActions\",\"descriptor\":\"()Ljava/util/List;\",\"declaration\":true},{\"start\":13675,\"end\":13683,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mActions\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":13743,\"end\":13756,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getBackground\",\"descriptor\":\"()Landroid/graphics/Bitmap;\",\"declaration\":true},{\"start\":13785,\"end\":13796,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBackground\",\"descriptor\":\"Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":13823,\"end\":13835,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getBridgeTag\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":true},{\"start\":13864,\"end\":13874,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBridgeTag\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":13898,\"end\":13914,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getContentAction\",\"descriptor\":\"()I\",\"declaration\":true},{\"start\":13943,\"end\":13962,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentActionIndex\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":14002,\"end\":14016,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getContentIcon\",\"descriptor\":\"()I\",\"declaration\":true},{\"start\":14045,\"end\":14057,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIcon\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":14097,\"end\":14118,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getContentIconGravity\",\"descriptor\":\"()I\",\"declaration\":true},{\"start\":14147,\"end\":14166,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIconGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":14194,\"end\":14226,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getContentIntentAvailableOffline\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":14273,\"end\":14279,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":14380,\"end\":14402,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getCustomContentHeight\",\"descriptor\":\"()I\",\"declaration\":true},{\"start\":14431,\"end\":14451,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomContentHeight\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":14491,\"end\":14510,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getCustomSizePreset\",\"descriptor\":\"()I\",\"declaration\":true},{\"start\":14539,\"end\":14556,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomSizePreset\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":14583,\"end\":14597,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getDismissalId\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":true},{\"start\":14626,\"end\":14638,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDismissalId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":14700,\"end\":14716,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getDisplayIntent\",\"descriptor\":\"()Landroid/app/PendingIntent;\",\"declaration\":true},{\"start\":14745,\"end\":14759,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDisplayIntent\",\"descriptor\":\"Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":14799,\"end\":14809,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getGravity\",\"descriptor\":\"()I\",\"declaration\":true},{\"start\":14838,\"end\":14846,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":14890,\"end\":14914,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getHintAmbientBigPicture\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":14959,\"end\":14965,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":15114,\"end\":15144,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getHintAvoidBackgroundClipping\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":15189,\"end\":15195,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":15328,\"end\":15364,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getHintContentIntentLaunchesActivity\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":15409,\"end\":15415,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":15564,\"end\":15579,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getHintHideIcon\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":15624,\"end\":15630,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":15774,\"end\":15794,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getHintScreenTimeout\",\"descriptor\":\"()I\",\"declaration\":true},{\"start\":15823,\"end\":15841,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mHintScreenTimeout\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":15885,\"end\":15910,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getHintShowBackgroundOnly\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":15955,\"end\":15961,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":16201,\"end\":16209,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getPages\",\"descriptor\":\"()Ljava/util/List;\",\"declaration\":true},{\"start\":16238,\"end\":16244,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mPages\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":16272,\"end\":16292,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"getStartScrollBottom\",\"descriptor\":\"()Z\",\"declaration\":true},{\"start\":16337,\"end\":16343,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mFlags\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":16537,\"end\":16550,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setBackground\",\"descriptor\":\"(Landroid/graphics/Bitmap;)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":16598,\"end\":16609,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBackground\",\"descriptor\":\"Landroid/graphics/Bitmap;\",\"declaration\":false},{\"start\":16709,\"end\":16721,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setBridgeTag\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":16752,\"end\":16762,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mBridgeTag\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":16862,\"end\":16878,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setContentAction\",\"descriptor\":\"(I)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":16906,\"end\":16925,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentActionIndex\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":17041,\"end\":17055,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setContentIcon\",\"descriptor\":\"(I)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":17083,\"end\":17095,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIcon\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":17211,\"end\":17232,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setContentIconGravity\",\"descriptor\":\"(I)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":17260,\"end\":17279,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mContentIconGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":17379,\"end\":17411,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setContentIntentAvailableOffline\",\"descriptor\":\"(Z)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":17443,\"end\":17450,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setFlag\",\"descriptor\":\"(IZ)V\",\"declaration\":false},{\"start\":17568,\"end\":17590,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setCustomContentHeight\",\"descriptor\":\"(I)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":17618,\"end\":17638,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomContentHeight\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":17754,\"end\":17773,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setCustomSizePreset\",\"descriptor\":\"(I)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":17801,\"end\":17818,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mCustomSizePreset\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":17918,\"end\":17932,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setDismissalId\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":17963,\"end\":17975,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDismissalId\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":18091,\"end\":18107,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setDisplayIntent\",\"descriptor\":\"(Landroid/app/PendingIntent;)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":18157,\"end\":18171,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mDisplayIntent\",\"descriptor\":\"Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":18287,\"end\":18297,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setGravity\",\"descriptor\":\"(I)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":18325,\"end\":18333,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mGravity\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":18449,\"end\":18473,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setHintAmbientBigPicture\",\"descriptor\":\"(Z)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":18505,\"end\":18512,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setFlag\",\"descriptor\":\"(IZ)V\",\"declaration\":false},{\"start\":18631,\"end\":18661,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setHintAvoidBackgroundClipping\",\"descriptor\":\"(Z)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":18693,\"end\":18700,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setFlag\",\"descriptor\":\"(IZ)V\",\"declaration\":false},{\"start\":18803,\"end\":18839,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setHintContentIntentLaunchesActivity\",\"descriptor\":\"(Z)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":18871,\"end\":18878,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setFlag\",\"descriptor\":\"(IZ)V\",\"declaration\":false},{\"start\":18997,\"end\":19012,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setHintHideIcon\",\"descriptor\":\"(Z)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":19044,\"end\":19051,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setFlag\",\"descriptor\":\"(IZ)V\",\"declaration\":false},{\"start\":19169,\"end\":19189,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setHintScreenTimeout\",\"descriptor\":\"(I)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":19217,\"end\":19235,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"mHintScreenTimeout\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":19351,\"end\":19376,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setHintShowBackgroundOnly\",\"descriptor\":\"(Z)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":19408,\"end\":19415,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setFlag\",\"descriptor\":\"(IZ)V\",\"declaration\":false},{\"start\":19517,\"end\":19537,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setStartScrollBottom\",\"descriptor\":\"(Z)Landroidx/core/app/NotificationCompat$WearableExtender;\",\"declaration\":true},{\"start\":19569,\"end\":19576,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/NotificationCompat$WearableExtender;\",\"name\":\"setFlag\",\"descriptor\":\"(IZ)V\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+      "dex_name": "classes.dex",
+      "source": "package androidx.core.app;\npublic final class NotificationCompat$WearableExtender implements androidx.core.app.NotificationCompat$Extender {\n    private static final int DEFAULT_CONTENT_ICON_GRAVITY = 8388613;\n    private static final int DEFAULT_FLAGS = 1;\n    private static final int DEFAULT_GRAVITY = 80;\n    private static final String EXTRA_WEARABLE_EXTENSIONS = \"android.wearable.EXTENSIONS\";\n    private static final int FLAG_BIG_PICTURE_AMBIENT = 32;\n    private static final int FLAG_CONTENT_INTENT_AVAILABLE_OFFLINE = 1;\n    private static final int FLAG_HINT_AVOID_BACKGROUND_CLIPPING = 16;\n    private static final int FLAG_HINT_CONTENT_INTENT_LAUNCHES_ACTIVITY = 64;\n    private static final int FLAG_HINT_HIDE_ICON = 2;\n    private static final int FLAG_HINT_SHOW_BACKGROUND_ONLY = 4;\n    private static final int FLAG_START_SCROLL_BOTTOM = 8;\n    private static final String KEY_ACTIONS = \"actions\";\n    private static final String KEY_BACKGROUND = \"background\";\n    private static final String KEY_BRIDGE_TAG = \"bridgeTag\";\n    private static final String KEY_CONTENT_ACTION_INDEX = \"contentActionIndex\";\n    private static final String KEY_CONTENT_ICON = \"contentIcon\";\n    private static final String KEY_CONTENT_ICON_GRAVITY = \"contentIconGravity\";\n    private static final String KEY_CUSTOM_CONTENT_HEIGHT = \"customContentHeight\";\n    private static final String KEY_CUSTOM_SIZE_PRESET = \"customSizePreset\";\n    private static final String KEY_DISMISSAL_ID = \"dismissalId\";\n    private static final String KEY_DISPLAY_INTENT = \"displayIntent\";\n    private static final String KEY_FLAGS = \"flags\";\n    private static final String KEY_GRAVITY = \"gravity\";\n    private static final String KEY_HINT_SCREEN_TIMEOUT = \"hintScreenTimeout\";\n    private static final String KEY_PAGES = \"pages\";\n    public static final int SCREEN_TIMEOUT_LONG = 255;\n    public static final int SCREEN_TIMEOUT_SHORT = 0;\n    public static final int SIZE_DEFAULT = 0;\n    public static final int SIZE_FULL_SCREEN = 5;\n    public static final int SIZE_LARGE = 4;\n    public static final int SIZE_MEDIUM = 3;\n    public static final int SIZE_SMALL = 2;\n    public static final int SIZE_XSMALL = 1;\n    public static final int UNSET_ACTION_INDEX = 255;\n    private java.util.ArrayList mActions;\n    private android.graphics.Bitmap mBackground;\n    private String mBridgeTag;\n    private int mContentActionIndex;\n    private int mContentIcon;\n    private int mContentIconGravity;\n    private int mCustomContentHeight;\n    private int mCustomSizePreset;\n    private String mDismissalId;\n    private android.app.PendingIntent mDisplayIntent;\n    private int mFlags;\n    private int mGravity;\n    private int mHintScreenTimeout;\n    private java.util.ArrayList mPages;\n\n    public NotificationCompat$WearableExtender()\n    {\n        this.mActions = new java.util.ArrayList();\n        this.mFlags = 1;\n        this.mPages = new java.util.ArrayList();\n        this.mContentIconGravity = 8388613;\n        this.mContentActionIndex = -1;\n        this.mCustomSizePreset = 0;\n        this.mGravity = 80;\n        return;\n    }\n\n    private static android.app.Notification$Action getActionFromActionCompat(androidx.core.app.NotificationCompat$Action p7)\n    {\n        int v0_1;\n        if (android.os.Build$VERSION.SDK_INT < 23) {\n            int v0_3 = p7.getIconCompat();\n            android.os.Bundle v1_1 = 0;\n            if ((v0_3 != 0) && (v0_3.getType() == 2)) {\n                v1_1 = v0_3.getResId();\n            }\n            v0_1 = new android.app.Notification$Action$Builder(v1_1, p7.getTitle(), p7.getActionIntent());\n        } else {\n            androidx.core.app.RemoteInput[] v2_2;\n            int v0_2 = p7.getIconCompat();\n            if (v0_2 != 0) {\n                v2_2 = v0_2.toIcon();\n            } else {\n                v2_2 = 0;\n            }\n            v0_1 = new android.app.Notification$Action$Builder(v2_2, p7.getTitle(), p7.getActionIntent());\n        }\n        android.os.Bundle v1_6;\n        if (p7.getExtras() == null) {\n            v1_6 = new android.os.Bundle();\n        } else {\n            v1_6 = new android.os.Bundle(p7.getExtras());\n        }\n        v1_6.putBoolean(\"android.support.allowGeneratedReplies\", p7.getAllowGeneratedReplies());\n        if (android.os.Build$VERSION.SDK_INT >= 24) {\n            v0_1.setAllowGeneratedReplies(p7.getAllowGeneratedReplies());\n        }\n        v0_1.addExtras(v1_6);\n        androidx.core.app.RemoteInput[] v2_7 = p7.getRemoteInputs();\n        if (v2_7 != null) {\n            android.app.Notification$Action v3_4 = androidx.core.app.RemoteInput.fromCompat(v2_7);\n            int v4_2 = v3_4.length;\n            int v5 = 0;\n            while (v5 < v4_2) {\n                v0_1.addRemoteInput(v3_4[v5]);\n                v5++;\n            }\n        }\n        return v0_1.build();\n    }\n\n    private void setFlag(int p3, boolean p4)\n    {\n        if (!p4) {\n            this.mFlags = (this.mFlags & (p3 ^ -1));\n        } else {\n            this.mFlags = (this.mFlags | p3);\n        }\n        return;\n    }\n\n    public NotificationCompat$WearableExtender(android.app.Notification p14)\n    {\n        int v6_0;\n        this.mActions = new java.util.ArrayList();\n        this.mFlags = 1;\n        this.mPages = new java.util.ArrayList();\n        this.mContentIconGravity = 8388613;\n        this.mContentActionIndex = -1;\n        this.mCustomSizePreset = 0;\n        this.mGravity = 80;\n        android.os.Bundle v5 = androidx.core.app.NotificationCompat.getExtras(p14);\n        if (v5 == null) {\n            v6_0 = 0;\n        } else {\n            v6_0 = v5.getBundle(\"android.wearable.EXTENSIONS\");\n        }\n        if (v6_0 != 0) {\n            java.util.ArrayList v7_1 = v6_0.getParcelableArrayList(\"actions\");\n            if ((android.os.Build$VERSION.SDK_INT >= 16) && (v7_1 != null)) {\n                String v8_2 = new androidx.core.app.NotificationCompat$Action[v7_1.size()];\n                int v10 = 0;\n                while (v10 < v8_2.length) {\n                    if (android.os.Build$VERSION.SDK_INT < 20) {\n                        if (android.os.Build$VERSION.SDK_INT >= 16) {\n                            v8_2[v10] = androidx.core.app.NotificationCompatJellybean.getActionFromBundle(((android.os.Bundle) v7_1.get(v10));\n                        }\n                    } else {\n                        v8_2[v10] = androidx.core.app.NotificationCompat.getActionCompatFromAction(((android.app.Notification$Action) v7_1.get(v10));\n                    }\n                    v10++;\n                }\n                java.util.Collections.addAll(this.mActions, v8_2);\n            }\n            this.mFlags = v6_0.getInt(\"flags\", 1);\n            this.mDisplayIntent = ((android.app.PendingIntent) v6_0.getParcelable(\"displayIntent\");\n            android.app.Notification[] v0_8 = androidx.core.app.NotificationCompat.getNotificationArrayFromBundle(v6_0, \"pages\");\n            if (v0_8 != null) {\n                java.util.Collections.addAll(this.mPages, v0_8);\n            }\n            this.mBackground = ((android.graphics.Bitmap) v6_0.getParcelable(\"background\");\n            this.mContentIcon = v6_0.getInt(\"contentIcon\");\n            this.mContentIconGravity = v6_0.getInt(\"contentIconGravity\", 8388613);\n            this.mContentActionIndex = v6_0.getInt(\"contentActionIndex\", -1);\n            this.mCustomSizePreset = v6_0.getInt(\"customSizePreset\", 0);\n            this.mCustomContentHeight = v6_0.getInt(\"customContentHeight\");\n            this.mGravity = v6_0.getInt(\"gravity\", 80);\n            this.mHintScreenTimeout = v6_0.getInt(\"hintScreenTimeout\");\n            this.mDismissalId = v6_0.getString(\"dismissalId\");\n            this.mBridgeTag = v6_0.getString(\"bridgeTag\");\n        }\n        return;\n    }\n\n    public androidx.core.app.NotificationCompat$WearableExtender clone()\n    {\n        androidx.core.app.NotificationCompat$WearableExtender v0_1 = new androidx.core.app.NotificationCompat$WearableExtender();\n        v0_1.mActions = new java.util.ArrayList(this.mActions);\n        v0_1.mFlags = this.mFlags;\n        v0_1.mDisplayIntent = this.mDisplayIntent;\n        v0_1.mPages = new java.util.ArrayList(this.mPages);\n        v0_1.mBackground = this.mBackground;\n        v0_1.mContentIcon = this.mContentIcon;\n        v0_1.mContentIconGravity = this.mContentIconGravity;\n        v0_1.mContentActionIndex = this.mContentActionIndex;\n        v0_1.mCustomSizePreset = this.mCustomSizePreset;\n        v0_1.mCustomContentHeight = this.mCustomContentHeight;\n        v0_1.mGravity = this.mGravity;\n        v0_1.mHintScreenTimeout = this.mHintScreenTimeout;\n        v0_1.mDismissalId = this.mDismissalId;\n        v0_1.mBridgeTag = this.mBridgeTag;\n        return v0_1;\n    }\n\n    public androidx.core.app.NotificationCompat$WearableExtender addAction(androidx.core.app.NotificationCompat$Action p2)\n    {\n        this.mActions.add(p2);\n        return this;\n    }\n\n    @Signature(value={\"(\", \"Ljava/util/List<\", \"Landroidx/core/app/NotificationCompat$Action;\", \">;)\", \"Landroidx/core/app/NotificationCompat$WearableExtender;\"})\n    public androidx.core.app.NotificationCompat$WearableExtender addActions(java.util.List p2)\n    {\n        this.mActions.addAll(p2);\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender addPage(android.app.Notification p2)\n    {\n        this.mPages.add(p2);\n        return this;\n    }\n\n    @Deprecated\n    @Signature(value={\"(\", \"Ljava/util/List<\", \"Landroid/app/Notification;\", \">;)\", \"Landroidx/core/app/NotificationCompat$WearableExtender;\"})\n    public androidx.core.app.NotificationCompat$WearableExtender addPages(java.util.List p2)\n    {\n        this.mPages.addAll(p2);\n        return this;\n    }\n\n    public androidx.core.app.NotificationCompat$WearableExtender clearActions()\n    {\n        this.mActions.clear();\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender clearPages()\n    {\n        this.mPages.clear();\n        return this;\n    }\n\n    @Throws(value={CloneNotSupportedException.class})\n    public bridge synthetic Object clone()\n    {\n        return this.clone();\n    }\n\n    public androidx.core.app.NotificationCompat$Builder extend(androidx.core.app.NotificationCompat$Builder p9)\n    {\n        android.os.Bundle v0_1 = new android.os.Bundle();\n        if (!this.mActions.isEmpty()) {\n            if (android.os.Build$VERSION.SDK_INT < 16) {\n                v0_1.putParcelableArrayList(\"actions\", 0);\n            } else {\n                android.os.Bundle v1_2 = new java.util.ArrayList(this.mActions.size());\n                java.util.Iterator v4_3 = this.mActions.iterator();\n                while (v4_3.hasNext()) {\n                    androidx.core.app.NotificationCompat$Action v5_2 = ((androidx.core.app.NotificationCompat$Action) v4_3.next();\n                    if (android.os.Build$VERSION.SDK_INT < 20) {\n                        if (android.os.Build$VERSION.SDK_INT >= 16) {\n                            v1_2.add(androidx.core.app.NotificationCompatJellybean.getBundleForAction(v5_2));\n                        }\n                    } else {\n                        v1_2.add(androidx.core.app.NotificationCompat$WearableExtender.getActionFromActionCompat(v5_2));\n                    }\n                }\n                v0_1.putParcelableArrayList(\"actions\", v1_2);\n            }\n        }\n        android.os.Bundle v1_4 = this.mFlags;\n        if (v1_4 != 1) {\n            v0_1.putInt(\"flags\", v1_4);\n        }\n        android.os.Bundle v1_5 = this.mDisplayIntent;\n        if (v1_5 != null) {\n            v0_1.putParcelable(\"displayIntent\", v1_5);\n        }\n        if (!this.mPages.isEmpty()) {\n            android.os.Bundle v1_8 = this.mPages;\n            String v2_4 = new android.app.Notification[v1_8.size()];\n            v0_1.putParcelableArray(\"pages\", ((android.os.Parcelable[]) v1_8.toArray(v2_4));\n        }\n        android.os.Bundle v1_12 = this.mBackground;\n        if (v1_12 != null) {\n            v0_1.putParcelable(\"background\", v1_12);\n        }\n        android.os.Bundle v1_13 = this.mContentIcon;\n        if (v1_13 != null) {\n            v0_1.putInt(\"contentIcon\", v1_13);\n        }\n        android.os.Bundle v1_14 = this.mContentIconGravity;\n        if (v1_14 != 8388613) {\n            v0_1.putInt(\"contentIconGravity\", v1_14);\n        }\n        android.os.Bundle v1_15 = this.mContentActionIndex;\n        if (v1_15 != -1) {\n            v0_1.putInt(\"contentActionIndex\", v1_15);\n        }\n        android.os.Bundle v1_17 = this.mCustomSizePreset;\n        if (v1_17 != null) {\n            v0_1.putInt(\"customSizePreset\", v1_17);\n        }\n        android.os.Bundle v1_18 = this.mCustomContentHeight;\n        if (v1_18 != null) {\n            v0_1.putInt(\"customContentHeight\", v1_18);\n        }\n        android.os.Bundle v1_19 = this.mGravity;\n        if (v1_19 != 80) {\n            v0_1.putInt(\"gravity\", v1_19);\n        }\n        android.os.Bundle v1_20 = this.mHintScreenTimeout;\n        if (v1_20 != null) {\n            v0_1.putInt(\"hintScreenTimeout\", v1_20);\n        }\n        android.os.Bundle v1_21 = this.mDismissalId;\n        if (v1_21 != null) {\n            v0_1.putString(\"dismissalId\", v1_21);\n        }\n        android.os.Bundle v1_22 = this.mBridgeTag;\n        if (v1_22 != null) {\n            v0_1.putString(\"bridgeTag\", v1_22);\n        }\n        p9.getExtras().putBundle(\"android.wearable.EXTENSIONS\", v0_1);\n        return p9;\n    }\n\n    @Signature(value={\"()\", \"Ljava/util/List<\", \"Landroidx/core/app/NotificationCompat$Action;\", \">;\"})\n    public java.util.List getActions()\n    {\n        return this.mActions;\n    }\n\n    @Deprecated\n    public android.graphics.Bitmap getBackground()\n    {\n        return this.mBackground;\n    }\n\n    public String getBridgeTag()\n    {\n        return this.mBridgeTag;\n    }\n\n    public int getContentAction()\n    {\n        return this.mContentActionIndex;\n    }\n\n    @Deprecated\n    public int getContentIcon()\n    {\n        return this.mContentIcon;\n    }\n\n    @Deprecated\n    public int getContentIconGravity()\n    {\n        return this.mContentIconGravity;\n    }\n\n    public boolean getContentIntentAvailableOffline()\n    {\n        int v1 = 1;\n        if ((this.mFlags & 1) == 0) {\n            v1 = 0;\n        }\n        return v1;\n    }\n\n    @Deprecated\n    public int getCustomContentHeight()\n    {\n        return this.mCustomContentHeight;\n    }\n\n    @Deprecated\n    public int getCustomSizePreset()\n    {\n        return this.mCustomSizePreset;\n    }\n\n    public String getDismissalId()\n    {\n        return this.mDismissalId;\n    }\n\n    @Deprecated\n    public android.app.PendingIntent getDisplayIntent()\n    {\n        return this.mDisplayIntent;\n    }\n\n    @Deprecated\n    public int getGravity()\n    {\n        return this.mGravity;\n    }\n\n    @Deprecated\n    public boolean getHintAmbientBigPicture()\n    {\n        int v0_2;\n        if ((this.mFlags & 32) == 0) {\n            v0_2 = 0;\n        } else {\n            v0_2 = 1;\n        }\n        return v0_2;\n    }\n\n    @Deprecated\n    public boolean getHintAvoidBackgroundClipping()\n    {\n        int v0_2;\n        if ((this.mFlags & 16) == 0) {\n            v0_2 = 0;\n        } else {\n            v0_2 = 1;\n        }\n        return v0_2;\n    }\n\n    public boolean getHintContentIntentLaunchesActivity()\n    {\n        int v0_2;\n        if ((this.mFlags & 64) == 0) {\n            v0_2 = 0;\n        } else {\n            v0_2 = 1;\n        }\n        return v0_2;\n    }\n\n    @Deprecated\n    public boolean getHintHideIcon()\n    {\n        int v0_2;\n        if ((this.mFlags & 2) == 0) {\n            v0_2 = 0;\n        } else {\n            v0_2 = 1;\n        }\n        return v0_2;\n    }\n\n    @Deprecated\n    public int getHintScreenTimeout()\n    {\n        return this.mHintScreenTimeout;\n    }\n\n    @Deprecated\n    public boolean getHintShowBackgroundOnly()\n    {\n        int v0_2;\n        if ((this.mFlags & 4) == 0) {\n            v0_2 = 0;\n        } else {\n            v0_2 = 1;\n        }\n        return v0_2;\n    }\n\n    @Deprecated\n    @Signature(value={\"()\", \"Ljava/util/List<\", \"Landroid/app/Notification;\", \">;\"})\n    public java.util.List getPages()\n    {\n        return this.mPages;\n    }\n\n    public boolean getStartScrollBottom()\n    {\n        int v0_2;\n        if ((this.mFlags & 8) == 0) {\n            v0_2 = 0;\n        } else {\n            v0_2 = 1;\n        }\n        return v0_2;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender setBackground(android.graphics.Bitmap p1)\n    {\n        this.mBackground = p1;\n        return this;\n    }\n\n    public androidx.core.app.NotificationCompat$WearableExtender setBridgeTag(String p1)\n    {\n        this.mBridgeTag = p1;\n        return this;\n    }\n\n    public androidx.core.app.NotificationCompat$WearableExtender setContentAction(int p1)\n    {\n        this.mContentActionIndex = p1;\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender setContentIcon(int p1)\n    {\n        this.mContentIcon = p1;\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender setContentIconGravity(int p1)\n    {\n        this.mContentIconGravity = p1;\n        return this;\n    }\n\n    public androidx.core.app.NotificationCompat$WearableExtender setContentIntentAvailableOffline(boolean p2)\n    {\n        this.setFlag(1, p2);\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender setCustomContentHeight(int p1)\n    {\n        this.mCustomContentHeight = p1;\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender setCustomSizePreset(int p1)\n    {\n        this.mCustomSizePreset = p1;\n        return this;\n    }\n\n    public androidx.core.app.NotificationCompat$WearableExtender setDismissalId(String p1)\n    {\n        this.mDismissalId = p1;\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender setDisplayIntent(android.app.PendingIntent p1)\n    {\n        this.mDisplayIntent = p1;\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender setGravity(int p1)\n    {\n        this.mGravity = p1;\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender setHintAmbientBigPicture(boolean p2)\n    {\n        this.setFlag(32, p2);\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender setHintAvoidBackgroundClipping(boolean p2)\n    {\n        this.setFlag(16, p2);\n        return this;\n    }\n\n    public androidx.core.app.NotificationCompat$WearableExtender setHintContentIntentLaunchesActivity(boolean p2)\n    {\n        this.setFlag(64, p2);\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender setHintHideIcon(boolean p2)\n    {\n        this.setFlag(2, p2);\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender setHintScreenTimeout(int p1)\n    {\n        this.mHintScreenTimeout = p1;\n        return this;\n    }\n\n    @Deprecated\n    public androidx.core.app.NotificationCompat$WearableExtender setHintShowBackgroundOnly(boolean p2)\n    {\n        this.setFlag(4, p2);\n        return this;\n    }\n\n    public androidx.core.app.NotificationCompat$WearableExtender setStartScrollBottom(boolean p2)\n    {\n        this.setFlag(8, p2);\n        return this;\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 170,
+          "end": 198,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "DEFAULT_CONTENT_ICON_GRAVITY",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 239,
+          "end": 252,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "DEFAULT_FLAGS",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 287,
+          "end": 302,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "DEFAULT_GRAVITY",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 341,
+          "end": 366,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "EXTRA_WEARABLE_EXTENSIONS",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 429,
+          "end": 453,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "FLAG_BIG_PICTURE_AMBIENT",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 489,
+          "end": 526,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "FLAG_CONTENT_INTENT_AVAILABLE_OFFLINE",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 561,
+          "end": 596,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "FLAG_HINT_AVOID_BACKGROUND_CLIPPING",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 632,
+          "end": 674,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "FLAG_HINT_CONTENT_INTENT_LAUNCHES_ACTIVITY",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 710,
+          "end": 729,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "FLAG_HINT_HIDE_ICON",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 764,
+          "end": 794,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "FLAG_HINT_SHOW_BACKGROUND_ONLY",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 829,
+          "end": 853,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "FLAG_START_SCROLL_BOTTOM",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 891,
+          "end": 902,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_ACTIONS",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 948,
+          "end": 962,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_BACKGROUND",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1011,
+          "end": 1025,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_BRIDGE_TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1073,
+          "end": 1097,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_CONTENT_ACTION_INDEX",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1154,
+          "end": 1170,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_CONTENT_ICON",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1220,
+          "end": 1244,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_CONTENT_ICON_GRAVITY",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1301,
+          "end": 1326,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_CUSTOM_CONTENT_HEIGHT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1384,
+          "end": 1406,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_CUSTOM_SIZE_PRESET",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1461,
+          "end": 1477,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_DISMISSAL_ID",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1527,
+          "end": 1545,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_DISPLAY_INTENT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1597,
+          "end": 1606,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_FLAGS",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1650,
+          "end": 1661,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_GRAVITY",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1707,
+          "end": 1730,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_HINT_SCREEN_TIMEOUT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1786,
+          "end": 1795,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "KEY_PAGES",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1835,
+          "end": 1854,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "SCREEN_TIMEOUT_LONG",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 1890,
+          "end": 1910,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "SCREEN_TIMEOUT_SHORT",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 1944,
+          "end": 1956,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "SIZE_DEFAULT",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 1990,
+          "end": 2006,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "SIZE_FULL_SCREEN",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2040,
+          "end": 2050,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "SIZE_LARGE",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2084,
+          "end": 2095,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "SIZE_MEDIUM",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2129,
+          "end": 2139,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "SIZE_SMALL",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2173,
+          "end": 2184,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "SIZE_XSMALL",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2218,
+          "end": 2236,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "UNSET_ACTION_INDEX",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2276,
+          "end": 2284,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": true
+        },
+        {
+          "start": 2322,
+          "end": 2333,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBackground",
+          "descriptor": "Landroid/graphics/Bitmap;",
+          "declaration": true
+        },
+        {
+          "start": 2354,
+          "end": 2364,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBridgeTag",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2382,
+          "end": 2401,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentActionIndex",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2419,
+          "end": 2431,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIcon",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2449,
+          "end": 2468,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIconGravity",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2486,
+          "end": 2506,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomContentHeight",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2524,
+          "end": 2541,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomSizePreset",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2562,
+          "end": 2574,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDismissalId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 2614,
+          "end": 2628,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDisplayIntent",
+          "descriptor": "Landroid/app/PendingIntent;",
+          "declaration": true
+        },
+        {
+          "start": 2646,
+          "end": 2652,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2670,
+          "end": 2678,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mGravity",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2696,
+          "end": 2714,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mHintScreenTimeout",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 2748,
+          "end": 2754,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mPages",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": true
+        },
+        {
+          "start": 2768,
+          "end": 2803,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 2825,
+          "end": 2833,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 2876,
+          "end": 2882,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 2901,
+          "end": 2907,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mPages",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 2950,
+          "end": 2969,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIconGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 2994,
+          "end": 3013,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentActionIndex",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3033,
+          "end": 3050,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomSizePreset",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3069,
+          "end": 3077,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3158,
+          "end": 3183,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getActionFromActionCompat",
+          "descriptor": "(Landroidx/core/app/NotificationCompat$Action;)Landroid/app/Notification$Action;",
+          "declaration": true
+        },
+        {
+          "start": 3293,
+          "end": 3300,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3335,
+          "end": 3348,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Action;",
+          "name": "getIconCompat",
+          "descriptor": "()Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": false
+        },
+        {
+          "start": 3429,
+          "end": 3436,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/graphics/drawable/IconCompat;",
+          "name": "getType",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 3476,
+          "end": 3484,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/graphics/drawable/IconCompat;",
+          "name": "getResId",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 3574,
+          "end": 3582,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Action;",
+          "name": "getTitle",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 3589,
+          "end": 3604,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Action;",
+          "name": "getActionIntent",
+          "descriptor": "()Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 3702,
+          "end": 3715,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Action;",
+          "name": "getIconCompat",
+          "descriptor": "()Landroidx/core/graphics/drawable/IconCompat;",
+          "declaration": false
+        },
+        {
+          "start": 3776,
+          "end": 3782,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/graphics/drawable/IconCompat;",
+          "name": "toIcon",
+          "descriptor": "()Landroid/graphics/drawable/Icon;",
+          "declaration": false
+        },
+        {
+          "start": 3919,
+          "end": 3927,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Action;",
+          "name": "getTitle",
+          "descriptor": "()Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 3934,
+          "end": 3949,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Action;",
+          "name": "getActionIntent",
+          "descriptor": "()Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 4011,
+          "end": 4020,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Action;",
+          "name": "getExtras",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 4139,
+          "end": 4148,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Action;",
+          "name": "getExtras",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 4176,
+          "end": 4186,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putBoolean",
+          "descriptor": "(Ljava/lang/String;Z)V",
+          "declaration": false
+        },
+        {
+          "start": 4231,
+          "end": 4255,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Action;",
+          "name": "getAllowGeneratedReplies",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 4297,
+          "end": 4304,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 4331,
+          "end": 4355,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action$Builder;",
+          "name": "setAllowGeneratedReplies",
+          "descriptor": "(Z)Landroid/app/Notification$Action$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 4359,
+          "end": 4383,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Action;",
+          "name": "getAllowGeneratedReplies",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 4411,
+          "end": 4420,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action$Builder;",
+          "name": "addExtras",
+          "descriptor": "(Landroid/os/Bundle;)Landroid/app/Notification$Action$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 4478,
+          "end": 4493,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Action;",
+          "name": "getRemoteInputs",
+          "descriptor": "()[Landroidx/core/app/RemoteInput;",
+          "declaration": false
+        },
+        {
+          "start": 4606,
+          "end": 4616,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/RemoteInput;",
+          "name": "fromCompat",
+          "descriptor": "([Landroidx/core/app/RemoteInput;)[Landroid/app/RemoteInput;",
+          "declaration": false
+        },
+        {
+          "start": 4737,
+          "end": 4751,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action$Builder;",
+          "name": "addRemoteInput",
+          "descriptor": "(Landroid/app/RemoteInput;)Landroid/app/Notification$Action$Builder;",
+          "declaration": false
+        },
+        {
+          "start": 4829,
+          "end": 4834,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Notification$Action$Builder;",
+          "name": "build",
+          "descriptor": "()Landroid/app/Notification$Action;",
+          "declaration": false
+        },
+        {
+          "start": 4862,
+          "end": 4869,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setFlag",
+          "descriptor": "(IZ)V",
+          "declaration": true
+        },
+        {
+          "start": 4932,
+          "end": 4938,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 4947,
+          "end": 4953,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 5002,
+          "end": 5008,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 5017,
+          "end": 5023,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 5075,
+          "end": 5110,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "<init>",
+          "descriptor": "(Landroid/app/Notification;)V",
+          "declaration": true
+        },
+        {
+          "start": 5178,
+          "end": 5186,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 5229,
+          "end": 5235,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 5254,
+          "end": 5260,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mPages",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 5303,
+          "end": 5322,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIconGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 5347,
+          "end": 5366,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentActionIndex",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 5386,
+          "end": 5403,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomSizePreset",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 5422,
+          "end": 5430,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 5505,
+          "end": 5514,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getExtras",
+          "descriptor": "(Landroid/app/Notification;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 5608,
+          "end": 5617,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getBundle",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 5729,
+          "end": 5751,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getParcelableArrayList",
+          "descriptor": "(Ljava/lang/String;)Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 5806,
+          "end": 5813,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 5925,
+          "end": 5929,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 6056,
+          "end": 6063,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 6125,
+          "end": 6132,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 6228,
+          "end": 6247,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompatJellybean;",
+          "name": "getActionFromBundle",
+          "descriptor": "(Landroid/os/Bundle;)Landroidx/core/app/NotificationCompat$Action;",
+          "declaration": false
+        },
+        {
+          "start": 6274,
+          "end": 6277,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 6413,
+          "end": 6438,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getActionCompatFromAction",
+          "descriptor": "(Landroid/app/Notification$Action;)Landroidx/core/app/NotificationCompat$Action;",
+          "declaration": false
+        },
+        {
+          "start": 6479,
+          "end": 6482,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 6595,
+          "end": 6601,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Collections;",
+          "name": "addAll",
+          "descriptor": "(Ljava/util/Collection;[Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 6607,
+          "end": 6615,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 6655,
+          "end": 6661,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 6669,
+          "end": 6675,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getInt",
+          "descriptor": "(Ljava/lang/String;I)I",
+          "declaration": false
+        },
+        {
+          "start": 6706,
+          "end": 6720,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDisplayIntent",
+          "descriptor": "Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 6757,
+          "end": 6770,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getParcelable",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+          "declaration": false
+        },
+        {
+          "start": 6872,
+          "end": 6902,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat;",
+          "name": "getNotificationArrayFromBundle",
+          "descriptor": "(Landroid/os/Bundle;Ljava/lang/String;)[Landroid/app/Notification;",
+          "declaration": false
+        },
+        {
+          "start": 6989,
+          "end": 6995,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Collections;",
+          "name": "addAll",
+          "descriptor": "(Ljava/util/Collection;[Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 7001,
+          "end": 7007,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mPages",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 7047,
+          "end": 7058,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBackground",
+          "descriptor": "Landroid/graphics/Bitmap;",
+          "declaration": false
+        },
+        {
+          "start": 7093,
+          "end": 7106,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getParcelable",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+          "declaration": false
+        },
+        {
+          "start": 7139,
+          "end": 7151,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIcon",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 7159,
+          "end": 7165,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getInt",
+          "descriptor": "(Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 7199,
+          "end": 7218,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIconGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 7226,
+          "end": 7232,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getInt",
+          "descriptor": "(Ljava/lang/String;I)I",
+          "declaration": false
+        },
+        {
+          "start": 7282,
+          "end": 7301,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentActionIndex",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 7309,
+          "end": 7315,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getInt",
+          "descriptor": "(Ljava/lang/String;I)I",
+          "declaration": false
+        },
+        {
+          "start": 7360,
+          "end": 7377,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomSizePreset",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 7385,
+          "end": 7391,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getInt",
+          "descriptor": "(Ljava/lang/String;I)I",
+          "declaration": false
+        },
+        {
+          "start": 7433,
+          "end": 7453,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomContentHeight",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 7461,
+          "end": 7467,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getInt",
+          "descriptor": "(Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 7509,
+          "end": 7517,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 7525,
+          "end": 7531,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getInt",
+          "descriptor": "(Ljava/lang/String;I)I",
+          "declaration": false
+        },
+        {
+          "start": 7565,
+          "end": 7583,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mHintScreenTimeout",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 7591,
+          "end": 7597,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getInt",
+          "descriptor": "(Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 7637,
+          "end": 7649,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDismissalId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 7657,
+          "end": 7666,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 7700,
+          "end": 7710,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBridgeTag",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 7718,
+          "end": 7727,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "getString",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 7840,
+          "end": 7845,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "clone",
+          "descriptor": "()Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 7997,
+          "end": 8005,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 8037,
+          "end": 8045,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 8061,
+          "end": 8067,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8075,
+          "end": 8081,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8096,
+          "end": 8110,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDisplayIntent",
+          "descriptor": "Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 8118,
+          "end": 8132,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDisplayIntent",
+          "descriptor": "Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 8147,
+          "end": 8153,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mPages",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 8185,
+          "end": 8191,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mPages",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 8207,
+          "end": 8218,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBackground",
+          "descriptor": "Landroid/graphics/Bitmap;",
+          "declaration": false
+        },
+        {
+          "start": 8226,
+          "end": 8237,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBackground",
+          "descriptor": "Landroid/graphics/Bitmap;",
+          "declaration": false
+        },
+        {
+          "start": 8252,
+          "end": 8264,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIcon",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8272,
+          "end": 8284,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIcon",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8299,
+          "end": 8318,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIconGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8326,
+          "end": 8345,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIconGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8360,
+          "end": 8379,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentActionIndex",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8387,
+          "end": 8406,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentActionIndex",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8421,
+          "end": 8438,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomSizePreset",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8446,
+          "end": 8463,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomSizePreset",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8478,
+          "end": 8498,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomContentHeight",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8506,
+          "end": 8526,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomContentHeight",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8541,
+          "end": 8549,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8557,
+          "end": 8565,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8580,
+          "end": 8598,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mHintScreenTimeout",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8606,
+          "end": 8624,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mHintScreenTimeout",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 8639,
+          "end": 8651,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDismissalId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 8659,
+          "end": 8671,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDismissalId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 8686,
+          "end": 8696,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBridgeTag",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 8704,
+          "end": 8714,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBridgeTag",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 8809,
+          "end": 8818,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "addAction",
+          "descriptor": "(Landroidx/core/app/NotificationCompat$Action;)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 8886,
+          "end": 8894,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 8895,
+          "end": 8898,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 9160,
+          "end": 9170,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "addActions",
+          "descriptor": "(Ljava/util/List;)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 9209,
+          "end": 9217,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 9218,
+          "end": 9224,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "addAll",
+          "descriptor": "(Ljava/util/Collection;)Z",
+          "declaration": false
+        },
+        {
+          "start": 9339,
+          "end": 9346,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "addPage",
+          "descriptor": "(Landroid/app/Notification;)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 9395,
+          "end": 9401,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mPages",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 9402,
+          "end": 9405,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 9664,
+          "end": 9672,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "addPages",
+          "descriptor": "(Ljava/util/List;)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 9711,
+          "end": 9717,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mPages",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 9718,
+          "end": 9724,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "addAll",
+          "descriptor": "(Ljava/util/Collection;)Z",
+          "declaration": false
+        },
+        {
+          "start": 9823,
+          "end": 9835,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "clearActions",
+          "descriptor": "()Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 9857,
+          "end": 9865,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 9866,
+          "end": 9871,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "clear",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 9984,
+          "end": 9994,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "clearPages",
+          "descriptor": "()Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 10016,
+          "end": 10022,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mPages",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 10023,
+          "end": 10028,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "clear",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 10149,
+          "end": 10154,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "clone",
+          "descriptor": "()Ljava/lang/Object;",
+          "declaration": true
+        },
+        {
+          "start": 10183,
+          "end": 10188,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "clone",
+          "descriptor": "()Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": false
+        },
+        {
+          "start": 10255,
+          "end": 10261,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "extend",
+          "descriptor": "(Landroidx/core/app/NotificationCompat$Builder;)Landroidx/core/app/NotificationCompat$Builder;",
+          "declaration": true
+        },
+        {
+          "start": 10393,
+          "end": 10401,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 10402,
+          "end": 10409,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "isEmpty",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 10456,
+          "end": 10463,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 10493,
+          "end": 10515,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putParcelableArrayList",
+          "descriptor": "(Ljava/lang/String;Ljava/util/ArrayList;)V",
+          "declaration": false
+        },
+        {
+          "start": 10622,
+          "end": 10630,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 10631,
+          "end": 10635,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 10687,
+          "end": 10695,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 10696,
+          "end": 10704,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "iterator",
+          "descriptor": "()Ljava/util/Iterator;",
+          "declaration": false
+        },
+        {
+          "start": 10736,
+          "end": 10743,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Iterator;",
+          "name": "hasNext",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 10872,
+          "end": 10876,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Iterator;",
+          "name": "next",
+          "descriptor": "()Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 10929,
+          "end": 10936,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 10998,
+          "end": 11005,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11048,
+          "end": 11051,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 11098,
+          "end": 11116,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompatJellybean;",
+          "name": "getBundleForAction",
+          "descriptor": "(Landroidx/core/app/NotificationCompat$Action;)Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 11209,
+          "end": 11212,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 11267,
+          "end": 11292,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getActionFromActionCompat",
+          "descriptor": "(Landroidx/core/app/NotificationCompat$Action;)Landroid/app/Notification$Action;",
+          "declaration": false
+        },
+        {
+          "start": 11362,
+          "end": 11384,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putParcelableArrayList",
+          "descriptor": "(Ljava/lang/String;Ljava/util/ArrayList;)V",
+          "declaration": false
+        },
+        {
+          "start": 11465,
+          "end": 11471,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 11515,
+          "end": 11521,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putInt",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "declaration": false
+        },
+        {
+          "start": 11586,
+          "end": 11600,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDisplayIntent",
+          "descriptor": "Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 11647,
+          "end": 11660,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putParcelable",
+          "descriptor": "(Ljava/lang/String;Landroid/os/Parcelable;)V",
+          "declaration": false
+        },
+        {
+          "start": 11713,
+          "end": 11719,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mPages",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 11720,
+          "end": 11727,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "isEmpty",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 11775,
+          "end": 11781,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mPages",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 11843,
+          "end": 11847,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 11869,
+          "end": 11887,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putParcelableArray",
+          "descriptor": "(Ljava/lang/String;[Landroid/os/Parcelable;)V",
+          "declaration": false
+        },
+        {
+          "start": 11929,
+          "end": 11936,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "toArray",
+          "descriptor": "([Ljava/lang/Object;)[Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 11994,
+          "end": 12005,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBackground",
+          "descriptor": "Landroid/graphics/Bitmap;",
+          "declaration": false
+        },
+        {
+          "start": 12053,
+          "end": 12066,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putParcelable",
+          "descriptor": "(Ljava/lang/String;Landroid/os/Parcelable;)V",
+          "declaration": false
+        },
+        {
+          "start": 12138,
+          "end": 12150,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIcon",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 12198,
+          "end": 12204,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putInt",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "declaration": false
+        },
+        {
+          "start": 12277,
+          "end": 12296,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIconGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 12347,
+          "end": 12353,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putInt",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "declaration": false
+        },
+        {
+          "start": 12433,
+          "end": 12452,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentActionIndex",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 12498,
+          "end": 12504,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putInt",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "declaration": false
+        },
+        {
+          "start": 12584,
+          "end": 12601,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomSizePreset",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 12649,
+          "end": 12655,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putInt",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "declaration": false
+        },
+        {
+          "start": 12733,
+          "end": 12753,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomContentHeight",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 12801,
+          "end": 12807,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putInt",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "declaration": false
+        },
+        {
+          "start": 12888,
+          "end": 12896,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 12942,
+          "end": 12948,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putInt",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "declaration": false
+        },
+        {
+          "start": 13017,
+          "end": 13035,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mHintScreenTimeout",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 13083,
+          "end": 13089,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putInt",
+          "descriptor": "(Ljava/lang/String;I)V",
+          "declaration": false
+        },
+        {
+          "start": 13168,
+          "end": 13180,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDismissalId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 13228,
+          "end": 13237,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putString",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 13310,
+          "end": 13320,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBridgeTag",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 13368,
+          "end": 13377,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putString",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 13420,
+          "end": 13429,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$Builder;",
+          "name": "getExtras",
+          "descriptor": "()Landroid/os/Bundle;",
+          "declaration": false
+        },
+        {
+          "start": 13432,
+          "end": 13441,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Bundle;",
+          "name": "putBundle",
+          "descriptor": "(Ljava/lang/String;Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 13636,
+          "end": 13646,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getActions",
+          "descriptor": "()Ljava/util/List;",
+          "declaration": true
+        },
+        {
+          "start": 13675,
+          "end": 13683,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mActions",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 13743,
+          "end": 13756,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getBackground",
+          "descriptor": "()Landroid/graphics/Bitmap;",
+          "declaration": true
+        },
+        {
+          "start": 13785,
+          "end": 13796,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBackground",
+          "descriptor": "Landroid/graphics/Bitmap;",
+          "declaration": false
+        },
+        {
+          "start": 13823,
+          "end": 13835,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getBridgeTag",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 13864,
+          "end": 13874,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBridgeTag",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 13898,
+          "end": 13914,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getContentAction",
+          "descriptor": "()I",
+          "declaration": true
+        },
+        {
+          "start": 13943,
+          "end": 13962,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentActionIndex",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 14002,
+          "end": 14016,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getContentIcon",
+          "descriptor": "()I",
+          "declaration": true
+        },
+        {
+          "start": 14045,
+          "end": 14057,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIcon",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 14097,
+          "end": 14118,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getContentIconGravity",
+          "descriptor": "()I",
+          "declaration": true
+        },
+        {
+          "start": 14147,
+          "end": 14166,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIconGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 14194,
+          "end": 14226,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getContentIntentAvailableOffline",
+          "descriptor": "()Z",
+          "declaration": true
+        },
+        {
+          "start": 14273,
+          "end": 14279,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 14380,
+          "end": 14402,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getCustomContentHeight",
+          "descriptor": "()I",
+          "declaration": true
+        },
+        {
+          "start": 14431,
+          "end": 14451,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomContentHeight",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 14491,
+          "end": 14510,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getCustomSizePreset",
+          "descriptor": "()I",
+          "declaration": true
+        },
+        {
+          "start": 14539,
+          "end": 14556,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomSizePreset",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 14583,
+          "end": 14597,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getDismissalId",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 14626,
+          "end": 14638,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDismissalId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 14700,
+          "end": 14716,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getDisplayIntent",
+          "descriptor": "()Landroid/app/PendingIntent;",
+          "declaration": true
+        },
+        {
+          "start": 14745,
+          "end": 14759,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDisplayIntent",
+          "descriptor": "Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 14799,
+          "end": 14809,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getGravity",
+          "descriptor": "()I",
+          "declaration": true
+        },
+        {
+          "start": 14838,
+          "end": 14846,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 14890,
+          "end": 14914,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getHintAmbientBigPicture",
+          "descriptor": "()Z",
+          "declaration": true
+        },
+        {
+          "start": 14959,
+          "end": 14965,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 15114,
+          "end": 15144,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getHintAvoidBackgroundClipping",
+          "descriptor": "()Z",
+          "declaration": true
+        },
+        {
+          "start": 15189,
+          "end": 15195,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 15328,
+          "end": 15364,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getHintContentIntentLaunchesActivity",
+          "descriptor": "()Z",
+          "declaration": true
+        },
+        {
+          "start": 15409,
+          "end": 15415,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 15564,
+          "end": 15579,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getHintHideIcon",
+          "descriptor": "()Z",
+          "declaration": true
+        },
+        {
+          "start": 15624,
+          "end": 15630,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 15774,
+          "end": 15794,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getHintScreenTimeout",
+          "descriptor": "()I",
+          "declaration": true
+        },
+        {
+          "start": 15823,
+          "end": 15841,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mHintScreenTimeout",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 15885,
+          "end": 15910,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getHintShowBackgroundOnly",
+          "descriptor": "()Z",
+          "declaration": true
+        },
+        {
+          "start": 15955,
+          "end": 15961,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 16201,
+          "end": 16209,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getPages",
+          "descriptor": "()Ljava/util/List;",
+          "declaration": true
+        },
+        {
+          "start": 16238,
+          "end": 16244,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mPages",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 16272,
+          "end": 16292,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "getStartScrollBottom",
+          "descriptor": "()Z",
+          "declaration": true
+        },
+        {
+          "start": 16337,
+          "end": 16343,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mFlags",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 16537,
+          "end": 16550,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setBackground",
+          "descriptor": "(Landroid/graphics/Bitmap;)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 16598,
+          "end": 16609,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBackground",
+          "descriptor": "Landroid/graphics/Bitmap;",
+          "declaration": false
+        },
+        {
+          "start": 16709,
+          "end": 16721,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setBridgeTag",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 16752,
+          "end": 16762,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mBridgeTag",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 16862,
+          "end": 16878,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setContentAction",
+          "descriptor": "(I)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 16906,
+          "end": 16925,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentActionIndex",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 17041,
+          "end": 17055,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setContentIcon",
+          "descriptor": "(I)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 17083,
+          "end": 17095,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIcon",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 17211,
+          "end": 17232,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setContentIconGravity",
+          "descriptor": "(I)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 17260,
+          "end": 17279,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mContentIconGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 17379,
+          "end": 17411,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setContentIntentAvailableOffline",
+          "descriptor": "(Z)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 17443,
+          "end": 17450,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setFlag",
+          "descriptor": "(IZ)V",
+          "declaration": false
+        },
+        {
+          "start": 17568,
+          "end": 17590,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setCustomContentHeight",
+          "descriptor": "(I)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 17618,
+          "end": 17638,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomContentHeight",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 17754,
+          "end": 17773,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setCustomSizePreset",
+          "descriptor": "(I)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 17801,
+          "end": 17818,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mCustomSizePreset",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 17918,
+          "end": 17932,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setDismissalId",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 17963,
+          "end": 17975,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDismissalId",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 18091,
+          "end": 18107,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setDisplayIntent",
+          "descriptor": "(Landroid/app/PendingIntent;)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 18157,
+          "end": 18171,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mDisplayIntent",
+          "descriptor": "Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 18287,
+          "end": 18297,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setGravity",
+          "descriptor": "(I)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 18325,
+          "end": 18333,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mGravity",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 18449,
+          "end": 18473,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setHintAmbientBigPicture",
+          "descriptor": "(Z)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 18505,
+          "end": 18512,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setFlag",
+          "descriptor": "(IZ)V",
+          "declaration": false
+        },
+        {
+          "start": 18631,
+          "end": 18661,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setHintAvoidBackgroundClipping",
+          "descriptor": "(Z)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 18693,
+          "end": 18700,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setFlag",
+          "descriptor": "(IZ)V",
+          "declaration": false
+        },
+        {
+          "start": 18803,
+          "end": 18839,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setHintContentIntentLaunchesActivity",
+          "descriptor": "(Z)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 18871,
+          "end": 18878,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setFlag",
+          "descriptor": "(IZ)V",
+          "declaration": false
+        },
+        {
+          "start": 18997,
+          "end": 19012,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setHintHideIcon",
+          "descriptor": "(Z)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 19044,
+          "end": 19051,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setFlag",
+          "descriptor": "(IZ)V",
+          "declaration": false
+        },
+        {
+          "start": 19169,
+          "end": 19189,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setHintScreenTimeout",
+          "descriptor": "(I)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 19217,
+          "end": 19235,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "mHintScreenTimeout",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 19351,
+          "end": 19376,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setHintShowBackgroundOnly",
+          "descriptor": "(Z)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 19408,
+          "end": 19415,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setFlag",
+          "descriptor": "(IZ)V",
+          "declaration": false
+        },
+        {
+          "start": 19517,
+          "end": 19537,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setStartScrollBottom",
+          "descriptor": "(Z)Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "declaration": true
+        },
+        {
+          "start": 19569,
+          "end": 19576,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/NotificationCompat$WearableExtender;",
+          "name": "setFlag",
+          "descriptor": "(IZ)V",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-30T07:04:45.774Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

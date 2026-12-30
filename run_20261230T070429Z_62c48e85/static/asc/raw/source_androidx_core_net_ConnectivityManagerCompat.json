@@ -1,0 +1,171 @@
+{
+  "call_id": "048_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "SOTn0ybG2anspMmv4A5J-igH",
+    "class_name": "androidx.core.net.ConnectivityManagerCompat"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Landroidx/core/net/ConnectivityManagerCompat;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.net;\\npublic final class ConnectivityManagerCompat {\\n    public static final int RESTRICT_BACKGROUND_STATUS_DISABLED = 1;\\n    public static final int RESTRICT_BACKGROUND_STATUS_ENABLED = 3;\\n    public static final int RESTRICT_BACKGROUND_STATUS_WHITELISTED = 2;\\n\\n    private ConnectivityManagerCompat()\\n    {\\n        return;\\n    }\\n\\n    public static android.net.NetworkInfo getNetworkInfoFromBroadcast(android.net.ConnectivityManager p2, android.content.Intent p3)\\n    {\\n        android.net.NetworkInfo v0_2 = ((android.net.NetworkInfo) p3.getParcelableExtra(\\\"networkInfo\\\");\\n        if (v0_2 == null) {\\n            return 0;\\n        } else {\\n            return p2.getNetworkInfo(v0_2.getType());\\n        }\\n    }\\n\\n    public static int getRestrictBackgroundStatus(android.net.ConnectivityManager p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 24) {\\n            return 3;\\n        } else {\\n            return p2.getRestrictBackgroundStatus();\\n        }\\n    }\\n\\n    public static boolean isActiveNetworkMetered(android.net.ConnectivityManager p4)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 16) {\\n            android.net.NetworkInfo v0_2 = p4.getActiveNetworkInfo();\\n            if (v0_2 != null) {\\n                int v2 = v0_2.getType();\\n                if ((v2 == 1) || ((v2 == 7) || (v2 == 9))) {\\n                    return 0;\\n                } else {\\n                    return 1;\\n                }\\n            } else {\\n                return 1;\\n            }\\n        } else {\\n            return p4.isActiveNetworkMetered();\\n        }\\n    }\\n}\\n\",\"member_references\":[{\"start\":102,\"end\":137,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/net/ConnectivityManagerCompat;\",\"name\":\"RESTRICT_BACKGROUND_STATUS_DISABLED\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":171,\"end\":205,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/net/ConnectivityManagerCompat;\",\"name\":\"RESTRICT_BACKGROUND_STATUS_ENABLED\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":239,\"end\":277,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/net/ConnectivityManagerCompat;\",\"name\":\"RESTRICT_BACKGROUND_STATUS_WHITELISTED\",\"descriptor\":\"I\",\"declaration\":true},{\"start\":296,\"end\":321,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/net/ConnectivityManagerCompat;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":395,\"end\":422,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/net/ConnectivityManagerCompat;\",\"name\":\"getNetworkInfoFromBroadcast\",\"descriptor\":\"(Landroid/net/ConnectivityManager;Landroid/content/Intent;)Landroid/net/NetworkInfo;\",\"declaration\":true},{\"start\":561,\"end\":579,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getParcelableExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":685,\"end\":699,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/ConnectivityManager;\",\"name\":\"getNetworkInfo\",\"descriptor\":\"(I)Landroid/net/NetworkInfo;\",\"declaration\":false},{\"start\":705,\"end\":712,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/NetworkInfo;\",\"name\":\"getType\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":756,\"end\":783,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/net/ConnectivityManagerCompat;\",\"name\":\"getRestrictBackgroundStatus\",\"descriptor\":\"(Landroid/net/ConnectivityManager;)I\",\"declaration\":true},{\"start\":863,\"end\":870,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":940,\"end\":967,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/ConnectivityManager;\",\"name\":\"getRestrictBackgroundStatus\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":1014,\"end\":1036,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/net/ConnectivityManagerCompat;\",\"name\":\"isActiveNetworkMetered\",\"descriptor\":\"(Landroid/net/ConnectivityManager;)Z\",\"declaration\":true},{\"start\":1116,\"end\":1123,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1178,\"end\":1198,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/ConnectivityManager;\",\"name\":\"getActiveNetworkInfo\",\"descriptor\":\"()Landroid/net/NetworkInfo;\",\"declaration\":false},{\"start\":1264,\"end\":1271,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/NetworkInfo;\",\"name\":\"getType\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":1539,\"end\":1561,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/ConnectivityManager;\",\"name\":\"isActiveNetworkMetered\",\"descriptor\":\"()Z\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Landroidx/core/net/ConnectivityManagerCompat;",
+      "dex_name": "classes.dex",
+      "source": "package androidx.core.net;\npublic final class ConnectivityManagerCompat {\n    public static final int RESTRICT_BACKGROUND_STATUS_DISABLED = 1;\n    public static final int RESTRICT_BACKGROUND_STATUS_ENABLED = 3;\n    public static final int RESTRICT_BACKGROUND_STATUS_WHITELISTED = 2;\n\n    private ConnectivityManagerCompat()\n    {\n        return;\n    }\n\n    public static android.net.NetworkInfo getNetworkInfoFromBroadcast(android.net.ConnectivityManager p2, android.content.Intent p3)\n    {\n        android.net.NetworkInfo v0_2 = ((android.net.NetworkInfo) p3.getParcelableExtra(\"networkInfo\");\n        if (v0_2 == null) {\n            return 0;\n        } else {\n            return p2.getNetworkInfo(v0_2.getType());\n        }\n    }\n\n    public static int getRestrictBackgroundStatus(android.net.ConnectivityManager p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 24) {\n            return 3;\n        } else {\n            return p2.getRestrictBackgroundStatus();\n        }\n    }\n\n    public static boolean isActiveNetworkMetered(android.net.ConnectivityManager p4)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 16) {\n            android.net.NetworkInfo v0_2 = p4.getActiveNetworkInfo();\n            if (v0_2 != null) {\n                int v2 = v0_2.getType();\n                if ((v2 == 1) || ((v2 == 7) || (v2 == 9))) {\n                    return 0;\n                } else {\n                    return 1;\n                }\n            } else {\n                return 1;\n            }\n        } else {\n            return p4.isActiveNetworkMetered();\n        }\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 102,
+          "end": 137,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/net/ConnectivityManagerCompat;",
+          "name": "RESTRICT_BACKGROUND_STATUS_DISABLED",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 171,
+          "end": 205,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/net/ConnectivityManagerCompat;",
+          "name": "RESTRICT_BACKGROUND_STATUS_ENABLED",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 239,
+          "end": 277,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/net/ConnectivityManagerCompat;",
+          "name": "RESTRICT_BACKGROUND_STATUS_WHITELISTED",
+          "descriptor": "I",
+          "declaration": true
+        },
+        {
+          "start": 296,
+          "end": 321,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/net/ConnectivityManagerCompat;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 395,
+          "end": 422,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/net/ConnectivityManagerCompat;",
+          "name": "getNetworkInfoFromBroadcast",
+          "descriptor": "(Landroid/net/ConnectivityManager;Landroid/content/Intent;)Landroid/net/NetworkInfo;",
+          "declaration": true
+        },
+        {
+          "start": 561,
+          "end": 579,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getParcelableExtra",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+          "declaration": false
+        },
+        {
+          "start": 685,
+          "end": 699,
+          "kind": "method",
+          "declaring_class": "Landroid/net/ConnectivityManager;",
+          "name": "getNetworkInfo",
+          "descriptor": "(I)Landroid/net/NetworkInfo;",
+          "declaration": false
+        },
+        {
+          "start": 705,
+          "end": 712,
+          "kind": "method",
+          "declaring_class": "Landroid/net/NetworkInfo;",
+          "name": "getType",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 756,
+          "end": 783,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/net/ConnectivityManagerCompat;",
+          "name": "getRestrictBackgroundStatus",
+          "descriptor": "(Landroid/net/ConnectivityManager;)I",
+          "declaration": true
+        },
+        {
+          "start": 863,
+          "end": 870,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 940,
+          "end": 967,
+          "kind": "method",
+          "declaring_class": "Landroid/net/ConnectivityManager;",
+          "name": "getRestrictBackgroundStatus",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 1014,
+          "end": 1036,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/net/ConnectivityManagerCompat;",
+          "name": "isActiveNetworkMetered",
+          "descriptor": "(Landroid/net/ConnectivityManager;)Z",
+          "declaration": true
+        },
+        {
+          "start": 1116,
+          "end": 1123,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 1178,
+          "end": 1198,
+          "kind": "method",
+          "declaring_class": "Landroid/net/ConnectivityManager;",
+          "name": "getActiveNetworkInfo",
+          "descriptor": "()Landroid/net/NetworkInfo;",
+          "declaration": false
+        },
+        {
+          "start": 1264,
+          "end": 1271,
+          "kind": "method",
+          "declaring_class": "Landroid/net/NetworkInfo;",
+          "name": "getType",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 1539,
+          "end": 1561,
+          "kind": "method",
+          "declaring_class": "Landroid/net/ConnectivityManager;",
+          "name": "isActiveNetworkMetered",
+          "descriptor": "()Z",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-30T07:04:46.874Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

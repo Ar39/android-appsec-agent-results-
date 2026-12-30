@@ -1,0 +1,715 @@
+{
+  "call_id": "073_asc_apk_disassemble_method",
+  "tool": "mcp__asc_mcp__apk_disassemble_method",
+  "args": {
+    "analysis_id": "SOTn0ybG2anspMmv4A5J-igH",
+    "class_name": "com.insecureshop.LoginActivity",
+    "method_name": "onLogin",
+    "descriptor": "(Landroid/view/View;)V"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Lcom/insecureshop/LoginActivity;\",\"method_name\":\"onLogin\",\"descriptor\":\"(Landroid/view/View;)V\",\"dex_name\":\"classes.dex\",\"instructions\":[{\"offset\":0,\"opcode\":\"move-object/from16\",\"operands\":\"v1, v17\"},{\"offset\":4,\"opcode\":\"const-string\",\"operands\":\"v0, \\\"view\\\"\"},{\"offset\":8,\"opcode\":\"move-object/from16\",\"operands\":\"v2, v18\"},{\"offset\":12,\"opcode\":\"invoke-static\",\"operands\":\"v2, v0, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":18,\"opcode\":\"iget-object\",\"operands\":\"v0, v1, Lcom/insecureshop/LoginActivity;->mBinding Lcom/insecureshop/databinding/ActivityLoginBinding;\"},{\"offset\":22,\"opcode\":\"const-string\",\"operands\":\"v3, \\\"mBinding\\\"\"},{\"offset\":26,\"opcode\":\"if-nez\",\"operands\":\"v0, +005h\"},{\"offset\":30,\"opcode\":\"invoke-static\",\"operands\":\"v3, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V\"},{\"offset\":36,\"opcode\":\"iget-object\",\"operands\":\"v0, v0, Lcom/insecureshop/databinding/ActivityLoginBinding;->edtUserName Lcom/google/android/material/textfield/TextInputEditText;\"},{\"offset\":40,\"opcode\":\"const-string\",\"operands\":\"v4, \\\"mBinding.edtUserName\\\"\"},{\"offset\":44,\"opcode\":\"invoke-static\",\"operands\":\"v0, v4, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":50,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, Lcom/google/android/material/textfield/TextInputEditText;->getText()Landroid/text/Editable;\"},{\"offset\":56,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":58,\"opcode\":\"invoke-static\",\"operands\":\"v0, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;\"},{\"offset\":64,\"opcode\":\"move-result-object\",\"operands\":\"v4\"},{\"offset\":66,\"opcode\":\"iget-object\",\"operands\":\"v0, v1, Lcom/insecureshop/LoginActivity;->mBinding Lcom/insecureshop/databinding/ActivityLoginBinding;\"},{\"offset\":70,\"opcode\":\"if-nez\",\"operands\":\"v0, +005h\"},{\"offset\":74,\"opcode\":\"invoke-static\",\"operands\":\"v3, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V\"},{\"offset\":80,\"opcode\":\"iget-object\",\"operands\":\"v0, v0, Lcom/insecureshop/databinding/ActivityLoginBinding;->edtPassword Lcom/google/android/material/textfield/TextInputEditText;\"},{\"offset\":84,\"opcode\":\"const-string\",\"operands\":\"v3, \\\"mBinding.edtPassword\\\"\"},{\"offset\":88,\"opcode\":\"invoke-static\",\"operands\":\"v0, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":94,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, Lcom/google/android/material/textfield/TextInputEditText;->getText()Landroid/text/Editable;\"},{\"offset\":100,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":102,\"opcode\":\"invoke-static\",\"operands\":\"v0, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;\"},{\"offset\":108,\"opcode\":\"move-result-object\",\"operands\":\"v3\"},{\"offset\":110,\"opcode\":\"const-string\",\"operands\":\"v0, \\\"userName\\\"\"},{\"offset\":114,\"opcode\":\"invoke-static\",\"operands\":\"v0, v4, Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I\"},{\"offset\":120,\"opcode\":\"const-string\",\"operands\":\"v0, \\\"password\\\"\"},{\"offset\":124,\"opcode\":\"invoke-static\",\"operands\":\"v0, v3, Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I\"},{\"offset\":130,\"opcode\":\"sget-object\",\"operands\":\"v0, Lcom/insecureshop/util/Util;->INSTANCE Lcom/insecureshop/util/Util;\"},{\"offset\":134,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, v4, v3, Lcom/insecureshop/util/Util;->verifyUserNamePassword(Ljava/lang/String; Ljava/lang/String;)Z\"},{\"offset\":140,\"opcode\":\"move-result\",\"operands\":\"v5\"},{\"offset\":142,\"opcode\":\"const/4\",\"operands\":\"v0, 2\"},{\"offset\":144,\"opcode\":\"const/4\",\"operands\":\"v6, 0\"},{\"offset\":146,\"opcode\":\"if-eqz\",\"operands\":\"v5, +03bh\"},{\"offset\":150,\"opcode\":\"sget-object\",\"operands\":\"v7, Lcom/insecureshop/util/Prefs;->INSTANCE Lcom/insecureshop/util/Prefs;\"},{\"offset\":154,\"opcode\":\"invoke-virtual/range\",\"operands\":\"v17, Lcom/insecureshop/LoginActivity;->getApplicationContext()Landroid/content/Context;\"},{\"offset\":160,\"opcode\":\"move-result-object\",\"operands\":\"v8\"},{\"offset\":162,\"opcode\":\"const-string\",\"operands\":\"v9, \\\"applicationContext\\\"\"},{\"offset\":166,\"opcode\":\"invoke-static\",\"operands\":\"v8, v9, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":172,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, v8, Lcom/insecureshop/util/Prefs;->getInstance(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;\"},{\"offset\":178,\"opcode\":\"move-result-object\",\"operands\":\"v7\"},{\"offset\":180,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, v4, Lcom/insecureshop/util/Prefs;->setUsername(Ljava/lang/String;)V\"},{\"offset\":186,\"opcode\":\"sget-object\",\"operands\":\"v7, Lcom/insecureshop/util/Prefs;->INSTANCE Lcom/insecureshop/util/Prefs;\"},{\"offset\":190,\"opcode\":\"invoke-virtual/range\",\"operands\":\"v17, Lcom/insecureshop/LoginActivity;->getApplicationContext()Landroid/content/Context;\"},{\"offset\":196,\"opcode\":\"move-result-object\",\"operands\":\"v8\"},{\"offset\":198,\"opcode\":\"invoke-static\",\"operands\":\"v8, v9, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":204,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, v8, Lcom/insecureshop/util/Prefs;->getInstance(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;\"},{\"offset\":210,\"opcode\":\"move-result-object\",\"operands\":\"v7\"},{\"offset\":212,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, v3, Lcom/insecureshop/util/Prefs;->setPassword(Ljava/lang/String;)V\"},{\"offset\":218,\"opcode\":\"sget-object\",\"operands\":\"v7, Lcom/insecureshop/util/Util;->INSTANCE Lcom/insecureshop/util/Util;\"},{\"offset\":222,\"opcode\":\"move-object\",\"operands\":\"v8, v1\"},{\"offset\":224,\"opcode\":\"check-cast\",\"operands\":\"v8, Landroid/content/Context;\"},{\"offset\":228,\"opcode\":\"invoke-static\",\"operands\":\"v7, v8, v6, v0, v6, Lcom/insecureshop/util/Util;->saveProductList$default(Lcom/insecureshop/util/Util; Landroid/content/Context; Ljava/util/List; I Ljava/lang/Object;)V\"},{\"offset\":234,\"opcode\":\"new-instance\",\"operands\":\"v0, Landroid/content/Intent;\"},{\"offset\":238,\"opcode\":\"move-object\",\"operands\":\"v6, v1\"},{\"offset\":240,\"opcode\":\"check-cast\",\"operands\":\"v6, Landroid/content/Context;\"},{\"offset\":244,\"opcode\":\"const-class\",\"operands\":\"v7, Lcom/insecureshop/ProductListActivity;\"},{\"offset\":248,\"opcode\":\"invoke-direct\",\"operands\":\"v0, v6, v7, Landroid/content/Intent;-><init>(Landroid/content/Context; Ljava/lang/Class;)V\"},{\"offset\":254,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, v0, Lcom/insecureshop/LoginActivity;->startActivity(Landroid/content/Intent;)V\"},{\"offset\":260,\"opcode\":\"goto/16\",\"operands\":\"+089h\"},{\"offset\":264,\"opcode\":\"invoke-virtual/range\",\"operands\":\"v17, Lcom/insecureshop/LoginActivity;->getPackageManager()Landroid/content/pm/PackageManager;\"},{\"offset\":270,\"opcode\":\"move-result-object\",\"operands\":\"v7\"},{\"offset\":272,\"opcode\":\"const/4\",\"operands\":\"v8, 0\"},{\"offset\":274,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, v8, Landroid/content/pm/PackageManager;->getInstalledPackages(I)Ljava/util/List;\"},{\"offset\":280,\"opcode\":\"move-result-object\",\"operands\":\"v7\"},{\"offset\":282,\"opcode\":\"invoke-interface\",\"operands\":\"v7, Ljava/util/List;->iterator()Ljava/util/Iterator;\"},{\"offset\":288,\"opcode\":\"move-result-object\",\"operands\":\"v7\"},{\"offset\":290,\"opcode\":\"invoke-interface\",\"operands\":\"v7, Ljava/util/Iterator;->hasNext()Z\"},{\"offset\":296,\"opcode\":\"move-result\",\"operands\":\"v9\"},{\"offset\":298,\"opcode\":\"const/4\",\"operands\":\"v10, 1\"},{\"offset\":300,\"opcode\":\"if-eqz\",\"operands\":\"v9, +064h\"},{\"offset\":304,\"opcode\":\"invoke-interface\",\"operands\":\"v7, Ljava/util/Iterator;->next()Ljava/lang/Object;\"},{\"offset\":310,\"opcode\":\"move-result-object\",\"operands\":\"v9\"},{\"offset\":312,\"opcode\":\"check-cast\",\"operands\":\"v9, Landroid/content/pm/PackageInfo;\"},{\"offset\":316,\"opcode\":\"iget-object\",\"operands\":\"v11, v9, Landroid/content/pm/PackageInfo;->packageName Ljava/lang/String;\"},{\"offset\":320,\"opcode\":\"const-string\",\"operands\":\"v12, \\\"packageName\\\"\"},{\"offset\":324,\"opcode\":\"invoke-static\",\"operands\":\"v11, v12, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":330,\"opcode\":\"const-string\",\"operands\":\"v12, \\\"com.insecureshopapp\\\"\"},{\"offset\":334,\"opcode\":\"invoke-static\",\"operands\":\"v11, v12, v8, v0, v6, Lkotlin/text/StringsKt;->startsWith$default(Ljava/lang/String; Ljava/lang/String; Z I Ljava/lang/Object;)Z\"},{\"offset\":340,\"opcode\":\"move-result\",\"operands\":\"v12\"},{\"offset\":342,\"opcode\":\"if-eqz\",\"operands\":\"v12, +04dh\"},{\"offset\":346,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":348,\"opcode\":\"const/4\",\"operands\":\"v12, 3\"},{\"offset\":350,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, v11, v12, Lcom/insecureshop/LoginActivity;->createPackageContext(Ljava/lang/String; I)Landroid/content/Context;\"},{\"offset\":356,\"opcode\":\"move-result-object\",\"operands\":\"v12\"},{\"offset\":358,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":360,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":362,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":364,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":366,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":368,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":370,\"opcode\":\"const-string\",\"operands\":\"v13, \\\"packageContext\\\"\"},{\"offset\":374,\"opcode\":\"invoke-static\",\"operands\":\"v12, v13, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":380,\"opcode\":\"invoke-virtual\",\"operands\":\"v12, Landroid/content/Context;->getClassLoader()Ljava/lang/ClassLoader;\"},{\"offset\":386,\"opcode\":\"move-result-object\",\"operands\":\"v13\"},{\"offset\":388,\"opcode\":\"const-string\",\"operands\":\"v14, \\\"com.insecureshopapp.MainInterface\\\"\"},{\"offset\":392,\"opcode\":\"invoke-virtual\",\"operands\":\"v13, v14, Ljava/lang/ClassLoader;->loadClass(Ljava/lang/String;)Ljava/lang/Class;\"},{\"offset\":398,\"opcode\":\"move-result-object\",\"operands\":\"v13\"},{\"offset\":400,\"opcode\":\"const-string\",\"operands\":\"v14, \\\"getInstance\\\"\"},{\"offset\":404,\"opcode\":\"new-array\",\"operands\":\"v15, v10, [Ljava/lang/Class;\"},{\"offset\":408,\"opcode\":\"const-class\",\"operands\":\"v16, Landroid/content/Context;\"},{\"offset\":412,\"opcode\":\"aput-object\",\"operands\":\"v16, v15, v8\"},{\"offset\":416,\"opcode\":\"invoke-virtual\",\"operands\":\"v13, v14, v15, Ljava/lang/Class;->getMethod(Ljava/lang/String; [Ljava/lang/Class;)Ljava/lang/reflect/Method;\"},{\"offset\":422,\"opcode\":\"move-result-object\",\"operands\":\"v13\"},{\"offset\":424,\"opcode\":\"new-array\",\"operands\":\"v10, v10, [Ljava/lang/Object;\"},{\"offset\":428,\"opcode\":\"aput-object\",\"operands\":\"v1, v10, v8\"},{\"offset\":432,\"opcode\":\"invoke-virtual\",\"operands\":\"v13, v6, v10, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;\"},{\"offset\":438,\"opcode\":\"move-result-object\",\"operands\":\"v10\"},{\"offset\":440,\"opcode\":\"const-string\",\"operands\":\"v13, \\\"packageContext.classLoad…      .invoke(null, this)\\\"\"},{\"offset\":444,\"opcode\":\"invoke-static\",\"operands\":\"v10, v13, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":450,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":452,\"opcode\":\"const-string\",\"operands\":\"v13, \\\"object_value\\\"\"},{\"offset\":456,\"opcode\":\"invoke-virtual\",\"operands\":\"v10, Ljava/lang/Object;->toString()Ljava/lang/String;\"},{\"offset\":462,\"opcode\":\"move-result-object\",\"operands\":\"v14\"},{\"offset\":464,\"opcode\":\"invoke-static\",\"operands\":\"v13, v14, Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I\"},{\"offset\":470,\"opcode\":\"goto\",\"operands\":\"+dh\"},{\"offset\":472,\"opcode\":\"move-exception\",\"operands\":\"v0\"},{\"offset\":474,\"opcode\":\"new-instance\",\"operands\":\"v6, Ljava/lang/RuntimeException;\"},{\"offset\":478,\"opcode\":\"move-object\",\"operands\":\"v7, v0\"},{\"offset\":480,\"opcode\":\"check-cast\",\"operands\":\"v7, Ljava/lang/Throwable;\"},{\"offset\":484,\"opcode\":\"invoke-direct\",\"operands\":\"v6, v7, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V\"},{\"offset\":490,\"opcode\":\"check-cast\",\"operands\":\"v6, Ljava/lang/Throwable;\"},{\"offset\":494,\"opcode\":\"throw\",\"operands\":\"v6\"},{\"offset\":496,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":498,\"opcode\":\"goto\",\"operands\":\"-68h\"},{\"offset\":500,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":502,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":504,\"opcode\":\"invoke-virtual/range\",\"operands\":\"v17, Lcom/insecureshop/LoginActivity;->getApplicationContext()Landroid/content/Context;\"},{\"offset\":510,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":512,\"opcode\":\"const-string\",\"operands\":\"v6, \\\"Invalid username and password\\\"\"},{\"offset\":516,\"opcode\":\"check-cast\",\"operands\":\"v6, Ljava/lang/CharSequence;\"},{\"offset\":520,\"opcode\":\"invoke-static\",\"operands\":\"v0, v6, v10, Landroid/widget/Toast;->makeText(Landroid/content/Context; Ljava/lang/CharSequence; I)Landroid/widget/Toast;\"},{\"offset\":526,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":528,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, Landroid/widget/Toast;->show()V\"},{\"offset\":534,\"opcode\":\"nop\",\"operands\":\"\"},{\"offset\":536,\"opcode\":\"return-void\",\"operands\":\"\"}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Lcom/insecureshop/LoginActivity;",
+      "method_name": "onLogin",
+      "descriptor": "(Landroid/view/View;)V",
+      "dex_name": "classes.dex",
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "move-object/from16",
+          "operands": "v1, v17"
+        },
+        {
+          "offset": 4,
+          "opcode": "const-string",
+          "operands": "v0, \"view\""
+        },
+        {
+          "offset": 8,
+          "opcode": "move-object/from16",
+          "operands": "v2, v18"
+        },
+        {
+          "offset": 12,
+          "opcode": "invoke-static",
+          "operands": "v2, v0, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 18,
+          "opcode": "iget-object",
+          "operands": "v0, v1, Lcom/insecureshop/LoginActivity;->mBinding Lcom/insecureshop/databinding/ActivityLoginBinding;"
+        },
+        {
+          "offset": 22,
+          "opcode": "const-string",
+          "operands": "v3, \"mBinding\""
+        },
+        {
+          "offset": 26,
+          "opcode": "if-nez",
+          "operands": "v0, +005h"
+        },
+        {
+          "offset": 30,
+          "opcode": "invoke-static",
+          "operands": "v3, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V"
+        },
+        {
+          "offset": 36,
+          "opcode": "iget-object",
+          "operands": "v0, v0, Lcom/insecureshop/databinding/ActivityLoginBinding;->edtUserName Lcom/google/android/material/textfield/TextInputEditText;"
+        },
+        {
+          "offset": 40,
+          "opcode": "const-string",
+          "operands": "v4, \"mBinding.edtUserName\""
+        },
+        {
+          "offset": 44,
+          "opcode": "invoke-static",
+          "operands": "v0, v4, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 50,
+          "opcode": "invoke-virtual",
+          "operands": "v0, Lcom/google/android/material/textfield/TextInputEditText;->getText()Landroid/text/Editable;"
+        },
+        {
+          "offset": 56,
+          "opcode": "move-result-object",
+          "operands": "v0"
+        },
+        {
+          "offset": 58,
+          "opcode": "invoke-static",
+          "operands": "v0, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;"
+        },
+        {
+          "offset": 64,
+          "opcode": "move-result-object",
+          "operands": "v4"
+        },
+        {
+          "offset": 66,
+          "opcode": "iget-object",
+          "operands": "v0, v1, Lcom/insecureshop/LoginActivity;->mBinding Lcom/insecureshop/databinding/ActivityLoginBinding;"
+        },
+        {
+          "offset": 70,
+          "opcode": "if-nez",
+          "operands": "v0, +005h"
+        },
+        {
+          "offset": 74,
+          "opcode": "invoke-static",
+          "operands": "v3, Lkotlin/jvm/internal/Intrinsics;->throwUninitializedPropertyAccessException(Ljava/lang/String;)V"
+        },
+        {
+          "offset": 80,
+          "opcode": "iget-object",
+          "operands": "v0, v0, Lcom/insecureshop/databinding/ActivityLoginBinding;->edtPassword Lcom/google/android/material/textfield/TextInputEditText;"
+        },
+        {
+          "offset": 84,
+          "opcode": "const-string",
+          "operands": "v3, \"mBinding.edtPassword\""
+        },
+        {
+          "offset": 88,
+          "opcode": "invoke-static",
+          "operands": "v0, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 94,
+          "opcode": "invoke-virtual",
+          "operands": "v0, Lcom/google/android/material/textfield/TextInputEditText;->getText()Landroid/text/Editable;"
+        },
+        {
+          "offset": 100,
+          "opcode": "move-result-object",
+          "operands": "v0"
+        },
+        {
+          "offset": 102,
+          "opcode": "invoke-static",
+          "operands": "v0, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;"
+        },
+        {
+          "offset": 108,
+          "opcode": "move-result-object",
+          "operands": "v3"
+        },
+        {
+          "offset": 110,
+          "opcode": "const-string",
+          "operands": "v0, \"userName\""
+        },
+        {
+          "offset": 114,
+          "opcode": "invoke-static",
+          "operands": "v0, v4, Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I"
+        },
+        {
+          "offset": 120,
+          "opcode": "const-string",
+          "operands": "v0, \"password\""
+        },
+        {
+          "offset": 124,
+          "opcode": "invoke-static",
+          "operands": "v0, v3, Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I"
+        },
+        {
+          "offset": 130,
+          "opcode": "sget-object",
+          "operands": "v0, Lcom/insecureshop/util/Util;->INSTANCE Lcom/insecureshop/util/Util;"
+        },
+        {
+          "offset": 134,
+          "opcode": "invoke-virtual",
+          "operands": "v0, v4, v3, Lcom/insecureshop/util/Util;->verifyUserNamePassword(Ljava/lang/String; Ljava/lang/String;)Z"
+        },
+        {
+          "offset": 140,
+          "opcode": "move-result",
+          "operands": "v5"
+        },
+        {
+          "offset": 142,
+          "opcode": "const/4",
+          "operands": "v0, 2"
+        },
+        {
+          "offset": 144,
+          "opcode": "const/4",
+          "operands": "v6, 0"
+        },
+        {
+          "offset": 146,
+          "opcode": "if-eqz",
+          "operands": "v5, +03bh"
+        },
+        {
+          "offset": 150,
+          "opcode": "sget-object",
+          "operands": "v7, Lcom/insecureshop/util/Prefs;->INSTANCE Lcom/insecureshop/util/Prefs;"
+        },
+        {
+          "offset": 154,
+          "opcode": "invoke-virtual/range",
+          "operands": "v17, Lcom/insecureshop/LoginActivity;->getApplicationContext()Landroid/content/Context;"
+        },
+        {
+          "offset": 160,
+          "opcode": "move-result-object",
+          "operands": "v8"
+        },
+        {
+          "offset": 162,
+          "opcode": "const-string",
+          "operands": "v9, \"applicationContext\""
+        },
+        {
+          "offset": 166,
+          "opcode": "invoke-static",
+          "operands": "v8, v9, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 172,
+          "opcode": "invoke-virtual",
+          "operands": "v7, v8, Lcom/insecureshop/util/Prefs;->getInstance(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;"
+        },
+        {
+          "offset": 178,
+          "opcode": "move-result-object",
+          "operands": "v7"
+        },
+        {
+          "offset": 180,
+          "opcode": "invoke-virtual",
+          "operands": "v7, v4, Lcom/insecureshop/util/Prefs;->setUsername(Ljava/lang/String;)V"
+        },
+        {
+          "offset": 186,
+          "opcode": "sget-object",
+          "operands": "v7, Lcom/insecureshop/util/Prefs;->INSTANCE Lcom/insecureshop/util/Prefs;"
+        },
+        {
+          "offset": 190,
+          "opcode": "invoke-virtual/range",
+          "operands": "v17, Lcom/insecureshop/LoginActivity;->getApplicationContext()Landroid/content/Context;"
+        },
+        {
+          "offset": 196,
+          "opcode": "move-result-object",
+          "operands": "v8"
+        },
+        {
+          "offset": 198,
+          "opcode": "invoke-static",
+          "operands": "v8, v9, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 204,
+          "opcode": "invoke-virtual",
+          "operands": "v7, v8, Lcom/insecureshop/util/Prefs;->getInstance(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;"
+        },
+        {
+          "offset": 210,
+          "opcode": "move-result-object",
+          "operands": "v7"
+        },
+        {
+          "offset": 212,
+          "opcode": "invoke-virtual",
+          "operands": "v7, v3, Lcom/insecureshop/util/Prefs;->setPassword(Ljava/lang/String;)V"
+        },
+        {
+          "offset": 218,
+          "opcode": "sget-object",
+          "operands": "v7, Lcom/insecureshop/util/Util;->INSTANCE Lcom/insecureshop/util/Util;"
+        },
+        {
+          "offset": 222,
+          "opcode": "move-object",
+          "operands": "v8, v1"
+        },
+        {
+          "offset": 224,
+          "opcode": "check-cast",
+          "operands": "v8, Landroid/content/Context;"
+        },
+        {
+          "offset": 228,
+          "opcode": "invoke-static",
+          "operands": "v7, v8, v6, v0, v6, Lcom/insecureshop/util/Util;->saveProductList$default(Lcom/insecureshop/util/Util; Landroid/content/Context; Ljava/util/List; I Ljava/lang/Object;)V"
+        },
+        {
+          "offset": 234,
+          "opcode": "new-instance",
+          "operands": "v0, Landroid/content/Intent;"
+        },
+        {
+          "offset": 238,
+          "opcode": "move-object",
+          "operands": "v6, v1"
+        },
+        {
+          "offset": 240,
+          "opcode": "check-cast",
+          "operands": "v6, Landroid/content/Context;"
+        },
+        {
+          "offset": 244,
+          "opcode": "const-class",
+          "operands": "v7, Lcom/insecureshop/ProductListActivity;"
+        },
+        {
+          "offset": 248,
+          "opcode": "invoke-direct",
+          "operands": "v0, v6, v7, Landroid/content/Intent;-><init>(Landroid/content/Context; Ljava/lang/Class;)V"
+        },
+        {
+          "offset": 254,
+          "opcode": "invoke-virtual",
+          "operands": "v1, v0, Lcom/insecureshop/LoginActivity;->startActivity(Landroid/content/Intent;)V"
+        },
+        {
+          "offset": 260,
+          "opcode": "goto/16",
+          "operands": "+089h"
+        },
+        {
+          "offset": 264,
+          "opcode": "invoke-virtual/range",
+          "operands": "v17, Lcom/insecureshop/LoginActivity;->getPackageManager()Landroid/content/pm/PackageManager;"
+        },
+        {
+          "offset": 270,
+          "opcode": "move-result-object",
+          "operands": "v7"
+        },
+        {
+          "offset": 272,
+          "opcode": "const/4",
+          "operands": "v8, 0"
+        },
+        {
+          "offset": 274,
+          "opcode": "invoke-virtual",
+          "operands": "v7, v8, Landroid/content/pm/PackageManager;->getInstalledPackages(I)Ljava/util/List;"
+        },
+        {
+          "offset": 280,
+          "opcode": "move-result-object",
+          "operands": "v7"
+        },
+        {
+          "offset": 282,
+          "opcode": "invoke-interface",
+          "operands": "v7, Ljava/util/List;->iterator()Ljava/util/Iterator;"
+        },
+        {
+          "offset": 288,
+          "opcode": "move-result-object",
+          "operands": "v7"
+        },
+        {
+          "offset": 290,
+          "opcode": "invoke-interface",
+          "operands": "v7, Ljava/util/Iterator;->hasNext()Z"
+        },
+        {
+          "offset": 296,
+          "opcode": "move-result",
+          "operands": "v9"
+        },
+        {
+          "offset": 298,
+          "opcode": "const/4",
+          "operands": "v10, 1"
+        },
+        {
+          "offset": 300,
+          "opcode": "if-eqz",
+          "operands": "v9, +064h"
+        },
+        {
+          "offset": 304,
+          "opcode": "invoke-interface",
+          "operands": "v7, Ljava/util/Iterator;->next()Ljava/lang/Object;"
+        },
+        {
+          "offset": 310,
+          "opcode": "move-result-object",
+          "operands": "v9"
+        },
+        {
+          "offset": 312,
+          "opcode": "check-cast",
+          "operands": "v9, Landroid/content/pm/PackageInfo;"
+        },
+        {
+          "offset": 316,
+          "opcode": "iget-object",
+          "operands": "v11, v9, Landroid/content/pm/PackageInfo;->packageName Ljava/lang/String;"
+        },
+        {
+          "offset": 320,
+          "opcode": "const-string",
+          "operands": "v12, \"packageName\""
+        },
+        {
+          "offset": 324,
+          "opcode": "invoke-static",
+          "operands": "v11, v12, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 330,
+          "opcode": "const-string",
+          "operands": "v12, \"com.insecureshopapp\""
+        },
+        {
+          "offset": 334,
+          "opcode": "invoke-static",
+          "operands": "v11, v12, v8, v0, v6, Lkotlin/text/StringsKt;->startsWith$default(Ljava/lang/String; Ljava/lang/String; Z I Ljava/lang/Object;)Z"
+        },
+        {
+          "offset": 340,
+          "opcode": "move-result",
+          "operands": "v12"
+        },
+        {
+          "offset": 342,
+          "opcode": "if-eqz",
+          "operands": "v12, +04dh"
+        },
+        {
+          "offset": 346,
+          "opcode": "nop",
+          "operands": ""
+        },
+        {
+          "offset": 348,
+          "opcode": "const/4",
+          "operands": "v12, 3"
+        },
+        {
+          "offset": 350,
+          "opcode": "invoke-virtual",
+          "operands": "v1, v11, v12, Lcom/insecureshop/LoginActivity;->createPackageContext(Ljava/lang/String; I)Landroid/content/Context;"
+        },
+        {
+          "offset": 356,
+          "opcode": "move-result-object",
+          "operands": "v12"
+        },
+        {
+          "offset": 358,
+          "opcode": "nop",
+          "operands": ""
+        },
+        {
+          "offset": 360,
+          "opcode": "nop",
+          "operands": ""
+        },
+        {
+          "offset": 362,
+          "opcode": "nop",
+          "operands": ""
+        },
+        {
+          "offset": 364,
+          "opcode": "nop",
+          "operands": ""
+        },
+        {
+          "offset": 366,
+          "opcode": "nop",
+          "operands": ""
+        },
+        {
+          "offset": 368,
+          "opcode": "nop",
+          "operands": ""
+        },
+        {
+          "offset": 370,
+          "opcode": "const-string",
+          "operands": "v13, \"packageContext\""
+        },
+        {
+          "offset": 374,
+          "opcode": "invoke-static",
+          "operands": "v12, v13, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 380,
+          "opcode": "invoke-virtual",
+          "operands": "v12, Landroid/content/Context;->getClassLoader()Ljava/lang/ClassLoader;"
+        },
+        {
+          "offset": 386,
+          "opcode": "move-result-object",
+          "operands": "v13"
+        },
+        {
+          "offset": 388,
+          "opcode": "const-string",
+          "operands": "v14, \"com.insecureshopapp.MainInterface\""
+        },
+        {
+          "offset": 392,
+          "opcode": "invoke-virtual",
+          "operands": "v13, v14, Ljava/lang/ClassLoader;->loadClass(Ljava/lang/String;)Ljava/lang/Class;"
+        },
+        {
+          "offset": 398,
+          "opcode": "move-result-object",
+          "operands": "v13"
+        },
+        {
+          "offset": 400,
+          "opcode": "const-string",
+          "operands": "v14, \"getInstance\""
+        },
+        {
+          "offset": 404,
+          "opcode": "new-array",
+          "operands": "v15, v10, [Ljava/lang/Class;"
+        },
+        {
+          "offset": 408,
+          "opcode": "const-class",
+          "operands": "v16, Landroid/content/Context;"
+        },
+        {
+          "offset": 412,
+          "opcode": "aput-object",
+          "operands": "v16, v15, v8"
+        },
+        {
+          "offset": 416,
+          "opcode": "invoke-virtual",
+          "operands": "v13, v14, v15, Ljava/lang/Class;->getMethod(Ljava/lang/String; [Ljava/lang/Class;)Ljava/lang/reflect/Method;"
+        },
+        {
+          "offset": 422,
+          "opcode": "move-result-object",
+          "operands": "v13"
+        },
+        {
+          "offset": 424,
+          "opcode": "new-array",
+          "operands": "v10, v10, [Ljava/lang/Object;"
+        },
+        {
+          "offset": 428,
+          "opcode": "aput-object",
+          "operands": "v1, v10, v8"
+        },
+        {
+          "offset": 432,
+          "opcode": "invoke-virtual",
+          "operands": "v13, v6, v10, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;"
+        },
+        {
+          "offset": 438,
+          "opcode": "move-result-object",
+          "operands": "v10"
+        },
+        {
+          "offset": 440,
+          "opcode": "const-string",
+          "operands": "v13, \"packageContext.classLoad…      .invoke(null, this)\""
+        },
+        {
+          "offset": 444,
+          "opcode": "invoke-static",
+          "operands": "v10, v13, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 450,
+          "opcode": "nop",
+          "operands": ""
+        },
+        {
+          "offset": 452,
+          "opcode": "const-string",
+          "operands": "v13, \"object_value\""
+        },
+        {
+          "offset": 456,
+          "opcode": "invoke-virtual",
+          "operands": "v10, Ljava/lang/Object;->toString()Ljava/lang/String;"
+        },
+        {
+          "offset": 462,
+          "opcode": "move-result-object",
+          "operands": "v14"
+        },
+        {
+          "offset": 464,
+          "opcode": "invoke-static",
+          "operands": "v13, v14, Landroid/util/Log;->d(Ljava/lang/String; Ljava/lang/String;)I"
+        },
+        {
+          "offset": 470,
+          "opcode": "goto",
+          "operands": "+dh"
+        },
+        {
+          "offset": 472,
+          "opcode": "move-exception",
+          "operands": "v0"
+        },
+        {
+          "offset": 474,
+          "opcode": "new-instance",
+          "operands": "v6, Ljava/lang/RuntimeException;"
+        },
+        {
+          "offset": 478,
+          "opcode": "move-object",
+          "operands": "v7, v0"
+        },
+        {
+          "offset": 480,
+          "opcode": "check-cast",
+          "operands": "v7, Ljava/lang/Throwable;"
+        },
+        {
+          "offset": 484,
+          "opcode": "invoke-direct",
+          "operands": "v6, v7, Ljava/lang/RuntimeException;-><init>(Ljava/lang/Throwable;)V"
+        },
+        {
+          "offset": 490,
+          "opcode": "check-cast",
+          "operands": "v6, Ljava/lang/Throwable;"
+        },
+        {
+          "offset": 494,
+          "opcode": "throw",
+          "operands": "v6"
+        },
+        {
+          "offset": 496,
+          "opcode": "nop",
+          "operands": ""
+        },
+        {
+          "offset": 498,
+          "opcode": "goto",
+          "operands": "-68h"
+        },
+        {
+          "offset": 500,
+          "opcode": "nop",
+          "operands": ""
+        },
+        {
+          "offset": 502,
+          "opcode": "nop",
+          "operands": ""
+        },
+        {
+          "offset": 504,
+          "opcode": "invoke-virtual/range",
+          "operands": "v17, Lcom/insecureshop/LoginActivity;->getApplicationContext()Landroid/content/Context;"
+        },
+        {
+          "offset": 510,
+          "opcode": "move-result-object",
+          "operands": "v0"
+        },
+        {
+          "offset": 512,
+          "opcode": "const-string",
+          "operands": "v6, \"Invalid username and password\""
+        },
+        {
+          "offset": 516,
+          "opcode": "check-cast",
+          "operands": "v6, Ljava/lang/CharSequence;"
+        },
+        {
+          "offset": 520,
+          "opcode": "invoke-static",
+          "operands": "v0, v6, v10, Landroid/widget/Toast;->makeText(Landroid/content/Context; Ljava/lang/CharSequence; I)Landroid/widget/Toast;"
+        },
+        {
+          "offset": 526,
+          "opcode": "move-result-object",
+          "operands": "v0"
+        },
+        {
+          "offset": 528,
+          "opcode": "invoke-virtual",
+          "operands": "v0, Landroid/widget/Toast;->show()V"
+        },
+        {
+          "offset": 534,
+          "opcode": "nop",
+          "operands": ""
+        },
+        {
+          "offset": 536,
+          "opcode": "return-void",
+          "operands": ""
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-30T07:04:56.851Z",
+  "source_tool": "mcp__asc_mcp__apk_disassemble_method"
+}

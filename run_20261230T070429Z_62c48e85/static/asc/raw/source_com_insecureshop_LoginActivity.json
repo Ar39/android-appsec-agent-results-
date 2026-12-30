@@ -1,0 +1,738 @@
+{
+  "call_id": "057_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "SOTn0ybG2anspMmv4A5J-igH",
+    "class_name": "com.insecureshop.LoginActivity"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Lcom/insecureshop/LoginActivity;\",\"dex_name\":\"classes.dex\",\"source\":\"package com.insecureshop;\\npublic final class LoginActivity extends androidx.appcompat.app.AppCompatActivity {\\n    private java.util.HashMap _$_findViewCache;\\n    public com.insecureshop.databinding.ActivityLoginBinding mBinding;\\n\\n    public LoginActivity()\\n    {\\n        return;\\n    }\\n\\n    public void _$_clearFindViewByIdCache()\\n    {\\n        java.util.HashMap v0 = this._$_findViewCache;\\n        if (v0 != null) {\\n            v0.clear();\\n        }\\n        return;\\n    }\\n\\n    public android.view.View _$_findCachedViewById(int p3)\\n    {\\n        if (this._$_findViewCache == null) {\\n            this._$_findViewCache = new java.util.HashMap();\\n        }\\n        android.view.View v0_1 = ((android.view.View) this._$_findViewCache.get(Integer.valueOf(p3));\\n        if (v0_1 == null) {\\n            v0_1 = this.findViewById(p3);\\n            this._$_findViewCache.put(Integer.valueOf(p3), v0_1);\\n        }\\n        return v0_1;\\n    }\\n\\n    public final com.insecureshop.databinding.ActivityLoginBinding getMBinding()\\n    {\\n        com.insecureshop.databinding.ActivityLoginBinding v0 = this.mBinding;\\n        if (v0 == null) {\\n            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(\\\"mBinding\\\");\\n        }\\n        return v0;\\n    }\\n\\n    protected void onCreate(android.os.Bundle p4)\\n    {\\n        super.onCreate(p4);\\n        String[] v0_4 = androidx.databinding.DataBindingUtil.setContentView(((android.app.Activity) this, 2131492896);\\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v0_4, \\\"DataBindingUtil.setConte\\\\u2026 R.layout.activity_login)\\\");\\n        this.mBinding = ((com.insecureshop.databinding.ActivityLoginBinding) v0_4;\\n        String[] v0_1 = new String[2];\\n        v0_1[0] = \\\"android.permission.WRITE_EXTERNAL_STORAGE\\\";\\n        v0_1[1] = \\\"android.permission.READ_EXTERNAL_STORAGE\\\";\\n        this.requestPermissions(v0_1, 100);\\n        return;\\n    }\\n\\n    public final void onLogin(android.view.View p18)\\n    {\\n        kotlin.jvm.internal.Intrinsics.checkParameterIsNotNull(p18, \\\"view\\\");\\n        Exception v0_11 = this.mBinding;\\n        if (v0_11 == null) {\\n            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(\\\"mBinding\\\");\\n        }\\n        Exception v0_14 = v0_11.edtUserName;\\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v0_14, \\\"mBinding.edtUserName\\\");\\n        String v4_0 = String.valueOf(v0_14.getText());\\n        Exception v0_4 = this.mBinding;\\n        if (v0_4 == null) {\\n            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(\\\"mBinding\\\");\\n        }\\n        Exception v0_5 = v0_4.edtPassword;\\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v0_5, \\\"mBinding.edtPassword\\\");\\n        String v3_1 = String.valueOf(v0_5.getText());\\n        android.util.Log.d(\\\"userName\\\", v4_0);\\n        android.util.Log.d(\\\"password\\\", v3_1);\\n        if (!com.insecureshop.util.Util.INSTANCE.verifyUserNamePassword(v4_0, v3_1)) {\\n            Throwable v7_10 = this.getPackageManager().getInstalledPackages(0).iterator();\\n            while (v7_10.hasNext()) {\\n                String v11 = ((android.content.pm.PackageInfo) v7_10.next().packageName;\\n                kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v11, \\\"packageName\\\");\\n                if (kotlin.text.StringsKt.startsWith$default(v11, \\\"com.insecureshopapp\\\", 0, 2, 0)) {\\n                    try {\\n                        android.content.Context v12_4 = this.createPackageContext(v11, 3);\\n                        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v12_4, \\\"packageContext\\\");\\n                        String v13_2 = v12_4.getClassLoader().loadClass(\\\"com.insecureshopapp.MainInterface\\\");\\n                        Class[] v15 = new Class[1];\\n                        v15[0] = android.content.Context;\\n                        String v13_3 = v13_2.getMethod(\\\"getInstance\\\", v15);\\n                        Object v10_1 = new Object[1];\\n                        v10_1[0] = this;\\n                        Object v10_2 = v13_3.invoke(0, v10_1);\\n                        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v10_2, \\\"packageContext.classLoad\\\\u2026      .invoke(null, this)\\\");\\n                        android.util.Log.d(\\\"object_value\\\", v10_2.toString());\\n                    } catch (Exception v34) {\\n                        throw ((Throwable) new RuntimeException(((Throwable) v0_15);\\n                    }\\n                }\\n            }\\n            android.widget.Toast.makeText(this.getApplicationContext(), ((CharSequence) \\\"Invalid username and password\\\", 1).show();\\n        } else {\\n            int v8_0 = this.getApplicationContext();\\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v8_0, \\\"applicationContext\\\");\\n            com.insecureshop.util.Prefs.INSTANCE.getInstance(v8_0).setUsername(v4_0);\\n            int v8_1 = this.getApplicationContext();\\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v8_1, \\\"applicationContext\\\");\\n            com.insecureshop.util.Prefs.INSTANCE.getInstance(v8_1).setPassword(v3_1);\\n            com.insecureshop.util.Util.saveProductList$default(com.insecureshop.util.Util.INSTANCE, ((android.content.Context) this, 0, 2, 0);\\n            this.startActivity(new android.content.Intent(((android.content.Context) this, com.insecureshop.ProductListActivity));\\n        }\\n        return;\\n    }\\n\\n    public final void setMBinding(com.insecureshop.databinding.ActivityLoginBinding p2)\\n    {\\n        kotlin.jvm.internal.Intrinsics.checkParameterIsNotNull(p2, \\\"<set-?>\\\");\\n        this.mBinding = p2;\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":140,\"end\":156,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":true},{\"start\":219,\"end\":227,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"mBinding\",\"descriptor\":\"Lcom/insecureshop/databinding/ActivityLoginBinding;\",\"declaration\":true},{\"start\":241,\"end\":254,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":302,\"end\":327,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"_$_clearFindViewByIdCache\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":372,\"end\":388,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":431,\"end\":436,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"clear\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":502,\"end\":523,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"_$_findCachedViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":true},{\"start\":555,\"end\":571,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":600,\"end\":616,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":713,\"end\":729,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":730,\"end\":733,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":742,\"end\":749,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Integer;\",\"name\":\"valueOf\",\"descriptor\":\"(I)Ljava/lang/Integer;\",\"declaration\":false},{\"start\":808,\"end\":820,\"kind\":\"method\",\"declaring_class\":\"Landroidx/fragment/app/FragmentActivity;\",\"name\":\"findViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":false},{\"start\":843,\"end\":859,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":860,\"end\":863,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"put\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":872,\"end\":879,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Integer;\",\"name\":\"valueOf\",\"descriptor\":\"(I)Ljava/lang/Integer;\",\"declaration\":false},{\"start\":997,\"end\":1008,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"getMBinding\",\"descriptor\":\"()Lcom/insecureshop/databinding/ActivityLoginBinding;\",\"declaration\":true},{\"start\":1085,\"end\":1093,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"mBinding\",\"descriptor\":\"Lcom/insecureshop/databinding/ActivityLoginBinding;\",\"declaration\":false},{\"start\":1164,\"end\":1205,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"throwUninitializedPropertyAccessException\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":1274,\"end\":1282,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":1325,\"end\":1333,\"kind\":\"method\",\"declaring_class\":\"Landroidx/appcompat/app/AppCompatActivity;\",\"name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":1400,\"end\":1414,\"kind\":\"method\",\"declaring_class\":\"Landroidx/databinding/DataBindingUtil;\",\"name\":\"setContentView\",\"descriptor\":\"(Landroid/app/Activity;I)Landroidx/databinding/ViewDataBinding;\",\"declaration\":false},{\"start\":1497,\"end\":1526,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":1606,\"end\":1614,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"mBinding\",\"descriptor\":\"Lcom/insecureshop/databinding/ActivityLoginBinding;\",\"declaration\":false},{\"start\":1853,\"end\":1871,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"requestPermissions\",\"descriptor\":\"([Ljava/lang/String;I)V\",\"declaration\":false},{\"start\":1929,\"end\":1936,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"onLogin\",\"descriptor\":\"(Landroid/view/View;)V\",\"declaration\":true},{\"start\":2005,\"end\":2028,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkParameterIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2074,\"end\":2082,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"mBinding\",\"descriptor\":\"Lcom/insecureshop/databinding/ActivityLoginBinding;\",\"declaration\":false},{\"start\":2156,\"end\":2197,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"throwUninitializedPropertyAccessException\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2253,\"end\":2264,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/databinding/ActivityLoginBinding;\",\"name\":\"edtUserName\",\"descriptor\":\"Lcom/google/android/material/textfield/TextInputEditText;\",\"declaration\":false},{\"start\":2305,\"end\":2334,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2396,\"end\":2403,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"valueOf\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/String;\",\"declaration\":false},{\"start\":2410,\"end\":2417,\"kind\":\"method\",\"declaring_class\":\"Lcom/google/android/material/textfield/TextInputEditText;\",\"name\":\"getText\",\"descriptor\":\"()Landroid/text/Editable;\",\"declaration\":false},{\"start\":2452,\"end\":2460,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"mBinding\",\"descriptor\":\"Lcom/insecureshop/databinding/ActivityLoginBinding;\",\"declaration\":false},{\"start\":2533,\"end\":2574,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"throwUninitializedPropertyAccessException\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2628,\"end\":2639,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/databinding/ActivityLoginBinding;\",\"name\":\"edtPassword\",\"descriptor\":\"Lcom/google/android/material/textfield/TextInputEditText;\",\"declaration\":false},{\"start\":2680,\"end\":2709,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":2770,\"end\":2777,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"valueOf\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/String;\",\"declaration\":false},{\"start\":2783,\"end\":2790,\"kind\":\"method\",\"declaring_class\":\"Lcom/google/android/material/textfield/TextInputEditText;\",\"name\":\"getText\",\"descriptor\":\"()Landroid/text/Editable;\",\"declaration\":false},{\"start\":2820,\"end\":2821,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"d\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":2866,\"end\":2867,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"d\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":2927,\"end\":2935,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/util/Util;\",\"name\":\"INSTANCE\",\"descriptor\":\"Lcom/insecureshop/util/Util;\",\"declaration\":false},{\"start\":2936,\"end\":2958,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Util;\",\"name\":\"verifyUserNamePassword\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":3009,\"end\":3026,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"getPackageManager\",\"descriptor\":\"()Landroid/content/pm/PackageManager;\",\"declaration\":false},{\"start\":3029,\"end\":3049,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/pm/PackageManager;\",\"name\":\"getInstalledPackages\",\"descriptor\":\"(I)Ljava/util/List;\",\"declaration\":false},{\"start\":3053,\"end\":3061,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"iterator\",\"descriptor\":\"()Ljava/util/Iterator;\",\"declaration\":false},{\"start\":3090,\"end\":3097,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Iterator;\",\"name\":\"hasNext\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":3172,\"end\":3176,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/Iterator;\",\"name\":\"next\",\"descriptor\":\"()Ljava/lang/Object;\",\"declaration\":false},{\"start\":3179,\"end\":3190,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/PackageInfo;\",\"name\":\"packageName\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":3239,\"end\":3268,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":3332,\"end\":3350,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/text/StringsKt;\",\"name\":\"startsWith$default\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Z\",\"declaration\":false},{\"start\":3478,\"end\":3498,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"createPackageContext\",\"descriptor\":\"(Ljava/lang/String;I)Landroid/content/Context;\",\"declaration\":false},{\"start\":3563,\"end\":3592,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":3664,\"end\":3678,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getClassLoader\",\"descriptor\":\"()Ljava/lang/ClassLoader;\",\"declaration\":false},{\"start\":3681,\"end\":3690,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/ClassLoader;\",\"name\":\"loadClass\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/Class;\",\"declaration\":false},{\"start\":3884,\"end\":3893,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Class;\",\"name\":\"getMethod\",\"descriptor\":\"(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;\",\"declaration\":false},{\"start\":4055,\"end\":4061,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/reflect/Method;\",\"name\":\"invoke\",\"descriptor\":\"(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":4128,\"end\":4157,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":4266,\"end\":4267,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"d\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":4290,\"end\":4298,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Object;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":4521,\"end\":4529,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/Toast;\",\"name\":\"makeText\",\"descriptor\":\"(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;\",\"declaration\":false},{\"start\":4535,\"end\":4556,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"getApplicationContext\",\"descriptor\":\"()Landroid/content/Context;\",\"declaration\":false},{\"start\":4612,\"end\":4616,\"kind\":\"method\",\"declaring_class\":\"Landroid/widget/Toast;\",\"name\":\"show\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":4665,\"end\":4686,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"getApplicationContext\",\"descriptor\":\"()Landroid/content/Context;\",\"declaration\":false},{\"start\":4733,\"end\":4762,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":4832,\"end\":4840,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"INSTANCE\",\"descriptor\":\"Lcom/insecureshop/util/Prefs;\",\"declaration\":false},{\"start\":4841,\"end\":4852,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"getInstance\",\"descriptor\":\"(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;\",\"declaration\":false},{\"start\":4859,\"end\":4870,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"setUsername\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":4906,\"end\":4927,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"getApplicationContext\",\"descriptor\":\"()Landroid/content/Context;\",\"declaration\":false},{\"start\":4974,\"end\":5003,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkExpressionValueIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":5073,\"end\":5081,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"INSTANCE\",\"descriptor\":\"Lcom/insecureshop/util/Prefs;\",\"declaration\":false},{\"start\":5082,\"end\":5093,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"getInstance\",\"descriptor\":\"(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;\",\"declaration\":false},{\"start\":5100,\"end\":5111,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Prefs;\",\"name\":\"setPassword\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":5158,\"end\":5181,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/util/Util;\",\"name\":\"saveProductList$default\",\"descriptor\":\"(Lcom/insecureshop/util/Util;Landroid/content/Context;Ljava/util/List;ILjava/lang/Object;)V\",\"declaration\":false},{\"start\":5209,\"end\":5217,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/util/Util;\",\"name\":\"INSTANCE\",\"descriptor\":\"Lcom/insecureshop/util/Util;\",\"declaration\":false},{\"start\":5279,\"end\":5292,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"startActivity\",\"descriptor\":\"(Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":5448,\"end\":5459,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"setMBinding\",\"descriptor\":\"(Lcom/insecureshop/databinding/ActivityLoginBinding;)V\",\"declaration\":true},{\"start\":5559,\"end\":5582,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkParameterIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":5612,\"end\":5620,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/LoginActivity;\",\"name\":\"mBinding\",\"descriptor\":\"Lcom/insecureshop/databinding/ActivityLoginBinding;\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Lcom/insecureshop/LoginActivity;",
+      "dex_name": "classes.dex",
+      "source": "package com.insecureshop;\npublic final class LoginActivity extends androidx.appcompat.app.AppCompatActivity {\n    private java.util.HashMap _$_findViewCache;\n    public com.insecureshop.databinding.ActivityLoginBinding mBinding;\n\n    public LoginActivity()\n    {\n        return;\n    }\n\n    public void _$_clearFindViewByIdCache()\n    {\n        java.util.HashMap v0 = this._$_findViewCache;\n        if (v0 != null) {\n            v0.clear();\n        }\n        return;\n    }\n\n    public android.view.View _$_findCachedViewById(int p3)\n    {\n        if (this._$_findViewCache == null) {\n            this._$_findViewCache = new java.util.HashMap();\n        }\n        android.view.View v0_1 = ((android.view.View) this._$_findViewCache.get(Integer.valueOf(p3));\n        if (v0_1 == null) {\n            v0_1 = this.findViewById(p3);\n            this._$_findViewCache.put(Integer.valueOf(p3), v0_1);\n        }\n        return v0_1;\n    }\n\n    public final com.insecureshop.databinding.ActivityLoginBinding getMBinding()\n    {\n        com.insecureshop.databinding.ActivityLoginBinding v0 = this.mBinding;\n        if (v0 == null) {\n            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(\"mBinding\");\n        }\n        return v0;\n    }\n\n    protected void onCreate(android.os.Bundle p4)\n    {\n        super.onCreate(p4);\n        String[] v0_4 = androidx.databinding.DataBindingUtil.setContentView(((android.app.Activity) this, 2131492896);\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v0_4, \"DataBindingUtil.setConte\\u2026 R.layout.activity_login)\");\n        this.mBinding = ((com.insecureshop.databinding.ActivityLoginBinding) v0_4;\n        String[] v0_1 = new String[2];\n        v0_1[0] = \"android.permission.WRITE_EXTERNAL_STORAGE\";\n        v0_1[1] = \"android.permission.READ_EXTERNAL_STORAGE\";\n        this.requestPermissions(v0_1, 100);\n        return;\n    }\n\n    public final void onLogin(android.view.View p18)\n    {\n        kotlin.jvm.internal.Intrinsics.checkParameterIsNotNull(p18, \"view\");\n        Exception v0_11 = this.mBinding;\n        if (v0_11 == null) {\n            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(\"mBinding\");\n        }\n        Exception v0_14 = v0_11.edtUserName;\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v0_14, \"mBinding.edtUserName\");\n        String v4_0 = String.valueOf(v0_14.getText());\n        Exception v0_4 = this.mBinding;\n        if (v0_4 == null) {\n            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException(\"mBinding\");\n        }\n        Exception v0_5 = v0_4.edtPassword;\n        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v0_5, \"mBinding.edtPassword\");\n        String v3_1 = String.valueOf(v0_5.getText());\n        android.util.Log.d(\"userName\", v4_0);\n        android.util.Log.d(\"password\", v3_1);\n        if (!com.insecureshop.util.Util.INSTANCE.verifyUserNamePassword(v4_0, v3_1)) {\n            Throwable v7_10 = this.getPackageManager().getInstalledPackages(0).iterator();\n            while (v7_10.hasNext()) {\n                String v11 = ((android.content.pm.PackageInfo) v7_10.next().packageName;\n                kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v11, \"packageName\");\n                if (kotlin.text.StringsKt.startsWith$default(v11, \"com.insecureshopapp\", 0, 2, 0)) {\n                    try {\n                        android.content.Context v12_4 = this.createPackageContext(v11, 3);\n                        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v12_4, \"packageContext\");\n                        String v13_2 = v12_4.getClassLoader().loadClass(\"com.insecureshopapp.MainInterface\");\n                        Class[] v15 = new Class[1];\n                        v15[0] = android.content.Context;\n                        String v13_3 = v13_2.getMethod(\"getInstance\", v15);\n                        Object v10_1 = new Object[1];\n                        v10_1[0] = this;\n                        Object v10_2 = v13_3.invoke(0, v10_1);\n                        kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v10_2, \"packageContext.classLoad\\u2026      .invoke(null, this)\");\n                        android.util.Log.d(\"object_value\", v10_2.toString());\n                    } catch (Exception v34) {\n                        throw ((Throwable) new RuntimeException(((Throwable) v0_15);\n                    }\n                }\n            }\n            android.widget.Toast.makeText(this.getApplicationContext(), ((CharSequence) \"Invalid username and password\", 1).show();\n        } else {\n            int v8_0 = this.getApplicationContext();\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v8_0, \"applicationContext\");\n            com.insecureshop.util.Prefs.INSTANCE.getInstance(v8_0).setUsername(v4_0);\n            int v8_1 = this.getApplicationContext();\n            kotlin.jvm.internal.Intrinsics.checkExpressionValueIsNotNull(v8_1, \"applicationContext\");\n            com.insecureshop.util.Prefs.INSTANCE.getInstance(v8_1).setPassword(v3_1);\n            com.insecureshop.util.Util.saveProductList$default(com.insecureshop.util.Util.INSTANCE, ((android.content.Context) this, 0, 2, 0);\n            this.startActivity(new android.content.Intent(((android.content.Context) this, com.insecureshop.ProductListActivity));\n        }\n        return;\n    }\n\n    public final void setMBinding(com.insecureshop.databinding.ActivityLoginBinding p2)\n    {\n        kotlin.jvm.internal.Intrinsics.checkParameterIsNotNull(p2, \"<set-?>\");\n        this.mBinding = p2;\n        return;\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 140,
+          "end": 156,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": true
+        },
+        {
+          "start": 219,
+          "end": 227,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "mBinding",
+          "descriptor": "Lcom/insecureshop/databinding/ActivityLoginBinding;",
+          "declaration": true
+        },
+        {
+          "start": 241,
+          "end": 254,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 302,
+          "end": 327,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "_$_clearFindViewByIdCache",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 372,
+          "end": 388,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 431,
+          "end": 436,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "clear",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 502,
+          "end": 523,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "_$_findCachedViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": true
+        },
+        {
+          "start": 555,
+          "end": 571,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 600,
+          "end": 616,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 713,
+          "end": 729,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 730,
+          "end": 733,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "get",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 742,
+          "end": 749,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Integer;",
+          "name": "valueOf",
+          "descriptor": "(I)Ljava/lang/Integer;",
+          "declaration": false
+        },
+        {
+          "start": 808,
+          "end": 820,
+          "kind": "method",
+          "declaring_class": "Landroidx/fragment/app/FragmentActivity;",
+          "name": "findViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": false
+        },
+        {
+          "start": 843,
+          "end": 859,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 860,
+          "end": 863,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "put",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 872,
+          "end": 879,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Integer;",
+          "name": "valueOf",
+          "descriptor": "(I)Ljava/lang/Integer;",
+          "declaration": false
+        },
+        {
+          "start": 997,
+          "end": 1008,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "getMBinding",
+          "descriptor": "()Lcom/insecureshop/databinding/ActivityLoginBinding;",
+          "declaration": true
+        },
+        {
+          "start": 1085,
+          "end": 1093,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "mBinding",
+          "descriptor": "Lcom/insecureshop/databinding/ActivityLoginBinding;",
+          "declaration": false
+        },
+        {
+          "start": 1164,
+          "end": 1205,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "throwUninitializedPropertyAccessException",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 1274,
+          "end": 1282,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": true
+        },
+        {
+          "start": 1325,
+          "end": 1333,
+          "kind": "method",
+          "declaring_class": "Landroidx/appcompat/app/AppCompatActivity;",
+          "name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 1400,
+          "end": 1414,
+          "kind": "method",
+          "declaring_class": "Landroidx/databinding/DataBindingUtil;",
+          "name": "setContentView",
+          "descriptor": "(Landroid/app/Activity;I)Landroidx/databinding/ViewDataBinding;",
+          "declaration": false
+        },
+        {
+          "start": 1497,
+          "end": 1526,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 1606,
+          "end": 1614,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "mBinding",
+          "descriptor": "Lcom/insecureshop/databinding/ActivityLoginBinding;",
+          "declaration": false
+        },
+        {
+          "start": 1853,
+          "end": 1871,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "requestPermissions",
+          "descriptor": "([Ljava/lang/String;I)V",
+          "declaration": false
+        },
+        {
+          "start": 1929,
+          "end": 1936,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "onLogin",
+          "descriptor": "(Landroid/view/View;)V",
+          "declaration": true
+        },
+        {
+          "start": 2005,
+          "end": 2028,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkParameterIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2074,
+          "end": 2082,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "mBinding",
+          "descriptor": "Lcom/insecureshop/databinding/ActivityLoginBinding;",
+          "declaration": false
+        },
+        {
+          "start": 2156,
+          "end": 2197,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "throwUninitializedPropertyAccessException",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2253,
+          "end": 2264,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/databinding/ActivityLoginBinding;",
+          "name": "edtUserName",
+          "descriptor": "Lcom/google/android/material/textfield/TextInputEditText;",
+          "declaration": false
+        },
+        {
+          "start": 2305,
+          "end": 2334,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2396,
+          "end": 2403,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/String;",
+          "name": "valueOf",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2410,
+          "end": 2417,
+          "kind": "method",
+          "declaring_class": "Lcom/google/android/material/textfield/TextInputEditText;",
+          "name": "getText",
+          "descriptor": "()Landroid/text/Editable;",
+          "declaration": false
+        },
+        {
+          "start": 2452,
+          "end": 2460,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "mBinding",
+          "descriptor": "Lcom/insecureshop/databinding/ActivityLoginBinding;",
+          "declaration": false
+        },
+        {
+          "start": 2533,
+          "end": 2574,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "throwUninitializedPropertyAccessException",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2628,
+          "end": 2639,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/databinding/ActivityLoginBinding;",
+          "name": "edtPassword",
+          "descriptor": "Lcom/google/android/material/textfield/TextInputEditText;",
+          "declaration": false
+        },
+        {
+          "start": 2680,
+          "end": 2709,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 2770,
+          "end": 2777,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/String;",
+          "name": "valueOf",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2783,
+          "end": 2790,
+          "kind": "method",
+          "declaring_class": "Lcom/google/android/material/textfield/TextInputEditText;",
+          "name": "getText",
+          "descriptor": "()Landroid/text/Editable;",
+          "declaration": false
+        },
+        {
+          "start": 2820,
+          "end": 2821,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "d",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 2866,
+          "end": 2867,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "d",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 2927,
+          "end": 2935,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/util/Util;",
+          "name": "INSTANCE",
+          "descriptor": "Lcom/insecureshop/util/Util;",
+          "declaration": false
+        },
+        {
+          "start": 2936,
+          "end": 2958,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Util;",
+          "name": "verifyUserNamePassword",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 3009,
+          "end": 3026,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "getPackageManager",
+          "descriptor": "()Landroid/content/pm/PackageManager;",
+          "declaration": false
+        },
+        {
+          "start": 3029,
+          "end": 3049,
+          "kind": "method",
+          "declaring_class": "Landroid/content/pm/PackageManager;",
+          "name": "getInstalledPackages",
+          "descriptor": "(I)Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 3053,
+          "end": 3061,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "iterator",
+          "descriptor": "()Ljava/util/Iterator;",
+          "declaration": false
+        },
+        {
+          "start": 3090,
+          "end": 3097,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Iterator;",
+          "name": "hasNext",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 3172,
+          "end": 3176,
+          "kind": "method",
+          "declaring_class": "Ljava/util/Iterator;",
+          "name": "next",
+          "descriptor": "()Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 3179,
+          "end": 3190,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/PackageInfo;",
+          "name": "packageName",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3239,
+          "end": 3268,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 3332,
+          "end": 3350,
+          "kind": "method",
+          "declaring_class": "Lkotlin/text/StringsKt;",
+          "name": "startsWith$default",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 3478,
+          "end": 3498,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "createPackageContext",
+          "descriptor": "(Ljava/lang/String;I)Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 3563,
+          "end": 3592,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 3664,
+          "end": 3678,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getClassLoader",
+          "descriptor": "()Ljava/lang/ClassLoader;",
+          "declaration": false
+        },
+        {
+          "start": 3681,
+          "end": 3690,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/ClassLoader;",
+          "name": "loadClass",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/Class;",
+          "declaration": false
+        },
+        {
+          "start": 3884,
+          "end": 3893,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Class;",
+          "name": "getMethod",
+          "descriptor": "(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;",
+          "declaration": false
+        },
+        {
+          "start": 4055,
+          "end": 4061,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/reflect/Method;",
+          "name": "invoke",
+          "descriptor": "(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 4128,
+          "end": 4157,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 4266,
+          "end": 4267,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "d",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 4290,
+          "end": 4298,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Object;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4521,
+          "end": 4529,
+          "kind": "method",
+          "declaring_class": "Landroid/widget/Toast;",
+          "name": "makeText",
+          "descriptor": "(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;",
+          "declaration": false
+        },
+        {
+          "start": 4535,
+          "end": 4556,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "getApplicationContext",
+          "descriptor": "()Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 4612,
+          "end": 4616,
+          "kind": "method",
+          "declaring_class": "Landroid/widget/Toast;",
+          "name": "show",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 4665,
+          "end": 4686,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "getApplicationContext",
+          "descriptor": "()Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 4733,
+          "end": 4762,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 4832,
+          "end": 4840,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "INSTANCE",
+          "descriptor": "Lcom/insecureshop/util/Prefs;",
+          "declaration": false
+        },
+        {
+          "start": 4841,
+          "end": 4852,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "getInstance",
+          "descriptor": "(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;",
+          "declaration": false
+        },
+        {
+          "start": 4859,
+          "end": 4870,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "setUsername",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 4906,
+          "end": 4927,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "getApplicationContext",
+          "descriptor": "()Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 4974,
+          "end": 5003,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkExpressionValueIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 5073,
+          "end": 5081,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "INSTANCE",
+          "descriptor": "Lcom/insecureshop/util/Prefs;",
+          "declaration": false
+        },
+        {
+          "start": 5082,
+          "end": 5093,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "getInstance",
+          "descriptor": "(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;",
+          "declaration": false
+        },
+        {
+          "start": 5100,
+          "end": 5111,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Prefs;",
+          "name": "setPassword",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 5158,
+          "end": 5181,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/util/Util;",
+          "name": "saveProductList$default",
+          "descriptor": "(Lcom/insecureshop/util/Util;Landroid/content/Context;Ljava/util/List;ILjava/lang/Object;)V",
+          "declaration": false
+        },
+        {
+          "start": 5209,
+          "end": 5217,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/util/Util;",
+          "name": "INSTANCE",
+          "descriptor": "Lcom/insecureshop/util/Util;",
+          "declaration": false
+        },
+        {
+          "start": 5279,
+          "end": 5292,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "startActivity",
+          "descriptor": "(Landroid/content/Intent;)V",
+          "declaration": false
+        },
+        {
+          "start": 5448,
+          "end": 5459,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "setMBinding",
+          "descriptor": "(Lcom/insecureshop/databinding/ActivityLoginBinding;)V",
+          "declaration": true
+        },
+        {
+          "start": 5559,
+          "end": 5582,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkParameterIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 5612,
+          "end": 5620,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/LoginActivity;",
+          "name": "mBinding",
+          "descriptor": "Lcom/insecureshop/databinding/ActivityLoginBinding;",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-30T07:04:48.931Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

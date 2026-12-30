@@ -1,0 +1,612 @@
+{
+  "call_id": "033_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "SOTn0ybG2anspMmv4A5J-igH",
+    "class_name": "androidx.core.app.ActivityCompat"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Landroidx/core/app/ActivityCompat;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.app;\\npublic class ActivityCompat extends androidx.core.content.ContextCompat {\\n    private static androidx.core.app.ActivityCompat$PermissionCompatDelegate sDelegate;\\n\\n    protected ActivityCompat()\\n    {\\n        return;\\n    }\\n\\n    public static void finishAffinity(android.app.Activity p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 16) {\\n            p2.finish();\\n        } else {\\n            p2.finishAffinity();\\n        }\\n        return;\\n    }\\n\\n    public static void finishAfterTransition(android.app.Activity p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 21) {\\n            p2.finish();\\n        } else {\\n            p2.finishAfterTransition();\\n        }\\n        return;\\n    }\\n\\n    public static androidx.core.app.ActivityCompat$PermissionCompatDelegate getPermissionCompatDelegate()\\n    {\\n        return androidx.core.app.ActivityCompat.sDelegate;\\n    }\\n\\n    public static android.net.Uri getReferrer(android.app.Activity p4)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 22) {\\n            android.content.Intent v0_2 = p4.getIntent();\\n            android.net.Uri v1_3 = ((android.net.Uri) v0_2.getParcelableExtra(\\\"android.intent.extra.REFERRER\\\");\\n            if (v1_3 == null) {\\n                String v2_1 = v0_2.getStringExtra(\\\"android.intent.extra.REFERRER_NAME\\\");\\n                if (v2_1 == null) {\\n                    return 0;\\n                } else {\\n                    return android.net.Uri.parse(v2_1);\\n                }\\n            } else {\\n                return v1_3;\\n            }\\n        } else {\\n            return p4.getReferrer();\\n        }\\n    }\\n\\n    @Deprecated\\n    public static boolean invalidateOptionsMenu(android.app.Activity p1)\\n    {\\n        p1.invalidateOptionsMenu();\\n        return 1;\\n    }\\n\\n    public static void postponeEnterTransition(android.app.Activity p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT >= 21) {\\n            p2.postponeEnterTransition();\\n        }\\n        return;\\n    }\\n\\n    public static void recreate(android.app.Activity p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 28) {\\n            if (!androidx.core.app.ActivityRecreator.recreate(p2)) {\\n                p2.recreate();\\n            }\\n        } else {\\n            p2.recreate();\\n        }\\n        return;\\n    }\\n\\n    public static androidx.core.view.DragAndDropPermissionsCompat requestDragAndDropPermissions(android.app.Activity p1, android.view.DragEvent p2)\\n    {\\n        return androidx.core.view.DragAndDropPermissionsCompat.request(p1, p2);\\n    }\\n\\n    public static void requestPermissions(android.app.Activity p2, String[] p3, int p4)\\n    {\\n        android.os.Handler v0_0 = androidx.core.app.ActivityCompat.sDelegate;\\n        if ((v0_0 == null) || (!v0_0.requestPermissions(p2, p3, p4))) {\\n            if (android.os.Build$VERSION.SDK_INT < 23) {\\n                if ((p2 instanceof androidx.core.app.ActivityCompat$OnRequestPermissionsResultCallback)) {\\n                    new android.os.Handler(android.os.Looper.getMainLooper()).post(new androidx.core.app.ActivityCompat$1(p3, p2, p4));\\n                }\\n            } else {\\n                if ((p2 instanceof androidx.core.app.ActivityCompat$RequestPermissionsRequestCodeValidator)) {\\n                    ((androidx.core.app.ActivityCompat$RequestPermissionsRequestCodeValidator) p2.validateRequestPermissionsRequestCode(p4);\\n                }\\n                p2.requestPermissions(p3, p4);\\n            }\\n            return;\\n        } else {\\n            return;\\n        }\\n    }\\n\\n    @Signature(value={\\\"<T:\\\", \\\"Landroid/view/View;\\\", \\\">(\\\", \\\"Landroid/app/Activity;\\\", \\\"I)TT;\\\"})\\n    public static android.view.View requireViewById(android.app.Activity p3, int p4)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 28) {\\n            android.view.View v0_2 = p3.findViewById(p4);\\n            if (v0_2 == null) {\\n                throw new IllegalArgumentException(\\\"ID does not reference a View inside this Activity\\\");\\n            } else {\\n                return v0_2;\\n            }\\n        } else {\\n            return p3.requireViewById(p4);\\n        }\\n    }\\n\\n    public static void setEnterSharedElementCallback(android.app.Activity p2, androidx.core.app.SharedElementCallback p3)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT >= 21) {\\n            int v0_1;\\n            if (p3 == null) {\\n                v0_1 = 0;\\n            } else {\\n                v0_1 = new androidx.core.app.ActivityCompat$SharedElementCallback21Impl(p3);\\n            }\\n            p2.setEnterSharedElementCallback(v0_1);\\n        }\\n        return;\\n    }\\n\\n    public static void setExitSharedElementCallback(android.app.Activity p2, androidx.core.app.SharedElementCallback p3)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT >= 21) {\\n            int v0_1;\\n            if (p3 == null) {\\n                v0_1 = 0;\\n            } else {\\n                v0_1 = new androidx.core.app.ActivityCompat$SharedElementCallback21Impl(p3);\\n            }\\n            p2.setExitSharedElementCallback(v0_1);\\n        }\\n        return;\\n    }\\n\\n    public static void setPermissionCompatDelegate(androidx.core.app.ActivityCompat$PermissionCompatDelegate p0)\\n    {\\n        androidx.core.app.ActivityCompat.sDelegate = p0;\\n        return;\\n    }\\n\\n    public static boolean shouldShowRequestPermissionRationale(android.app.Activity p2, String p3)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 23) {\\n            return 0;\\n        } else {\\n            return p2.shouldShowRequestPermissionRationale(p3);\\n        }\\n    }\\n\\n    public static void startActivityForResult(android.app.Activity p2, android.content.Intent p3, int p4, android.os.Bundle p5)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 16) {\\n            p2.startActivityForResult(p3, p4);\\n        } else {\\n            p2.startActivityForResult(p3, p4, p5);\\n        }\\n        return;\\n    }\\n\\n    @Throws(value={IntentSender.SendIntentException.class})\\n    public static void startIntentSenderForResult(android.app.Activity p2, android.content.IntentSender p3, int p4, android.content.Intent p5, int p6, int p7, int p8, android.os.Bundle p9)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 16) {\\n            p2.startIntentSenderForResult(p3, p4, p5, p6, p7, p8);\\n        } else {\\n            p2.startIntentSenderForResult(p3, p4, p5, p6, p7, p8, p9);\\n        }\\n        return;\\n    }\\n\\n    public static void startPostponedEnterTransition(android.app.Activity p2)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT >= 21) {\\n            p2.startPostponedEnterTransition();\\n        }\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":178,\"end\":187,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"sDelegate\",\"descriptor\":\"Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;\",\"declaration\":true},{\"start\":204,\"end\":218,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":273,\"end\":287,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"finishAffinity\",\"descriptor\":\"(Landroid/app/Activity;)V\",\"declaration\":true},{\"start\":356,\"end\":363,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":387,\"end\":393,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":429,\"end\":443,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"finishAffinity\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":503,\"end\":524,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"finishAfterTransition\",\"descriptor\":\"(Landroid/app/Activity;)V\",\"declaration\":true},{\"start\":593,\"end\":600,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":624,\"end\":630,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"finish\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":666,\"end\":687,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"finishAfterTransition\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":800,\"end\":827,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"getPermissionCompatDelegate\",\"descriptor\":\"()Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;\",\"declaration\":true},{\"start\":884,\"end\":893,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"sDelegate\",\"descriptor\":\"Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;\",\"declaration\":false},{\"start\":936,\"end\":947,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"getReferrer\",\"descriptor\":\"(Landroid/app/Activity;)Landroid/net/Uri;\",\"declaration\":true},{\"start\":1016,\"end\":1023,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1077,\"end\":1086,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":1149,\"end\":1167,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getParcelableExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":1269,\"end\":1283,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getStringExtra\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/String;\",\"declaration\":false},{\"start\":1457,\"end\":1462,\"kind\":\"method\",\"declaring_class\":\"Landroid/net/Uri;\",\"name\":\"parse\",\"descriptor\":\"(Ljava/lang/String;)Landroid/net/Uri;\",\"declaration\":false},{\"start\":1591,\"end\":1602,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"getReferrer\",\"descriptor\":\"()Landroid/net/Uri;\",\"declaration\":false},{\"start\":1665,\"end\":1686,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"invalidateOptionsMenu\",\"descriptor\":\"(Landroid/app/Activity;)Z\",\"declaration\":true},{\"start\":1729,\"end\":1750,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"invalidateOptionsMenu\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":1802,\"end\":1825,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"postponeEnterTransition\",\"descriptor\":\"(Landroid/app/Activity;)V\",\"declaration\":true},{\"start\":1894,\"end\":1901,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1926,\"end\":1949,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"postponeEnterTransition\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":2009,\"end\":2017,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"recreate\",\"descriptor\":\"(Landroid/app/Activity;)V\",\"declaration\":true},{\"start\":2086,\"end\":2093,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":2155,\"end\":2163,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityRecreator;\",\"name\":\"recreate\",\"descriptor\":\"(Landroid/app/Activity;)Z\",\"declaration\":false},{\"start\":2190,\"end\":2198,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"recreate\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":2248,\"end\":2256,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"recreate\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":2359,\"end\":2388,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"requestDragAndDropPermissions\",\"descriptor\":\"(Landroid/app/Activity;Landroid/view/DragEvent;)Landroidx/core/view/DragAndDropPermissionsCompat;\",\"declaration\":true},{\"start\":2510,\"end\":2517,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/view/DragAndDropPermissionsCompat;\",\"name\":\"request\",\"descriptor\":\"(Landroid/app/Activity;Landroid/view/DragEvent;)Landroidx/core/view/DragAndDropPermissionsCompat;\",\"declaration\":false},{\"start\":2557,\"end\":2575,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"requestPermissions\",\"descriptor\":\"(Landroid/app/Activity;[Ljava/lang/String;I)V\",\"declaration\":true},{\"start\":2695,\"end\":2704,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"sDelegate\",\"descriptor\":\"Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;\",\"declaration\":false},{\"start\":2743,\"end\":2761,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;\",\"name\":\"requestPermissions\",\"descriptor\":\"(Landroid/app/Activity;[Ljava/lang/String;I)Z\",\"declaration\":false},{\"start\":2819,\"end\":2826,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3003,\"end\":3016,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Looper;\",\"name\":\"getMainLooper\",\"descriptor\":\"()Landroid/os/Looper;\",\"declaration\":false},{\"start\":3020,\"end\":3024,\"kind\":\"method\",\"declaring_class\":\"Landroid/os/Handler;\",\"name\":\"post\",\"descriptor\":\"(Ljava/lang/Runnable;)Z\",\"declaration\":false},{\"start\":3326,\"end\":3363,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat$RequestPermissionsRequestCodeValidator;\",\"name\":\"validateRequestPermissionsRequestCode\",\"descriptor\":\"(I)V\",\"declaration\":false},{\"start\":3406,\"end\":3424,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"requestPermissions\",\"descriptor\":\"([Ljava/lang/String;I)V\",\"declaration\":false},{\"start\":3652,\"end\":3667,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"requireViewById\",\"descriptor\":\"(Landroid/app/Activity;I)Landroid/view/View;\",\"declaration\":true},{\"start\":3744,\"end\":3751,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3800,\"end\":3812,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"findViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":false},{\"start\":4058,\"end\":4073,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"requireViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":false},{\"start\":4119,\"end\":4148,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"setEnterSharedElementCallback\",\"descriptor\":\"(Landroid/app/Activity;Landroidx/core/app/SharedElementCallback;)V\",\"declaration\":true},{\"start\":4261,\"end\":4268,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":4499,\"end\":4528,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"setEnterSharedElementCallback\",\"descriptor\":\"(Landroid/app/SharedElementCallback;)V\",\"declaration\":false},{\"start\":4592,\"end\":4620,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"setExitSharedElementCallback\",\"descriptor\":\"(Landroid/app/Activity;Landroidx/core/app/SharedElementCallback;)V\",\"declaration\":true},{\"start\":4733,\"end\":4740,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":4971,\"end\":4999,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"setExitSharedElementCallback\",\"descriptor\":\"(Landroid/app/SharedElementCallback;)V\",\"declaration\":false},{\"start\":5063,\"end\":5090,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"setPermissionCompatDelegate\",\"descriptor\":\"(Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;)V\",\"declaration\":true},{\"start\":5200,\"end\":5209,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"sDelegate\",\"descriptor\":\"Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;\",\"declaration\":false},{\"start\":5265,\"end\":5301,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"shouldShowRequestPermissionRationale\",\"descriptor\":\"(Landroid/app/Activity;Ljava/lang/String;)Z\",\"declaration\":true},{\"start\":5381,\"end\":5388,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":5458,\"end\":5494,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"shouldShowRequestPermissionRationale\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":5540,\"end\":5562,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"startActivityForResult\",\"descriptor\":\"(Landroid/app/Activity;Landroid/content/Intent;ILandroid/os/Bundle;)V\",\"declaration\":true},{\"start\":5688,\"end\":5695,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":5719,\"end\":5741,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"startActivityForResult\",\"descriptor\":\"(Landroid/content/Intent;I)V\",\"declaration\":false},{\"start\":5783,\"end\":5805,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"startActivityForResult\",\"descriptor\":\"(Landroid/content/Intent;ILandroid/os/Bundle;)V\",\"declaration\":false},{\"start\":5935,\"end\":5961,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"startIntentSenderForResult\",\"descriptor\":\"(Landroid/app/Activity;Landroid/content/IntentSender;ILandroid/content/Intent;IIILandroid/os/Bundle;)V\",\"declaration\":true},{\"start\":6144,\"end\":6151,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":6175,\"end\":6201,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"startIntentSenderForResult\",\"descriptor\":\"(Landroid/content/IntentSender;ILandroid/content/Intent;III)V\",\"declaration\":false},{\"start\":6259,\"end\":6285,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"startIntentSenderForResult\",\"descriptor\":\"(Landroid/content/IntentSender;ILandroid/content/Intent;IIILandroid/os/Bundle;)V\",\"declaration\":false},{\"start\":6371,\"end\":6400,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ActivityCompat;\",\"name\":\"startPostponedEnterTransition\",\"descriptor\":\"(Landroid/app/Activity;)V\",\"declaration\":true},{\"start\":6469,\"end\":6476,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":6501,\"end\":6530,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"startPostponedEnterTransition\",\"descriptor\":\"()V\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Landroidx/core/app/ActivityCompat;",
+      "dex_name": "classes.dex",
+      "source": "package androidx.core.app;\npublic class ActivityCompat extends androidx.core.content.ContextCompat {\n    private static androidx.core.app.ActivityCompat$PermissionCompatDelegate sDelegate;\n\n    protected ActivityCompat()\n    {\n        return;\n    }\n\n    public static void finishAffinity(android.app.Activity p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 16) {\n            p2.finish();\n        } else {\n            p2.finishAffinity();\n        }\n        return;\n    }\n\n    public static void finishAfterTransition(android.app.Activity p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 21) {\n            p2.finish();\n        } else {\n            p2.finishAfterTransition();\n        }\n        return;\n    }\n\n    public static androidx.core.app.ActivityCompat$PermissionCompatDelegate getPermissionCompatDelegate()\n    {\n        return androidx.core.app.ActivityCompat.sDelegate;\n    }\n\n    public static android.net.Uri getReferrer(android.app.Activity p4)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 22) {\n            android.content.Intent v0_2 = p4.getIntent();\n            android.net.Uri v1_3 = ((android.net.Uri) v0_2.getParcelableExtra(\"android.intent.extra.REFERRER\");\n            if (v1_3 == null) {\n                String v2_1 = v0_2.getStringExtra(\"android.intent.extra.REFERRER_NAME\");\n                if (v2_1 == null) {\n                    return 0;\n                } else {\n                    return android.net.Uri.parse(v2_1);\n                }\n            } else {\n                return v1_3;\n            }\n        } else {\n            return p4.getReferrer();\n        }\n    }\n\n    @Deprecated\n    public static boolean invalidateOptionsMenu(android.app.Activity p1)\n    {\n        p1.invalidateOptionsMenu();\n        return 1;\n    }\n\n    public static void postponeEnterTransition(android.app.Activity p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT >= 21) {\n            p2.postponeEnterTransition();\n        }\n        return;\n    }\n\n    public static void recreate(android.app.Activity p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 28) {\n            if (!androidx.core.app.ActivityRecreator.recreate(p2)) {\n                p2.recreate();\n            }\n        } else {\n            p2.recreate();\n        }\n        return;\n    }\n\n    public static androidx.core.view.DragAndDropPermissionsCompat requestDragAndDropPermissions(android.app.Activity p1, android.view.DragEvent p2)\n    {\n        return androidx.core.view.DragAndDropPermissionsCompat.request(p1, p2);\n    }\n\n    public static void requestPermissions(android.app.Activity p2, String[] p3, int p4)\n    {\n        android.os.Handler v0_0 = androidx.core.app.ActivityCompat.sDelegate;\n        if ((v0_0 == null) || (!v0_0.requestPermissions(p2, p3, p4))) {\n            if (android.os.Build$VERSION.SDK_INT < 23) {\n                if ((p2 instanceof androidx.core.app.ActivityCompat$OnRequestPermissionsResultCallback)) {\n                    new android.os.Handler(android.os.Looper.getMainLooper()).post(new androidx.core.app.ActivityCompat$1(p3, p2, p4));\n                }\n            } else {\n                if ((p2 instanceof androidx.core.app.ActivityCompat$RequestPermissionsRequestCodeValidator)) {\n                    ((androidx.core.app.ActivityCompat$RequestPermissionsRequestCodeValidator) p2.validateRequestPermissionsRequestCode(p4);\n                }\n                p2.requestPermissions(p3, p4);\n            }\n            return;\n        } else {\n            return;\n        }\n    }\n\n    @Signature(value={\"<T:\", \"Landroid/view/View;\", \">(\", \"Landroid/app/Activity;\", \"I)TT;\"})\n    public static android.view.View requireViewById(android.app.Activity p3, int p4)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 28) {\n            android.view.View v0_2 = p3.findViewById(p4);\n            if (v0_2 == null) {\n                throw new IllegalArgumentException(\"ID does not reference a View inside this Activity\");\n            } else {\n                return v0_2;\n            }\n        } else {\n            return p3.requireViewById(p4);\n        }\n    }\n\n    public static void setEnterSharedElementCallback(android.app.Activity p2, androidx.core.app.SharedElementCallback p3)\n    {\n        if (android.os.Build$VERSION.SDK_INT >= 21) {\n            int v0_1;\n            if (p3 == null) {\n                v0_1 = 0;\n            } else {\n                v0_1 = new androidx.core.app.ActivityCompat$SharedElementCallback21Impl(p3);\n            }\n            p2.setEnterSharedElementCallback(v0_1);\n        }\n        return;\n    }\n\n    public static void setExitSharedElementCallback(android.app.Activity p2, androidx.core.app.SharedElementCallback p3)\n    {\n        if (android.os.Build$VERSION.SDK_INT >= 21) {\n            int v0_1;\n            if (p3 == null) {\n                v0_1 = 0;\n            } else {\n                v0_1 = new androidx.core.app.ActivityCompat$SharedElementCallback21Impl(p3);\n            }\n            p2.setExitSharedElementCallback(v0_1);\n        }\n        return;\n    }\n\n    public static void setPermissionCompatDelegate(androidx.core.app.ActivityCompat$PermissionCompatDelegate p0)\n    {\n        androidx.core.app.ActivityCompat.sDelegate = p0;\n        return;\n    }\n\n    public static boolean shouldShowRequestPermissionRationale(android.app.Activity p2, String p3)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 23) {\n            return 0;\n        } else {\n            return p2.shouldShowRequestPermissionRationale(p3);\n        }\n    }\n\n    public static void startActivityForResult(android.app.Activity p2, android.content.Intent p3, int p4, android.os.Bundle p5)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 16) {\n            p2.startActivityForResult(p3, p4);\n        } else {\n            p2.startActivityForResult(p3, p4, p5);\n        }\n        return;\n    }\n\n    @Throws(value={IntentSender.SendIntentException.class})\n    public static void startIntentSenderForResult(android.app.Activity p2, android.content.IntentSender p3, int p4, android.content.Intent p5, int p6, int p7, int p8, android.os.Bundle p9)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 16) {\n            p2.startIntentSenderForResult(p3, p4, p5, p6, p7, p8);\n        } else {\n            p2.startIntentSenderForResult(p3, p4, p5, p6, p7, p8, p9);\n        }\n        return;\n    }\n\n    public static void startPostponedEnterTransition(android.app.Activity p2)\n    {\n        if (android.os.Build$VERSION.SDK_INT >= 21) {\n            p2.startPostponedEnterTransition();\n        }\n        return;\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 178,
+          "end": 187,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "sDelegate",
+          "descriptor": "Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;",
+          "declaration": true
+        },
+        {
+          "start": 204,
+          "end": 218,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 273,
+          "end": 287,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "finishAffinity",
+          "descriptor": "(Landroid/app/Activity;)V",
+          "declaration": true
+        },
+        {
+          "start": 356,
+          "end": 363,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 387,
+          "end": 393,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "finish",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 429,
+          "end": 443,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "finishAffinity",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 503,
+          "end": 524,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "finishAfterTransition",
+          "descriptor": "(Landroid/app/Activity;)V",
+          "declaration": true
+        },
+        {
+          "start": 593,
+          "end": 600,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 624,
+          "end": 630,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "finish",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 666,
+          "end": 687,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "finishAfterTransition",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 800,
+          "end": 827,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "getPermissionCompatDelegate",
+          "descriptor": "()Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;",
+          "declaration": true
+        },
+        {
+          "start": 884,
+          "end": 893,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "sDelegate",
+          "descriptor": "Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;",
+          "declaration": false
+        },
+        {
+          "start": 936,
+          "end": 947,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "getReferrer",
+          "descriptor": "(Landroid/app/Activity;)Landroid/net/Uri;",
+          "declaration": true
+        },
+        {
+          "start": 1016,
+          "end": 1023,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 1077,
+          "end": 1086,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "getIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1149,
+          "end": 1167,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getParcelableExtra",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+          "declaration": false
+        },
+        {
+          "start": 1269,
+          "end": 1283,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getStringExtra",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1457,
+          "end": 1462,
+          "kind": "method",
+          "declaring_class": "Landroid/net/Uri;",
+          "name": "parse",
+          "descriptor": "(Ljava/lang/String;)Landroid/net/Uri;",
+          "declaration": false
+        },
+        {
+          "start": 1591,
+          "end": 1602,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "getReferrer",
+          "descriptor": "()Landroid/net/Uri;",
+          "declaration": false
+        },
+        {
+          "start": 1665,
+          "end": 1686,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "invalidateOptionsMenu",
+          "descriptor": "(Landroid/app/Activity;)Z",
+          "declaration": true
+        },
+        {
+          "start": 1729,
+          "end": 1750,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "invalidateOptionsMenu",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 1802,
+          "end": 1825,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "postponeEnterTransition",
+          "descriptor": "(Landroid/app/Activity;)V",
+          "declaration": true
+        },
+        {
+          "start": 1894,
+          "end": 1901,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 1926,
+          "end": 1949,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "postponeEnterTransition",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 2009,
+          "end": 2017,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "recreate",
+          "descriptor": "(Landroid/app/Activity;)V",
+          "declaration": true
+        },
+        {
+          "start": 2086,
+          "end": 2093,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 2155,
+          "end": 2163,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityRecreator;",
+          "name": "recreate",
+          "descriptor": "(Landroid/app/Activity;)Z",
+          "declaration": false
+        },
+        {
+          "start": 2190,
+          "end": 2198,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "recreate",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 2248,
+          "end": 2256,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "recreate",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 2359,
+          "end": 2388,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "requestDragAndDropPermissions",
+          "descriptor": "(Landroid/app/Activity;Landroid/view/DragEvent;)Landroidx/core/view/DragAndDropPermissionsCompat;",
+          "declaration": true
+        },
+        {
+          "start": 2510,
+          "end": 2517,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/view/DragAndDropPermissionsCompat;",
+          "name": "request",
+          "descriptor": "(Landroid/app/Activity;Landroid/view/DragEvent;)Landroidx/core/view/DragAndDropPermissionsCompat;",
+          "declaration": false
+        },
+        {
+          "start": 2557,
+          "end": 2575,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "requestPermissions",
+          "descriptor": "(Landroid/app/Activity;[Ljava/lang/String;I)V",
+          "declaration": true
+        },
+        {
+          "start": 2695,
+          "end": 2704,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "sDelegate",
+          "descriptor": "Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;",
+          "declaration": false
+        },
+        {
+          "start": 2743,
+          "end": 2761,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;",
+          "name": "requestPermissions",
+          "descriptor": "(Landroid/app/Activity;[Ljava/lang/String;I)Z",
+          "declaration": false
+        },
+        {
+          "start": 2819,
+          "end": 2826,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3003,
+          "end": 3016,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Looper;",
+          "name": "getMainLooper",
+          "descriptor": "()Landroid/os/Looper;",
+          "declaration": false
+        },
+        {
+          "start": 3020,
+          "end": 3024,
+          "kind": "method",
+          "declaring_class": "Landroid/os/Handler;",
+          "name": "post",
+          "descriptor": "(Ljava/lang/Runnable;)Z",
+          "declaration": false
+        },
+        {
+          "start": 3326,
+          "end": 3363,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat$RequestPermissionsRequestCodeValidator;",
+          "name": "validateRequestPermissionsRequestCode",
+          "descriptor": "(I)V",
+          "declaration": false
+        },
+        {
+          "start": 3406,
+          "end": 3424,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "requestPermissions",
+          "descriptor": "([Ljava/lang/String;I)V",
+          "declaration": false
+        },
+        {
+          "start": 3652,
+          "end": 3667,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "requireViewById",
+          "descriptor": "(Landroid/app/Activity;I)Landroid/view/View;",
+          "declaration": true
+        },
+        {
+          "start": 3744,
+          "end": 3751,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3800,
+          "end": 3812,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "findViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": false
+        },
+        {
+          "start": 4058,
+          "end": 4073,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "requireViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": false
+        },
+        {
+          "start": 4119,
+          "end": 4148,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "setEnterSharedElementCallback",
+          "descriptor": "(Landroid/app/Activity;Landroidx/core/app/SharedElementCallback;)V",
+          "declaration": true
+        },
+        {
+          "start": 4261,
+          "end": 4268,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 4499,
+          "end": 4528,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "setEnterSharedElementCallback",
+          "descriptor": "(Landroid/app/SharedElementCallback;)V",
+          "declaration": false
+        },
+        {
+          "start": 4592,
+          "end": 4620,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "setExitSharedElementCallback",
+          "descriptor": "(Landroid/app/Activity;Landroidx/core/app/SharedElementCallback;)V",
+          "declaration": true
+        },
+        {
+          "start": 4733,
+          "end": 4740,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 4971,
+          "end": 4999,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "setExitSharedElementCallback",
+          "descriptor": "(Landroid/app/SharedElementCallback;)V",
+          "declaration": false
+        },
+        {
+          "start": 5063,
+          "end": 5090,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "setPermissionCompatDelegate",
+          "descriptor": "(Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;)V",
+          "declaration": true
+        },
+        {
+          "start": 5200,
+          "end": 5209,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "sDelegate",
+          "descriptor": "Landroidx/core/app/ActivityCompat$PermissionCompatDelegate;",
+          "declaration": false
+        },
+        {
+          "start": 5265,
+          "end": 5301,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "shouldShowRequestPermissionRationale",
+          "descriptor": "(Landroid/app/Activity;Ljava/lang/String;)Z",
+          "declaration": true
+        },
+        {
+          "start": 5381,
+          "end": 5388,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 5458,
+          "end": 5494,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "shouldShowRequestPermissionRationale",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 5540,
+          "end": 5562,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "startActivityForResult",
+          "descriptor": "(Landroid/app/Activity;Landroid/content/Intent;ILandroid/os/Bundle;)V",
+          "declaration": true
+        },
+        {
+          "start": 5688,
+          "end": 5695,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 5719,
+          "end": 5741,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "startActivityForResult",
+          "descriptor": "(Landroid/content/Intent;I)V",
+          "declaration": false
+        },
+        {
+          "start": 5783,
+          "end": 5805,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "startActivityForResult",
+          "descriptor": "(Landroid/content/Intent;ILandroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 5935,
+          "end": 5961,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "startIntentSenderForResult",
+          "descriptor": "(Landroid/app/Activity;Landroid/content/IntentSender;ILandroid/content/Intent;IIILandroid/os/Bundle;)V",
+          "declaration": true
+        },
+        {
+          "start": 6144,
+          "end": 6151,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 6175,
+          "end": 6201,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "startIntentSenderForResult",
+          "descriptor": "(Landroid/content/IntentSender;ILandroid/content/Intent;III)V",
+          "declaration": false
+        },
+        {
+          "start": 6259,
+          "end": 6285,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "startIntentSenderForResult",
+          "descriptor": "(Landroid/content/IntentSender;ILandroid/content/Intent;IIILandroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 6371,
+          "end": 6400,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ActivityCompat;",
+          "name": "startPostponedEnterTransition",
+          "descriptor": "(Landroid/app/Activity;)V",
+          "declaration": true
+        },
+        {
+          "start": 6469,
+          "end": 6476,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 6501,
+          "end": 6530,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "startPostponedEnterTransition",
+          "descriptor": "()V",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-30T07:04:45.003Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

@@ -1,0 +1,360 @@
+{
+  "call_id": "074_asc_apk_disassemble_method",
+  "tool": "mcp__asc_mcp__apk_disassemble_method",
+  "args": {
+    "analysis_id": "SOTn0ybG2anspMmv4A5J-igH",
+    "class_name": "com.insecureshop.ProductListActivity",
+    "method_name": "onCreate",
+    "descriptor": "(Landroid/os/Bundle;)V"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Lcom/insecureshop/ProductListActivity;\",\"method_name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"dex_name\":\"classes.dex\",\"instructions\":[{\"offset\":0,\"opcode\":\"invoke-super\",\"operands\":\"v7, v8, Landroidx/appcompat/app/AppCompatActivity;->onCreate(Landroid/os/Bundle;)V\"},{\"offset\":6,\"opcode\":\"sget-object\",\"operands\":\"v0, Lcom/insecureshop/util/Prefs;->INSTANCE Lcom/insecureshop/util/Prefs;\"},{\"offset\":10,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, Lcom/insecureshop/ProductListActivity;->getApplicationContext()Landroid/content/Context;\"},{\"offset\":16,\"opcode\":\"move-result-object\",\"operands\":\"v1\"},{\"offset\":18,\"opcode\":\"const-string\",\"operands\":\"v2, \\\"applicationContext\\\"\"},{\"offset\":22,\"opcode\":\"invoke-static\",\"operands\":\"v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":28,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, v1, Lcom/insecureshop/util/Prefs;->getInstance(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;\"},{\"offset\":34,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":36,\"opcode\":\"invoke-virtual\",\"operands\":\"v0, Lcom/insecureshop/util/Prefs;->getUsername()Ljava/lang/String;\"},{\"offset\":42,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":44,\"opcode\":\"check-cast\",\"operands\":\"v0, Ljava/lang/CharSequence;\"},{\"offset\":48,\"opcode\":\"invoke-static\",\"operands\":\"v0, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z\"},{\"offset\":54,\"opcode\":\"move-result\",\"operands\":\"v0\"},{\"offset\":56,\"opcode\":\"if-eqz\",\"operands\":\"v0, +013h\"},{\"offset\":60,\"opcode\":\"new-instance\",\"operands\":\"v0, Landroid/content/Intent;\"},{\"offset\":64,\"opcode\":\"move-object\",\"operands\":\"v1, v7\"},{\"offset\":66,\"opcode\":\"check-cast\",\"operands\":\"v1, Landroid/content/Context;\"},{\"offset\":70,\"opcode\":\"const-class\",\"operands\":\"v2, Lcom/insecureshop/LoginActivity;\"},{\"offset\":74,\"opcode\":\"invoke-direct\",\"operands\":\"v0, v1, v2, Landroid/content/Intent;-><init>(Landroid/content/Context; Ljava/lang/Class;)V\"},{\"offset\":80,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, v0, Lcom/insecureshop/ProductListActivity;->startActivity(Landroid/content/Intent;)V\"},{\"offset\":86,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, Lcom/insecureshop/ProductListActivity;->finish()V\"},{\"offset\":92,\"opcode\":\"return-void\",\"operands\":\"\"},{\"offset\":94,\"opcode\":\"const\",\"operands\":\"v0, 2131492899\"},{\"offset\":100,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, v0, Lcom/insecureshop/ProductListActivity;->setContentView(I)V\"},{\"offset\":106,\"opcode\":\"sget\",\"operands\":\"v0, Lcom/insecureshop/R$id;->toolbar I\"},{\"offset\":110,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, v0, Lcom/insecureshop/ProductListActivity;->_$_findCachedViewById(I)Landroid/view/View;\"},{\"offset\":116,\"opcode\":\"move-result-object\",\"operands\":\"v0\"},{\"offset\":118,\"opcode\":\"check-cast\",\"operands\":\"v0, Landroidx/appcompat/widget/Toolbar;\"},{\"offset\":122,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, v0, Lcom/insecureshop/ProductListActivity;->setSupportActionBar(Landroidx/appcompat/widget/Toolbar;)V\"},{\"offset\":128,\"opcode\":\"new-instance\",\"operands\":\"v0, Landroid/content/IntentFilter;\"},{\"offset\":132,\"opcode\":\"const-string\",\"operands\":\"v1, \\\"com.insecureshop.action.PRODUCT_DETAIL\\\"\"},{\"offset\":136,\"opcode\":\"invoke-direct\",\"operands\":\"v0, v1, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V\"},{\"offset\":142,\"opcode\":\"iget-object\",\"operands\":\"v1, v7, Lcom/insecureshop/ProductListActivity;->productDetailBroadCast Lcom/insecureshop/broadcast/ProductDetailBroadCast;\"},{\"offset\":146,\"opcode\":\"check-cast\",\"operands\":\"v1, Landroid/content/BroadcastReceiver;\"},{\"offset\":150,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, v1, v0, Lcom/insecureshop/ProductListActivity;->registerReceiver(Landroid/content/BroadcastReceiver; Landroid/content/IntentFilter;)Landroid/content/Intent;\"},{\"offset\":156,\"opcode\":\"new-instance\",\"operands\":\"v1, Lcom/insecureshop/ProductAdapter;\"},{\"offset\":160,\"opcode\":\"invoke-direct\",\"operands\":\"v1, Lcom/insecureshop/ProductAdapter;-><init>()V\"},{\"offset\":166,\"opcode\":\"sget\",\"operands\":\"v2, Lcom/insecureshop/R$id;->recyclerview I\"},{\"offset\":170,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, v2, Lcom/insecureshop/ProductListActivity;->_$_findCachedViewById(I)Landroid/view/View;\"},{\"offset\":176,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":178,\"opcode\":\"check-cast\",\"operands\":\"v2, Landroidx/recyclerview/widget/RecyclerView;\"},{\"offset\":182,\"opcode\":\"const-string\",\"operands\":\"v3, \\\"recyclerview\\\"\"},{\"offset\":186,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":192,\"opcode\":\"new-instance\",\"operands\":\"v4, Landroidx/recyclerview/widget/GridLayoutManager;\"},{\"offset\":196,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, Lcom/insecureshop/ProductListActivity;->getApplicationContext()Landroid/content/Context;\"},{\"offset\":202,\"opcode\":\"move-result-object\",\"operands\":\"v5\"},{\"offset\":204,\"opcode\":\"const/4\",\"operands\":\"v6, 2\"},{\"offset\":206,\"opcode\":\"invoke-direct\",\"operands\":\"v4, v5, v6, Landroidx/recyclerview/widget/GridLayoutManager;-><init>(Landroid/content/Context; I)V\"},{\"offset\":212,\"opcode\":\"check-cast\",\"operands\":\"v4, Landroidx/recyclerview/widget/RecyclerView$LayoutManager;\"},{\"offset\":216,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v4, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V\"},{\"offset\":222,\"opcode\":\"sget\",\"operands\":\"v2, Lcom/insecureshop/R$id;->recyclerview I\"},{\"offset\":226,\"opcode\":\"invoke-virtual\",\"operands\":\"v7, v2, Lcom/insecureshop/ProductListActivity;->_$_findCachedViewById(I)Landroid/view/View;\"},{\"offset\":232,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":234,\"opcode\":\"check-cast\",\"operands\":\"v2, Landroidx/recyclerview/widget/RecyclerView;\"},{\"offset\":238,\"opcode\":\"invoke-static\",\"operands\":\"v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V\"},{\"offset\":244,\"opcode\":\"move-object\",\"operands\":\"v3, v1\"},{\"offset\":246,\"opcode\":\"check-cast\",\"operands\":\"v3, Landroidx/recyclerview/widget/RecyclerView$Adapter;\"},{\"offset\":250,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v3, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V\"},{\"offset\":256,\"opcode\":\"sget-object\",\"operands\":\"v2, Lcom/insecureshop/util/Util;->INSTANCE Lcom/insecureshop/util/Util;\"},{\"offset\":260,\"opcode\":\"move-object\",\"operands\":\"v3, v7\"},{\"offset\":262,\"opcode\":\"check-cast\",\"operands\":\"v3, Landroid/content/Context;\"},{\"offset\":266,\"opcode\":\"invoke-virtual\",\"operands\":\"v2, v3, Lcom/insecureshop/util/Util;->getProductsPrefs(Landroid/content/Context;)Ljava/util/List;\"},{\"offset\":272,\"opcode\":\"move-result-object\",\"operands\":\"v2\"},{\"offset\":274,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, v2, Lcom/insecureshop/ProductAdapter;->setProductList(Ljava/util/List;)V\"},{\"offset\":280,\"opcode\":\"invoke-virtual\",\"operands\":\"v1, Lcom/insecureshop/ProductAdapter;->notifyDataSetChanged()V\"},{\"offset\":286,\"opcode\":\"return-void\",\"operands\":\"\"}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Lcom/insecureshop/ProductListActivity;",
+      "method_name": "onCreate",
+      "descriptor": "(Landroid/os/Bundle;)V",
+      "dex_name": "classes.dex",
+      "instructions": [
+        {
+          "offset": 0,
+          "opcode": "invoke-super",
+          "operands": "v7, v8, Landroidx/appcompat/app/AppCompatActivity;->onCreate(Landroid/os/Bundle;)V"
+        },
+        {
+          "offset": 6,
+          "opcode": "sget-object",
+          "operands": "v0, Lcom/insecureshop/util/Prefs;->INSTANCE Lcom/insecureshop/util/Prefs;"
+        },
+        {
+          "offset": 10,
+          "opcode": "invoke-virtual",
+          "operands": "v7, Lcom/insecureshop/ProductListActivity;->getApplicationContext()Landroid/content/Context;"
+        },
+        {
+          "offset": 16,
+          "opcode": "move-result-object",
+          "operands": "v1"
+        },
+        {
+          "offset": 18,
+          "opcode": "const-string",
+          "operands": "v2, \"applicationContext\""
+        },
+        {
+          "offset": 22,
+          "opcode": "invoke-static",
+          "operands": "v1, v2, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 28,
+          "opcode": "invoke-virtual",
+          "operands": "v0, v1, Lcom/insecureshop/util/Prefs;->getInstance(Landroid/content/Context;)Lcom/insecureshop/util/Prefs;"
+        },
+        {
+          "offset": 34,
+          "opcode": "move-result-object",
+          "operands": "v0"
+        },
+        {
+          "offset": 36,
+          "opcode": "invoke-virtual",
+          "operands": "v0, Lcom/insecureshop/util/Prefs;->getUsername()Ljava/lang/String;"
+        },
+        {
+          "offset": 42,
+          "opcode": "move-result-object",
+          "operands": "v0"
+        },
+        {
+          "offset": 44,
+          "opcode": "check-cast",
+          "operands": "v0, Ljava/lang/CharSequence;"
+        },
+        {
+          "offset": 48,
+          "opcode": "invoke-static",
+          "operands": "v0, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z"
+        },
+        {
+          "offset": 54,
+          "opcode": "move-result",
+          "operands": "v0"
+        },
+        {
+          "offset": 56,
+          "opcode": "if-eqz",
+          "operands": "v0, +013h"
+        },
+        {
+          "offset": 60,
+          "opcode": "new-instance",
+          "operands": "v0, Landroid/content/Intent;"
+        },
+        {
+          "offset": 64,
+          "opcode": "move-object",
+          "operands": "v1, v7"
+        },
+        {
+          "offset": 66,
+          "opcode": "check-cast",
+          "operands": "v1, Landroid/content/Context;"
+        },
+        {
+          "offset": 70,
+          "opcode": "const-class",
+          "operands": "v2, Lcom/insecureshop/LoginActivity;"
+        },
+        {
+          "offset": 74,
+          "opcode": "invoke-direct",
+          "operands": "v0, v1, v2, Landroid/content/Intent;-><init>(Landroid/content/Context; Ljava/lang/Class;)V"
+        },
+        {
+          "offset": 80,
+          "opcode": "invoke-virtual",
+          "operands": "v7, v0, Lcom/insecureshop/ProductListActivity;->startActivity(Landroid/content/Intent;)V"
+        },
+        {
+          "offset": 86,
+          "opcode": "invoke-virtual",
+          "operands": "v7, Lcom/insecureshop/ProductListActivity;->finish()V"
+        },
+        {
+          "offset": 92,
+          "opcode": "return-void",
+          "operands": ""
+        },
+        {
+          "offset": 94,
+          "opcode": "const",
+          "operands": "v0, 2131492899"
+        },
+        {
+          "offset": 100,
+          "opcode": "invoke-virtual",
+          "operands": "v7, v0, Lcom/insecureshop/ProductListActivity;->setContentView(I)V"
+        },
+        {
+          "offset": 106,
+          "opcode": "sget",
+          "operands": "v0, Lcom/insecureshop/R$id;->toolbar I"
+        },
+        {
+          "offset": 110,
+          "opcode": "invoke-virtual",
+          "operands": "v7, v0, Lcom/insecureshop/ProductListActivity;->_$_findCachedViewById(I)Landroid/view/View;"
+        },
+        {
+          "offset": 116,
+          "opcode": "move-result-object",
+          "operands": "v0"
+        },
+        {
+          "offset": 118,
+          "opcode": "check-cast",
+          "operands": "v0, Landroidx/appcompat/widget/Toolbar;"
+        },
+        {
+          "offset": 122,
+          "opcode": "invoke-virtual",
+          "operands": "v7, v0, Lcom/insecureshop/ProductListActivity;->setSupportActionBar(Landroidx/appcompat/widget/Toolbar;)V"
+        },
+        {
+          "offset": 128,
+          "opcode": "new-instance",
+          "operands": "v0, Landroid/content/IntentFilter;"
+        },
+        {
+          "offset": 132,
+          "opcode": "const-string",
+          "operands": "v1, \"com.insecureshop.action.PRODUCT_DETAIL\""
+        },
+        {
+          "offset": 136,
+          "opcode": "invoke-direct",
+          "operands": "v0, v1, Landroid/content/IntentFilter;-><init>(Ljava/lang/String;)V"
+        },
+        {
+          "offset": 142,
+          "opcode": "iget-object",
+          "operands": "v1, v7, Lcom/insecureshop/ProductListActivity;->productDetailBroadCast Lcom/insecureshop/broadcast/ProductDetailBroadCast;"
+        },
+        {
+          "offset": 146,
+          "opcode": "check-cast",
+          "operands": "v1, Landroid/content/BroadcastReceiver;"
+        },
+        {
+          "offset": 150,
+          "opcode": "invoke-virtual",
+          "operands": "v7, v1, v0, Lcom/insecureshop/ProductListActivity;->registerReceiver(Landroid/content/BroadcastReceiver; Landroid/content/IntentFilter;)Landroid/content/Intent;"
+        },
+        {
+          "offset": 156,
+          "opcode": "new-instance",
+          "operands": "v1, Lcom/insecureshop/ProductAdapter;"
+        },
+        {
+          "offset": 160,
+          "opcode": "invoke-direct",
+          "operands": "v1, Lcom/insecureshop/ProductAdapter;-><init>()V"
+        },
+        {
+          "offset": 166,
+          "opcode": "sget",
+          "operands": "v2, Lcom/insecureshop/R$id;->recyclerview I"
+        },
+        {
+          "offset": 170,
+          "opcode": "invoke-virtual",
+          "operands": "v7, v2, Lcom/insecureshop/ProductListActivity;->_$_findCachedViewById(I)Landroid/view/View;"
+        },
+        {
+          "offset": 176,
+          "opcode": "move-result-object",
+          "operands": "v2"
+        },
+        {
+          "offset": 178,
+          "opcode": "check-cast",
+          "operands": "v2, Landroidx/recyclerview/widget/RecyclerView;"
+        },
+        {
+          "offset": 182,
+          "opcode": "const-string",
+          "operands": "v3, \"recyclerview\""
+        },
+        {
+          "offset": 186,
+          "opcode": "invoke-static",
+          "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 192,
+          "opcode": "new-instance",
+          "operands": "v4, Landroidx/recyclerview/widget/GridLayoutManager;"
+        },
+        {
+          "offset": 196,
+          "opcode": "invoke-virtual",
+          "operands": "v7, Lcom/insecureshop/ProductListActivity;->getApplicationContext()Landroid/content/Context;"
+        },
+        {
+          "offset": 202,
+          "opcode": "move-result-object",
+          "operands": "v5"
+        },
+        {
+          "offset": 204,
+          "opcode": "const/4",
+          "operands": "v6, 2"
+        },
+        {
+          "offset": 206,
+          "opcode": "invoke-direct",
+          "operands": "v4, v5, v6, Landroidx/recyclerview/widget/GridLayoutManager;-><init>(Landroid/content/Context; I)V"
+        },
+        {
+          "offset": 212,
+          "opcode": "check-cast",
+          "operands": "v4, Landroidx/recyclerview/widget/RecyclerView$LayoutManager;"
+        },
+        {
+          "offset": 216,
+          "opcode": "invoke-virtual",
+          "operands": "v2, v4, Landroidx/recyclerview/widget/RecyclerView;->setLayoutManager(Landroidx/recyclerview/widget/RecyclerView$LayoutManager;)V"
+        },
+        {
+          "offset": 222,
+          "opcode": "sget",
+          "operands": "v2, Lcom/insecureshop/R$id;->recyclerview I"
+        },
+        {
+          "offset": 226,
+          "opcode": "invoke-virtual",
+          "operands": "v7, v2, Lcom/insecureshop/ProductListActivity;->_$_findCachedViewById(I)Landroid/view/View;"
+        },
+        {
+          "offset": 232,
+          "opcode": "move-result-object",
+          "operands": "v2"
+        },
+        {
+          "offset": 234,
+          "opcode": "check-cast",
+          "operands": "v2, Landroidx/recyclerview/widget/RecyclerView;"
+        },
+        {
+          "offset": 238,
+          "opcode": "invoke-static",
+          "operands": "v2, v3, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 244,
+          "opcode": "move-object",
+          "operands": "v3, v1"
+        },
+        {
+          "offset": 246,
+          "opcode": "check-cast",
+          "operands": "v3, Landroidx/recyclerview/widget/RecyclerView$Adapter;"
+        },
+        {
+          "offset": 250,
+          "opcode": "invoke-virtual",
+          "operands": "v2, v3, Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/RecyclerView$Adapter;)V"
+        },
+        {
+          "offset": 256,
+          "opcode": "sget-object",
+          "operands": "v2, Lcom/insecureshop/util/Util;->INSTANCE Lcom/insecureshop/util/Util;"
+        },
+        {
+          "offset": 260,
+          "opcode": "move-object",
+          "operands": "v3, v7"
+        },
+        {
+          "offset": 262,
+          "opcode": "check-cast",
+          "operands": "v3, Landroid/content/Context;"
+        },
+        {
+          "offset": 266,
+          "opcode": "invoke-virtual",
+          "operands": "v2, v3, Lcom/insecureshop/util/Util;->getProductsPrefs(Landroid/content/Context;)Ljava/util/List;"
+        },
+        {
+          "offset": 272,
+          "opcode": "move-result-object",
+          "operands": "v2"
+        },
+        {
+          "offset": 274,
+          "opcode": "invoke-virtual",
+          "operands": "v1, v2, Lcom/insecureshop/ProductAdapter;->setProductList(Ljava/util/List;)V"
+        },
+        {
+          "offset": 280,
+          "opcode": "invoke-virtual",
+          "operands": "v1, Lcom/insecureshop/ProductAdapter;->notifyDataSetChanged()V"
+        },
+        {
+          "offset": 286,
+          "opcode": "return-void",
+          "operands": ""
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-30T07:04:56.860Z",
+  "source_tool": "mcp__asc_mcp__apk_disassemble_method"
+}

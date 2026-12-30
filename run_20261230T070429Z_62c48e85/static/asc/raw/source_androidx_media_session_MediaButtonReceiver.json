@@ -1,0 +1,693 @@
+{
+  "call_id": "053_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "SOTn0ybG2anspMmv4A5J-igH",
+    "class_name": "androidx.media.session.MediaButtonReceiver"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Landroidx/media/session/MediaButtonReceiver;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.media.session;\\npublic class MediaButtonReceiver extends android.content.BroadcastReceiver {\\n    private static final String TAG = \\\"MediaButtonReceiver\\\";\\n\\n    public static android.content.ComponentName getMediaButtonReceiverComponent(android.content.Context p7)\\n    {\\n        android.content.Intent v0_1 = new android.content.Intent(\\\"android.intent.action.MEDIA_BUTTON\\\");\\n        v0_1.setPackage(p7.getPackageName());\\n        java.util.List v3 = p7.getPackageManager().queryBroadcastReceivers(v0_1, 0);\\n        if (v3.size() != 1) {\\n            if (v3.size() > 1) {\\n                android.util.Log.w(\\\"MediaButtonReceiver\\\", \\\"More than one BroadcastReceiver that handles android.intent.action.MEDIA_BUTTON was found, returning null.\\\");\\n            }\\n            return 0;\\n        } else {\\n            int v2_4 = ((android.content.pm.ResolveInfo) v3.get(0);\\n            return new android.content.ComponentName(v2_4.activityInfo.packageName, v2_4.activityInfo.name);\\n        }\\n    }\\n\\n    public static android.app.PendingIntent buildMediaButtonPendingIntent(android.content.Context p5, android.content.ComponentName p6, long p7)\\n    {\\n        if (p6 != null) {\\n            int v2_1 = android.support.v4.media.session.PlaybackStateCompat.toKeyCode(p7);\\n            if (v2_1 != 0) {\\n                android.content.Intent v0_2 = new android.content.Intent(\\\"android.intent.action.MEDIA_BUTTON\\\");\\n                v0_2.setComponent(p6);\\n                v0_2.putExtra(\\\"android.intent.extra.KEY_EVENT\\\", new android.view.KeyEvent(0, v2_1));\\n                return android.app.PendingIntent.getBroadcast(p5, v2_1, v0_2, 0);\\n            } else {\\n                int v3_2 = new StringBuilder();\\n                v3_2.append(\\\"Cannot build a media button pending intent with the given action: \\\");\\n                v3_2.append(p7);\\n                android.util.Log.w(\\\"MediaButtonReceiver\\\", v3_2.toString());\\n                return 0;\\n            }\\n        } else {\\n            android.util.Log.w(\\\"MediaButtonReceiver\\\", \\\"The component name of media button receiver should be provided.\\\");\\n            return 0;\\n        }\\n    }\\n\\n    private static android.content.ComponentName getServiceComponentByAction(android.content.Context p7, String p8)\\n    {\\n        android.content.pm.PackageManager v0 = p7.getPackageManager();\\n        android.content.Intent v1_1 = new android.content.Intent(p8);\\n        v1_1.setPackage(p7.getPackageName());\\n        java.util.List v3 = v0.queryIntentServices(v1_1, 0);\\n        if (v3.size() != 1) {\\n            if (!v3.isEmpty()) {\\n                String v4_2 = new StringBuilder();\\n                v4_2.append(\\\"Expected 1 service that handles \\\");\\n                v4_2.append(p8);\\n                v4_2.append(\\\", found \\\");\\n                v4_2.append(v3.size());\\n                throw new IllegalStateException(v4_2.toString());\\n            } else {\\n                return 0;\\n            }\\n        } else {\\n            IllegalStateException v2_5 = ((android.content.pm.ResolveInfo) v3.get(0);\\n            return new android.content.ComponentName(v2_5.serviceInfo.packageName, v2_5.serviceInfo.name);\\n        }\\n    }\\n\\n    private static void startForegroundService(android.content.Context p2, android.content.Intent p3)\\n    {\\n        if (android.os.Build$VERSION.SDK_INT < 26) {\\n            p2.startService(p3);\\n        } else {\\n            p2.startForegroundService(p3);\\n        }\\n        return;\\n    }\\n\\n    public MediaButtonReceiver()\\n    {\\n        return;\\n    }\\n\\n    public static android.app.PendingIntent buildMediaButtonPendingIntent(android.content.Context p3, long p4)\\n    {\\n        android.content.ComponentName v0 = androidx.media.session.MediaButtonReceiver.getMediaButtonReceiverComponent(p3);\\n        if (v0 != null) {\\n            return androidx.media.session.MediaButtonReceiver.buildMediaButtonPendingIntent(p3, v0, p4);\\n        } else {\\n            android.util.Log.w(\\\"MediaButtonReceiver\\\", \\\"A unique media button receiver could not be found in the given context, so couldn\\\\'t build a pending intent.\\\");\\n            return 0;\\n        }\\n    }\\n\\n    public static android.view.KeyEvent handleIntent(android.support.v4.media.session.MediaSessionCompat p2, android.content.Intent p3)\\n    {\\n        if ((p2 != null) && ((p3 != null) && ((\\\"android.intent.action.MEDIA_BUTTON\\\".equals(p3.getAction())) && (p3.hasExtra(\\\"android.intent.extra.KEY_EVENT\\\"))))) {\\n            android.view.KeyEvent v0_1 = ((android.view.KeyEvent) p3.getParcelableExtra(\\\"android.intent.extra.KEY_EVENT\\\");\\n            p2.getController().dispatchMediaButtonEvent(v0_1);\\n            return v0_1;\\n        } else {\\n            return 0;\\n        }\\n    }\\n\\n    public void onReceive(android.content.Context p8, android.content.Intent p9)\\n    {\\n        if ((p9 != null) && ((\\\"android.intent.action.MEDIA_BUTTON\\\".equals(p9.getAction())) && (p9.hasExtra(\\\"android.intent.extra.KEY_EVENT\\\")))) {\\n            android.content.ComponentName v0_0 = androidx.media.session.MediaButtonReceiver.getServiceComponentByAction(p8, \\\"android.intent.action.MEDIA_BUTTON\\\");\\n            if (v0_0 == null) {\\n                android.content.ComponentName v1_1 = androidx.media.session.MediaButtonReceiver.getServiceComponentByAction(p8, \\\"android.media.browse.MediaBrowserService\\\");\\n                if (v1_1 == null) {\\n                    throw new IllegalStateException(\\\"Could not find any Service that handles android.intent.action.MEDIA_BUTTON or implements a media browser service.\\\");\\n                } else {\\n                    IllegalStateException v2_2 = this.goAsync();\\n                    String v3_1 = p8.getApplicationContext();\\n                    androidx.media.session.MediaButtonReceiver$MediaButtonConnectionCallback v4_1 = new androidx.media.session.MediaButtonReceiver$MediaButtonConnectionCallback(v3_1, p9, v2_2);\\n                    android.support.v4.media.MediaBrowserCompat v5_1 = new android.support.v4.media.MediaBrowserCompat(v3_1, v1_1, v4_1, 0);\\n                    v4_1.setMediaBrowser(v5_1);\\n                    v5_1.connect();\\n                    return;\\n                }\\n            } else {\\n                p9.setComponent(v0_0);\\n                androidx.media.session.MediaButtonReceiver.startForegroundService(p8, p9);\\n                return;\\n            }\\n        } else {\\n            android.content.ComponentName v0_3 = new StringBuilder();\\n            v0_3.append(\\\"Ignore unsupported intent: \\\");\\n            v0_3.append(p9);\\n            android.util.Log.d(\\\"MediaButtonReceiver\\\", v0_3.toString());\\n            return;\\n        }\\n    }\\n}\\n\",\"member_references\":[{\"start\":141,\"end\":144,\"kind\":\"field\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"TAG\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":219,\"end\":250,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"getMediaButtonReceiverComponent\",\"descriptor\":\"(Landroid/content/Context;)Landroid/content/ComponentName;\",\"declaration\":true},{\"start\":402,\"end\":412,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setPackage\",\"descriptor\":\"(Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":416,\"end\":430,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getPackageName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":466,\"end\":483,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getPackageManager\",\"descriptor\":\"()Landroid/content/pm/PackageManager;\",\"declaration\":false},{\"start\":486,\"end\":509,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/pm/PackageManager;\",\"name\":\"queryBroadcastReceivers\",\"descriptor\":\"(Landroid/content/Intent;I)Ljava/util/List;\",\"declaration\":false},{\"start\":535,\"end\":539,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":569,\"end\":573,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":616,\"end\":617,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"w\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":865,\"end\":868,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":931,\"end\":943,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/ResolveInfo;\",\"name\":\"activityInfo\",\"descriptor\":\"Landroid/content/pm/ActivityInfo;\",\"declaration\":false},{\"start\":944,\"end\":955,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/ActivityInfo;\",\"name\":\"packageName\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":962,\"end\":974,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/ResolveInfo;\",\"name\":\"activityInfo\",\"descriptor\":\"Landroid/content/pm/ActivityInfo;\",\"declaration\":false},{\"start\":975,\"end\":979,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/ActivityInfo;\",\"name\":\"name\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":1043,\"end\":1072,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"buildMediaButtonPendingIntent\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;J)Landroid/app/PendingIntent;\",\"declaration\":true},{\"start\":1252,\"end\":1261,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/PlaybackStateCompat;\",\"name\":\"toKeyCode\",\"descriptor\":\"(J)I\",\"declaration\":false},{\"start\":1429,\"end\":1441,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setComponent\",\"descriptor\":\"(Landroid/content/ComponentName;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":1468,\"end\":1476,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":1597,\"end\":1609,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/PendingIntent;\",\"name\":\"getBroadcast\",\"descriptor\":\"(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":1720,\"end\":1726,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":1819,\"end\":1825,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(J)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":1864,\"end\":1865,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"w\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":1894,\"end\":1902,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1993,\"end\":1994,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"w\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":2174,\"end\":2201,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"getServiceComponentByAction\",\"descriptor\":\"(Landroid/content/Context;Ljava/lang/String;)Landroid/content/ComponentName;\",\"declaration\":true},{\"start\":2297,\"end\":2314,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getPackageManager\",\"descriptor\":\"()Landroid/content/pm/PackageManager;\",\"declaration\":false},{\"start\":2401,\"end\":2411,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setPackage\",\"descriptor\":\"(Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":2415,\"end\":2429,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getPackageName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":2465,\"end\":2484,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/pm/PackageManager;\",\"name\":\"queryIntentServices\",\"descriptor\":\"(Landroid/content/Intent;I)Ljava/util/List;\",\"declaration\":false},{\"start\":2510,\"end\":2514,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2545,\"end\":2552,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":2630,\"end\":2636,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2695,\"end\":2701,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2728,\"end\":2734,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2769,\"end\":2775,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(I)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":2779,\"end\":2783,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2841,\"end\":2849,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3010,\"end\":3013,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/List;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":3076,\"end\":3087,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/ResolveInfo;\",\"name\":\"serviceInfo\",\"descriptor\":\"Landroid/content/pm/ServiceInfo;\",\"declaration\":false},{\"start\":3088,\"end\":3099,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/ServiceInfo;\",\"name\":\"packageName\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":3106,\"end\":3117,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/ResolveInfo;\",\"name\":\"serviceInfo\",\"descriptor\":\"Landroid/content/pm/ServiceInfo;\",\"declaration\":false},{\"start\":3118,\"end\":3122,\"kind\":\"field\",\"declaring_class\":\"Landroid/content/pm/ServiceInfo;\",\"name\":\"name\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":3166,\"end\":3188,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"startForegroundService\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/Intent;)V\",\"declaration\":true},{\"start\":3287,\"end\":3294,\"kind\":\"field\",\"declaring_class\":\"Landroid/os/Build$VERSION;\",\"name\":\"SDK_INT\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":3318,\"end\":3330,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"startService\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/content/ComponentName;\",\"declaration\":false},{\"start\":3368,\"end\":3390,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"startForegroundService\",\"descriptor\":\"(Landroid/content/Intent;)Landroid/content/ComponentName;\",\"declaration\":false},{\"start\":3440,\"end\":3459,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":3535,\"end\":3564,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"buildMediaButtonPendingIntent\",\"descriptor\":\"(Landroid/content/Context;J)Landroid/app/PendingIntent;\",\"declaration\":true},{\"start\":3694,\"end\":3725,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"getMediaButtonReceiverComponent\",\"descriptor\":\"(Landroid/content/Context;)Landroid/content/ComponentName;\",\"declaration\":false},{\"start\":3819,\"end\":3848,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"buildMediaButtonPendingIntent\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;J)Landroid/app/PendingIntent;\",\"declaration\":false},{\"start\":3908,\"end\":3909,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"w\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":4125,\"end\":4137,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"handleIntent\",\"descriptor\":\"(Landroid/support/v4/media/session/MediaSessionCompat;Landroid/content/Intent;)Landroid/view/KeyEvent;\",\"declaration\":true},{\"start\":4311,\"end\":4317,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":4321,\"end\":4330,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getAction\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":4342,\"end\":4350,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"hasExtra\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":4460,\"end\":4478,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getParcelableExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":4529,\"end\":4542,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaSessionCompat;\",\"name\":\"getController\",\"descriptor\":\"()Landroid/support/v4/media/session/MediaControllerCompat;\",\"declaration\":false},{\"start\":4545,\"end\":4569,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/session/MediaControllerCompat;\",\"name\":\"dispatchMediaButtonEvent\",\"descriptor\":\"(Landroid/view/KeyEvent;)Z\",\"declaration\":false},{\"start\":4674,\"end\":4683,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"onReceive\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/Intent;)V\",\"declaration\":true},{\"start\":4812,\"end\":4818,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":4822,\"end\":4831,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getAction\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":4843,\"end\":4851,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"hasExtra\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":4983,\"end\":5010,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"getServiceComponentByAction\",\"descriptor\":\"(Landroid/content/Context;Ljava/lang/String;)Landroid/content/ComponentName;\",\"declaration\":false},{\"start\":5182,\"end\":5209,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"getServiceComponentByAction\",\"descriptor\":\"(Landroid/content/Context;Ljava/lang/String;)Landroid/content/ComponentName;\",\"declaration\":false},{\"start\":5544,\"end\":5551,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"goAsync\",\"descriptor\":\"()Landroid/content/BroadcastReceiver$PendingResult;\",\"declaration\":false},{\"start\":5592,\"end\":5613,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getApplicationContext\",\"descriptor\":\"()Landroid/content/Context;\",\"declaration\":false},{\"start\":5977,\"end\":5992,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;\",\"name\":\"setMediaBrowser\",\"descriptor\":\"(Landroid/support/v4/media/MediaBrowserCompat;)V\",\"declaration\":false},{\"start\":6025,\"end\":6032,\"kind\":\"method\",\"declaring_class\":\"Landroid/support/v4/media/MediaBrowserCompat;\",\"name\":\"connect\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":6122,\"end\":6134,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setComponent\",\"descriptor\":\"(Landroid/content/ComponentName;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":6201,\"end\":6223,\"kind\":\"method\",\"declaring_class\":\"Landroidx/media/session/MediaButtonReceiver;\",\"name\":\"startForegroundService\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":6375,\"end\":6381,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/String;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":6431,\"end\":6437,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"append\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/StringBuilder;\",\"declaration\":false},{\"start\":6472,\"end\":6473,\"kind\":\"method\",\"declaring_class\":\"Landroid/util/Log;\",\"name\":\"d\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)I\",\"declaration\":false},{\"start\":6502,\"end\":6510,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/StringBuilder;\",\"name\":\"toString\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Landroidx/media/session/MediaButtonReceiver;",
+      "dex_name": "classes.dex",
+      "source": "package androidx.media.session;\npublic class MediaButtonReceiver extends android.content.BroadcastReceiver {\n    private static final String TAG = \"MediaButtonReceiver\";\n\n    public static android.content.ComponentName getMediaButtonReceiverComponent(android.content.Context p7)\n    {\n        android.content.Intent v0_1 = new android.content.Intent(\"android.intent.action.MEDIA_BUTTON\");\n        v0_1.setPackage(p7.getPackageName());\n        java.util.List v3 = p7.getPackageManager().queryBroadcastReceivers(v0_1, 0);\n        if (v3.size() != 1) {\n            if (v3.size() > 1) {\n                android.util.Log.w(\"MediaButtonReceiver\", \"More than one BroadcastReceiver that handles android.intent.action.MEDIA_BUTTON was found, returning null.\");\n            }\n            return 0;\n        } else {\n            int v2_4 = ((android.content.pm.ResolveInfo) v3.get(0);\n            return new android.content.ComponentName(v2_4.activityInfo.packageName, v2_4.activityInfo.name);\n        }\n    }\n\n    public static android.app.PendingIntent buildMediaButtonPendingIntent(android.content.Context p5, android.content.ComponentName p6, long p7)\n    {\n        if (p6 != null) {\n            int v2_1 = android.support.v4.media.session.PlaybackStateCompat.toKeyCode(p7);\n            if (v2_1 != 0) {\n                android.content.Intent v0_2 = new android.content.Intent(\"android.intent.action.MEDIA_BUTTON\");\n                v0_2.setComponent(p6);\n                v0_2.putExtra(\"android.intent.extra.KEY_EVENT\", new android.view.KeyEvent(0, v2_1));\n                return android.app.PendingIntent.getBroadcast(p5, v2_1, v0_2, 0);\n            } else {\n                int v3_2 = new StringBuilder();\n                v3_2.append(\"Cannot build a media button pending intent with the given action: \");\n                v3_2.append(p7);\n                android.util.Log.w(\"MediaButtonReceiver\", v3_2.toString());\n                return 0;\n            }\n        } else {\n            android.util.Log.w(\"MediaButtonReceiver\", \"The component name of media button receiver should be provided.\");\n            return 0;\n        }\n    }\n\n    private static android.content.ComponentName getServiceComponentByAction(android.content.Context p7, String p8)\n    {\n        android.content.pm.PackageManager v0 = p7.getPackageManager();\n        android.content.Intent v1_1 = new android.content.Intent(p8);\n        v1_1.setPackage(p7.getPackageName());\n        java.util.List v3 = v0.queryIntentServices(v1_1, 0);\n        if (v3.size() != 1) {\n            if (!v3.isEmpty()) {\n                String v4_2 = new StringBuilder();\n                v4_2.append(\"Expected 1 service that handles \");\n                v4_2.append(p8);\n                v4_2.append(\", found \");\n                v4_2.append(v3.size());\n                throw new IllegalStateException(v4_2.toString());\n            } else {\n                return 0;\n            }\n        } else {\n            IllegalStateException v2_5 = ((android.content.pm.ResolveInfo) v3.get(0);\n            return new android.content.ComponentName(v2_5.serviceInfo.packageName, v2_5.serviceInfo.name);\n        }\n    }\n\n    private static void startForegroundService(android.content.Context p2, android.content.Intent p3)\n    {\n        if (android.os.Build$VERSION.SDK_INT < 26) {\n            p2.startService(p3);\n        } else {\n            p2.startForegroundService(p3);\n        }\n        return;\n    }\n\n    public MediaButtonReceiver()\n    {\n        return;\n    }\n\n    public static android.app.PendingIntent buildMediaButtonPendingIntent(android.content.Context p3, long p4)\n    {\n        android.content.ComponentName v0 = androidx.media.session.MediaButtonReceiver.getMediaButtonReceiverComponent(p3);\n        if (v0 != null) {\n            return androidx.media.session.MediaButtonReceiver.buildMediaButtonPendingIntent(p3, v0, p4);\n        } else {\n            android.util.Log.w(\"MediaButtonReceiver\", \"A unique media button receiver could not be found in the given context, so couldn\\'t build a pending intent.\");\n            return 0;\n        }\n    }\n\n    public static android.view.KeyEvent handleIntent(android.support.v4.media.session.MediaSessionCompat p2, android.content.Intent p3)\n    {\n        if ((p2 != null) && ((p3 != null) && ((\"android.intent.action.MEDIA_BUTTON\".equals(p3.getAction())) && (p3.hasExtra(\"android.intent.extra.KEY_EVENT\"))))) {\n            android.view.KeyEvent v0_1 = ((android.view.KeyEvent) p3.getParcelableExtra(\"android.intent.extra.KEY_EVENT\");\n            p2.getController().dispatchMediaButtonEvent(v0_1);\n            return v0_1;\n        } else {\n            return 0;\n        }\n    }\n\n    public void onReceive(android.content.Context p8, android.content.Intent p9)\n    {\n        if ((p9 != null) && ((\"android.intent.action.MEDIA_BUTTON\".equals(p9.getAction())) && (p9.hasExtra(\"android.intent.extra.KEY_EVENT\")))) {\n            android.content.ComponentName v0_0 = androidx.media.session.MediaButtonReceiver.getServiceComponentByAction(p8, \"android.intent.action.MEDIA_BUTTON\");\n            if (v0_0 == null) {\n                android.content.ComponentName v1_1 = androidx.media.session.MediaButtonReceiver.getServiceComponentByAction(p8, \"android.media.browse.MediaBrowserService\");\n                if (v1_1 == null) {\n                    throw new IllegalStateException(\"Could not find any Service that handles android.intent.action.MEDIA_BUTTON or implements a media browser service.\");\n                } else {\n                    IllegalStateException v2_2 = this.goAsync();\n                    String v3_1 = p8.getApplicationContext();\n                    androidx.media.session.MediaButtonReceiver$MediaButtonConnectionCallback v4_1 = new androidx.media.session.MediaButtonReceiver$MediaButtonConnectionCallback(v3_1, p9, v2_2);\n                    android.support.v4.media.MediaBrowserCompat v5_1 = new android.support.v4.media.MediaBrowserCompat(v3_1, v1_1, v4_1, 0);\n                    v4_1.setMediaBrowser(v5_1);\n                    v5_1.connect();\n                    return;\n                }\n            } else {\n                p9.setComponent(v0_0);\n                androidx.media.session.MediaButtonReceiver.startForegroundService(p8, p9);\n                return;\n            }\n        } else {\n            android.content.ComponentName v0_3 = new StringBuilder();\n            v0_3.append(\"Ignore unsupported intent: \");\n            v0_3.append(p9);\n            android.util.Log.d(\"MediaButtonReceiver\", v0_3.toString());\n            return;\n        }\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 141,
+          "end": 144,
+          "kind": "field",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "TAG",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 219,
+          "end": 250,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "getMediaButtonReceiverComponent",
+          "descriptor": "(Landroid/content/Context;)Landroid/content/ComponentName;",
+          "declaration": true
+        },
+        {
+          "start": 402,
+          "end": 412,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "setPackage",
+          "descriptor": "(Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 416,
+          "end": 430,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getPackageName",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 466,
+          "end": 483,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getPackageManager",
+          "descriptor": "()Landroid/content/pm/PackageManager;",
+          "declaration": false
+        },
+        {
+          "start": 486,
+          "end": 509,
+          "kind": "method",
+          "declaring_class": "Landroid/content/pm/PackageManager;",
+          "name": "queryBroadcastReceivers",
+          "descriptor": "(Landroid/content/Intent;I)Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 535,
+          "end": 539,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 569,
+          "end": 573,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 616,
+          "end": 617,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "w",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 865,
+          "end": 868,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 931,
+          "end": 943,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/ResolveInfo;",
+          "name": "activityInfo",
+          "descriptor": "Landroid/content/pm/ActivityInfo;",
+          "declaration": false
+        },
+        {
+          "start": 944,
+          "end": 955,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/ActivityInfo;",
+          "name": "packageName",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 962,
+          "end": 974,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/ResolveInfo;",
+          "name": "activityInfo",
+          "descriptor": "Landroid/content/pm/ActivityInfo;",
+          "declaration": false
+        },
+        {
+          "start": 975,
+          "end": 979,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/ActivityInfo;",
+          "name": "name",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1043,
+          "end": 1072,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "buildMediaButtonPendingIntent",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;J)Landroid/app/PendingIntent;",
+          "declaration": true
+        },
+        {
+          "start": 1252,
+          "end": 1261,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/session/PlaybackStateCompat;",
+          "name": "toKeyCode",
+          "descriptor": "(J)I",
+          "declaration": false
+        },
+        {
+          "start": 1429,
+          "end": 1441,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "setComponent",
+          "descriptor": "(Landroid/content/ComponentName;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1468,
+          "end": 1476,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1597,
+          "end": 1609,
+          "kind": "method",
+          "declaring_class": "Landroid/app/PendingIntent;",
+          "name": "getBroadcast",
+          "descriptor": "(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 1720,
+          "end": 1726,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 1819,
+          "end": 1825,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(J)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 1864,
+          "end": 1865,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "w",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 1894,
+          "end": 1902,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1993,
+          "end": 1994,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "w",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 2174,
+          "end": 2201,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "getServiceComponentByAction",
+          "descriptor": "(Landroid/content/Context;Ljava/lang/String;)Landroid/content/ComponentName;",
+          "declaration": true
+        },
+        {
+          "start": 2297,
+          "end": 2314,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getPackageManager",
+          "descriptor": "()Landroid/content/pm/PackageManager;",
+          "declaration": false
+        },
+        {
+          "start": 2401,
+          "end": 2411,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "setPackage",
+          "descriptor": "(Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 2415,
+          "end": 2429,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getPackageName",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2465,
+          "end": 2484,
+          "kind": "method",
+          "declaring_class": "Landroid/content/pm/PackageManager;",
+          "name": "queryIntentServices",
+          "descriptor": "(Landroid/content/Intent;I)Ljava/util/List;",
+          "declaration": false
+        },
+        {
+          "start": 2510,
+          "end": 2514,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 2545,
+          "end": 2552,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "isEmpty",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 2630,
+          "end": 2636,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2695,
+          "end": 2701,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2728,
+          "end": 2734,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2769,
+          "end": 2775,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(I)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2779,
+          "end": 2783,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 2841,
+          "end": 2849,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3010,
+          "end": 3013,
+          "kind": "method",
+          "declaring_class": "Ljava/util/List;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 3076,
+          "end": 3087,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/ResolveInfo;",
+          "name": "serviceInfo",
+          "descriptor": "Landroid/content/pm/ServiceInfo;",
+          "declaration": false
+        },
+        {
+          "start": 3088,
+          "end": 3099,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/ServiceInfo;",
+          "name": "packageName",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3106,
+          "end": 3117,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/ResolveInfo;",
+          "name": "serviceInfo",
+          "descriptor": "Landroid/content/pm/ServiceInfo;",
+          "declaration": false
+        },
+        {
+          "start": 3118,
+          "end": 3122,
+          "kind": "field",
+          "declaring_class": "Landroid/content/pm/ServiceInfo;",
+          "name": "name",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3166,
+          "end": 3188,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "startForegroundService",
+          "descriptor": "(Landroid/content/Context;Landroid/content/Intent;)V",
+          "declaration": true
+        },
+        {
+          "start": 3287,
+          "end": 3294,
+          "kind": "field",
+          "declaring_class": "Landroid/os/Build$VERSION;",
+          "name": "SDK_INT",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 3318,
+          "end": 3330,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "startService",
+          "descriptor": "(Landroid/content/Intent;)Landroid/content/ComponentName;",
+          "declaration": false
+        },
+        {
+          "start": 3368,
+          "end": 3390,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "startForegroundService",
+          "descriptor": "(Landroid/content/Intent;)Landroid/content/ComponentName;",
+          "declaration": false
+        },
+        {
+          "start": 3440,
+          "end": 3459,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 3535,
+          "end": 3564,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "buildMediaButtonPendingIntent",
+          "descriptor": "(Landroid/content/Context;J)Landroid/app/PendingIntent;",
+          "declaration": true
+        },
+        {
+          "start": 3694,
+          "end": 3725,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "getMediaButtonReceiverComponent",
+          "descriptor": "(Landroid/content/Context;)Landroid/content/ComponentName;",
+          "declaration": false
+        },
+        {
+          "start": 3819,
+          "end": 3848,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "buildMediaButtonPendingIntent",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;J)Landroid/app/PendingIntent;",
+          "declaration": false
+        },
+        {
+          "start": 3908,
+          "end": 3909,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "w",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 4125,
+          "end": 4137,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "handleIntent",
+          "descriptor": "(Landroid/support/v4/media/session/MediaSessionCompat;Landroid/content/Intent;)Landroid/view/KeyEvent;",
+          "declaration": true
+        },
+        {
+          "start": 4311,
+          "end": 4317,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/String;",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 4321,
+          "end": 4330,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getAction",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4342,
+          "end": 4350,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "hasExtra",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 4460,
+          "end": 4478,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getParcelableExtra",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+          "declaration": false
+        },
+        {
+          "start": 4529,
+          "end": 4542,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/session/MediaSessionCompat;",
+          "name": "getController",
+          "descriptor": "()Landroid/support/v4/media/session/MediaControllerCompat;",
+          "declaration": false
+        },
+        {
+          "start": 4545,
+          "end": 4569,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/session/MediaControllerCompat;",
+          "name": "dispatchMediaButtonEvent",
+          "descriptor": "(Landroid/view/KeyEvent;)Z",
+          "declaration": false
+        },
+        {
+          "start": 4674,
+          "end": 4683,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "onReceive",
+          "descriptor": "(Landroid/content/Context;Landroid/content/Intent;)V",
+          "declaration": true
+        },
+        {
+          "start": 4812,
+          "end": 4818,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/String;",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 4822,
+          "end": 4831,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getAction",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4843,
+          "end": 4851,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "hasExtra",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 4983,
+          "end": 5010,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "getServiceComponentByAction",
+          "descriptor": "(Landroid/content/Context;Ljava/lang/String;)Landroid/content/ComponentName;",
+          "declaration": false
+        },
+        {
+          "start": 5182,
+          "end": 5209,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "getServiceComponentByAction",
+          "descriptor": "(Landroid/content/Context;Ljava/lang/String;)Landroid/content/ComponentName;",
+          "declaration": false
+        },
+        {
+          "start": 5544,
+          "end": 5551,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "goAsync",
+          "descriptor": "()Landroid/content/BroadcastReceiver$PendingResult;",
+          "declaration": false
+        },
+        {
+          "start": 5592,
+          "end": 5613,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getApplicationContext",
+          "descriptor": "()Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 5977,
+          "end": 5992,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver$MediaButtonConnectionCallback;",
+          "name": "setMediaBrowser",
+          "descriptor": "(Landroid/support/v4/media/MediaBrowserCompat;)V",
+          "declaration": false
+        },
+        {
+          "start": 6025,
+          "end": 6032,
+          "kind": "method",
+          "declaring_class": "Landroid/support/v4/media/MediaBrowserCompat;",
+          "name": "connect",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 6122,
+          "end": 6134,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "setComponent",
+          "descriptor": "(Landroid/content/ComponentName;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 6201,
+          "end": 6223,
+          "kind": "method",
+          "declaring_class": "Landroidx/media/session/MediaButtonReceiver;",
+          "name": "startForegroundService",
+          "descriptor": "(Landroid/content/Context;Landroid/content/Intent;)V",
+          "declaration": false
+        },
+        {
+          "start": 6375,
+          "end": 6381,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/String;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 6431,
+          "end": 6437,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "append",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/StringBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 6472,
+          "end": 6473,
+          "kind": "method",
+          "declaring_class": "Landroid/util/Log;",
+          "name": "d",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)I",
+          "declaration": false
+        },
+        {
+          "start": 6502,
+          "end": 6510,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/StringBuilder;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-30T07:04:48.793Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

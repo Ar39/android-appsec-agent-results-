@@ -1,0 +1,288 @@
+{
+  "call_id": "060_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "SOTn0ybG2anspMmv4A5J-igH",
+    "class_name": "com.insecureshop.SendingDataViaActionActivity"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"dex_name\":\"classes.dex\",\"source\":\"package com.insecureshop;\\npublic final class SendingDataViaActionActivity extends androidx.appcompat.app.AppCompatActivity {\\n    private final String USER_AGENT;\\n    private java.util.HashMap _$_findViewCache;\\n\\n    public SendingDataViaActionActivity()\\n    {\\n        this.USER_AGENT = \\\"Mozilla/5.0 (Linux; Android 4.1.1; Galaxy Nexus Build/JRO03C) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/43.0.2357.65 Mobile Safari/537.36\\\";\\n        return;\\n    }\\n\\n    public android.view.View _$_findCachedViewById(int p3)\\n    {\\n        if (this._$_findViewCache == null) {\\n            this._$_findViewCache = new java.util.HashMap();\\n        }\\n        android.view.View v0_1 = ((android.view.View) this._$_findViewCache.get(Integer.valueOf(p3));\\n        if (v0_1 == null) {\\n            v0_1 = this.findViewById(p3);\\n            this._$_findViewCache.put(Integer.valueOf(p3), v0_1);\\n        }\\n        return v0_1;\\n    }\\n\\n    public void _$_clearFindViewByIdCache()\\n    {\\n        java.util.HashMap v0 = this._$_findViewCache;\\n        if (v0 != null) {\\n            v0.clear();\\n        }\\n        return;\\n    }\\n\\n    public final String getUSER_AGENT()\\n    {\\n        return this.USER_AGENT;\\n    }\\n\\n    protected void onCreate(android.os.Bundle p2)\\n    {\\n        super.onCreate(p2);\\n        this.setContentView(2131492895);\\n        this.setSupportActionBar(((androidx.appcompat.widget.Toolbar) this._$_findCachedViewById(com.insecureshop.R$id.toolbar));\\n        return;\\n    }\\n\\n    public final void onSendData(android.view.View p4)\\n    {\\n        kotlin.jvm.internal.Intrinsics.checkParameterIsNotNull(p4, \\\"view\\\");\\n        android.content.Intent v0_2 = new android.content.Intent(\\\"com.insecureshop.action.WEBVIEW\\\");\\n        v0_2.putExtra(\\\"url\\\", \\\"https://www.insecureshop.com/\\\");\\n        try {\\n            this.startActivity(v0_2);\\n        } catch (android.content.ActivityNotFoundException v1) {\\n        }\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":150,\"end\":160,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"USER_AGENT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":true},{\"start\":192,\"end\":208,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":true},{\"start\":222,\"end\":250,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"<init>\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":272,\"end\":282,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"USER_AGENT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":482,\"end\":503,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"_$_findCachedViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":true},{\"start\":535,\"end\":551,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":580,\"end\":596,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":693,\"end\":709,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":710,\"end\":713,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"get\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":722,\"end\":729,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Integer;\",\"name\":\"valueOf\",\"descriptor\":\"(I)Ljava/lang/Integer;\",\"declaration\":false},{\"start\":788,\"end\":800,\"kind\":\"method\",\"declaring_class\":\"Landroidx/fragment/app/FragmentActivity;\",\"name\":\"findViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":false},{\"start\":823,\"end\":839,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":840,\"end\":843,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"put\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":852,\"end\":859,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/Integer;\",\"name\":\"valueOf\",\"descriptor\":\"(I)Ljava/lang/Integer;\",\"declaration\":false},{\"start\":926,\"end\":951,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"_$_clearFindViewByIdCache\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":996,\"end\":1012,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"_$_findViewCache\",\"descriptor\":\"Ljava/util/HashMap;\",\"declaration\":false},{\"start\":1055,\"end\":1060,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/HashMap;\",\"name\":\"clear\",\"descriptor\":\"()V\",\"declaration\":false},{\"start\":1121,\"end\":1134,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"getUSER_AGENT\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":true},{\"start\":1163,\"end\":1173,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"USER_AGENT\",\"descriptor\":\"Ljava/lang/String;\",\"declaration\":false},{\"start\":1201,\"end\":1209,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":true},{\"start\":1252,\"end\":1260,\"kind\":\"method\",\"declaring_class\":\"Landroidx/appcompat/app/AppCompatActivity;\",\"name\":\"onCreate\",\"descriptor\":\"(Landroid/os/Bundle;)V\",\"declaration\":false},{\"start\":1279,\"end\":1293,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"setContentView\",\"descriptor\":\"(I)V\",\"declaration\":false},{\"start\":1320,\"end\":1339,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"setSupportActionBar\",\"descriptor\":\"(Landroidx/appcompat/widget/Toolbar;)V\",\"declaration\":false},{\"start\":1382,\"end\":1403,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"_$_findCachedViewById\",\"descriptor\":\"(I)Landroid/view/View;\",\"declaration\":false},{\"start\":1426,\"end\":1433,\"kind\":\"field\",\"declaring_class\":\"Lcom/insecureshop/R$id;\",\"name\":\"toolbar\",\"descriptor\":\"I\",\"declaration\":false},{\"start\":1482,\"end\":1492,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"onSendData\",\"descriptor\":\"(Landroid/view/View;)V\",\"declaration\":true},{\"start\":1560,\"end\":1583,\"kind\":\"method\",\"declaring_class\":\"Lkotlin/jvm/internal/Intrinsics;\",\"name\":\"checkParameterIsNotNull\",\"descriptor\":\"(Ljava/lang/Object;Ljava/lang/String;)V\",\"declaration\":false},{\"start\":1711,\"end\":1719,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":1792,\"end\":1805,\"kind\":\"method\",\"declaring_class\":\"Lcom/insecureshop/SendingDataViaActionActivity;\",\"name\":\"startActivity\",\"descriptor\":\"(Landroid/content/Intent;)V\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Lcom/insecureshop/SendingDataViaActionActivity;",
+      "dex_name": "classes.dex",
+      "source": "package com.insecureshop;\npublic final class SendingDataViaActionActivity extends androidx.appcompat.app.AppCompatActivity {\n    private final String USER_AGENT;\n    private java.util.HashMap _$_findViewCache;\n\n    public SendingDataViaActionActivity()\n    {\n        this.USER_AGENT = \"Mozilla/5.0 (Linux; Android 4.1.1; Galaxy Nexus Build/JRO03C) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/43.0.2357.65 Mobile Safari/537.36\";\n        return;\n    }\n\n    public android.view.View _$_findCachedViewById(int p3)\n    {\n        if (this._$_findViewCache == null) {\n            this._$_findViewCache = new java.util.HashMap();\n        }\n        android.view.View v0_1 = ((android.view.View) this._$_findViewCache.get(Integer.valueOf(p3));\n        if (v0_1 == null) {\n            v0_1 = this.findViewById(p3);\n            this._$_findViewCache.put(Integer.valueOf(p3), v0_1);\n        }\n        return v0_1;\n    }\n\n    public void _$_clearFindViewByIdCache()\n    {\n        java.util.HashMap v0 = this._$_findViewCache;\n        if (v0 != null) {\n            v0.clear();\n        }\n        return;\n    }\n\n    public final String getUSER_AGENT()\n    {\n        return this.USER_AGENT;\n    }\n\n    protected void onCreate(android.os.Bundle p2)\n    {\n        super.onCreate(p2);\n        this.setContentView(2131492895);\n        this.setSupportActionBar(((androidx.appcompat.widget.Toolbar) this._$_findCachedViewById(com.insecureshop.R$id.toolbar));\n        return;\n    }\n\n    public final void onSendData(android.view.View p4)\n    {\n        kotlin.jvm.internal.Intrinsics.checkParameterIsNotNull(p4, \"view\");\n        android.content.Intent v0_2 = new android.content.Intent(\"com.insecureshop.action.WEBVIEW\");\n        v0_2.putExtra(\"url\", \"https://www.insecureshop.com/\");\n        try {\n            this.startActivity(v0_2);\n        } catch (android.content.ActivityNotFoundException v1) {\n        }\n        return;\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 150,
+          "end": 160,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "USER_AGENT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 192,
+          "end": 208,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": true
+        },
+        {
+          "start": 222,
+          "end": 250,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "<init>",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 272,
+          "end": 282,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "USER_AGENT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 482,
+          "end": 503,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "_$_findCachedViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": true
+        },
+        {
+          "start": 535,
+          "end": 551,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 580,
+          "end": 596,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 693,
+          "end": 709,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 710,
+          "end": 713,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "get",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 722,
+          "end": 729,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Integer;",
+          "name": "valueOf",
+          "descriptor": "(I)Ljava/lang/Integer;",
+          "declaration": false
+        },
+        {
+          "start": 788,
+          "end": 800,
+          "kind": "method",
+          "declaring_class": "Landroidx/fragment/app/FragmentActivity;",
+          "name": "findViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": false
+        },
+        {
+          "start": 823,
+          "end": 839,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 840,
+          "end": 843,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "put",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 852,
+          "end": 859,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/Integer;",
+          "name": "valueOf",
+          "descriptor": "(I)Ljava/lang/Integer;",
+          "declaration": false
+        },
+        {
+          "start": 926,
+          "end": 951,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "_$_clearFindViewByIdCache",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 996,
+          "end": 1012,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "_$_findViewCache",
+          "descriptor": "Ljava/util/HashMap;",
+          "declaration": false
+        },
+        {
+          "start": 1055,
+          "end": 1060,
+          "kind": "method",
+          "declaring_class": "Ljava/util/HashMap;",
+          "name": "clear",
+          "descriptor": "()V",
+          "declaration": false
+        },
+        {
+          "start": 1121,
+          "end": 1134,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "getUSER_AGENT",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": true
+        },
+        {
+          "start": 1163,
+          "end": 1173,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "USER_AGENT",
+          "descriptor": "Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1201,
+          "end": 1209,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": true
+        },
+        {
+          "start": 1252,
+          "end": 1260,
+          "kind": "method",
+          "declaring_class": "Landroidx/appcompat/app/AppCompatActivity;",
+          "name": "onCreate",
+          "descriptor": "(Landroid/os/Bundle;)V",
+          "declaration": false
+        },
+        {
+          "start": 1279,
+          "end": 1293,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "setContentView",
+          "descriptor": "(I)V",
+          "declaration": false
+        },
+        {
+          "start": 1320,
+          "end": 1339,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "setSupportActionBar",
+          "descriptor": "(Landroidx/appcompat/widget/Toolbar;)V",
+          "declaration": false
+        },
+        {
+          "start": 1382,
+          "end": 1403,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "_$_findCachedViewById",
+          "descriptor": "(I)Landroid/view/View;",
+          "declaration": false
+        },
+        {
+          "start": 1426,
+          "end": 1433,
+          "kind": "field",
+          "declaring_class": "Lcom/insecureshop/R$id;",
+          "name": "toolbar",
+          "descriptor": "I",
+          "declaration": false
+        },
+        {
+          "start": 1482,
+          "end": 1492,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "onSendData",
+          "descriptor": "(Landroid/view/View;)V",
+          "declaration": true
+        },
+        {
+          "start": 1560,
+          "end": 1583,
+          "kind": "method",
+          "declaring_class": "Lkotlin/jvm/internal/Intrinsics;",
+          "name": "checkParameterIsNotNull",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 1711,
+          "end": 1719,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1792,
+          "end": 1805,
+          "kind": "method",
+          "declaring_class": "Lcom/insecureshop/SendingDataViaActionActivity;",
+          "name": "startActivity",
+          "descriptor": "(Landroid/content/Intent;)V",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-30T07:04:49.053Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}

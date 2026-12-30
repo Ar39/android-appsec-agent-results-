@@ -1,0 +1,1512 @@
+{
+  "call_id": "044_asc_apk_get_class_source",
+  "tool": "mcp__asc_mcp__apk_get_class_source",
+  "args": {
+    "analysis_id": "SOTn0ybG2anspMmv4A5J-igH",
+    "class_name": "androidx.core.app.ShareCompat$IntentBuilder"
+  },
+  "is_error": false,
+  "raw_result": {
+    "content": [
+      {
+        "text": "{\"class_name\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"dex_name\":\"classes.dex\",\"source\":\"package androidx.core.app;\\npublic class ShareCompat$IntentBuilder {\\n    private java.util.ArrayList mBccAddresses;\\n    private java.util.ArrayList mCcAddresses;\\n    private CharSequence mChooserTitle;\\n    private final android.content.Context mContext;\\n    private final android.content.Intent mIntent;\\n    private java.util.ArrayList mStreams;\\n    private java.util.ArrayList mToAddresses;\\n\\n    private static androidx.core.app.ShareCompat$IntentBuilder from(android.content.Context p1, android.content.ComponentName p2)\\n    {\\n        return new androidx.core.app.ShareCompat$IntentBuilder(p1, p2);\\n    }\\n\\n    private ShareCompat$IntentBuilder(android.content.Context p4, android.content.ComponentName p5)\\n    {\\n        this.mContext = ((android.content.Context) androidx.core.util.Preconditions.checkNotNull(p4);\\n        android.content.Intent v0_8 = new android.content.Intent().setAction(\\\"android.intent.action.SEND\\\");\\n        this.mIntent = v0_8;\\n        v0_8.putExtra(\\\"androidx.core.app.EXTRA_CALLING_PACKAGE\\\", p4.getPackageName());\\n        this.mIntent.putExtra(\\\"android.support.v4.app.EXTRA_CALLING_PACKAGE\\\", p4.getPackageName());\\n        this.mIntent.putExtra(\\\"androidx.core.app.EXTRA_CALLING_ACTIVITY\\\", p5);\\n        this.mIntent.putExtra(\\\"android.support.v4.app.EXTRA_CALLING_ACTIVITY\\\", p5);\\n        this.mIntent.addFlags(524288);\\n        return;\\n    }\\n\\n    private void combineArrayExtra(String p7, String[] p8)\\n    {\\n        int v3;\\n        android.content.Intent v0 = this.getIntent();\\n        String[] v1 = v0.getStringArrayExtra(p7);\\n        if (v1 == null) {\\n            v3 = 0;\\n        } else {\\n            v3 = v1.length;\\n        }\\n        String[] v4_0 = new String[(p8.length + v3)];\\n        if (v1 != null) {\\n            System.arraycopy(v1, 0, v4_0, 0, v3);\\n        }\\n        System.arraycopy(p8, 0, v4_0, v3, p8.length);\\n        v0.putExtra(p7, v4_0);\\n        return;\\n    }\\n\\n    @Signature(value={\\\"(\\\", \\\"Ljava/lang/String;\\\", \\\"Ljava/util/ArrayList<\\\", \\\"Ljava/lang/String;\\\", \\\">;)V\\\"})\\n    private void combineArrayExtra(String p6, java.util.ArrayList p7)\\n    {\\n        int v2;\\n        String[] v0_1 = this.mIntent.getStringArrayExtra(p6);\\n        if (v0_1 == null) {\\n            v2 = 0;\\n        } else {\\n            v2 = v0_1.length;\\n        }\\n        String[] v3_0 = new String[(p7.size() + v2)];\\n        p7.toArray(v3_0);\\n        if (v0_1 != null) {\\n            System.arraycopy(v0_1, 0, v3_0, p7.size(), v2);\\n        }\\n        this.mIntent.putExtra(p6, v3_0);\\n        return;\\n    }\\n\\n    public static androidx.core.app.ShareCompat$IntentBuilder from(android.app.Activity p2)\\n    {\\n        return androidx.core.app.ShareCompat$IntentBuilder.from(((android.content.Context) androidx.core.util.Preconditions.checkNotNull(p2), p2.getComponentName());\\n    }\\n\\n    public android.content.Intent getIntent()\\n    {\\n        int v0_0 = this.mToAddresses;\\n        if (v0_0 != 0) {\\n            this.combineArrayExtra(\\\"android.intent.extra.EMAIL\\\", v0_0);\\n            this.mToAddresses = 0;\\n        }\\n        int v0_5 = this.mCcAddresses;\\n        if (v0_5 != 0) {\\n            this.combineArrayExtra(\\\"android.intent.extra.CC\\\", v0_5);\\n            this.mCcAddresses = 0;\\n        }\\n        int v0_1 = this.mBccAddresses;\\n        if (v0_1 != 0) {\\n            this.combineArrayExtra(\\\"android.intent.extra.BCC\\\", v0_1);\\n            this.mBccAddresses = 0;\\n        }\\n        int v0_2 = this.mStreams;\\n        boolean v2_1 = 1;\\n        if ((v0_2 == 0) || (v0_2.size() <= 1)) {\\n            v2_1 = 0;\\n        }\\n        int v0_4 = v2_1;\\n        boolean v2_5 = \\\"android.intent.action.SEND_MULTIPLE\\\".equals(this.mIntent.getAction());\\n        if ((v0_4 == 0) && (v2_5)) {\\n            this.mIntent.setAction(\\\"android.intent.action.SEND\\\");\\n            android.content.Intent v6_1 = this.mStreams;\\n            if ((v6_1 == null) || (v6_1.isEmpty())) {\\n                this.mIntent.removeExtra(\\\"android.intent.extra.STREAM\\\");\\n            } else {\\n                this.mIntent.putExtra(\\\"android.intent.extra.STREAM\\\", ((android.os.Parcelable) this.mStreams.get(0));\\n            }\\n            this.mStreams = 0;\\n        }\\n        if ((v0_4 != 0) && (!v2_5)) {\\n            this.mIntent.setAction(\\\"android.intent.action.SEND_MULTIPLE\\\");\\n            android.content.Intent v1_2 = this.mStreams;\\n            if ((v1_2 == null) || (v1_2.isEmpty())) {\\n                this.mIntent.removeExtra(\\\"android.intent.extra.STREAM\\\");\\n            } else {\\n                this.mIntent.putParcelableArrayListExtra(\\\"android.intent.extra.STREAM\\\", this.mStreams);\\n            }\\n        }\\n        return this.mIntent;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder setStream(android.net.Uri p3)\\n    {\\n        if (!\\\"android.intent.action.SEND\\\".equals(this.mIntent.getAction())) {\\n            this.mIntent.setAction(\\\"android.intent.action.SEND\\\");\\n        }\\n        this.mStreams = 0;\\n        this.mIntent.putExtra(\\\"android.intent.extra.STREAM\\\", p3);\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder setChooserTitle(CharSequence p1)\\n    {\\n        this.mChooserTitle = p1;\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder setText(CharSequence p3)\\n    {\\n        this.mIntent.putExtra(\\\"android.intent.extra.TEXT\\\", p3);\\n        return this;\\n    }\\n\\n    public android.content.Intent createChooserIntent()\\n    {\\n        return android.content.Intent.createChooser(this.getIntent(), this.mChooserTitle);\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder addEmailBcc(String p2)\\n    {\\n        if (this.mBccAddresses == null) {\\n            this.mBccAddresses = new java.util.ArrayList();\\n        }\\n        this.mBccAddresses.add(p2);\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder addEmailBcc(String[] p2)\\n    {\\n        this.combineArrayExtra(\\\"android.intent.extra.BCC\\\", p2);\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder addEmailCc(String p2)\\n    {\\n        if (this.mCcAddresses == null) {\\n            this.mCcAddresses = new java.util.ArrayList();\\n        }\\n        this.mCcAddresses.add(p2);\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder addEmailCc(String[] p2)\\n    {\\n        this.combineArrayExtra(\\\"android.intent.extra.CC\\\", p2);\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder addEmailTo(String p2)\\n    {\\n        if (this.mToAddresses == null) {\\n            this.mToAddresses = new java.util.ArrayList();\\n        }\\n        this.mToAddresses.add(p2);\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder addEmailTo(String[] p2)\\n    {\\n        this.combineArrayExtra(\\\"android.intent.extra.EMAIL\\\", p2);\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder addStream(android.net.Uri p4)\\n    {\\n        android.net.Uri v0_2 = ((android.net.Uri) this.mIntent.getParcelableExtra(\\\"android.intent.extra.STREAM\\\");\\n        if ((this.mStreams != null) || (v0_2 != null)) {\\n            if (this.mStreams == null) {\\n                this.mStreams = new java.util.ArrayList();\\n            }\\n            if (v0_2 != null) {\\n                this.mIntent.removeExtra(\\\"android.intent.extra.STREAM\\\");\\n                this.mStreams.add(v0_2);\\n            }\\n            this.mStreams.add(p4);\\n            return this;\\n        } else {\\n            return this.setStream(p4);\\n        }\\n    }\\n\\n    android.content.Context getContext()\\n    {\\n        return this.mContext;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder setChooserTitle(int p2)\\n    {\\n        return this.setChooserTitle(this.mContext.getText(p2));\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder setEmailBcc(String[] p3)\\n    {\\n        this.mIntent.putExtra(\\\"android.intent.extra.BCC\\\", p3);\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder setEmailCc(String[] p3)\\n    {\\n        this.mIntent.putExtra(\\\"android.intent.extra.CC\\\", p3);\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder setEmailTo(String[] p3)\\n    {\\n        if (this.mToAddresses != null) {\\n            this.mToAddresses = 0;\\n        }\\n        this.mIntent.putExtra(\\\"android.intent.extra.EMAIL\\\", p3);\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder setHtmlText(String p3)\\n    {\\n        this.mIntent.putExtra(\\\"android.intent.extra.HTML_TEXT\\\", p3);\\n        if (!this.mIntent.hasExtra(\\\"android.intent.extra.TEXT\\\")) {\\n            this.setText(android.text.Html.fromHtml(p3));\\n        }\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder setSubject(String p3)\\n    {\\n        this.mIntent.putExtra(\\\"android.intent.extra.SUBJECT\\\", p3);\\n        return this;\\n    }\\n\\n    public androidx.core.app.ShareCompat$IntentBuilder setType(String p2)\\n    {\\n        this.mIntent.setType(p2);\\n        return this;\\n    }\\n\\n    public void startChooser()\\n    {\\n        this.mContext.startActivity(this.createChooserIntent());\\n        return;\\n    }\\n}\\n\",\"member_references\":[{\"start\":100,\"end\":113,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mBccAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":true},{\"start\":147,\"end\":159,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mCcAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":true},{\"start\":186,\"end\":199,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mChooserTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":true},{\"start\":243,\"end\":251,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":true},{\"start\":294,\"end\":301,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":true},{\"start\":335,\"end\":343,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":true},{\"start\":377,\"end\":389,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mToAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":true},{\"start\":455,\"end\":459,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"from\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":619,\"end\":644,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"<init>\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;)V\",\"declaration\":true},{\"start\":726,\"end\":734,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":false},{\"start\":797,\"end\":809,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/util/Preconditions;\",\"name\":\"checkNotNull\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":882,\"end\":891,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setAction\",\"descriptor\":\"(Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":936,\"end\":943,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":965,\"end\":973,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":1020,\"end\":1034,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getPackageName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1052,\"end\":1059,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":1060,\"end\":1068,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":1120,\"end\":1134,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getPackageName\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":1152,\"end\":1159,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":1160,\"end\":1168,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":1231,\"end\":1238,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":1239,\"end\":1247,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":1315,\"end\":1322,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":1323,\"end\":1331,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"addFlags\",\"descriptor\":\"(I)Landroid/content/Intent;\",\"declaration\":false},{\"start\":1381,\"end\":1398,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"combineArrayExtra\",\"descriptor\":\"(Ljava/lang/String;[Ljava/lang/String;)V\",\"declaration\":true},{\"start\":1486,\"end\":1495,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":1524,\"end\":1543,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getStringArrayExtra\",\"descriptor\":\"(Ljava/lang/String;)[Ljava/lang/String;\",\"declaration\":false},{\"start\":1749,\"end\":1758,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/System;\",\"name\":\"arraycopy\",\"descriptor\":\"(Ljava/lang/Object;ILjava/lang/Object;II)V\",\"declaration\":false},{\"start\":1805,\"end\":1814,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/System;\",\"name\":\"arraycopy\",\"descriptor\":\"(Ljava/lang/Object;ILjava/lang/Object;II)V\",\"declaration\":false},{\"start\":1855,\"end\":1863,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":2020,\"end\":2037,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"combineArrayExtra\",\"descriptor\":\"(Ljava/lang/String;Ljava/util/ArrayList;)V\",\"declaration\":true},{\"start\":2124,\"end\":2131,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":2132,\"end\":2151,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getStringArrayExtra\",\"descriptor\":\"(Ljava/lang/String;)[Ljava/lang/String;\",\"declaration\":false},{\"start\":2301,\"end\":2305,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2327,\"end\":2334,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"toArray\",\"descriptor\":\"([Ljava/lang/Object;)[Ljava/lang/Object;\",\"declaration\":false},{\"start\":2389,\"end\":2398,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/System;\",\"name\":\"arraycopy\",\"descriptor\":\"(Ljava/lang/Object;ILjava/lang/Object;II)V\",\"declaration\":false},{\"start\":2417,\"end\":2421,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":2453,\"end\":2460,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":2461,\"end\":2469,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":2566,\"end\":2570,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"from\",\"descriptor\":\"(Landroid/app/Activity;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":2661,\"end\":2665,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"from\",\"descriptor\":\"(Landroid/content/Context;Landroid/content/ComponentName;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":false},{\"start\":2726,\"end\":2738,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/util/Preconditions;\",\"name\":\"checkNotNull\",\"descriptor\":\"(Ljava/lang/Object;)Ljava/lang/Object;\",\"declaration\":false},{\"start\":2747,\"end\":2763,\"kind\":\"method\",\"declaring_class\":\"Landroid/app/Activity;\",\"name\":\"getComponentName\",\"descriptor\":\"()Landroid/content/ComponentName;\",\"declaration\":false},{\"start\":2809,\"end\":2818,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":true},{\"start\":2851,\"end\":2863,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mToAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":2907,\"end\":2924,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"combineArrayExtra\",\"descriptor\":\"(Ljava/lang/String;Ljava/util/ArrayList;)V\",\"declaration\":false},{\"start\":2979,\"end\":2991,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mToAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":3031,\"end\":3043,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mCcAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":3087,\"end\":3104,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"combineArrayExtra\",\"descriptor\":\"(Ljava/lang/String;Ljava/util/ArrayList;)V\",\"declaration\":false},{\"start\":3156,\"end\":3168,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mCcAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":3208,\"end\":3221,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mBccAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":3265,\"end\":3282,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"combineArrayExtra\",\"descriptor\":\"(Ljava/lang/String;Ljava/util/ArrayList;)V\",\"declaration\":false},{\"start\":3335,\"end\":3348,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mBccAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":3388,\"end\":3396,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":3457,\"end\":3461,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"size\",\"descriptor\":\"()I\",\"declaration\":false},{\"start\":3591,\"end\":3597,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":3603,\"end\":3610,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":3611,\"end\":3620,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getAction\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":3679,\"end\":3686,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":3687,\"end\":3696,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setAction\",\"descriptor\":\"(Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":3775,\"end\":3783,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":3825,\"end\":3832,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":3860,\"end\":3867,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":3868,\"end\":3879,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"removeExtra\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":3954,\"end\":3961,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":3962,\"end\":3970,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":4032,\"end\":4040,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":4041,\"end\":4044,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"get\",\"descriptor\":\"(I)Ljava/lang/Object;\",\"declaration\":false},{\"start\":4081,\"end\":4089,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":4160,\"end\":4167,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":4168,\"end\":4177,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setAction\",\"descriptor\":\"(Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":4265,\"end\":4273,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":4315,\"end\":4322,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"isEmpty\",\"descriptor\":\"()Z\",\"declaration\":false},{\"start\":4350,\"end\":4357,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":4358,\"end\":4369,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"removeExtra\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":4444,\"end\":4451,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":4452,\"end\":4479,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putParcelableArrayListExtra\",\"descriptor\":\"(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":4516,\"end\":4524,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":4571,\"end\":4578,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":4642,\"end\":4651,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setStream\",\"descriptor\":\"(Landroid/net/Uri;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":4720,\"end\":4726,\"kind\":\"method\",\"declaring_class\":\"Ljava/lang/String;\",\"name\":\"equals\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":4732,\"end\":4739,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":4740,\"end\":4749,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getAction\",\"descriptor\":\"()Ljava/lang/String;\",\"declaration\":false},{\"start\":4773,\"end\":4780,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":4781,\"end\":4790,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setAction\",\"descriptor\":\"(Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":4845,\"end\":4853,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":4872,\"end\":4879,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":4880,\"end\":4888,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":5008,\"end\":5023,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setChooserTitle\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":5060,\"end\":5073,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mChooserTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":5163,\"end\":5170,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setText\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":5207,\"end\":5214,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":5215,\"end\":5223,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/CharSequence;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":5320,\"end\":5339,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"createChooserIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":true},{\"start\":5386,\"end\":5399,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"createChooser\",\"descriptor\":\"(Landroid/content/Intent;Ljava/lang/CharSequence;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":5405,\"end\":5414,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"getIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false},{\"start\":5423,\"end\":5436,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mChooserTitle\",\"descriptor\":\"Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":5501,\"end\":5512,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"addEmailBcc\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":5547,\"end\":5560,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mBccAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":5589,\"end\":5602,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mBccAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":5655,\"end\":5668,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mBccAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":5669,\"end\":5672,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":5761,\"end\":5772,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"addEmailBcc\",\"descriptor\":\"([Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":5805,\"end\":5822,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"combineArrayExtra\",\"descriptor\":\"(Ljava/lang/String;[Ljava/lang/String;)V\",\"declaration\":false},{\"start\":5939,\"end\":5949,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"addEmailCc\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":5984,\"end\":5996,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mCcAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":6025,\"end\":6037,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mCcAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":6090,\"end\":6102,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mCcAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":6103,\"end\":6106,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":6195,\"end\":6205,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"addEmailCc\",\"descriptor\":\"([Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":6238,\"end\":6255,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"combineArrayExtra\",\"descriptor\":\"(Ljava/lang/String;[Ljava/lang/String;)V\",\"declaration\":false},{\"start\":6371,\"end\":6381,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"addEmailTo\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":6416,\"end\":6428,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mToAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":6457,\"end\":6469,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mToAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":6522,\"end\":6534,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mToAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":6535,\"end\":6538,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":6627,\"end\":6637,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"addEmailTo\",\"descriptor\":\"([Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":6670,\"end\":6687,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"combineArrayExtra\",\"descriptor\":\"(Ljava/lang/String;[Ljava/lang/String;)V\",\"declaration\":false},{\"start\":6806,\"end\":6815,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"addStream\",\"descriptor\":\"(Landroid/net/Uri;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":6897,\"end\":6904,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":6905,\"end\":6923,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"getParcelableExtra\",\"descriptor\":\"(Ljava/lang/String;)Landroid/os/Parcelable;\",\"declaration\":false},{\"start\":6974,\"end\":6982,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":7034,\"end\":7042,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":7075,\"end\":7083,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":7180,\"end\":7187,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":7188,\"end\":7199,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"removeExtra\",\"descriptor\":\"(Ljava/lang/String;)V\",\"declaration\":false},{\"start\":7253,\"end\":7261,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":7262,\"end\":7265,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":7304,\"end\":7312,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mStreams\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":7313,\"end\":7316,\"kind\":\"method\",\"declaring_class\":\"Ljava/util/ArrayList;\",\"name\":\"add\",\"descriptor\":\"(Ljava/lang/Object;)Z\",\"declaration\":false},{\"start\":7388,\"end\":7397,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setStream\",\"descriptor\":\"(Landroid/net/Uri;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":false},{\"start\":7448,\"end\":7458,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"getContext\",\"descriptor\":\"()Landroid/content/Context;\",\"declaration\":true},{\"start\":7487,\"end\":7495,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":false},{\"start\":7559,\"end\":7574,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setChooserTitle\",\"descriptor\":\"(I)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":7609,\"end\":7624,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setChooserTitle\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":false},{\"start\":7630,\"end\":7638,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":false},{\"start\":7639,\"end\":7646,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"getText\",\"descriptor\":\"(I)Ljava/lang/CharSequence;\",\"declaration\":false},{\"start\":7715,\"end\":7726,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setEmailBcc\",\"descriptor\":\"([Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":7759,\"end\":7766,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":7767,\"end\":7775,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":7892,\"end\":7902,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setEmailCc\",\"descriptor\":\"([Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":7935,\"end\":7942,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":7943,\"end\":7951,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":8067,\"end\":8077,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setEmailTo\",\"descriptor\":\"([Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":8114,\"end\":8126,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mToAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":8155,\"end\":8167,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mToAddresses\",\"descriptor\":\"Ljava/util/ArrayList;\",\"declaration\":false},{\"start\":8196,\"end\":8203,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":8204,\"end\":8212,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":8331,\"end\":8342,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setHtmlText\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":8373,\"end\":8380,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":8381,\"end\":8389,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":8447,\"end\":8454,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":8455,\"end\":8463,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"hasExtra\",\"descriptor\":\"(Ljava/lang/String;)Z\",\"declaration\":false},{\"start\":8513,\"end\":8520,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setText\",\"descriptor\":\"(Ljava/lang/CharSequence;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":false},{\"start\":8539,\"end\":8547,\"kind\":\"method\",\"declaring_class\":\"Landroid/text/Html;\",\"name\":\"fromHtml\",\"descriptor\":\"(Ljava/lang/String;)Landroid/text/Spanned;\",\"declaration\":false},{\"start\":8647,\"end\":8657,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setSubject\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":8688,\"end\":8695,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":8696,\"end\":8704,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"putExtra\",\"descriptor\":\"(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":8825,\"end\":8832,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"setType\",\"descriptor\":\"(Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;\",\"declaration\":true},{\"start\":8863,\"end\":8870,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mIntent\",\"descriptor\":\"Landroid/content/Intent;\",\"declaration\":false},{\"start\":8871,\"end\":8878,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Intent;\",\"name\":\"setType\",\"descriptor\":\"(Ljava/lang/String;)Landroid/content/Intent;\",\"declaration\":false},{\"start\":8928,\"end\":8940,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"startChooser\",\"descriptor\":\"()V\",\"declaration\":true},{\"start\":8962,\"end\":8970,\"kind\":\"field\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"mContext\",\"descriptor\":\"Landroid/content/Context;\",\"declaration\":false},{\"start\":8971,\"end\":8984,\"kind\":\"method\",\"declaring_class\":\"Landroid/content/Context;\",\"name\":\"startActivity\",\"descriptor\":\"(Landroid/content/Intent;)V\",\"declaration\":false},{\"start\":8990,\"end\":9009,\"kind\":\"method\",\"declaring_class\":\"Landroidx/core/app/ShareCompat$IntentBuilder;\",\"name\":\"createChooserIntent\",\"descriptor\":\"()Landroid/content/Intent;\",\"declaration\":false}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "class_name": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+      "dex_name": "classes.dex",
+      "source": "package androidx.core.app;\npublic class ShareCompat$IntentBuilder {\n    private java.util.ArrayList mBccAddresses;\n    private java.util.ArrayList mCcAddresses;\n    private CharSequence mChooserTitle;\n    private final android.content.Context mContext;\n    private final android.content.Intent mIntent;\n    private java.util.ArrayList mStreams;\n    private java.util.ArrayList mToAddresses;\n\n    private static androidx.core.app.ShareCompat$IntentBuilder from(android.content.Context p1, android.content.ComponentName p2)\n    {\n        return new androidx.core.app.ShareCompat$IntentBuilder(p1, p2);\n    }\n\n    private ShareCompat$IntentBuilder(android.content.Context p4, android.content.ComponentName p5)\n    {\n        this.mContext = ((android.content.Context) androidx.core.util.Preconditions.checkNotNull(p4);\n        android.content.Intent v0_8 = new android.content.Intent().setAction(\"android.intent.action.SEND\");\n        this.mIntent = v0_8;\n        v0_8.putExtra(\"androidx.core.app.EXTRA_CALLING_PACKAGE\", p4.getPackageName());\n        this.mIntent.putExtra(\"android.support.v4.app.EXTRA_CALLING_PACKAGE\", p4.getPackageName());\n        this.mIntent.putExtra(\"androidx.core.app.EXTRA_CALLING_ACTIVITY\", p5);\n        this.mIntent.putExtra(\"android.support.v4.app.EXTRA_CALLING_ACTIVITY\", p5);\n        this.mIntent.addFlags(524288);\n        return;\n    }\n\n    private void combineArrayExtra(String p7, String[] p8)\n    {\n        int v3;\n        android.content.Intent v0 = this.getIntent();\n        String[] v1 = v0.getStringArrayExtra(p7);\n        if (v1 == null) {\n            v3 = 0;\n        } else {\n            v3 = v1.length;\n        }\n        String[] v4_0 = new String[(p8.length + v3)];\n        if (v1 != null) {\n            System.arraycopy(v1, 0, v4_0, 0, v3);\n        }\n        System.arraycopy(p8, 0, v4_0, v3, p8.length);\n        v0.putExtra(p7, v4_0);\n        return;\n    }\n\n    @Signature(value={\"(\", \"Ljava/lang/String;\", \"Ljava/util/ArrayList<\", \"Ljava/lang/String;\", \">;)V\"})\n    private void combineArrayExtra(String p6, java.util.ArrayList p7)\n    {\n        int v2;\n        String[] v0_1 = this.mIntent.getStringArrayExtra(p6);\n        if (v0_1 == null) {\n            v2 = 0;\n        } else {\n            v2 = v0_1.length;\n        }\n        String[] v3_0 = new String[(p7.size() + v2)];\n        p7.toArray(v3_0);\n        if (v0_1 != null) {\n            System.arraycopy(v0_1, 0, v3_0, p7.size(), v2);\n        }\n        this.mIntent.putExtra(p6, v3_0);\n        return;\n    }\n\n    public static androidx.core.app.ShareCompat$IntentBuilder from(android.app.Activity p2)\n    {\n        return androidx.core.app.ShareCompat$IntentBuilder.from(((android.content.Context) androidx.core.util.Preconditions.checkNotNull(p2), p2.getComponentName());\n    }\n\n    public android.content.Intent getIntent()\n    {\n        int v0_0 = this.mToAddresses;\n        if (v0_0 != 0) {\n            this.combineArrayExtra(\"android.intent.extra.EMAIL\", v0_0);\n            this.mToAddresses = 0;\n        }\n        int v0_5 = this.mCcAddresses;\n        if (v0_5 != 0) {\n            this.combineArrayExtra(\"android.intent.extra.CC\", v0_5);\n            this.mCcAddresses = 0;\n        }\n        int v0_1 = this.mBccAddresses;\n        if (v0_1 != 0) {\n            this.combineArrayExtra(\"android.intent.extra.BCC\", v0_1);\n            this.mBccAddresses = 0;\n        }\n        int v0_2 = this.mStreams;\n        boolean v2_1 = 1;\n        if ((v0_2 == 0) || (v0_2.size() <= 1)) {\n            v2_1 = 0;\n        }\n        int v0_4 = v2_1;\n        boolean v2_5 = \"android.intent.action.SEND_MULTIPLE\".equals(this.mIntent.getAction());\n        if ((v0_4 == 0) && (v2_5)) {\n            this.mIntent.setAction(\"android.intent.action.SEND\");\n            android.content.Intent v6_1 = this.mStreams;\n            if ((v6_1 == null) || (v6_1.isEmpty())) {\n                this.mIntent.removeExtra(\"android.intent.extra.STREAM\");\n            } else {\n                this.mIntent.putExtra(\"android.intent.extra.STREAM\", ((android.os.Parcelable) this.mStreams.get(0));\n            }\n            this.mStreams = 0;\n        }\n        if ((v0_4 != 0) && (!v2_5)) {\n            this.mIntent.setAction(\"android.intent.action.SEND_MULTIPLE\");\n            android.content.Intent v1_2 = this.mStreams;\n            if ((v1_2 == null) || (v1_2.isEmpty())) {\n                this.mIntent.removeExtra(\"android.intent.extra.STREAM\");\n            } else {\n                this.mIntent.putParcelableArrayListExtra(\"android.intent.extra.STREAM\", this.mStreams);\n            }\n        }\n        return this.mIntent;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder setStream(android.net.Uri p3)\n    {\n        if (!\"android.intent.action.SEND\".equals(this.mIntent.getAction())) {\n            this.mIntent.setAction(\"android.intent.action.SEND\");\n        }\n        this.mStreams = 0;\n        this.mIntent.putExtra(\"android.intent.extra.STREAM\", p3);\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder setChooserTitle(CharSequence p1)\n    {\n        this.mChooserTitle = p1;\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder setText(CharSequence p3)\n    {\n        this.mIntent.putExtra(\"android.intent.extra.TEXT\", p3);\n        return this;\n    }\n\n    public android.content.Intent createChooserIntent()\n    {\n        return android.content.Intent.createChooser(this.getIntent(), this.mChooserTitle);\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder addEmailBcc(String p2)\n    {\n        if (this.mBccAddresses == null) {\n            this.mBccAddresses = new java.util.ArrayList();\n        }\n        this.mBccAddresses.add(p2);\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder addEmailBcc(String[] p2)\n    {\n        this.combineArrayExtra(\"android.intent.extra.BCC\", p2);\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder addEmailCc(String p2)\n    {\n        if (this.mCcAddresses == null) {\n            this.mCcAddresses = new java.util.ArrayList();\n        }\n        this.mCcAddresses.add(p2);\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder addEmailCc(String[] p2)\n    {\n        this.combineArrayExtra(\"android.intent.extra.CC\", p2);\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder addEmailTo(String p2)\n    {\n        if (this.mToAddresses == null) {\n            this.mToAddresses = new java.util.ArrayList();\n        }\n        this.mToAddresses.add(p2);\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder addEmailTo(String[] p2)\n    {\n        this.combineArrayExtra(\"android.intent.extra.EMAIL\", p2);\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder addStream(android.net.Uri p4)\n    {\n        android.net.Uri v0_2 = ((android.net.Uri) this.mIntent.getParcelableExtra(\"android.intent.extra.STREAM\");\n        if ((this.mStreams != null) || (v0_2 != null)) {\n            if (this.mStreams == null) {\n                this.mStreams = new java.util.ArrayList();\n            }\n            if (v0_2 != null) {\n                this.mIntent.removeExtra(\"android.intent.extra.STREAM\");\n                this.mStreams.add(v0_2);\n            }\n            this.mStreams.add(p4);\n            return this;\n        } else {\n            return this.setStream(p4);\n        }\n    }\n\n    android.content.Context getContext()\n    {\n        return this.mContext;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder setChooserTitle(int p2)\n    {\n        return this.setChooserTitle(this.mContext.getText(p2));\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder setEmailBcc(String[] p3)\n    {\n        this.mIntent.putExtra(\"android.intent.extra.BCC\", p3);\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder setEmailCc(String[] p3)\n    {\n        this.mIntent.putExtra(\"android.intent.extra.CC\", p3);\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder setEmailTo(String[] p3)\n    {\n        if (this.mToAddresses != null) {\n            this.mToAddresses = 0;\n        }\n        this.mIntent.putExtra(\"android.intent.extra.EMAIL\", p3);\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder setHtmlText(String p3)\n    {\n        this.mIntent.putExtra(\"android.intent.extra.HTML_TEXT\", p3);\n        if (!this.mIntent.hasExtra(\"android.intent.extra.TEXT\")) {\n            this.setText(android.text.Html.fromHtml(p3));\n        }\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder setSubject(String p3)\n    {\n        this.mIntent.putExtra(\"android.intent.extra.SUBJECT\", p3);\n        return this;\n    }\n\n    public androidx.core.app.ShareCompat$IntentBuilder setType(String p2)\n    {\n        this.mIntent.setType(p2);\n        return this;\n    }\n\n    public void startChooser()\n    {\n        this.mContext.startActivity(this.createChooserIntent());\n        return;\n    }\n}\n",
+      "member_references": [
+        {
+          "start": 100,
+          "end": 113,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mBccAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": true
+        },
+        {
+          "start": 147,
+          "end": 159,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mCcAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": true
+        },
+        {
+          "start": 186,
+          "end": 199,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mChooserTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": true
+        },
+        {
+          "start": 243,
+          "end": 251,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mContext",
+          "descriptor": "Landroid/content/Context;",
+          "declaration": true
+        },
+        {
+          "start": 294,
+          "end": 301,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": true
+        },
+        {
+          "start": 335,
+          "end": 343,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": true
+        },
+        {
+          "start": 377,
+          "end": 389,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mToAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": true
+        },
+        {
+          "start": 455,
+          "end": 459,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "from",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 619,
+          "end": 644,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "<init>",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)V",
+          "declaration": true
+        },
+        {
+          "start": 726,
+          "end": 734,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mContext",
+          "descriptor": "Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 797,
+          "end": 809,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/util/Preconditions;",
+          "name": "checkNotNull",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 882,
+          "end": 891,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "setAction",
+          "descriptor": "(Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 936,
+          "end": 943,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 965,
+          "end": 973,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1020,
+          "end": 1034,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getPackageName",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1052,
+          "end": 1059,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1060,
+          "end": 1068,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1120,
+          "end": 1134,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getPackageName",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1152,
+          "end": 1159,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1160,
+          "end": 1168,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1231,
+          "end": 1238,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1239,
+          "end": 1247,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1315,
+          "end": 1322,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1323,
+          "end": 1331,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "addFlags",
+          "descriptor": "(I)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1381,
+          "end": 1398,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "combineArrayExtra",
+          "descriptor": "(Ljava/lang/String;[Ljava/lang/String;)V",
+          "declaration": true
+        },
+        {
+          "start": 1486,
+          "end": 1495,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "getIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 1524,
+          "end": 1543,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getStringArrayExtra",
+          "descriptor": "(Ljava/lang/String;)[Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 1749,
+          "end": 1758,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/System;",
+          "name": "arraycopy",
+          "descriptor": "(Ljava/lang/Object;ILjava/lang/Object;II)V",
+          "declaration": false
+        },
+        {
+          "start": 1805,
+          "end": 1814,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/System;",
+          "name": "arraycopy",
+          "descriptor": "(Ljava/lang/Object;ILjava/lang/Object;II)V",
+          "declaration": false
+        },
+        {
+          "start": 1855,
+          "end": 1863,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 2020,
+          "end": 2037,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "combineArrayExtra",
+          "descriptor": "(Ljava/lang/String;Ljava/util/ArrayList;)V",
+          "declaration": true
+        },
+        {
+          "start": 2124,
+          "end": 2131,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 2132,
+          "end": 2151,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getStringArrayExtra",
+          "descriptor": "(Ljava/lang/String;)[Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 2301,
+          "end": 2305,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 2327,
+          "end": 2334,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "toArray",
+          "descriptor": "([Ljava/lang/Object;)[Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 2389,
+          "end": 2398,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/System;",
+          "name": "arraycopy",
+          "descriptor": "(Ljava/lang/Object;ILjava/lang/Object;II)V",
+          "declaration": false
+        },
+        {
+          "start": 2417,
+          "end": 2421,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 2453,
+          "end": 2460,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 2461,
+          "end": 2469,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 2566,
+          "end": 2570,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "from",
+          "descriptor": "(Landroid/app/Activity;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 2661,
+          "end": 2665,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "from",
+          "descriptor": "(Landroid/content/Context;Landroid/content/ComponentName;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 2726,
+          "end": 2738,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/util/Preconditions;",
+          "name": "checkNotNull",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 2747,
+          "end": 2763,
+          "kind": "method",
+          "declaring_class": "Landroid/app/Activity;",
+          "name": "getComponentName",
+          "descriptor": "()Landroid/content/ComponentName;",
+          "declaration": false
+        },
+        {
+          "start": 2809,
+          "end": 2818,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "getIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": true
+        },
+        {
+          "start": 2851,
+          "end": 2863,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mToAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 2907,
+          "end": 2924,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "combineArrayExtra",
+          "descriptor": "(Ljava/lang/String;Ljava/util/ArrayList;)V",
+          "declaration": false
+        },
+        {
+          "start": 2979,
+          "end": 2991,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mToAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 3031,
+          "end": 3043,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mCcAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 3087,
+          "end": 3104,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "combineArrayExtra",
+          "descriptor": "(Ljava/lang/String;Ljava/util/ArrayList;)V",
+          "declaration": false
+        },
+        {
+          "start": 3156,
+          "end": 3168,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mCcAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 3208,
+          "end": 3221,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mBccAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 3265,
+          "end": 3282,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "combineArrayExtra",
+          "descriptor": "(Ljava/lang/String;Ljava/util/ArrayList;)V",
+          "declaration": false
+        },
+        {
+          "start": 3335,
+          "end": 3348,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mBccAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 3388,
+          "end": 3396,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 3457,
+          "end": 3461,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "size",
+          "descriptor": "()I",
+          "declaration": false
+        },
+        {
+          "start": 3591,
+          "end": 3597,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/String;",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 3603,
+          "end": 3610,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 3611,
+          "end": 3620,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getAction",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 3679,
+          "end": 3686,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 3687,
+          "end": 3696,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "setAction",
+          "descriptor": "(Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 3775,
+          "end": 3783,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 3825,
+          "end": 3832,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "isEmpty",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 3860,
+          "end": 3867,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 3868,
+          "end": 3879,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "removeExtra",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 3954,
+          "end": 3961,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 3962,
+          "end": 3970,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4032,
+          "end": 4040,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 4041,
+          "end": 4044,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "get",
+          "descriptor": "(I)Ljava/lang/Object;",
+          "declaration": false
+        },
+        {
+          "start": 4081,
+          "end": 4089,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 4160,
+          "end": 4167,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4168,
+          "end": 4177,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "setAction",
+          "descriptor": "(Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4265,
+          "end": 4273,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 4315,
+          "end": 4322,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "isEmpty",
+          "descriptor": "()Z",
+          "declaration": false
+        },
+        {
+          "start": 4350,
+          "end": 4357,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4358,
+          "end": 4369,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "removeExtra",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 4444,
+          "end": 4451,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4452,
+          "end": 4479,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putParcelableArrayListExtra",
+          "descriptor": "(Ljava/lang/String;Ljava/util/ArrayList;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4516,
+          "end": 4524,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 4571,
+          "end": 4578,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4642,
+          "end": 4651,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setStream",
+          "descriptor": "(Landroid/net/Uri;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 4720,
+          "end": 4726,
+          "kind": "method",
+          "declaring_class": "Ljava/lang/String;",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 4732,
+          "end": 4739,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4740,
+          "end": 4749,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getAction",
+          "descriptor": "()Ljava/lang/String;",
+          "declaration": false
+        },
+        {
+          "start": 4773,
+          "end": 4780,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4781,
+          "end": 4790,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "setAction",
+          "descriptor": "(Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4845,
+          "end": 4853,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 4872,
+          "end": 4879,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 4880,
+          "end": 4888,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 5008,
+          "end": 5023,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setChooserTitle",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 5060,
+          "end": 5073,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mChooserTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 5163,
+          "end": 5170,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setText",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 5207,
+          "end": 5214,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 5215,
+          "end": 5223,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/CharSequence;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 5320,
+          "end": 5339,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "createChooserIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": true
+        },
+        {
+          "start": 5386,
+          "end": 5399,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "createChooser",
+          "descriptor": "(Landroid/content/Intent;Ljava/lang/CharSequence;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 5405,
+          "end": 5414,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "getIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 5423,
+          "end": 5436,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mChooserTitle",
+          "descriptor": "Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 5501,
+          "end": 5512,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "addEmailBcc",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 5547,
+          "end": 5560,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mBccAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 5589,
+          "end": 5602,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mBccAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 5655,
+          "end": 5668,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mBccAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 5669,
+          "end": 5672,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 5761,
+          "end": 5772,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "addEmailBcc",
+          "descriptor": "([Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 5805,
+          "end": 5822,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "combineArrayExtra",
+          "descriptor": "(Ljava/lang/String;[Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 5939,
+          "end": 5949,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "addEmailCc",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 5984,
+          "end": 5996,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mCcAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 6025,
+          "end": 6037,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mCcAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 6090,
+          "end": 6102,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mCcAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 6103,
+          "end": 6106,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 6195,
+          "end": 6205,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "addEmailCc",
+          "descriptor": "([Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 6238,
+          "end": 6255,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "combineArrayExtra",
+          "descriptor": "(Ljava/lang/String;[Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 6371,
+          "end": 6381,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "addEmailTo",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 6416,
+          "end": 6428,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mToAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 6457,
+          "end": 6469,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mToAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 6522,
+          "end": 6534,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mToAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 6535,
+          "end": 6538,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 6627,
+          "end": 6637,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "addEmailTo",
+          "descriptor": "([Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 6670,
+          "end": 6687,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "combineArrayExtra",
+          "descriptor": "(Ljava/lang/String;[Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 6806,
+          "end": 6815,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "addStream",
+          "descriptor": "(Landroid/net/Uri;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 6897,
+          "end": 6904,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 6905,
+          "end": 6923,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "getParcelableExtra",
+          "descriptor": "(Ljava/lang/String;)Landroid/os/Parcelable;",
+          "declaration": false
+        },
+        {
+          "start": 6974,
+          "end": 6982,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 7034,
+          "end": 7042,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 7075,
+          "end": 7083,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 7180,
+          "end": 7187,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 7188,
+          "end": 7199,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "removeExtra",
+          "descriptor": "(Ljava/lang/String;)V",
+          "declaration": false
+        },
+        {
+          "start": 7253,
+          "end": 7261,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 7262,
+          "end": 7265,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 7304,
+          "end": 7312,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mStreams",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 7313,
+          "end": 7316,
+          "kind": "method",
+          "declaring_class": "Ljava/util/ArrayList;",
+          "name": "add",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "declaration": false
+        },
+        {
+          "start": 7388,
+          "end": 7397,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setStream",
+          "descriptor": "(Landroid/net/Uri;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 7448,
+          "end": 7458,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "getContext",
+          "descriptor": "()Landroid/content/Context;",
+          "declaration": true
+        },
+        {
+          "start": 7487,
+          "end": 7495,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mContext",
+          "descriptor": "Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 7559,
+          "end": 7574,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setChooserTitle",
+          "descriptor": "(I)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 7609,
+          "end": 7624,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setChooserTitle",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 7630,
+          "end": 7638,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mContext",
+          "descriptor": "Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 7639,
+          "end": 7646,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "getText",
+          "descriptor": "(I)Ljava/lang/CharSequence;",
+          "declaration": false
+        },
+        {
+          "start": 7715,
+          "end": 7726,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setEmailBcc",
+          "descriptor": "([Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 7759,
+          "end": 7766,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 7767,
+          "end": 7775,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 7892,
+          "end": 7902,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setEmailCc",
+          "descriptor": "([Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 7935,
+          "end": 7942,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 7943,
+          "end": 7951,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 8067,
+          "end": 8077,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setEmailTo",
+          "descriptor": "([Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 8114,
+          "end": 8126,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mToAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 8155,
+          "end": 8167,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mToAddresses",
+          "descriptor": "Ljava/util/ArrayList;",
+          "declaration": false
+        },
+        {
+          "start": 8196,
+          "end": 8203,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 8204,
+          "end": 8212,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 8331,
+          "end": 8342,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setHtmlText",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 8373,
+          "end": 8380,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 8381,
+          "end": 8389,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 8447,
+          "end": 8454,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 8455,
+          "end": 8463,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "hasExtra",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "declaration": false
+        },
+        {
+          "start": 8513,
+          "end": 8520,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setText",
+          "descriptor": "(Ljava/lang/CharSequence;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": false
+        },
+        {
+          "start": 8539,
+          "end": 8547,
+          "kind": "method",
+          "declaring_class": "Landroid/text/Html;",
+          "name": "fromHtml",
+          "descriptor": "(Ljava/lang/String;)Landroid/text/Spanned;",
+          "declaration": false
+        },
+        {
+          "start": 8647,
+          "end": 8657,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setSubject",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 8688,
+          "end": 8695,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 8696,
+          "end": 8704,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "putExtra",
+          "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 8825,
+          "end": 8832,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "setType",
+          "descriptor": "(Ljava/lang/String;)Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "declaration": true
+        },
+        {
+          "start": 8863,
+          "end": 8870,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mIntent",
+          "descriptor": "Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 8871,
+          "end": 8878,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Intent;",
+          "name": "setType",
+          "descriptor": "(Ljava/lang/String;)Landroid/content/Intent;",
+          "declaration": false
+        },
+        {
+          "start": 8928,
+          "end": 8940,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "startChooser",
+          "descriptor": "()V",
+          "declaration": true
+        },
+        {
+          "start": 8962,
+          "end": 8970,
+          "kind": "field",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "mContext",
+          "descriptor": "Landroid/content/Context;",
+          "declaration": false
+        },
+        {
+          "start": 8971,
+          "end": 8984,
+          "kind": "method",
+          "declaring_class": "Landroid/content/Context;",
+          "name": "startActivity",
+          "descriptor": "(Landroid/content/Intent;)V",
+          "declaration": false
+        },
+        {
+          "start": 8990,
+          "end": 9009,
+          "kind": "method",
+          "declaring_class": "Landroidx/core/app/ShareCompat$IntentBuilder;",
+          "name": "createChooserIntent",
+          "descriptor": "()Landroid/content/Intent;",
+          "declaration": false
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-30T07:04:46.407Z",
+  "source_tool": "mcp__asc_mcp__apk_get_class_source"
+}
