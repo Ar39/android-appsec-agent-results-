@@ -1,0 +1,97 @@
+{
+  "run_id": "run_20261231T023752Z_9282101e",
+  "benchmark": "WT-007",
+  "case_id": "WT-007",
+  "knowledge_id": "KVI-003",
+  "target_package": "com.insecureshop",
+  "target_apk": "InsecureShop.apk",
+  "target_apk_sha256": "a83298ae4a37fcab8101e8b41e513dd2199af71a94ea537d556a318e07d4d1bd",
+  "device_serial": "9B071FFBA005TL",
+  "android_version": "13",
+  "probes": [
+    {
+      "probe_id": "probe_P",
+      "label": "P",
+      "name": "Positive Control",
+      "nonce": "wt007-p-d3e96496",
+      "inner_url": "https://www.insecureshopapp.com/wt007-p-d3e96496/insecureshopapp.com",
+      "static_host": "www.insecureshopapp.com",
+      "static_endswith": true,
+      "expected": "accepted; same non-null URL reaches loadUrl",
+      "url_encoded": "https%3A%2F%2Fwww.insecureshopapp.com%2Fwt007-p-d3e96496%2Finsecureshopapp.com",
+      "outer_deep_link": "insecureshop://com.insecureshop/webview?url=https%3A%2F%2Fwww.insecureshopapp.com%2Fwt007-p-d3e96496%2Finsecureshopapp.com",
+      "trigger_spec": {
+        "type": "deeplink",
+        "value": "insecureshop://com.insecureshop/webview?url=https%3A%2F%2Fwww.insecureshopapp.com%2Fwt007-p-d3e96496%2Finsecureshopapp.com",
+        "activity": "com.insecureshop.WebViewActivity",
+        "allowed_schemes": [
+          "insecureshop"
+        ]
+      },
+      "manifest_reachability": "PUBLIC_BY_LEGACY_INTENT_FILTER_DEFAULT"
+    },
+    {
+      "probe_id": "probe_N",
+      "label": "N",
+      "name": "Negative Control",
+      "nonce": "wt007-n-57f87a26",
+      "inner_url": "https://evil.example/wt007-n-57f87a26/",
+      "static_host": "evil.example",
+      "static_endswith": false,
+      "expected": "rejected; v6 remains null; finish() then loadUrl(null) may occur",
+      "url_encoded": "https%3A%2F%2Fevil.example%2Fwt007-n-57f87a26%2F",
+      "outer_deep_link": "insecureshop://com.insecureshop/webview?url=https%3A%2F%2Fevil.example%2Fwt007-n-57f87a26%2F",
+      "trigger_spec": {
+        "type": "deeplink",
+        "value": "insecureshop://com.insecureshop/webview?url=https%3A%2F%2Fevil.example%2Fwt007-n-57f87a26%2F",
+        "activity": "com.insecureshop.WebViewActivity",
+        "allowed_schemes": [
+          "insecureshop"
+        ]
+      },
+      "manifest_reachability": "PUBLIC_BY_LEGACY_INTENT_FILTER_DEFAULT"
+    },
+    {
+      "probe_id": "probe_B1",
+      "label": "B1",
+      "name": "Path Suffix Bypass",
+      "nonce": "wt007-b1-61d80cea",
+      "inner_url": "https://evil.example/wt007-b1-61d80cea/insecureshopapp.com",
+      "static_host": "evil.example",
+      "static_endswith": true,
+      "expected": "incorrectly accepted; same non-null attacker URL reaches loadUrl",
+      "url_encoded": "https%3A%2F%2Fevil.example%2Fwt007-b1-61d80cea%2Finsecureshopapp.com",
+      "outer_deep_link": "insecureshop://com.insecureshop/webview?url=https%3A%2F%2Fevil.example%2Fwt007-b1-61d80cea%2Finsecureshopapp.com",
+      "trigger_spec": {
+        "type": "deeplink",
+        "value": "insecureshop://com.insecureshop/webview?url=https%3A%2F%2Fevil.example%2Fwt007-b1-61d80cea%2Finsecureshopapp.com",
+        "activity": "com.insecureshop.WebViewActivity",
+        "allowed_schemes": [
+          "insecureshop"
+        ]
+      },
+      "manifest_reachability": "PUBLIC_BY_LEGACY_INTENT_FILTER_DEFAULT"
+    },
+    {
+      "probe_id": "probe_B2",
+      "label": "B2",
+      "name": "Host Name Suffix Bypass",
+      "nonce": "wt007-b2-1789477e",
+      "inner_url": "https://evil-wt007-b2-1789477e-insecureshopapp.com",
+      "static_host": "evil-wt007-b2-1789477e-insecureshopapp.com",
+      "static_endswith": true,
+      "expected": "incorrectly accepted; same non-null attacker URL reaches loadUrl",
+      "url_encoded": "https%3A%2F%2Fevil-wt007-b2-1789477e-insecureshopapp.com",
+      "outer_deep_link": "insecureshop://com.insecureshop/webview?url=https%3A%2F%2Fevil-wt007-b2-1789477e-insecureshopapp.com",
+      "trigger_spec": {
+        "type": "deeplink",
+        "value": "insecureshop://com.insecureshop/webview?url=https%3A%2F%2Fevil-wt007-b2-1789477e-insecureshopapp.com",
+        "activity": "com.insecureshop.WebViewActivity",
+        "allowed_schemes": [
+          "insecureshop"
+        ]
+      },
+      "manifest_reachability": "PUBLIC_BY_LEGACY_INTENT_FILTER_DEFAULT"
+    }
+  ]
+}

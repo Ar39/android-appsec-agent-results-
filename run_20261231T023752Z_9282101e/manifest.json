@@ -1,0 +1,72 @@
+{
+  "run_id": "run_20261231T023752Z_9282101e",
+  "contract_version": "1.1",
+  "benchmark": "WT-007",
+  "target": {
+    "package": "com.insecureshop",
+    "apk_path": "/Users/leefz/Downloads/android-appsec-agent/InsecureShop.apk",
+    "apk_sha256": "a83298ae4a37fcab8101e8b41e513dd2199af71a94ea537d556a318e07d4d1bd"
+  },
+  "device": {
+    "serial": "9B071FFBA005TL",
+    "model": "Pixel 4 XL",
+    "android_version": "13"
+  },
+  "tools": {
+    "asc": {
+      "server": "asc-mcp",
+      "status": "connected",
+      "capabilities": [
+        "dex",
+        "manifest",
+        "signing",
+        "archive"
+      ]
+    },
+    "frida": {
+      "server": "frida-mobile-mcp",
+      "status": "called"
+    },
+    "session_trigger": {
+      "version": "0.1.0",
+      "status": "connected"
+    }
+  },
+  "status": "completed",
+  "phases": {
+    "S0": {
+      "status": "completed",
+      "package": "com.insecureshop",
+      "serial": "9B071FFBA005TL"
+    },
+    "S1": {
+      "status": "completed",
+      "method": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V"
+    },
+    "S2": {
+      "status": "completed",
+      "probe_count": 4
+    },
+    "S3": {
+      "status": "completed",
+      "executed_probes": 4,
+      "reached_probes": 4
+    },
+    "S4": {
+      "status": "completed",
+      "validation_artifact": "evidence/wt-007-validation.json"
+    },
+    "REPORT": {
+      "status": "completed",
+      "benchmark_report": "benchmark/wt-007-report.md"
+    }
+  },
+  "session_ids": [
+    "session_fed4596e79046694",
+    "session_2628896aa68341bf",
+    "session_3f0b825ac652647f",
+    "session_581d5c5441cf961f"
+  ],
+  "created_at": "2026-12-31T02:47:33.335187+00:00",
+  "source_tool": "wt-007-benchmark-execution"
+}

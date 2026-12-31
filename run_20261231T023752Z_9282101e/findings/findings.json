@@ -1,0 +1,23 @@
+{
+  "finding_id": "wt007_finding_001",
+  "case_id": "WT-007",
+  "knowledge_id": "KVI-003",
+  "title": "Weak Host Validation via Full-URL Suffix Check",
+  "vulnerability_type": "webview_host_allowlist_bypass_via_url_string_suffix",
+  "status": "VULNERABLE",
+  "severity": "HIGH",
+  "confidence": "HIGH",
+  "expected_status": "VULNERABLE",
+  "static_status": "CONFIRMED",
+  "dynamic_status": "CONFIRMED_SUFFIX_BYPASS_URL_LOAD",
+  "affected_component": "com.insecureshop.WebViewActivity.onCreate(Landroid/os/Bundle;)V",
+  "source": "External deep-link query parameter url via VIEW/DEFAULT/BROWSABLE intent-filter, /webview path",
+  "sink": "android.webkit.WebView.loadUrl(java.lang.String)",
+  "evidence": {
+    "B1": "CONFIRMED_SUFFIX_BYPASS_URL_LOAD",
+    "B2": "CONFIRMED_SUFFIX_BYPASS_URL_LOAD",
+    "validation_artifact": "runs/run_20261231T023752Z_9282101e/evidence/wt-007-validation.json",
+    "report_artifact": "runs/run_20261231T023752Z_9282101e/benchmark/wt-007-report.md"
+  },
+  "scope": "Confirmed that an attacker-controlled URL with an untrusted actual host passes the complete-string suffix check and reaches WebView.loadUrl. Page load, JavaScript execution, file read, exfiltration and code execution are not claimed."
+}
